@@ -48,4 +48,25 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to pets_url
   end
+
+  test "a new pet is a cat unless Dog is picked" do
+    get new_pet_url
+    assert_select "input[type=radio][name='pet[species]'][value=cat][checked]"
+    assert_select "[data-species-choice-target=hint][data-species=dog].hidden"
+
+    post pets_url, params: { pet: { petname: "Mochi", gender: "♀️ Female", weight: 4 } }
+    assert Pet.last.cat?
+
+    post pets_url, params: { pet: { petname: "Kuro", species: "dog", gender: "♂️ Male", weight: 12 } }
+    assert Pet.last.dog?
+  end
+
+  test "changing a pet to a dog keeps it, and an unknown species is refused" do
+    patch pet_url(@pet), params: { pet: { species: "dog" } }
+    assert @pet.reload.dog?
+
+    patch pet_url(@pet), params: { pet: { species: "hamster" } }
+    assert_response :unprocessable_entity
+    assert @pet.reload.dog?
+  end
 end

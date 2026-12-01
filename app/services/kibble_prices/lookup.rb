@@ -16,17 +16,9 @@ module KibblePrices
     # prices is empty when neither BigGo nor PChome lists the kibble.
     def call
       kibbles = @pet.favorite_kibbles(**@favorite_options)
-      species = self.class.species_of(kibbles)
+      species = @pet.species.to_sym
       brand_groups = BrandNames.for_user(@pet.owner)
       kibbles.map { |kibble| prices_for(kibble, species, brand_groups) }
-    end
-
-    # :cat or :dog when the pet's kibble names say so, otherwise nil (no species filter).
-    def self.species_of(kibbles)
-      text = kibbles.map { |k| "#{Query.brand(k)} #{Query.description(k)}" }.join(" ")
-      cat, dog = text.scan(Matcher::CAT).size, text.scan(Matcher::DOG).size
-      return :cat if cat > dog
-      :dog if dog > cat
     end
 
     private

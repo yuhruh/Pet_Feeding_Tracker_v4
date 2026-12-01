@@ -8,6 +8,10 @@ class Pet < ApplicationRecord
   AVATAR_CONTENT_TYPES = %w[image/jpeg image/png image/gif image/webp image/heic image/heif image/avif].freeze
   AVATAR_MAX_SIZE = 10.megabytes
 
+  # Chosen on the pet form. Only the monthly kibble price check uses it, to leave
+  # out the other species' food.
+  enum :species, { cat: "cat", dog: "dog" }, default: "cat", validate: true
+
   has_one_attached :pet_avatar
   # A cat belongs to a household; who manages it is the household's owner.
   belongs_to :household

@@ -1,4 +1,22 @@
 require "test_helper"
+require "capybara/selenium/driver"
+
+# Capybara 3.40 ends its reset between tests by asking Chrome to clear data for
+# the origin "*", which Chrome 158 refuses as "* is not a valid URL". Everything
+# else in the reset has run by then, so clear the cookies and this test
+# server's local storage instead. Remove once Capybara stops sending "*".
+module ChromeResetWithoutWildcardOrigin
+  def reset!
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError => error
+    raise unless error.message.include?("is not a valid URL")
+
+    execute_cdp("Network.clearBrowserCookies")
+    origin = Capybara.current_session.server&.base_url
+    execute_cdp("Storage.clearDataForOrigin", origin: origin, storageTypes: "local_storage") if origin
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetWithoutWildcardOrigin)
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]

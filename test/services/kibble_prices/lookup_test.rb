@@ -38,10 +38,9 @@ class KibblePrices::LookupTest < ActiveSupport::TestCase
   end
 
   test "searches the brand when the exact name finds nothing" do
-    # Nothing in "無穀滋養鴨肉食譜" says cat or dog, so the brand search is for any 飼料.
-    result = lookup("曙光 飼料" => [ listing("曙光貓無穀 滋養鴨肉食譜300克", 199) ]).sole
+    result = lookup("曙光 貓飼料" => [ listing("曙光貓無穀 滋養鴨肉食譜300克", 199) ]).sole
 
-    assert_equal [ "曙光 無穀滋養鴨肉食譜", "曙光 飼料" ], result[:queries]
+    assert_equal [ "曙光 無穀滋養鴨肉食譜", "曙光 貓飼料" ], result[:queries]
     assert_equal 1, result[:prices].size
   end
 
@@ -63,19 +62,39 @@ class KibblePrices::LookupTest < ActiveSupport::TestCase
     assert_equal 8, lookup("曙光 無穀滋養鴨肉食譜" => listings).sole[:prices].size
   end
 
-  test "the pet's kibble names say which species to search for" do
-    kibbles = [ { brand: "吶一口", description: "室內貓雙響宴" }, { brand: "曙光", description: "無穀滋養鴨肉食譜" } ]
+  # The listings a cat owner found on her price page, whose kibble name says
+  # neither cat nor dog.
+  CAT_AND_DOG_LISTINGS = [
+    [ "Spring Natural 曙光 美國 s 天然無穀滋養鴨肉犬食譜_20磅(犬糧)", 3224 ],
+    [ "Spring Natural 曙光 天然無穀滋養系列貓糧(雞肉/鴨肉/白鮭魚/火雞肉)12LB", 2415 ],
+    [ "Spring Natural 曙光 天然無穀滋養系列犬糧(雞肉/鴨肉/鮭魚/火雞肉)4LB", 840 ],
+    [ "Spring Natural 曙光 【s 】無穀滋養鴨肉 全齡貓 天然寵物食譜 貓飼料 貓糧_3磅(貓糧)", 690 ],
+    [ "☆汪喵小舖2店☆ 美國 Spring Natural 曙光犬無穀 滋養鴨肉食譜300克 // 狗飼料 低升糖、低碳水化合物、高吸收消化", 250 ]
+  ].freeze
 
-    assert_equal :cat, KibblePrices::Lookup.species_of(kibbles)
-    assert_equal :dog, KibblePrices::Lookup.species_of([ { brand: "柏萊富", description: "成犬 羊肉" } ])
-    assert_nil KibblePrices::Lookup.species_of([ { brand: "曙光", description: "無穀滋養鴨肉食譜" } ])
+  test "a cat's prices leave out dog food, even when the kibble name says neither" do
+    listings = CAT_AND_DOG_LISTINGS.map { |title, price| listing(title, price, store: title[0, 12]) }
+    result = lookup("曙光 無穀滋養鴨肉食譜" => listings).sole
+
+    assert_equal [ 2415, 690 ], result[:prices].map { |row| row[:price_twd] }
+    assert_equal 3, result[:rejected][:species]
+  end
+
+  test "a dog's prices leave out cat food and its brand search is for dog food" do
+    @pet.update!(species: "dog")
+    listings = CAT_AND_DOG_LISTINGS.map { |title, price| listing(title, price, store: title[0, 12]) }
+
+    result = lookup("曙光 無穀滋養鴨肉食譜" => listings).sole
+    assert_equal [ 3224, 840, 250 ], result[:prices].map { |row| row[:price_twd] }.sort.reverse
+
+    assert_equal [ "曙光 無穀滋養鴨肉食譜", "曙光 狗飼料" ], lookup({}).sole[:queries]
   end
 
   test "a kibble neither source lists has no prices, after both searches" do
     result = lookup({}).sole
 
     assert_empty result[:prices]
-    assert_equal [ "曙光 無穀滋養鴨肉食譜", "曙光 飼料" ], result[:queries]
-    assert_equal [ "曙光 無穀滋養鴨肉食譜", "曙光 飼料" ], @searched
+    assert_equal [ "曙光 無穀滋養鴨肉食譜", "曙光 貓飼料" ], result[:queries]
+    assert_equal [ "曙光 無穀滋養鴨肉食譜", "曙光 貓飼料" ], @searched
   end
 end

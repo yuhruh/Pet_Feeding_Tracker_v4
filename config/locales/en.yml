@@ -630,6 +630,7 @@ en:
             items:
               - "Kibbles on the Favorite Food list with a favorite score of 30 or more, fed in the last 4 months (up to 5)."
               - "Prices come from BigGo, a price-comparison site covering shops such as Shopee, momo, Yahoo, Coupang and Rakuten, and from PChome 24h."
+              - "Only food for your pet's species is listed: Cat or Dog, chosen on the pet's profile. For a cat, dog food is left out, and the other way round."
               - "Name the food the way it's sold: brand plus product name, including the flavor (鴨肉, 雞肉…) and any product code (IN27…). The app uses these to tell the right product from similar ones."
           - title: "Reading the Prices Page"
             ordered: true
@@ -893,6 +894,11 @@ en:
       pet_avatar: "Pet avatar"
       petname: "Petname"
       petname_hint: "Pet Name contains at least 2 charaters."
+      species: "Species"
+      species_cat: "🐱 Cat"
+      species_dog: "🐶 Dog"
+      species_cat_hint: "🐱 Monthly food prices show cat food only."
+      species_dog_hint: "🐶 Monthly food prices show dog food only."
       birthday: "Birthday"
       weight: "Weight (kg)"
       weight_hint: "Enter number ranges from 0 ~ 100."
@@ -1626,6 +1632,7 @@ en:
       pet:
         pet_avatar: "Pet avatar"
         petname: "Petname"
+        species: "Species"
         birthday: "Birthday"
         weight: "Weight(kg)"
         gender: "Gender"
