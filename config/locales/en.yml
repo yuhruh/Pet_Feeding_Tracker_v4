@@ -508,7 +508,7 @@ en:
     csv_example_description: "You can use this format for your file to import:"
     import_format_note: "The file must be semicolon-separated (;), in the same format as the CSV you download from the Trackers page, so the easiest start is to export first and edit that file. Every row is checked before anything is saved: dates must be valid and not before your pet's birthday, and amounts and weight must be numbers. If any row has a problem, nothing is imported and you'll see which rows to fix."
     viewing_editing_pets_step_2: "Delete: From the pet's profile page, click the delete button and confirm. The pet's records are removed with it."
-    managing_inventory_step_3: "Restock: When you open a new bag, click 'Restock' and enter its amount. The food left starts again from the new bag."
+    managing_inventory_step_3: "Restock: When you open a new bag, click 'Restock' and enter its amount, and how much is still left in the old bag (the app fills in its estimate). The food left starts again from the new bag plus what was kept, and the first feeding after it still only tops up what is in the bowl."
     managing_inventory_step_4: "Run-out date: Each kibble tracker draws the bag down, so the app shows how much is left and predicts when it will run out."
     contents_title: "Contents"
     feature_sections:
@@ -770,6 +770,15 @@ en:
     create:
       notice: "Dry food was successfully created."
     restock:
+      title: "Restock Dry Food"
+      header: "Restock"
+      new_amount: "New bag (g)"
+      new_amount_placeholder: "Grams in the new bag"
+      kept_amount: "Still left in the old bag (g)"
+      kept_hint: "The app estimates %{amount}g. Change it if the bag holds more or less, or enter 0 if you threw it away."
+      stock_html: "In stock after restocking: <b>%{total}g</b> (%{kept}g old + %{new}g new)"
+      submit: "Restock"
+      cancel: "Cancel"
       notice: "Dry food was successfully restocked."
     destroy:
       notice: "Dry food was successfully destroyed."
@@ -1635,6 +1644,7 @@ en:
         total_ate_amount: "Total Ate Amount(g)"
         left_amount: "Left Amount(g)"
         days_remaining: "Days Remaining"
+        carried_over_amount: "Still left in the old bag(g)"
       health_check:
         exam_date: "Exam Date"
         crea: "CREA(mg/dL)"

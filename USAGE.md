@@ -105,6 +105,7 @@ The "Dry Food Management" feature helps you keep track of your pet's dry food in
 -   **View:** See a list of all your dry foods and their current quantities.
 -   **Show:** Click on a dry food item to see more details.
 -   **Edit:** Update the details or quantity of a dry food entry.
+-   **Restock:** When you open a new bag, click "Restock" and enter its amount, and how much is still left in the old bag (the app fills in its estimate; enter 0 if you threw it away). The food left starts again from the new bag plus what was kept. The first feeding after a restock still only takes from the bag what it adds on top of the leftover in the bowl.
 -   **Delete:** Remove a dry food entry from your inventory.
 
 ## Trackers

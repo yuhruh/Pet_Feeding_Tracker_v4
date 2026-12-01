@@ -58,6 +58,9 @@ application.register("push", PushController)
 import RangeFormController from "controllers/range_form_controller"
 application.register("range-form", RangeFormController)
 
+import RestockFormController from "controllers/restock_form_controller"
+application.register("restock-form", RestockFormController)
+
 import RoutineFieldsController from "controllers/routine_fields_controller"
 application.register("routine-fields", RoutineFieldsController)
 
