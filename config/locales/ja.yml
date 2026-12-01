@@ -508,7 +508,7 @@
     csv_example_description: "インポートするファイルには、この形式を使用できます。"
     import_format_note: "ファイルはセミコロン（;）区切りで、記録ページからダウンロードできる CSV と同じ形式にしてください。まずエクスポートして、そのファイルを編集するのがいちばん簡単です。保存の前にすべての行を確認します。日付は正しく、ペットの誕生日より前でないこと、量と体重は数字であることが必要です。問題のある行が一つでもあると何もインポートされず、直すべき行が表示されます。"
     viewing_editing_pets_step_2: "削除：ペットのプロフィールページで削除ボタンを押して確認します。ペットの記録も一緒に削除されます。"
-    managing_inventory_step_3: "補充：新しい袋を開けたら「補充」を押して量を入力します。残量は新しい袋から数え直します。"
+    managing_inventory_step_3: "補充：新しい袋を開けたら「補充」を押して量と、古い袋の残り（アプリが推定値を入れます）を入力します。残量は新しい袋と残した分から数え直し、補充後の最初の記録も器に足した分だけを数えます。"
     managing_inventory_step_4: "なくなる日：ドライフードの記録ごとに袋から差し引かれるので、残りの量となくなる日の予測が表示されます。"
     contents_title: "目次"
     feature_sections:
@@ -770,6 +770,15 @@
     create:
       notice: "ドライフードは正常に作成されました。"
     restock:
+      title: "ドライフードの補充"
+      header: "補充"
+      new_amount: "新しい袋 (g)"
+      new_amount_placeholder: "新しい袋のグラム数"
+      kept_amount: "古い袋の残り (g)"
+      kept_hint: "アプリの推定は %{amount}g です。多い・少ない場合は修正し、捨てた場合は 0 を入力してください。"
+      stock_html: "補充後の在庫：<b>%{total}g</b>（古い袋 %{kept}g + 新しい袋 %{new}g）"
+      submit: "補充"
+      cancel: "キャンセル"
       notice: "ドライフードは正常に補充されました。"
     destroy:
       notice: "ドライフードは正常に破棄されました。"
@@ -1620,6 +1629,7 @@
         total_ate_amount: "完食量(g)"
         left_amount: "残量(g)"
         days_remaining: "残り日数"
+        carried_over_amount: "古い袋の残り(g)"
       health_check:
         exam_date: "受診日"
         crea: "CREA(mg/dL)"

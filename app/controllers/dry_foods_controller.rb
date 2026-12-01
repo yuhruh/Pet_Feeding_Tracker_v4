@@ -49,21 +49,16 @@ class DryFoodsController < ApplicationController
     end
   end
 
+  # GET shows the form, with the food still in the old bag as an estimate;
+  # PATCH starts the new bag, keeping what the form says is left in the old one.
   def restock
-    if request.patch?
-      if @dry_food.update(dry_food_params)
-        # When restocking, the left amount is the new total amount,
-        @dry_food.trackers.update_all(archived_dry_food: true)
-        @dry_food.update_columns(
-          left_amount: @dry_food.amount,
-          total_ate_amount: 0,
-          average_used_amount: 0,
-          days_remaining: nil
-        )
-        redirect_to dry_foods_path, notice: t(".notice")
-      else
-        render :restock, status: :unprocessable_entity
-      end
+    return unless request.patch?
+
+    restock = params.require(:dry_food).permit(:amount, :carried_over_amount)
+    if @dry_food.restock(restock[:amount], restock[:carried_over_amount])
+      redirect_to dry_foods_path, notice: t(".notice")
+    else
+      render :restock, status: :unprocessable_entity
     end
   end
 

@@ -76,4 +76,56 @@ class DryFoodTest < ActiveSupport::TestCase
 
     assert_equal 40, @bag.reload.total_ate_amount
   end
+
+  test "food kept from the old bag at restock counts as stock" do
+    feed("2026-10-21", "08:00", 20)
+    assert @bag.restock(400, 10)
+    assert_equal 410, @bag.reload.left_amount
+
+    feed("2026-10-22", "08:00", 20)
+    assert_equal 390, @bag.reload.left_amount
+    assert_equal 20, @bag.total_ate_amount
+  end
+
+  test "a restock without food kept starts from the new bag alone" do
+    assert @bag.restock(400, "")
+    assert_equal 0, @bag.reload.carried_over_amount
+    assert_equal 400, @bag.left_amount
+  end
+
+  test "a restock with a negative or missing amount changes nothing" do
+    feeding = feed("2026-10-21", "08:00", 20)
+
+    assert_not @bag.restock(400, -5)
+    assert_not DryFood.find(@bag.id).restock("", 0)
+    assert_not feeding.reload.archived_dry_food
+    assert_equal 1000, @bag.reload.amount
+  end
+
+  test "the first feeding after a restock only tops up the bowl" do
+    before = feed("2026-10-21", "08:00", 20, 15.5)
+    @bag.restock(400, 0)
+    assert_equal before, @bag.newest_feeding_for(pets(:one))
+
+    feed("2026-10-21", "20:00", 20)
+    assert_equal 4.5, @bag.reload.total_ate_amount
+    assert_equal 395.5, @bag.left_amount
+  end
+
+  test "a leftover thrown away before a restock leaves nothing to top up" do
+    before = feed("2026-10-21", "08:00", 20, 15.5)
+    @bag.restock(400, 0)
+    before.update!(leftover_discarded: true)
+
+    feed("2026-10-21", "20:00", 20)
+    assert_equal 380, @bag.reload.left_amount
+  end
+
+  test "the bowl and the old bag both carry over a restock" do
+    feed("2026-10-21", "08:00", 20, 15.5)
+    @bag.restock(400, 10)
+
+    feed("2026-10-21", "20:00", 20)
+    assert_equal 405.5, @bag.reload.left_amount
+  end
 end

@@ -8,6 +8,9 @@ class DryFood < ApplicationRecord
   # Food bags in the household the user owns.
   scope :owned_by, ->(user) { where(household_id: Household.where(owner_id: user.id).select(:id)) }
 
+  validates :carried_over_amount, numericality: { greater_than_or_equal_to: 0 }
+  validates :amount, numericality: { greater_than: 0, less_than_or_equal_to: 15_000 }, on: :restock
+
   before_create :set_left_amount
 
   def brand_with_description
@@ -15,24 +18,31 @@ class DryFood < ApplicationRecord
   end
 
   # Leftovers stay in the bowl and the next feeding only tops the bowl up, so a
-  # feeding takes from the bag just what the cat ate before the next one. Each
-  # cat's newest feeding is still in the bowl, so it counts in full, as does a
-  # feeding whose leftover was never recorded or was thrown away.
+  # feeding takes from the bag its amount less what the cat's previous feeding
+  # left, unless that leftover was never recorded or was thrown away. A restock
+  # archives the bag's feedings but not the bowl: the first feeding after it
+  # still tops up the last one's leftover. Only feedings since the restock count,
+  # against the new bag plus what was kept from the old one.
   def update_used_amount!
     with_lock do
-      feedings = Tracker.where(dry_food_id: id, archived_dry_food: false).to_a
       offset = Tracker.feed_time_offset(household.owner&.timezone)
-      newest_ids = feedings.group_by(&:pet_id).values.map { |pet_feedings| pet_feedings.max_by { |t| feeding_order(t, offset) }.id }
-      drawn = feedings.to_h { |t| [ t, newest_ids.include?(t.id) || t.left_amount.nil? || t.leftover_discarded? ? t.amount : t.amount - t.left_amount ] }
+      drawn = {}
+      Tracker.where(dry_food_id: id).group_by(&:pet_id).each_value do |pet_feedings|
+        bowl = 0
+        pet_feedings.sort_by { |t| feeding_order(t, offset) }.each do |t|
+          drawn[t] = [ t.amount.to_d - bowl, 0 ].max unless t.archived_dry_food
+          bowl = t.left_amount.nil? || t.leftover_discarded? ? 0 : t.left_amount
+        end
+      end
       total_poured = drawn.values.sum
 
-      Rails.logger.info "[DryFood Inventory] Bag ID: #{id} | Total Trackers: #{feedings.size}"
+      Rails.logger.info "[DryFood Inventory] Bag ID: #{id} | Total Trackers: #{drawn.size}"
       Rails.logger.info "[DryFood Inventory] Drawn Amounts: #{drawn.values}"
       Rails.logger.info "[DryFood Inventory] Calculated Sum: #{total_poured}"
 
       daily_sums = drawn.group_by { |t, _| t.date }.values.map { |day| day.sum { |_, grams| grams } }
       avg_daily = daily_sums.any? ? (daily_sums.sum.to_f / daily_sums.size).round(2) : 0
-      remaining = [ amount - total_poured, 0 ].max
+      remaining = [ amount + carried_over_amount - total_poured, 0 ].max
       days_left = avg_daily > 0 ? (remaining / avg_daily).to_i : 0
       end_date = avg_daily > 0 ? Date.current + days_left.days : nil
 
@@ -45,12 +55,27 @@ class DryFood < ApplicationRecord
     end
   end
 
-  # This cat's latest feeding out of this bag. Its leftover is still in the bowl,
-  # so the next feeding only tops it up and takes its amount less that leftover
-  # from the bag, unless the leftover was thrown away.
+  # This cat's latest feeding out of this bag, from before a restock too. Its
+  # leftover is still in the bowl, so the next feeding only tops it up and takes
+  # its amount less that leftover from the bag, unless the leftover was thrown away.
   def newest_feeding_for(pet)
     offset = Tracker.feed_time_offset(household.owner&.timezone)
-    Tracker.where(dry_food_id: id, archived_dry_food: false, pet_id: pet.id).max_by { |t| feeding_order(t, offset) }
+    Tracker.where(dry_food_id: id, pet_id: pet.id).max_by { |t| feeding_order(t, offset) }
+  end
+
+  # Restocks with a new bag of `new_amount` grams, keeping `kept_amount` grams
+  # still in the old one. Past feedings stay on record but no longer count.
+  def restock(new_amount, kept_amount)
+    self.amount = new_amount
+    self.carried_over_amount = kept_amount.presence || 0
+    return false unless valid?(:restock)
+
+    transaction do
+      save!(context: :restock)
+      trackers.update_all(archived_dry_food: true)
+      update_columns(left_amount: amount + carried_over_amount, total_ate_amount: 0, average_used_amount: 0, days_remaining: nil)
+    end
+    true
   end
 
   private

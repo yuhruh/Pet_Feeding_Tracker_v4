@@ -508,7 +508,7 @@ zh-TW:
     csv_example_description: "您需使用此格式的文件上傳："
     import_format_note: "檔案必須以分號（;）分隔，格式與在紀錄表頁面下載的 CSV 相同，所以最簡單的方式是先匯出，再編輯那個檔案。儲存前會檢查每一列：日期必須正確且不早於寵物的生日，份量與體重必須是數字。只要有任何一列有問題，就不會匯入任何資料，並會告訴您要修正哪幾列。"
     viewing_editing_pets_step_2: "刪除：在寵物的個人資料頁面按下刪除按鈕並確認，寵物的紀錄也會一起刪除。"
-    managing_inventory_step_3: "補貨：開新的一包時，按「補貨」並輸入份量，剩餘量會從新的一包重新計算。"
+    managing_inventory_step_3: "補貨：開新的一包時，按「補貨」並輸入份量，以及舊袋還剩多少（App 會先填入估計值）。剩餘量會從新的一包加上舊袋留下的重新計算，補貨後的第一餐仍只算補進碗裡的份量。"
     managing_inventory_step_4: "吃完日期：每筆乾糧紀錄都會從這包扣除，App 會顯示剩下多少，並預測什麼時候會吃完。"
     contents_title: "目錄"
     feature_sections:
@@ -770,6 +770,15 @@ zh-TW:
     create:
       notice: "乾糧已成功建立。"
     restock:
+      title: "乾糧補貨"
+      header: "補貨"
+      new_amount: "新的一包 (克)"
+      new_amount_placeholder: "新的一包有幾克"
+      kept_amount: "舊袋還剩 (克)"
+      kept_hint: "App 估計還有 %{amount} 克。實際多或少可以修改，已經丟掉就填 0。"
+      stock_html: "補貨後庫存：<b>%{total} 克</b>（舊袋 %{kept} 克 + 新袋 %{new} 克）"
+      submit: "補貨"
+      cancel: "取消"
       notice: "乾糧已成功補貨。"
     destroy:
       notice: "乾糧已成功刪除。"
@@ -1620,6 +1629,7 @@ zh-TW:
         total_ate_amount: "總共食用量(克)"
         left_amount: "剩餘量(克)"
         days_remaining: "預計剩餘天數"
+        carried_over_amount: "舊袋剩餘量(克)"
       health_check:
         exam_date: "檢查日期"
         crea: "肌酸酐 CREA(mg/dL)"
