@@ -77,7 +77,7 @@ The "Pets" section allows you to create and manage profiles for each of your pet
 
 1.  **Go to Pets:** Navigate to the "Pets" section from the main menu.
 2.  **New Pet:** Click the "New Pet" button.
-3.  **Enter Pet Details:** Fill in your pet's name, species, and other relevant information.
+3.  **Enter Pet Details:** Fill in your pet's name, species (Cat or Dog), and other relevant information.
 4.  **Save:** Click "Create Pet" to save the profile.
 
 ### Viewing and Editing Pets
@@ -243,6 +243,7 @@ Pet Tracker checks what your pet's favorite kibbles cost in Taiwan's online shop
 
 -   Kibbles on your pet's Favorite Food list with a **favorite score of 30 or more**, fed in the **last 4 months** (up to 5 kibbles).
 -   Prices come from **BigGo**, a price-comparison site that covers shops such as Shopee, momo, Yahoo, Coupang and Rakuten, and from **PChome 24h**.
+-   Only food for your pet's **species** is listed: **Cat** or **Dog**, chosen on the pet's profile (pets start as Cat). For a cat, dog food is left out, and the other way round.
 -   Name the food the way it's sold: brand plus product name, e.g. brand `曙光`, description `無穀滋養鴨肉食譜`. Include the flavor (鴨肉, 雞肉…) and any product code (IN27…). The app uses these to tell the right product from similar ones. If you use both a Chinese and an English brand name (`喵皇奴 purrsuit`), either one is matched.
 
 ### Reading the Prices Page

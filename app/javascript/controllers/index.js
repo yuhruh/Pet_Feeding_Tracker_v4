@@ -70,6 +70,9 @@ application.register("share-and-download", ShareAndDownloadController)
 import ShareBridgeController from "controllers/share_bridge_controller"
 application.register("share-bridge", ShareBridgeController)
 
+import SpeciesChoiceController from "controllers/species_choice_controller"
+application.register("species-choice", SpeciesChoiceController)
+
 import TimeZoneController from "controllers/time_zone_controller"
 application.register("time-zone", TimeZoneController)
 

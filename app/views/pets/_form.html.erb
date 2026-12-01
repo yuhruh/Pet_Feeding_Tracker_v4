@@ -22,6 +22,25 @@
     </div>
   </div>
 
+  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row" data-controller="species-choice">
+    <div class="flex justify-center md:justify-end md:w-1/3">
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base"><%= t(".species") %></span>
+    </div>
+    <div class="flex flex-col items-center md:items-start md:w-5/6 w-full">
+      <div class="mt-2 grid grid-cols-2 gap-2 w-full" role="radiogroup" aria-label="<%= t(".species") %>">
+        <% Pet.species.each_key do |species| %>
+          <label class="cursor-pointer">
+            <%= form.radio_button :species, species, class: "sr-only peer", data: { action: "species-choice#show" } %>
+            <span class="flex items-center justify-center gap-2 rounded-md border border-gray-400 bg-white dark:bg-gray-100 dark:text-black px-3 py-2 font-medium peer-checked:bg-softBlue peer-checked:text-white peer-checked:border-softBlue peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600"><%= t(".species_#{species}") %></span>
+          </label>
+        <% end %>
+      </div>
+      <% Pet.species.each_key do |species| %>
+        <span class="mt-2 text-sm italic <%= "hidden" unless pet.species == species %>" data-species-choice-target="hint" data-species="<%= species %>"><%= t(".species_#{species}_hint") %></span>
+      <% end %>
+    </div>
+  </div>
+
   <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
     <div class="flex justify-center md:justify-end md:w-1/3">
       <%= form.label :birthday, t(".birthday"), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize optional md:text-base"  %>

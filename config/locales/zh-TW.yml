@@ -630,6 +630,7 @@ zh-TW:
             items:
               - "最愛清單上最愛分數 30 分以上、最近 4 個月有吃的乾糧（最多 5 款）。"
               - "價格來自 BigGo（涵蓋蝦皮、momo、Yahoo、Coupang、樂天等商店的比價網站）以及 PChome 24h。"
+              - "只列出寵物物種的飼料：在寵物資料選擇貓或狗。貓不會列出狗飼料，狗也不會列出貓飼料。"
               - "照商品販售的名稱來記錄：品牌加上產品名稱，包含口味（鴨肉、雞肉…）和產品代碼（IN27…）。App 會用這些來分辨正確的商品。"
           - title: "看價格頁面"
             ordered: true
@@ -893,6 +894,11 @@ zh-TW:
       pet_avatar: "寵物頭像"
       petname: "寵物名稱"
       petname_hint: "寵物名稱至少包含 2 個字元。"
+      species: "物種"
+      species_cat: "🐱 貓"
+      species_dog: "🐶 狗"
+      species_cat_hint: "🐱 每月飼料價格只列出貓飼料。"
+      species_dog_hint: "🐶 每月飼料價格只列出狗飼料。"
       birthday: "生日"
       weight: "體重（公斤）"
       weight_hint: "輸入 0～100 的數字範圍。"
@@ -1611,6 +1617,7 @@ zh-TW:
       pet:
         pet_avatar: "寵物頭像"
         petname: "寵物名稱"
+        species: "物種"
         birthday: "生日"
         weight: "體重(公斤)"
         gender: "性別"
