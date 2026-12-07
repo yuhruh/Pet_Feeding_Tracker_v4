@@ -1,6 +1,7 @@
 class UsersController < ApplicationController
   before_action :set_user, only: %i[edit update destroy]
   before_action :authenticated?, only: %i[edit update destroy]
+  protect_demo_account only: %i[update destroy]
   # Limits guessing the current password with a signed-in (possibly stolen) session.
   rate_limit to: 10, within: 5.minutes, only: :update, by: -> { Current.user.id },
              with: -> { redirect_to edit_users_path, alert: t("users.update.alert_rate_limit") }

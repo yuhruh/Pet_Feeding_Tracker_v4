@@ -5,6 +5,7 @@ class HealthChecksController < ApplicationController
   rate_limit to: 5, within: 1.minute, only: :extract_data, by: -> { Current.user&.id || request.remote_ip },
              with: -> { render_json_error(t("services.gemini_ocr.rate_limited"), status: :too_many_requests) }
   before_action :set_pet
+  protect_demo_account only: :bulk_delete
   before_action :set_health_check, only: %i[ show edit update destroy ]
   before_action :set_current_date
 

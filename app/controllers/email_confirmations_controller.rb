@@ -2,6 +2,7 @@
 # profile page (create). See User#email_confirmed?.
 class EmailConfirmationsController < ApplicationController
   allow_unauthenticated_access only: :show
+  protect_demo_account only: :create
   rate_limit to: 3, within: 1.hour, only: :create, by: -> { Current.user.id },
              with: -> { redirect_to users_path, alert: t("email_confirmations.create.rate_limited") }
 

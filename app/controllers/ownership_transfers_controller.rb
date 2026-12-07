@@ -1,6 +1,7 @@
 # The owner offers their household to one of its members, or withdraws the offer.
 class OwnershipTransfersController < ApplicationController
   include OwnedHousehold
+  protect_demo_account only: :create
 
   def create
     member = @household.members.find_by(id: params[:to_user_id])

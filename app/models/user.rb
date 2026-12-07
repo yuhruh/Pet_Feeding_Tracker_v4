@@ -82,6 +82,12 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
+  # The shared account the portfolio and README list for people who want to try
+  # the app without signing up. DemoAccountGuard stops its visitors from locking
+  # the next one out or emptying it (password, email, deleting the cat or account).
+  DEMO_EMAIL = "demo@example.com".freeze
+  def demo? = email_address == DEMO_EMAIL
+
   # Sign-up doesn't prove the address is the person's (security scan F24), so a
   # password sign-up starts unconfirmed: until the link in the confirmation email
   # is used, the account can't share (invite, viewer links, share links, vet

@@ -6,6 +6,7 @@ class SessionsController < ApplicationController
   rate_limit to: 20, within: 1.hour, only: :create, name: "per_email",
              by: -> { params[:email_address].is_a?(String) ? User.normalize_value_for(:email_address, params[:email_address]) : "" },
              with: -> { redirect_to new_session_url, alert: t("sessions.create.alert_rate_limit") }
+  protect_demo_account only: :destroy_others
 
   def new
     session[:init] = true
