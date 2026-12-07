@@ -3,6 +3,7 @@ class HouseholdInvitationsController < ApplicationController
   include OwnedHousehold
   include ConfirmedEmailRequired
   before_action :require_confirmed_email, only: :create
+  protect_demo_account only: :create
 
   # Each invitation is an email from the app's one Gmail account, whose daily
   # quota password resets and reminders need too: limits per person, per day,

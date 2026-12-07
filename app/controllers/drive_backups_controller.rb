@@ -3,6 +3,7 @@
 # profile page there points to the website for connecting.
 class DriveBackupsController < ApplicationController
   before_action :require_own_cats
+  protect_demo_account only: %i[connect update run]
   before_action :set_backup, only: %i[update run destroy]
   rate_limit to: 5, within: 10.minutes, only: :run, by: -> { Current.user.id },
              with: -> { redirect_to users_path(anchor: "drive-backup"), alert: t("drive_backups.run.alert_rate_limit"), status: :see_other }

@@ -1,6 +1,7 @@
 class PetsController < ApplicationController
   include PetAccess
   before_action :set_pet, only: %i[ show edit update destroy ]
+  protect_demo_account only: :destroy
 
   # GET /pets or /pets.json
   def index

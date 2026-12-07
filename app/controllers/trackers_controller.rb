@@ -8,6 +8,7 @@ class TrackersController < ApplicationController
   LITTER_HISTORY = 30.days
 
   before_action :set_pet
+  protect_demo_account only: :bulk_delete
   before_action :set_tracker, only: %i[ show edit update destroy ]
   before_action :set_current_date, :set_current_time
   before_action :set_wet_food_choices, only: %i[ new create ]

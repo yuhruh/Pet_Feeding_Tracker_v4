@@ -12,7 +12,8 @@ class PasswordsController < ApplicationController
 
   def create
     # The same one email the limit above counts: a list of emails finds nobody.
-    if requested_email.present? && (user = User.find_by(email_address: requested_email))
+    # The demo account's address has no inbox, and its password stays the published one.
+    if requested_email.present? && (user = User.find_by(email_address: requested_email)) && !user.demo?
       PasswordsMailer.reset(user).deliver_later
     end
 

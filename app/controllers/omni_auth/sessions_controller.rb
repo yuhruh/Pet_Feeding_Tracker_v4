@@ -5,6 +5,8 @@ class OmniAuth::SessionsController < ApplicationController
   include HouseholdArrival
   allow_unauthenticated_access only: [ :create, :failure ]
   before_action :use_the_apps_language
+  # The demo account gets no Google, LINE or GitHub sign-in added to it; the app's own sign-in isn't about the website's account.
+  protect_demo_account only: :create, unless: :native_sign_in?
   before_action :set_service, only: [ :create ]
   before_action :set_user, only: [ :create ]
 

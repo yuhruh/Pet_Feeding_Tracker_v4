@@ -1811,6 +1811,8 @@ zh-TW:
           attributes:
             waiting_time:
               greater_than_consultation_time: "等待時間已包含在看診時間內，數值必須小於或等於看診時間。"
+  demo_account:
+    not_allowed: "這是共用的試用帳號，無法在這裡變更此項目。註冊自己的帳號即可試用。"
   authentication:
     required: "您必須登入才能存取此頁面"
   health_checks:

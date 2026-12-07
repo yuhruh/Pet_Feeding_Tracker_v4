@@ -1,5 +1,6 @@
 class DryFoodsController < ApplicationController
   before_action :set_dry_food, only: %i[ show destroy restock ]
+  protect_demo_account only: :destroy
 
   # GET /dry_foods or /dry_foods.json
   def index
