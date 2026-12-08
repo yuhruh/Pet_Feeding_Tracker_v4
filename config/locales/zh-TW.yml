@@ -1812,6 +1812,12 @@ zh-TW:
             waiting_time:
               greater_than_consultation_time: "等待時間已包含在看診時間內，數值必須小於或等於看診時間。"
   demo_account:
+    delete: "刪除"
+    locked_note: "試用帳號無法使用"
+    bar:
+      title: "試用帳號"
+      message: "資料為虛構，與其他訪客共用"
+      sign_up: "註冊"
     not_allowed: "這是共用的試用帳號，無法在這裡變更此項目。註冊自己的帳號即可試用。"
   authentication:
     required: "您必須登入才能存取此頁面"

@@ -26,7 +26,9 @@
     <p class="text-sm italic text-gray-500 dark:text-gray-300"><%= t(".versions_note") %></p>
   <% else %>
     <p class="text-base md:text-lg <%= 'text-red-600' if backup %>"><%= backup ? t(".access_removed", email: backup.google_email) : t(".description") %></p>
-    <% if hotwire_native_app? %>
+    <% if demo_account? %>
+      <%= demo_locked_button backup ? t(".reconnect") : t(".connect") %>
+    <% elsif hotwire_native_app? %>
       <p class="text-sm italic text-gray-500 dark:text-gray-300"><%= t(".connect_on_website") %></p>
     <% else %>
       <%= button_to backup ? t(".reconnect") : t(".connect"), connect_drive_backup_path, form: { data: { turbo: false } },

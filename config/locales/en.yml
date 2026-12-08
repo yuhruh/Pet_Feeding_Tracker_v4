@@ -1827,6 +1827,12 @@ en:
             waiting_time:
               greater_than_consultation_time: "must be less than or equal to the consultation time, since waiting time is part of it."
   demo_account:
+    delete: "Delete"
+    locked_note: "Not in the demo"
+    bar:
+      title: "Demo account"
+      message: "made-up data, shared with other visitors"
+      sign_up: "Sign up"
     not_allowed: "This is the shared demo account, so this can't be changed here. Sign up for your own account to try it."
   authentication:
     required: "You must be logged in to access this page"
