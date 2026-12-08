@@ -2,6 +2,22 @@
 
 Pet Tracker v4 helps pet owners keep an accurate record of what their pets eat, how they feel about it, and how healthy they are. Log each meal, see which foods your pet really loves, keep track of the food in the cupboard, prepare for vet visits, and every month get the current Taiwan prices for the kibbles your pet loves most. Family and pet sitters can help: caregivers record feeding, litter, water and medicine with one tap on the **Today** page, everyone sees it straight away, and reminders say when a job might be due.
 
+**Live:** https://pet-feeding-tracker-v4.up.railway.app
+
+## Try it
+
+Sign in to the [live app](https://pet-feeding-tracker-v4.up.railway.app) with the shared demo account,
+no sign-up needed:
+
+| Email | Password |
+|---|---|
+| `demo@example.com` | `PetDemo-uuAe2026` |
+
+It's a sample cat with two weeks of made-up feedings, separate from any real household. Other visitors
+use the same account, so what you see may have been changed. To keep it working for the next person,
+profile and sign-in settings, deleting the account, the cat or many records at once, invitations,
+share links and Drive backups are locked and marked "Not in the demo"; everything else works.
+
 ## Overview
 
 **Who it's for:** people caring for cats (or other pets) who want more than memory and receipts: what was served, how much was left, how eagerly it was eaten, and how weight and blood results change over time. It works in English, 繁體中文 and 日本語.
