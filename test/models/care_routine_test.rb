@@ -129,10 +129,11 @@ class CareRoutineTest < ActiveSupport::TestCase
 
     cleaned = @box.care_routines.find_by!(action: "cleaned")
     cleaned.update!(started_on: @today - 10)
-    record("full_change", at: local(@today, 9), spot: @box) # new litter doesn't count as the box washed
+    # Yesterday, so the times are never in the future whenever the test runs.
+    record("full_change", at: local(@today - 1, 9), spot: @box) # new litter doesn't count as the box washed
     assert_equal @today + 20, cleaned.due_on
-    record("cleaned", at: local(@today, 10), spot: @box)
-    assert_equal @today + 30, cleaned.reload.due_on
+    record("cleaned", at: local(@today - 1, 10), spot: @box)
+    assert_equal @today + 29, cleaned.reload.due_on
     assert_equal "cleaned", cleaned.last_done.actions.sole
   end
 
