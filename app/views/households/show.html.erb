@@ -34,9 +34,13 @@
     <h2 class="font-semibold text-xl mb-1"><%= t(".invite_caregiver") %></h2>
     <p class="text-sm text-gray-600 dark:text-gray-300 mb-3"><%= t(".invite_explanation") %></p>
     <%= form_with url: household_invitations_path, method: :post, class: "flex flex-col gap-2 sm:flex-row" do |form| %>
-      <%= form.email_field :email, required: true, placeholder: t(".email_placeholder"), autocomplete: "off",
+      <%= form.email_field :email, required: true, placeholder: t(".email_placeholder"), autocomplete: "off", disabled: demo_account?,
             class: "flex-1 shadow-sm rounded-md border px-3 py-2 dark:text-black" %>
+      <% if demo_account? %>
+        <%= demo_locked_button t(".send_invitation") %>
+      <% else %>
       <%= form.submit t(".send_invitation"), class: "rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium cursor-pointer hover:bg-gray-100" %>
+      <% end %>
     <% end %>
 
     <% if @invitations.any? %>
@@ -69,12 +73,16 @@
     <% end %>
 
     <%= form_with url: household_viewer_links_path, method: :post, class: "flex flex-col gap-2 sm:flex-row sm:items-center" do |form| %>
-      <%= form.text_field :name, required: true, maxlength: 40, placeholder: t(".viewer_name_placeholder"),
+      <%= form.text_field :name, required: true, maxlength: 40, placeholder: t(".viewer_name_placeholder"), disabled: demo_account?,
             class: "flex-1 min-w-0 sm:w-0 shadow-sm rounded-md border px-3 py-2 dark:text-black" %>
       <%= form.label :expires_in, t(".expires_in"), class: "text-sm" %>
       <%= form.select :expires_in, ViewerLinksController::EXPIRY.keys.map { |key| [ t(".expiry.#{key}"), key ] }, {},
             class: "rounded-md border px-2 py-2 dark:text-black" %>
+      <% if demo_account? %>
+        <%= demo_locked_button t(".create_link") %>
+      <% else %>
       <%= form.submit t(".create_link"), class: "rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium cursor-pointer hover:bg-gray-100" %>
+      <% end %>
     <% end %>
 
     <% if @viewer_links.any? %>
@@ -199,7 +207,11 @@
             data: { turbo_confirm: t(".transfer_confirm") } do |form| %>
         <%= form.select :to_user_id, @members.map { |membership| [ membership.user.username, membership.user_id ] }, {},
               class: "flex-1 rounded-md border px-2 py-2 dark:text-black" %>
+        <% if demo_account? %>
+          <%= demo_locked_button t(".transfer_button") %>
+        <% else %>
         <%= form.submit t(".transfer_button"), class: "rounded-md px-3.5 py-2 text-amber-800 bg-amber-200 border-2 border-amber-200 font-medium cursor-pointer hover:bg-gray-100" %>
+        <% end %>
       <% end %>
     <% else %>
       <p class="text-sm"><%= t(".transfer_needs_member") %></p>

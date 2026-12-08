@@ -1812,6 +1812,12 @@
             waiting_time:
               greater_than_consultation_time: "待ち時間は診察時間に含まれるため、診察時間以下にしてください。"
   demo_account:
+    delete: "削除"
+    locked_note: "デモでは使えません"
+    bar:
+      title: "デモアカウント"
+      message: "架空のデータで、ほかの訪問者と共有しています"
+      sign_up: "新規登録"
     not_allowed: "これは共有のデモアカウントのため、ここでは変更できません。お試しには自分のアカウントを作成してください。"
   authentication:
     required: "このページにアクセスするにはログインしてください"

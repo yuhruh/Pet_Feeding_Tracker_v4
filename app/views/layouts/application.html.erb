@@ -31,8 +31,9 @@
 
   <body class="dark:bg-darkBlue dark:text-white overflow-x-hidden">
     <% unless content_for?(:without_app_menu) %>
-      <%= render 'shared/gemini_key_banner' %>
+      <%= render 'shared/gemini_key_banner' unless demo_account? %>
       <%= render 'layouts/navigation' %>
+      <%= render 'shared/demo_bar' %>
     <% end %>
     
     <%= render 'layouts/messages' %>

@@ -11,7 +11,11 @@
         <div class="font-semibold"><%= t(".password") %></div>
         <div class="text-sm text-gray-500 dark:text-gray-300 break-all"><%= Current.user.email_address %></div>
       </div>
-      <%= link_to t(".change"), edit_users_path, class: "text-sm text-grayishBlue underline" %>
+      <% if demo_account? %>
+        <%= demo_locked_button t(".change"), note: false %>
+      <% else %>
+        <%= link_to t(".change"), edit_users_path, class: "text-sm text-grayishBlue underline" %>
+      <% end %>
     </div>
 
     <% ConnectedService::PROVIDERS.each do |provider| %>
@@ -38,6 +42,8 @@
           <%= button_to t(".disconnect"), sign_in_method_path(provider: provider), method: :delete,
                 form: { data: { turbo_confirm: t(provider == "line" ? ".disconnect_confirm_line" : ".disconnect_confirm", provider: name) } },
                 class: "text-sm text-red-600 underline cursor-pointer" %>
+        <% elsif demo_account? %>
+          <%= demo_locked_button t(".connect"), note: false %>
         <% elsif !hotwire_native_app? %>
           <%= button_to t(".connect"), "/auth/#{provider}?from=profile", form: { data: { turbo: false } },
                 class: "px-3 py-1 text-sm font-semibold text-sky-700 bg-sky-200 rounded shadow-md border-2 border-sky-200 hover:bg-white" %>
@@ -46,7 +52,9 @@
     <% end %>
   </div>
 
-  <% if hotwire_native_app? && (ConnectedService::PROVIDERS - connected).any? %>
+  <% if demo_account? %>
+    <%= demo_locked_note %>
+  <% elsif hotwire_native_app? && (ConnectedService::PROVIDERS - connected).any? %>
     <p class="text-sm italic text-gray-500 dark:text-gray-300"><%= t(".connect_on_website") %></p>
   <% end %>
 </div>

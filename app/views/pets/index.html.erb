@@ -38,7 +38,11 @@
               <%= link_to t(".show_profile"), pet, class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-orange-600 bg-orange-200 border-2 border-orange-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-orange-600 hover:border-orange-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
               <%= link_to t(".edit_profile"), edit_pet_path(pet), class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-green-600 bg-green-200 border-2 border-green-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-green-600 hover:border-green-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
               <%= link_to t(".add_record"), new_pet_tracker_path(pet), class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-stone-600 bg-stone-200 border-2 border-stone-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-stone-600 hover:border-stone-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
+              <% if demo_account? %>
+                <%= demo_locked_button t(".destroy_profile") %>
+              <% else %>
               <%= button_to t(".destroy_profile"), pet, method: :delete, class: "w-full sm:w-auto text-sm rounded-md px-3 py-2 text-red-600 bg-red-200 border-2 border-red-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-red-600 hover:border-red-600 inline-block font-medium capitalize cursor-pointer capitalize", data: { turbo_confirm: t("pets.show.confirm") } %>
+              <% end %>
             </div>
           </div>
         </div>
