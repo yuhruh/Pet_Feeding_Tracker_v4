@@ -31,6 +31,31 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "the profile lists details, record links and a separate delete row" do
+    get pet_url(@pet, locale: :en)
+
+    assert_select "#pet-profile h1", text: @pet.petname
+    assert_select "#pet-profile p", text: "#{@pet.household.owner.username.split.map(&:capitalize).join(' ')}'s cat"
+    assert_select "#pet-profile dl dt", text: "Weight"
+    assert_select "#pet-profile dl dd", text: "9.99 kg"
+    assert_select "#pet-profile dl dd", text: @pet.birthday.strftime("%Y-%m-%d")
+    assert_select "#pet-profile a[href=?]", edit_pet_path(@pet, locale: :en), text: "Edit"
+    assert_select "#pet-profile a[href=?]", pets_path(locale: :en), text: "Cats"
+    [ pet_vet_visits_path(@pet, locale: :en), pet_medications_path(@pet, locale: :en), pet_kibble_prices_path(@pet, locale: :en) ].each do |path|
+      assert_select "#pet-profile ul a[href=?]", path
+    end
+    assert_select "#pet-profile form[action=?] button[data-turbo-confirm]", pet_path(@pet, locale: :en),
+                  text: "Delete #{@pet.petname} and all records…"
+  end
+
+  test "the profile shows Unknown for a missing birthday and leaves out the age" do
+    @pet.update!(birthday: nil)
+    get pet_url(@pet, locale: :en)
+
+    assert_select "#pet-profile dl dd", text: "Unknown"
+    assert_select "#pet-profile dl dt", text: "Age", count: 0
+  end
+
   test "should get edit" do
     get edit_pet_url(@pet)
     assert_response :success

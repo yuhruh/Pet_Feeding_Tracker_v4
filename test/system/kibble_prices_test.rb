@@ -28,7 +28,7 @@ class KibblePricesTest < ApplicationSystemTestCase
     sign_in_as @user
 
     visit pet_url(@pet, locale: I18n.default_locale)
-    click_on "Kibble Prices"
+    click_on "Kibble prices"
 
     assert_selector "h1", text: "#{@pet.petname.capitalize}'s Kibble Prices"
     within("table") do
