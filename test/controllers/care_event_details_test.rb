@@ -18,7 +18,7 @@ class CareEventDetailsTest < ActionDispatch::IntegrationTest
 
   test "suggestions come from the cat's household, by food type" do
     @pet.trackers.create!(date: Date.current, feed_time: "08:00", food_type: "Wet", brand: "Ciao", description: "Tuna", amount: 40,
-                          hungry: "💖 Yes, eat right away", love: "💕", favorite_score: 35)
+                          hungry: "💖 Yes, eat right away", love: "💕")
     @pet.trackers.create!(date: Date.current, feed_time: "09:00", food_type: "Other", brand: "Chicken", description: "Boiled", amount: 10)
     households(:two).dry_foods.create!(food_type: "Kibble", brand: "Other house", description: "bag", amount: 100)
 

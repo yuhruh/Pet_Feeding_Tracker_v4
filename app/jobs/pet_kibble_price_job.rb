@@ -36,7 +36,7 @@ class PetKibblePriceJob < ApplicationJob
 
   def price_attributes(kibble, row)
     {
-      brand: kibble[:brand], description: kibble[:description], favorite_score: kibble[:results].first[:favorite_score],
+      brand: kibble[:brand], description: kibble[:description], favorite_score: kibble[:score].round,
       source: row[:source], store: row[:store], url: row[:url], product_title: row[:title], variant: row[:variant],
       price_twd: row[:price_twd], bag_size_label: row[:bag_size_label], bag_size_kg: row[:bag_size_kg],
       price_per_kg: row[:price_per_kg]
@@ -48,7 +48,7 @@ class PetKibblePriceJob < ApplicationJob
     kibble = result[:kibble]
     {
       "brand" => kibble[:brand], "description" => kibble[:description],
-      "favorite_score" => kibble[:results].first[:favorite_score],
+      "favorite_score" => kibble[:score],
       "queries" => result[:queries], "found" => result[:prices].size
     }
   end

@@ -6,7 +6,7 @@ class KibblePrices::LookupTest < ActiveSupport::TestCase
     @pet = pets(:one)
     @pet.trackers.destroy_all
     @pet.trackers.create!(date: Date.current, food_type: "Kibble", brand: "曙光", description: "無穀滋養鴨肉食譜",
-                          hungry: "💖 Yes, eat right away", love: "💕", amount: 30, left_amount: 0, favorite_score: 45)
+                          hungry: "💖 Yes, eat right away", love: "💕", amount: 30, left_amount: 0)
     @searched = []
   end
 

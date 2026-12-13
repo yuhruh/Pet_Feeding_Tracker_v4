@@ -26,6 +26,29 @@ class CsvImportTrackersServiceTest < ActiveSupport::TestCase
     file.unlink
   end
 
+  test "imported rows get the same result and favorite score as the form, with or without comebacks" do
+    csv_content = <<~CSV
+      date;feed_time;come_back_to_eat;food_type;brand;description;amount;left_amount;hungry;love;note;weight
+      2026-04-26;10:00;-;Wet;Brand C;Description C;100;20;💖 Yes, eat right away;💕 Love it So Much;;
+      2026-04-27;10:00;;Wet;Brand C;Description C;100;20;💖 Yes, eat right away;💕 Love it So Much;;
+      2026-04-28;10:00;12:00, 15:00;Wet;Brand C;Description C;100;;🔺 No, not really. Ate A Little;🔺 So So;;
+    CSV
+
+    file = Tempfile.new([ "trackers", ".csv" ])
+    file.write(csv_content)
+    file.rewind
+
+    assert @service.call(file.path), @service.errors.join(", ")
+    imported = @pet.trackers.where(brand: "brand c").order(:date)
+    # 10 + 15 + 80% of 15; then 5 + 5 + half of 15 (no leftover recorded) + 2 comebacks.
+    assert_equal [ 37, 37, 22 ], imported.map(&:favorite_score)
+    assert_equal [ "💖 - 💕", "💖 - 💕", "🔺 - 🔺" ], imported.map(&:result)
+    assert_equal [ 0, 0, 2 ], imported.map { |t| t.frequency.to_i }
+  ensure
+    file.close
+    file.unlink
+  end
+
   test "should import CSV with internal names (fixture style)" do
     csv_content = <<~CSV
       date;feed_time;come_back_to_eat;food_type;brand;description;amount;left_amount;hungry;love;note;weight

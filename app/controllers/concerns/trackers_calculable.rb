@@ -46,9 +46,7 @@ module TrackersCalculable
       all_trackers = all_trackers.where(trackers_table[key].matches("%#{ActiveRecord::Base.sanitize_sql_like(value.strip)}%"))
     end
 
-    hotel_keywords = [ "hotel", "旅館", "貓旅", "boarding", "resort" ]
-    formatted_keywords = hotel_keywords.map { |k| "%#{k}%" }
-    hotel_conditions = formatted_keywords.map { |keyword| trackers_table[:note].matches(keyword) }.reduce(:or)
+    hotel_conditions = Tracker.hotel_condition
     normal_conditions = trackers_table[:note].eq(nil).or(hotel_conditions.not)
 
     dry_raw = all_trackers.where(food_type: [ "Kibble", "Freeze-Dried" ]).where(normal_conditions).where.not(total_ate_amount: nil).group(:date).sum(:total_ate_amount)

@@ -157,39 +157,24 @@ export default class extends Controller {
     let thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(today.getDate() - 30);
 
-    const filteredFood = foods.map(food => {
-      if (!food || food.food_type !== "wet" || !food.results || food.results.length === 0) {
-        return null;
+    // The wet foods the pet loves more than usual and was fed in the last 30 days.
+    const fedLately = (date) => {
+      const dateParts = (date || '').split('/');
+      if (dateParts.length !== 3) {
+        return false;
       }
 
-      const filteredResults = food.results.filter(result => {
-        const dateParts = result.date.split('/');
-        if (dateParts.length !== 3) {
-          return false;
-        }
+      const foodDate = new Date(parseInt(dateParts[0], 10), parseInt(dateParts[1], 10) - 1, parseInt(dateParts[2], 10));
+      return foodDate >= thirtyDaysAgo && foodDate <= today;
+    };
 
-        const year = parseInt(dateParts[0], 10);
-        const month = parseInt(dateParts[1], 10) - 1;
-        const day = parseInt(dateParts[2], 10);
-        const foodDate = new Date(year, month, day);
-      
-        return foodDate >= thirtyDaysAgo && foodDate <= today;
-      });
-
-      if (filteredResults.length > 0) {
-        return { ...food, results: filteredResults };
-      }
-      return null;
-    }).filter(food => food !== null);
-
-    filteredFood.forEach(food => {
-      const option = document.createElement('option');
-      option.value = food.results[0].id;
-      if (food.results[0].favorite_score >= 30) {
-        option.text = `${food.brand} ${food.description}: ${I18n.t('javascript.tracker_form_controller.favorite_score')} ${food.results[0].favorite_score} - ${I18n.t('javascript.tracker_form_controller.last_feed_date')} ${food.results[0].date}`;
+    foods.filter(food => food && food.food_type === "wet" && food.favorite && food.results && food.results.length > 0 && fedLately(food.last_date))
+      .forEach(food => {
+        const option = document.createElement('option');
+        option.value = food.results[0].id;
+        option.text = `${food.brand} ${food.description}: ${I18n.t('javascript.tracker_form_controller.favorite_score')} ${food.score} - ${I18n.t('javascript.tracker_form_controller.last_feed_date')} ${food.last_date}`;
         this.wetFoodSelectTarget.add(option);
-      }
-    });
+      });
   }
 
   async fillDryFoodFields() {

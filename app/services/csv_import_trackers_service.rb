@@ -69,10 +69,7 @@ class CsvImportTrackersService
           tracker_hash[:note] = row["note"]
 
           tracker_hash[:total_ate_amount] = tracker_hash[:amount].to_f - tracker_hash[:left_amount].to_f if tracker_hash[:left_amount].present?
-          tracker_hash[:result] = [ row["hungry"].to_s.first, row["love"].to_s.first ].join(" - ") if row["hungry"].present? && row["love"].present?
-          eat_frequency = calculate_frequency(row["come_back_to_eat"]) if row["come_back_to_eat"].present?
-          tracker_hash[:frequency] = eat_frequency.to_i
-          tracker_hash[:favorite_score] = calculate_favorite([ row["hungry"].to_s.first, row["love"].to_s.first ], tracker_hash[:left_amount].to_f, tracker_hash[:amount].to_f, eat_frequency.to_i) if eat_frequency.present?
+          # Tracker works out the comeback count, result and favorite score on save.
 
           begin
             @pet.trackers.create!(tracker_hash)
@@ -160,21 +157,5 @@ class CsvImportTrackersService
       rescue ArgumentError
         @errors << I18n.t("services.csv_import.row_error", row: row_index + 2, message: I18n.t("services.csv_import.invalid_weight_number"))
       end
-    end
-
-    def calculate_frequency(time_string)
-      time_string == "-" ? 0 : time_string.split(", ").count if time_string.present?
-    end
-
-    def calculate_favorite(arr, left_amount, amount, frequency)
-      hungry = { "💖": 10, "🔺": 5, "❌": 0 }
-      love = { "💕": 15,  "🔺": 5, "❌": 0 }
-
-      hungry_score = hungry[arr[0].to_sym]
-      love_score = love[arr[1].to_sym]
-      left_amount_score = left_amount.to_f < (amount.to_f)/4 ? 15 : 8
-      frequent_score = frequency * 2
-
-      hungry_score.to_i + love_score.to_i + left_amount_score + frequent_score
     end
 end

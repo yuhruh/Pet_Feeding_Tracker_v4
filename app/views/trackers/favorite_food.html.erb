@@ -46,6 +46,7 @@
                 <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.food_type') %></th>
                 <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.brand') %></th>
                 <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.description') %></th>
+                <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.food_score') %></th>
                 <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.favorite_score') %></th>
               </tr>
             </thead>
@@ -55,9 +56,12 @@
                   <td class="capitalize text-sky-700 text-center text-sm p-2"><%= tracker[:food_type] %></td>
                   <td class="capitalize text-sky-700 text-center text-sm p-2"><%= tracker[:brand] %></td>
                   <td class="capitalize text-sky-700 text-center text-sm p-2"><%= tracker[:description] %></td>
+                  <td class="text-center text-sm p-2 <%= tracker[:favorite] ? 'text-green-700 font-semibold' : 'text-sky-700' %>">
+                    <%= t('trackers.favorite_food.score_summary', score: tracker[:score], vs_usual: format("%+.1f", tracker[:vs_usual]), count: tracker[:count]) %>
+                  </td>
                   <td class="capitalize text-sky-700 text-center text-sm p-2">
                     <% tracker[:results].each do |result| %>
-                      <%= result[:date]%>: <%= result[:result]%> (Score: <%= result[:favorite_score] %>)<br>
+                      <%= result[:date]%>: <%= result[:result]%> (<%= result[:favorite_score] %>)<br>
                     <%end %>
                   </td>
                 </tr>
