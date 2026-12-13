@@ -16,18 +16,7 @@
   </div>
 
   <div class="mt-5 flex items-center gap-4">
-    <%# variable?: a file that isn't a picture (stored before photos were checked) must not break the page. %>
-    <% if @pet.pet_avatar.attached? && @pet.pet_avatar.variable? %>
-      <%= image_tag @pet.pet_avatar.variant(resize_to_limit: [ 160, 160 ]), alt: "",
-            class: "w-20 h-20 rounded-full object-cover shadow-md ring-4 ring-white dark:ring-slate-700 shrink-0" %>
-    <% else %>
-      <% avatar_colors = if @pet.gender.to_s.include?("Female") then "bg-rose-100 text-rose-700"
-                         elsif @pet.gender.to_s.include?("Male") then "bg-sky-100 text-sky-700"
-                         else "bg-amber-100 text-amber-700" end %>
-      <div class="w-20 h-20 rounded-full shadow-md ring-4 ring-white dark:ring-slate-700 shrink-0 flex items-center justify-center text-sm font-semibold <%= avatar_colors %>">
-        <%= @pet.petname.upcase.first(4) %>
-      </div>
-    <% end %>
+    <%= render "pets/avatar", pet: @pet, size_class: "w-20 h-20" %>
     <div class="min-w-0">
       <h1 class="text-3xl font-bold break-words"><%= @pet.petname %></h1>
       <p class="text-slate-500 dark:text-slate-400"><%= t(".whose_cat", username: owner_name) %></p>
@@ -40,7 +29,7 @@
     <% details = [
          [ t("pets.pet.birthday"), @pet.birthday.present? ? @pet.birthday.strftime("%Y-%m-%d") : t("pets.pet.unknown") ],
          ([ t(".age"), age ] if age),
-         [ t(".weight"), @pet.weight.present? ? t(".weight_kg", weight: number_with_precision(@pet.weight, precision: 2, strip_insignificant_zeros: true)) : t("pets.pet.unknown") ],
+         [ t(".weight"), pet_weight(@pet) || t("pets.pet.unknown") ],
          [ t("pets.pet.gender"), @pet.gender.presence || t("pets.pet.unknown") ],
          [ t("pets.pet.breed"), @pet.breed.presence || t("pets.pet.unknown") ]
        ].compact %>

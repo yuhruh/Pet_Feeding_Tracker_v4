@@ -45,7 +45,7 @@ class LiveUpdatesTest < ApplicationSystemTestCase
     end
 
     using_session(:owner) do
-      sign_in(@owner, lands_on: /cat list/i)
+      sign_in(@owner, lands_on: /my cats/i)
       visit today_url(locale: LOCALE)
       row([ @pet, :care ]).click_on "🍽 Fed"
       assert_selector "#care_notice", text: "Aji: fed"

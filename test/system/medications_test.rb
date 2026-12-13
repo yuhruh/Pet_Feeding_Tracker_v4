@@ -31,7 +31,7 @@ class MedicationsTest < ApplicationSystemTestCase
   def meds_panel = find("##{ActionView::RecordIdentifier.dom_id(@pet, :meds)}")
 
   test "the owner adds a medication, a caregiver gives and misses doses, the viewer sees them" do
-    sign_in(@owner, lands_on: /cat list/i)
+    sign_in(@owner, lands_on: /my cats/i)
     visit pet_medications_url(pet_id: @pet, locale: LOCALE)
     within("form[action$='/pets/#{@pet.id}/medications']") do
       find("[aria-label='Name']").set("Clavamox")

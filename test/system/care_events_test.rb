@@ -77,7 +77,7 @@ class CareEventsTest < ApplicationSystemTestCase
 
     # The owner adds Mom's feeding to trackers
     click_on "Sign out", match: :first
-    sign_in(@owner, lands_on: /cat list/i)
+    sign_in(@owner, lands_on: /my cats/i)
     visit today_url(locale: LOCALE)
     within("##{ActionView::RecordIdentifier.dom_id(fed)}") { click_on "Add to trackers" }
     assert_field "tracker[brand]", with: "Aurora"

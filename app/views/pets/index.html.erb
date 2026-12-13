@@ -1,74 +1,82 @@
-<% content_for :title, t(".title", username: Current.user.username.split(" ").map(&:capitalize).join(" ")) %>
+<% owner_name = Current.user.username.split(" ").map(&:capitalize).join(" ") %>
+<% content_for :title, t(".title", username: owner_name) %>
+<% group = "rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 divide-y divide-slate-200 dark:divide-slate-700 overflow-hidden" %>
+<% group_heading = "mt-6 mb-2 px-5 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400" %>
+<% strip_link = "text-slate-700 dark:text-slate-200 hover:underline" %>
 
-<div class="container mx-auto w-full shadow-lg rounded-xl mb-4 p-6 md:w-4/5">
-  <div class="flex flex-row justify-center space-x-3">
-    <%= image_tag('add_pet.png', width:'25px', height: '25px') %>
-    <%= link_to t(".add_a_cat"), new_pet_path, class: "text-sky-500 text-lg underline decoration-2 decoration-sky-500 font-bold transition duration-300 ease-in-out hover:scale-110 capitalize md:text-xl" %>
-    
-    <% if hotwire_native_app? %>
-      <button 
-        data-controller="toast" 
-        data-action="click->toast#show"
-        data-toast-message="Refreshed from native Android Toast!"
-        class="ml-4 text-sm bg-purple-500 text-white px-3 py-1 rounded-full shadow hover:bg-purple-600 transition">
-        Test Native Bridge
-      </button>
+<div id="cats-list" class="w-full max-w-lg mx-auto px-4 py-6">
+  <div class="flex items-center justify-between gap-3">
+    <h1 class="text-3xl font-bold"><%= t(".heading") %></h1>
+    <%= link_to new_pet_path, class: "inline-flex items-center gap-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-sm font-medium hover:opacity-90" do %>
+      <span class="text-base leading-none" aria-hidden="true">+</span><span><%= t(".add_a_cat") %></span>
     <% end %>
   </div>
-  
-  <div class="flex flex-col justify-center items-center mb-3">
-    <h1 class="text-center font-bold text-2xl mt-5 capitalize md:text-4xl"><%= t(".title", username: Current.user.username.split(" ").map(&:capitalize).join(" ")) %></h1>
-  </div>
+  <p class="mt-1 text-slate-500 dark:text-slate-400"><%= owner_name %> · <%= t(".cats_count", count: @pets.total_entries) %></p>
 
-  <div class="flex digg_pagination justify-center mt-4">
-    <div class="page_info italic">
-      <%= page_entries_info @pets %>
-    </div>
-  </div>
+  <% if hotwire_native_app? %>
+    <button
+      data-controller="toast"
+      data-action="click->toast#show"
+      data-toast-message="Refreshed from native Android Toast!"
+      class="mt-3 text-sm bg-purple-500 text-white px-3 py-1 rounded-full shadow hover:bg-purple-600 transition">
+      Test Native Bridge
+    </button>
+  <% end %>
 
-  <div id="pets" class="flex flex-row flex-nowrap justify-center items-center mt-4 overflow-x-scroll">
+  <h2 class="<%= group_heading %>"><%= t(".cats") %></h2>
+  <ul id="pets" class="<%= group %>">
     <% if @pets.any? %>
       <% @pets.each do |pet| %>
-        <div class="flex flex-col justify-center items-center border-2 border-gray-200 gap-4 px-6 mb-4 mx-2 rounded-lg shadow-lg md:flex-row">
-          <div class="flex flex-col justify-between items-center">
-            <div class="flex flex-col w-full mb-4 mt-4 lg:flex-row sm:w-auto">
-              <%= render pet %>
-            </div>
-            <div class="flex flex-col items-center gap-2 w-full mb-4 mt-4 border-t-2 border-slate-200 pt-4 md:flex-row bordersm:w-auto">
-              <%= link_to t(".show_profile"), pet, class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-orange-600 bg-orange-200 border-2 border-orange-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-orange-600 hover:border-orange-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
-              <%= link_to t(".edit_profile"), edit_pet_path(pet), class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-green-600 bg-green-200 border-2 border-green-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-green-600 hover:border-green-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
-              <%= link_to t(".add_record"), new_pet_tracker_path(pet), class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-stone-600 bg-stone-200 border-2 border-stone-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-stone-600 hover:border-stone-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
-              <% if demo_account? %>
-                <%= demo_locked_button t(".destroy_profile") %>
-              <% else %>
-              <%= button_to t(".destroy_profile"), pet, method: :delete, class: "w-full sm:w-auto text-sm rounded-md px-3 py-2 text-red-600 bg-red-200 border-2 border-red-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-red-600 hover:border-red-600 inline-block font-medium capitalize cursor-pointer capitalize", data: { turbo_confirm: t("pets.show.confirm") } %>
-              <% end %>
-            </div>
+        <li id="<%= dom_id pet %>">
+          <%= link_to pet, class: "flex items-center gap-3 px-4 pt-3 pb-2 hover:bg-slate-50 dark:hover:bg-slate-700/50" do %>
+            <%= render "pets/avatar", pet: pet, size_class: "w-14 h-14 !ring-2 !shadow-none" %>
+            <span class="flex-1 min-w-0">
+              <span class="block font-semibold text-lg break-words"><%= pet.petname %></span>
+              <span class="block text-sm text-slate-500 dark:text-slate-400"><%= pet_summary(pet) %></span>
+            </span>
+            <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
+          <% end %>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pl-[5.25rem] pr-4 pb-3 text-sm font-medium">
+            <%= link_to "+ #{t('.add_record')}", new_pet_tracker_path(pet), class: strip_link %>
+            <%= link_to t(".edit"), edit_pet_path(pet), class: strip_link, aria: { label: t("pets.show.edit_profile", petname: pet.petname) } %>
+            <% if demo_account? %>
+              <%= demo_locked_button t(".destroy"), note: false %>
+            <% else %>
+              <%= button_to t(".destroy"), pet, method: :delete, form_class: "inline",
+                    class: "text-red-600 dark:text-red-400 hover:underline cursor-pointer",
+                    aria: { label: t("pets.show.destroy_profile", petname: pet.petname) },
+                    data: { turbo_confirm: t("pets.show.confirm") } %>
+            <% end %>
           </div>
-        </div>
+        </li>
       <% end %>
     <% else %>
-      <div class="flex justify-center items-center my-10 w-full">
-        <h4 class="flex items-center justify-center gap-2"><%= t(".no_pets") %> <%= image_tag('add_pet.png', width:'25px', height: '25px') %></h4>
-      </div>
+      <li class="px-5 py-6 text-center text-slate-500 dark:text-slate-400">
+        <%= t(".no_pets") %>
+        <%= link_to t(".add_a_cat"), new_pet_path, class: "block mt-2 font-medium text-slate-900 dark:text-white underline" %>
+      </li>
     <% end %>
-  </div>
+  </ul>
 
-  <div class="flex digg_pagination justify-center mt-4">
-    <div class="page_info italic">
-      <%= page_entries_info @pets %>
-    </div>
-  </div>
+  <% if @pets.any? %>
+    <p class="mt-3 text-center text-sm text-slate-500 dark:text-slate-400"><%= page_entries_info @pets %></p>
+    <div class="flex digg_pagination justify-center mt-2"><%= will_paginate @pets, container: false %></div>
+  <% end %>
 
   <% shared_pets = Pet.joins(vet_visits: :vet_visit_members).where(vet_visit_members: { user_id: Current.user.id }).distinct %>
-    <% if shared_pets.any? %>
-      <div class="mt-8 border-t-4 border-amber-600 pt-6">
-        <h2 class="text-2xl font-bold text-amber-700 dark:text-amber-500 mb-4"><%= t('.shared_vet_visits_header') %></h2>
-        <div>
-          <% shared_pets.each do |pet| %>
-            <%= link_to "📋 " + pet.petname.capitalize + " (Shared)", pet_vet_visits_path(pet), class: "block text-normal text-grayishBlue hover:underline-offset-4 hover:underline hover:text-blue-400 pl-6" %>
+  <% if shared_pets.any? %>
+    <h2 class="<%= group_heading %>"><%= t(".shared_vet_visits_header") %></h2>
+    <ul id="shared-vet-visits" class="<%= group %>">
+      <% shared_pets.each do |pet| %>
+        <li>
+          <%= link_to pet_vet_visits_path(pet), class: "flex items-center gap-3 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-700/50" do %>
+            <%= profile_icon(:vet, "w-5 h-5 text-amber-500") %>
+            <span class="flex-1"><%= pet.petname.capitalize %></span>
+            <span class="text-sm text-slate-500 dark:text-slate-400"><%= t(".shared") %></span>
+            <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
           <% end %>
-        </div>
-      </div>
-    <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 </div>

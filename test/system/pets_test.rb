@@ -26,7 +26,7 @@ class PetsTest < ApplicationSystemTestCase
       assert_selector ".alert-message", text: "Cat was successfully created"
     end
     visit pets_path
-    assert_selector "h1", text: /#{@user.username}'s cat list/i
+    assert_selector "h1", text: /my cats/i
   end
 
   test "should update Pet" do
@@ -44,7 +44,7 @@ class PetsTest < ApplicationSystemTestCase
     assert_selector "#pet-profile h1", text: @pet.petname
     assert_selector ".alert-message", text: "Cat #{@pet.petname.capitalize} was successfully updated"
     within("#pet-profile") { click_on "Cats" }
-    assert_selector "h1", text: /#{@user.username}'s cat list/i
+    assert_selector "h1", text: /my cats/i
   end
 
   test "should destroy Pet" do
@@ -53,6 +53,6 @@ class PetsTest < ApplicationSystemTestCase
     accept_confirm { click_on "Delete #{@pet.petname} and all records…" }
 
     assert_selector ".alert-message", text: "Cat #{@pet.petname} was successfully destroyed."
-    assert_selector "h1", text: /#{@user.username}'s cat list/i
+    assert_selector "h1", text: /my cats/i
   end
 end

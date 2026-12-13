@@ -30,7 +30,7 @@ class RemindersTest < ApplicationSystemTestCase
 
   test "the owner sets reminders per job (every … or at set times), sees them on Today and turns reminders on" do
     box = @household.care_spots.create!(kind: :litter_box, name: "Upstairs box", position: -1)
-    sign_in(@owner, lands_on: /cat list/i)
+    sign_in(@owner, lands_on: /my cats/i)
     visit household_url(locale: LOCALE)
 
     within("##{ActionView::RecordIdentifier.dom_id(box)}") do

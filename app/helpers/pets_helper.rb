@@ -17,6 +17,18 @@ module PetsHelper
     end
   end
 
+  # "3.8 kg" (localized), nil without a weight.
+  def pet_weight(pet)
+    return if pet.weight.blank?
+
+    t("pets.show.weight_kg", weight: number_with_precision(pet.weight, precision: 2, strip_insignificant_zeros: true))
+  end
+
+  # One line for the cats list: "♂️ Male · Mixed · 3 y 7 m · 3.8 kg", leaving out what's unknown.
+  def pet_summary(pet)
+    [ pet.gender.presence, pet.breed.presence, pet_age(pet.birthday), pet_weight(pet) ].compact.join(" · ")
+  end
+
   # "3 y 7 m" (localized); nil when the birthday is unknown or in the future.
   def pet_age(birthday, today = Date.current)
     return if birthday.blank?
