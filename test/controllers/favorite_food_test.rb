@@ -7,19 +7,20 @@ class FavoriteFoodTest < ActionDispatch::IntegrationTest
     @pet = pets(:one)
     @pet.trackers.destroy_all
 
-    # Six days of the same kibble; the list keeps the five best-scored days.
+    # Six days of the same kibble, eating a fifth more of the bowl each day:
+    # meal scores 25, 28, 31, 34, 37, 40. The list keeps the five best-scored days.
     (1..6).each do |day|
-      feed(date: "2026-09-0#{day}", food_type: "Kibble", brand: "Royal Canin", description: "Indoor 27", favorite_score: 25 + day * 5)
+      feed(date: "2026-09-0#{day}", food_type: "Kibble", brand: "Royal Canin", description: "Indoor 27", left_amount: 60 - day * 10)
     end
     # A trailing count joins the same food, and a second feeding on one day counts once.
-    feed(date: "2026-09-06", food_type: "Kibble", brand: "Royal Canin", description: "Indoor 27 x2", favorite_score: 20)
-    # Full-width brackets around the count are handled too.
-    feed(date: "2026-09-01", food_type: "Wet", brand: "Ciao", description: "Tuna（x3）", favorite_score: 60)
+    feed(date: "2026-09-06", food_type: "Kibble", brand: "Royal Canin", description: "Indoor 27 x2", hungry: "❌ No, not interested", love: "❌", left_amount: 50)
+    # Full-width brackets around the count are handled too. Five comebacks: 50.
+    feed(date: "2026-09-01", food_type: "Wet", brand: "Ciao", description: "Tuna（x3）", come_back_to_eat: "1:00, 2:00, 3:00, 4:00, 5:00")
     # Feedings with neither a hungry nor a love rating are left out.
-    feed(date: "2026-09-02", food_type: "Wet", brand: "Inaba", description: "Chicken", favorite_score: 90, hungry: nil, love: "")
+    feed(date: "2026-09-02", food_type: "Wet", brand: "Inaba", description: "Chicken", hungry: nil, love: "")
   end
 
-  test "groups foods, keeps each food's five best days, most loved first" do
+  test "groups foods, keeps each food's five best days, best food score first" do
     get favorite_food_pet_trackers_url(@pet, format: :json)
     assert_response :success
 
@@ -30,8 +31,13 @@ class FavoriteFoodTest < ActionDispatch::IntegrationTest
     kibble = foods.second
     assert_equal 7, kibble["count"]
     assert_equal %w[2026/09/06 2026/09/05 2026/09/04 2026/09/03 2026/09/02], kibble["results"].map { |r| r["date"] }
-    assert_equal [ 55, 50, 45, 40, 35 ], kibble["results"].map { |r| r["favorite_score"] }
+    assert_equal [ 40, 37, 34, 31, 28 ], kibble["results"].map { |r| r["favorite_score"] }
     assert_equal %w[id date result favorite_score], kibble["results"].first.keys
+    assert_equal "2026/09/06", kibble["last_date"]
+
+    # The only wet food is the usual wet food, and a favorite.
+    tuna = foods.first
+    assert_equal [ 50.0, 50.0, 0.0, true ], tuna.values_at("score", "usual", "vs_usual", "favorite")
   end
 
   test "filters by food type" do
@@ -45,6 +51,7 @@ class FavoriteFoodTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_match "royal canin", response.body
+    assert_match "50.0 · +0.0 vs usual · 1 meal", response.body
   end
 
   private

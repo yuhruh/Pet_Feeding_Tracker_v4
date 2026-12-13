@@ -6,13 +6,16 @@ class PetKibblePriceJobTest < ActiveJob::TestCase
   setup do
     @pet = pets(:one)
     @pet.trackers.destroy_all
-    feed("曙光", "無穀滋養鴨肉食譜", 45)
-    feed("天然密碼", "無穀鴨肉&火雞肉 全齡貓配方", 44)
+    # Each loved meal scores 40 and the refused one 0, so the usual kibble score is 30.
+    # Duck, fed twice, scores (2 × 40 + 3 × 30) / 5 = 34; turkey (40 + 90) / 4 = 32.5.
+    2.times { feed("曙光", "無穀滋養鴨肉食譜") }
+    feed("天然密碼", "無穀鴨肉&火雞肉 全齡貓配方")
+    feed("Plain", "Refused kibble", hungry: "❌ No, not interested", love: "❌", left_amount: 30)
   end
 
-  def feed(brand, description, score)
+  def feed(brand, description, hungry: "💖 Yes, eat right away", love: "💕", left_amount: 0)
     @pet.trackers.create!(date: Date.current, food_type: "Kibble", brand: brand, description: description,
-                          hungry: "💖 Yes, eat right away", love: "💕", amount: 30, left_amount: 0, favorite_score: score)
+                          hungry: hungry, love: love, amount: 30, left_amount: left_amount)
   end
 
   # BigGo lists the duck kibble only; PChome finds nothing.
@@ -38,12 +41,13 @@ class PetKibblePriceJobTest < ActiveJob::TestCase
     assert_equal Date.current, check.checked_on
 
     price = check.kibble_prices.sole
-    assert_equal [ "曙光", "無穀滋養鴨肉食譜", 45, "biggo", "Yahoo拍賣", "300克", 199 ],
+    assert_equal [ "曙光", "無穀滋養鴨肉食譜", 34, "biggo", "Yahoo拍賣", "300克", 199 ],
                  price.attributes.values_at("brand", "description", "favorite_score", "source", "store", "bag_size_label", "price_twd")
     assert_equal 663.3, price.price_per_kg.to_f
 
     duck, turkey = check.kibbles
-    assert_equal [ "曙光", 1 ], duck.values_at("brand", "found")
+    assert_equal 2, check.kibbles.size, "the refused kibble is not a favorite"
+    assert_equal [ "曙光", 34.0, 1 ], duck.values_at("brand", "favorite_score", "found")
     assert_equal [ "天然密碼", 0 ], turkey.values_at("brand", "found"), "a kibble nothing lists is still in the summary"
     assert_equal [ "天然密碼 無穀鴨肉 火雞肉 全齡貓配方", "天然密碼 貓飼料" ], turkey["queries"]
   end

@@ -520,7 +520,7 @@ en:
             ordered: true
             items:
               - "Open the list: In the menu, open 'Trackers' → 'Petname's Favorite List'."
-              - "Read the score: Each meal gets a favorite score from how hungry your pet was, how much it loved the food, how much it left and how often it came back to eat. Each food shows its five best days."
+              - "Read the score: Each meal gets a score out of 50 from how hungry your pet was, how much it loved the food, how much of the bowl it ate and how often it came back to eat (counted up to 5 times). A food's score averages its meals, with recent meals counting more; a food fed only once or twice stays close to your pet's usual score until more meals back it up. Foods at least 1 point above the usual for their type are favorites. Each food also shows its five best days. Meals with a hotel or boarding note are left out."
               - "Filter by food type if you only want to see, for example, kibble."
               - "See prices: Use the 'Kibble prices' link at the top to see where your pet's favorite kibbles are cheapest."
           - title: "Charts"
@@ -628,7 +628,7 @@ en:
           - title: "Which Kibbles Are Checked"
             ordered: false
             items:
-              - "Kibbles on the Favorite Food list with a favorite score of 30 or more, fed in the last 4 months (up to 5)."
+              - "Kibbles on the Favorite Food list scoring at least 1 point above your pet's usual kibble score, fed in the last 4 months (up to 5)."
               - "Prices come from BigGo, a price-comparison site covering shops such as Shopee, momo, Yahoo, Coupang and Rakuten, and from PChome 24h."
               - "Only food for your pet's species is listed: Cat or Dog, chosen on the pet's profile. For a cat, dog food is left out, and the other way round."
               - "Name the food the way it's sold: brand plus product name, including the flavor (鴨肉, 雞肉…) and any product code (IN27…). The app uses these to tell the right product from similar ones."
@@ -1118,7 +1118,11 @@ en:
       food_type: "food type"
       brand: "brand"
       description: "description"
-      favorite_score: "favorite score & Last Fed Date"
+      food_score: "food score"
+      score_summary:
+        one: "%{score} · %{vs_usual} vs usual · %{count} meal"
+        other: "%{score} · %{vs_usual} vs usual · %{count} meals"
+      favorite_score: "best days (meal score)"
       kibble_prices: "%{petname}'s kibble prices"
     index:
       litter_observations:
@@ -1465,7 +1469,7 @@ en:
       no_check_yet: "No prices yet. They're checked on the 1st of every month, or press \"Refresh now\"."
       pending: "Checking prices now. Reload this page in a minute."
       failed: "The last price check didn't finish. Try \"Refresh now\" tomorrow."
-      no_favorites: "%{petname} has no favorite kibble from the last %{months} months to check. A kibble counts once it scores 30 or more in the tracker."
+      no_favorites: "%{petname} has no favorite kibble from the last %{months} months to check. A kibble counts once it scores at least 1 point above %{petname}'s usual kibble score."
       favorite_score: "Favorite score %{score}"
       no_listings: "Can't find this kibble in shops right now."
       store: "Shop"

@@ -147,9 +147,9 @@ sequenceDiagram
 
 | Feature | Where | Logic |
 |---|---|---|
-| **Favorite score** | `TrackersController#calculate_favorite`, `CsvImportTrackersService`, `TrackersCalculable` (model concern) | `hungry` (💖 10 · 🔺 5 · ❌ 0) + `love` (💕 15 · 🔺 5 · ❌ 0) + leftover (15 if `left_amount < amount/4`, else 8) + `frequency × 2`. `frequency` is the number of comma-separated times in `come_back_to_eat` (`"-"` counts as 0). |
-| **Favorite food ranking** | `Pet#favorite_foods` (used by `TrackersController#favorite_food`) | Uses trackers with a hungry or love rating. Groups them by normalized `(food_type, brand, description)`, where the normalization strips suffixes like `x2` / `（x3）`. It keeps the best score per day, lists the five best days latest first, and ranks foods by the score of their latest listed day. |
-| **Favorite kibbles** | `Pet#favorite_kibbles` | The same ranking, limited to `kibble` trackers dated within `Pet::FAVORITE_KIBBLE_WINDOW` (4 months), with a latest-day score ≥ 30; at most 5, each with the dry-food bag it was last fed from. Input to the price check. |
+| **Favorite score** (one meal, 0–50) | `Tracker#compute_favorite_score`, set by a `before_save` callback (form, CSV import and JSON alike) | `hungry` (💖 10 · 🔺 5 · ❌ 0) + `love` (💕 15 · 🔺 5 · ❌ 0) + 15 × share of the bowl eaten (`(amount − left_amount) / amount`, 0.5 when `left_amount` is NULL) + 2 × `frequency`, counting at most 5, rounded half up. 0 when either rating is missing. `frequency` is the number of times in `come_back_to_eat` (`"-"` counts as 0), recounted when that field changes. Stored scores were recalculated by migration `20261213120000`. |
+| **Favorite food ranking** | `Pet#favorite_foods` (used by `TrackersController#favorite_food`) | Uses rated trackers without a hotel note (`Tracker::HOTEL_KEYWORDS`). Groups them by normalized `(food_type, brand, description)`, where the normalization strips suffixes like `x2` / `（x3）`. Food score = (Σ w·s + 3 · usual) / (Σ w + 3), where s is each meal's score, w = 0.5^(days before the pet's latest rated meal / 90) and usual is the pet's average meal score for that food type. Ranked by food score. A food is a `favorite` when `vs_usual` ≥ `Pet::FAVORITE_MARGIN` (1.0) or it is the only food of its type in the list. Each food also lists its five best days, latest first. |
+| **Favorite kibbles** | `Pet#favorite_kibbles` | The same ranking, limited to `kibble` trackers dated within `Pet::FAVORITE_KIBBLE_WINDOW` (4 months), compared with the pet's all-time usual kibble score; favorites only, at most 5, each with the dry-food bag it was last fed from. Input to the price check. |
 | **Kibble price matching** | `KibblePrices::Matcher`, `BagSize`, `BrandNames`, `Lookup` | A listing counts as the kibble when: no reject words (即期, 效期, 分裝…); the brand appears under any name the owner used in the last 4 months (`喵皇奴 purrsuit` → 喵皇奴 / purrsuit; entries sharing a name merge); the species matches (`Pet#species`, cat or dog, chosen on the pet form; it also picks the brand-wide query, `貓飼料` or `狗飼料`); every protein in the description is present (火雞 never counts as 雞); product codes (IN27…) agree; ≥ 70% of the description's characters appear; and a priced variant doesn't name another food. The bag size is read from the variant or title (`2kg x 2` → 4 kg; several sizes → skipped). Prices outside NT$50–20,000 are dropped; the cheapest per shop and size is kept, ranked by `price / kg`, top 8. |
 | **Dry-food inventory** | `DryFood#update_used_amount!` (row lock) | Uses non-archived trackers linked to the bag. `total_ate_amount = Σ amount`; `average_used_amount` = mean of per-day sums; `left_amount = max(amount − total, 0)`; `days_remaining` = **run-out date** = today + `left / avg`. Triggered by `Tracker after_commit` on create and destroy. |
 | **Restock** | `DryFoodsController#restock` | Updates `amount`, marks existing trackers `archived_dry_food = true`, and resets the counters. |
@@ -435,7 +435,7 @@ Fields the server **computes**, overriding any client value:
 | `total_ate_amount` | `amount − left_amount` (NULL if no leftover recorded) | `35.0` |
 | `frequency` | count of times in `come_back_to_eat` | `2` |
 | `result` | `"<hungry emoji> - <love emoji>"` | `"💖 - 💕"` |
-| `favorite_score` | see §1.7 | `10 + 15 + 15 + 4 = 44` |
+| `favorite_score` | see §1.7 | `10 + 15 + 15 × 35/40 + 4 = 42` (💖, 💕) |
 
 #### 2.3.5 Import trackers — `POST /pets/:pet_id/trackers/import`
 
@@ -456,6 +456,11 @@ The export (`GET …/trackers.csv`) uses the same format, which makes it round-t
     "brand": "ciao",
     "description": "tuna & chicken",
     "count": 12,
+    "score": 33.8,
+    "usual": 25.0,
+    "vs_usual": 8.8,
+    "favorite": true,
+    "last_date": "2026/09/10",
     "results": [
       { "id": 881, "date": "2026/09/10", "result": "💖 - 💕", "favorite_score": 44 },
       { "id": 850, "date": "2026/09/03", "result": "🔺 - 💕", "favorite_score": 35 }
@@ -464,7 +469,7 @@ The export (`GET …/trackers.csv`) uses the same format, which makes it round-t
 ]
 ```
 
-The JSON response is the full ranked list without pagination. The HTML view paginates it.
+The JSON response is the full ranked list, best food score first, without pagination. The HTML view paginates it. `score` is the food score, `usual` the pet's average meal score for the food type, `results` the five best days with their meal scores.
 
 #### 2.3.7 Health report OCR — `POST /pets/:pet_id/health_checks/extract_data`
 
@@ -821,7 +826,7 @@ Indexes: `pet_id`, and **unique** `(pet_id, checked_on)`, so a pet is checked at
 |---|---|---|---|
 | `kibble_price_check_id` | integer | NO | FK → `kibble_price_checks.id` |
 | `brand`, `description` | string | NO | The favorite kibble this price is for (the tracker's normalized names) |
-| `favorite_score` | integer | YES | The kibble's score at the time |
+| `favorite_score` | integer | YES | The kibble's food score at the time, rounded (§1.7) |
 | `source` | string | NO | Enum (§3.5) |
 | `store` | string | YES | Shop name as listed |
 | `url` | string | YES | The shop's product page (shown only if http/https) |
@@ -1208,7 +1213,6 @@ flowchart TB
 
 | Refactor | Benefit |
 |---|---|
-| Consolidate the **favorite score** logic (three copies: `TrackersController`, `CsvImportTrackersService`, `app/models/concerns/trackers_calculable.rb`) into one `FavoriteScore` object used by a `Tracker` callback | One formula, consistent results across the web form, CSV import, and a future API |
 | Recompute inventory when a tracker's `amount` or `dry_food_id` **changes**. Today `after_commit` runs only on create and destroy (`app/models/tracker.rb:22`), so edits leave bag figures stale. | Accurate run-out predictions |
 | Extract `TrackersQuery` (range and filter scopes) and `TrackerChartSeries` (chart data) from `TrackersCalculable` | Testable, reusable by the API and caching |
 | Replace adapter-specific SQL with portable Arel or PostgreSQL-only SQL once dev and CI use PostgreSQL | The tracker list's two branches are already merged into `Tracker.local_feed_time_sql`; `HealthChecksController#index` still has a redundant adapter check |

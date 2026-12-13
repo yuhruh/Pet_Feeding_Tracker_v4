@@ -3,6 +3,16 @@ class Pet < ApplicationRecord
   SHARE_DURATIONS = { "never" => nil, "1_day" => 1.day, "7_days" => 7.days, "30_days" => 30.days }.freeze
   # How far back a kibble counts as a current favorite for the monthly price check.
   FAVORITE_KIBBLE_WINDOW = 4.months
+  # A food's score is the average of its meals' favorite scores, where a meal
+  # counts half as much for every FAVORITE_HALF_LIFE_DAYS it is older than the
+  # pet's latest rated meal, plus FAVORITE_PRIOR_MEALS meals at the pet's usual
+  # score for that food type, so a food tried once or twice stays near the usual
+  # until more meals back it up.
+  FAVORITE_HALF_LIFE_DAYS = 90
+  FAVORITE_PRIOR_MEALS = 3
+  # A food is a favorite when it scores at least this much above the usual, or
+  # when it is the only food of its type in the list (then it is the usual).
+  FAVORITE_MARGIN = 1.0
 
   # The photo: an image a browser or phone produces, small enough to show in the list.
   AVATAR_CONTENT_TYPES = %w[image/jpeg image/png image/gif image/webp image/heic image/heif image/avif].freeze
@@ -77,25 +87,27 @@ class Pet < ApplicationRecord
     update_columns(share_token: nil, share_expires_at: nil, updated_at: Time.current)
   end
 
-  # Rated foods grouped by type, brand and description, each with its five best-scored
-  # days (latest first), most loved first. food_type is a partial, case-insensitive match.
+  # Rated foods grouped by type, brand and description, best food score first.
+  # Each has its five best-scored days (latest first) and how its score
+  # compares with the pet's usual score for that food type. Meals at a cat
+  # hotel are left out. food_type is a partial, case-insensitive match.
   def favorite_foods(food_type: nil)
-    trackers = rated_trackers
+    trackers = favorite_meals
     trackers = trackers.where(Tracker.arel_table[:food_type].matches("%#{food_type.strip}%")) if food_type.present?
 
-    group_favorites(trackers).map { |key, group| favorite_summary(key, group) }
-                             .sort_by { |f| f[:results].first[:favorite_score] }.reverse
+    rank_favorites(trackers, usual: usual_scores(favorite_meals))
   end
 
   # The kibbles this pet has loved lately, most loved first, each with the
-  # dry-food bag it was last fed from (nil when none was recorded).
-  def favorite_kibbles(min_score: 30, since: FAVORITE_KIBBLE_WINDOW.ago, limit: 5)
-    trackers = rated_trackers.kibble.where(date: since.to_date..).includes(:dry_food)
+  # dry-food bag it was last fed from (nil when none was recorded). A kibble
+  # needs a score at least margin above the pet's usual kibble score, unless
+  # it is the only kibble fed since then.
+  def favorite_kibbles(margin: FAVORITE_MARGIN, since: FAVORITE_KIBBLE_WINDOW.ago, limit: 5)
+    trackers = favorite_meals.kibble.where(date: since.to_date..).includes(:dry_food)
 
-    group_favorites(trackers).map { |key, group| favorite_summary(key, group).merge(dry_food: group.find(&:dry_food)&.dry_food) }
-                             .select { |f| f[:results].first[:favorite_score] >= min_score }
-                             .sort_by { |f| f[:results].first[:favorite_score] }.reverse
-                             .first(limit)
+    rank_favorites(trackers, usual: usual_scores(favorite_meals.kibble), margin: margin) { |group| { dry_food: group.find(&:dry_food)&.dry_food } }
+      .select { |food| food[:favorite] }
+      .first(limit)
   end
 
   private
@@ -106,9 +118,30 @@ class Pet < ApplicationRecord
     errors.add(:pet_avatar, :too_large, megabytes: AVATAR_MAX_SIZE / 1.megabyte) if pet_avatar.blob.byte_size > AVATAR_MAX_SIZE
   end
 
-  # Feedings with a hungry or love rating, latest first.
-  def rated_trackers
-    trackers.where.not(hungry: [ nil, "" ], love: [ nil, "" ]).order(date: :desc)
+  # Rated feedings away from a cat hotel, latest first: other people rate the
+  # meals there, somewhere else.
+  def favorite_meals
+    trackers.rated.not_at_hotel.order(date: :desc)
+  end
+
+  # The pet's average meal score per food type, e.g. { "kibble" => 17.1 }.
+  def usual_scores(meals)
+    meals.reorder(nil).group(:food_type).average(:favorite_score).to_h { |type, score| [ type.to_s, score.to_f ] }
+  end
+
+  # Newer meals count more, measured back from the pet's latest rated meal, so
+  # a pause in record keeping does not wipe out its favorites.
+  def rank_favorites(trackers, usual:, margin: FAVORITE_MARGIN)
+    trackers = trackers.to_a
+    latest = favorite_meals.maximum(:date)
+
+    foods = group_favorites(trackers).map do |key, group|
+      summary = favorite_summary(key, group, usual: usual.fetch(group.first.food_type.to_s, 0.0), latest: latest)
+      block_given? ? summary.merge(yield(group)) : summary
+    end
+    foods_per_type = foods.map { |food| food[:food_type] }.tally
+    foods.each { |food| food[:favorite] = food[:vs_usual] >= margin || foods_per_type[food[:food_type]] == 1 }
+         .sort_by { |food| [ -food[:score], -food[:count] ] }
   end
 
   # A trailing count such as "x3" or "（x3）" does not make a different food.
@@ -120,14 +153,20 @@ class Pet < ApplicationRecord
     end
   end
 
-  def favorite_summary((food_type, brand, description), group_trackers)
+  def favorite_summary((food_type, brand, description), group_trackers, usual:, latest:)
     unique_daily_results = group_trackers.sort_by { |t| t.favorite_score }.reverse
                                          .uniq { |t| t.date }
+    score = food_score(group_trackers, usual: usual, latest: latest).round(1)
+    vs_usual = (score - usual).round(1)
     {
       food_type: food_type,
       brand: brand,
       description: description,
       count: group_trackers.size,
+      score: score,
+      usual: usual.round(1),
+      vs_usual: vs_usual,
+      last_date: group_trackers.map(&:date).max.strftime("%Y/%m/%d"),
       results: unique_daily_results.first(5).sort_by { |t| t.date }.reverse.map do |t|
         {
           id: t.id,
@@ -137,5 +176,12 @@ class Pet < ApplicationRecord
         }
       end
     }
+  end
+
+  def food_score(meals, usual:, latest:)
+    weights = meals.map { |meal| 0.5**((latest - meal.date).to_i / FAVORITE_HALF_LIFE_DAYS.to_f) }
+    weighted = meals.zip(weights).sum { |meal, weight| meal.favorite_score.to_i * weight }
+
+    (weighted + FAVORITE_PRIOR_MEALS * usual) / (weights.sum + FAVORITE_PRIOR_MEALS)
   end
 end

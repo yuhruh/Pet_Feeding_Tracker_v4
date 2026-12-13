@@ -26,8 +26,8 @@ class FeedingSuggestions
   end
 
   def favorite_wet_foods
-    @pet.favorite_foods(food_type: "wet").select { |food| food[:results].first[:favorite_score] >= 30 }.first(15).map do |food|
-      { label: I18n.t("care_events.suggestions.favorite", food: "#{food[:brand]} #{food[:description]}", date: food[:results].first[:date]),
+    @pet.favorite_foods(food_type: "wet").select { |food| food[:favorite] }.first(15).map do |food|
+      { label: I18n.t("care_events.suggestions.favorite", food: "#{food[:brand]} #{food[:description]}", date: food[:last_date]),
         brand: food[:brand], description: food[:description] }
     end
   end

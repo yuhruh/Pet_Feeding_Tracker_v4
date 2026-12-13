@@ -117,15 +117,6 @@ class TrackersController < ApplicationController
     else
       @tracker.total_ate_amount = @tracker.amount.to_f - @tracker.left_amount.to_f
     end
-    @tracker.frequency = calculate_frequency(@tracker.come_back_to_eat)
-    if @tracker.hungry.present? && @tracker.love.present?
-      result_parts = [ Tracker.hungries[@tracker.hungry.to_sym][0], @tracker.love[0] ]
-      @tracker.result = result_parts.join(" - ")
-      @tracker.favorite_score = calculate_favorite(result_parts)
-    else
-      @tracker.result = nil
-      @tracker.favorite_score = 0
-    end
 
     respond_to do |format|
       if @tracker.save
@@ -154,18 +145,6 @@ class TrackersController < ApplicationController
     require "will_paginate/array"
     per_page = remember_per_page
     @favorite_foods = all_favorite_foods.paginate(page: params[:page], per_page: per_page)
-
-
-    # trackers = trackers.order(favorite_score: :desc)
-
-    # unique_foods = trackers.each_with_object({}) do |tracker, hash|
-    #   normalized_description = tracker.description.to_s.gsub(/\s*[xX]\d+\z/, "").strip
-    #   key = [ tracker.brand, normalized_description ]
-    #   hash[key] ||= tracker
-    # end.values
-
-    # require "will_paginate/array"
-    # @favorite_foods = unique_foods.paginate(page: params[:page], per_page: params[:per_page] || 10)
 
     respond_to do |format|
       format.html
@@ -264,10 +243,6 @@ class TrackersController < ApplicationController
 
       @last_feeding.left_amount = left
       @last_feeding.total_ate_amount = @last_feeding.amount.to_f - @last_feeding.left_amount.to_f
-      if @last_feeding.hungry.present? && @last_feeding.love.present?
-        result_parts = [ Tracker.hungries[@last_feeding.hungry.to_sym][0], @last_feeding.love[0] ]
-        @last_feeding.favorite_score = calculate_favorite(result_parts, @last_feeding)
-      end
       return true if @last_feeding.valid? && @last_feeding.left_amount >= 0
 
       @tracker.valid?
@@ -293,22 +268,5 @@ class TrackersController < ApplicationController
     # Only allow a list of trusted parameters through.
     def tracker_params
       params.expect(tracker: [ :date, :feed_time, :come_back_to_eat, :food_type, :brand, :description, :hungry, :amount, :left_amount, :love, :total_ate_amount, :frequency, :result, :favorite_score, :note, :weight, :dry_food_id, :leftover_discarded ])
-    end
-
-    def calculate_frequency(time_string)
-      time_string == "-" ? 0 : time_string.split(", ").count
-    end
-
-    def calculate_favorite(arr, tracker = @tracker)
-      hungry = { "💖": 10, "🔺": 5, "❌": 0 }
-      love = { "💕": 15,  "🔺": 5, "❌": 0 }
-
-      hungry_score = hungry[arr[0].to_sym]
-      love_score = arr[1] ? love[arr[1].to_sym] : 0
-      left_amount = tracker.left_amount || 0
-      left_amount_score = left_amount < (tracker.amount) / 4 ? 15 : 8
-      frequent_score = tracker.frequency.to_i * 2
-
-      hungry_score.to_i + love_score.to_i + left_amount_score + frequent_score
     end
 end
