@@ -24,6 +24,31 @@ module TrackersHelper
     filters.symbolize_keys
   end
 
+  # The Favorite List's comparison line: how far a food's score is from the
+  # pet's usual score for that food type. Green for a favorite, orange below usual.
+  def favorite_vs_usual(food)
+    key = if food[:vs_usual].positive? then :above
+    elsif food[:vs_usual].negative? then :below
+    else :same
+    end
+    css = if food[:favorite] then "text-green-700 font-semibold"
+    elsif key == :below then "text-orange-700"
+    else "text-gray-600"
+    end
+    text = t("trackers.favorite_food.vs_usual.#{key}", type: t("trackers.food_types.#{food[:food_type]}"),
+             usual: format("%.1f", food[:usual]), diff: format("%.1f", food[:vs_usual].abs))
+    tag.div(text, class: css)
+  end
+
+  # How many meals a food's score comes from and since when, plus why it may
+  # not say much yet (a meal or two) or why it is a favorite at the usual score.
+  def favorite_meals_line(food)
+    parts = [ t("trackers.favorite_food.meals", count: food[:count], date: food[:first_date]) ]
+    parts << t("trackers.favorite_food.hints.few_meals") if food[:count] < Pet::FAVORITE_PRIOR_MEALS
+    parts << t("trackers.favorite_food.hints.only_of_type", type: t("trackers.food_types.#{food[:food_type]}")) if food[:only_of_type]
+    parts.join(" · ")
+  end
+
   # Each bag's last feeding of this cat, for the new-feeding form: the bowl may
   # still hold its leftover, which the new feeding tops up.
   def last_bag_feedings(pet)

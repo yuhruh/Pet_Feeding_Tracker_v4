@@ -140,8 +140,10 @@ class Pet < ApplicationRecord
       block_given? ? summary.merge(yield(group)) : summary
     end
     foods_per_type = foods.map { |food| food[:food_type] }.tally
-    foods.each { |food| food[:favorite] = food[:vs_usual] >= margin || foods_per_type[food[:food_type]] == 1 }
-         .sort_by { |food| [ -food[:score], -food[:count] ] }
+    foods.each do |food|
+      food[:only_of_type] = foods_per_type[food[:food_type]] == 1
+      food[:favorite] = food[:vs_usual] >= margin || food[:only_of_type]
+    end.sort_by { |food| [ -food[:score], -food[:count] ] }
   end
 
   # A trailing count such as "x3" or "（x3）" does not make a different food.
@@ -166,6 +168,7 @@ class Pet < ApplicationRecord
       score: score,
       usual: usual.round(1),
       vs_usual: vs_usual,
+      first_date: group_trackers.map(&:date).min.strftime("%Y/%m/%d"),
       last_date: group_trackers.map(&:date).max.strftime("%Y/%m/%d"),
       results: unique_daily_results.first(5).sort_by { |t| t.date }.reverse.map do |t|
         {
