@@ -32,7 +32,7 @@ class PetsTest < ApplicationSystemTestCase
   test "should update Pet" do
     sign_in_as @user
     visit pet_url(locale: I18n.default_locale, id: @pet.id)
-    click_on "Edit #{@pet.petname.capitalize}'s Profile"
+    within("#pet-profile") { click_on "Edit" }
 
     fill_in "Birthday", with: @pet.birthday
     fill_in "Breed", with: @pet.breed
@@ -41,15 +41,16 @@ class PetsTest < ApplicationSystemTestCase
     fill_in "pet_weight", with: @pet.weight
     click_on "Update #{@pet.petname.capitalize}'s profile"
 
-    assert_selector "h1", text: /#{@pet.petname.capitalize}'s Profile/i
+    assert_selector "#pet-profile h1", text: @pet.petname
     assert_selector ".alert-message", text: "Cat #{@pet.petname.capitalize} was successfully updated"
-    click_on "Go to #{@user.username.capitalize}'s cats list"
+    within("#pet-profile") { click_on "Cats" }
+    assert_selector "h1", text: /#{@user.username}'s cat list/i
   end
 
   test "should destroy Pet" do
     sign_in_as @user
     visit pet_url(locale: I18n.default_locale, id: @pet.id)
-    accept_confirm { click_on "Destroy #{@pet.petname}'s profile and records" }
+    accept_confirm { click_on "Delete #{@pet.petname} and all records…" }
 
     assert_selector ".alert-message", text: "Cat #{@pet.petname} was successfully destroyed."
     assert_selector "h1", text: /#{@user.username}'s cat list/i
