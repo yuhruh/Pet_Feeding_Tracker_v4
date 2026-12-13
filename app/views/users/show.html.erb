@@ -1,115 +1,139 @@
-<div class="container mx-auto mb-2 mt-8 w-full md:w-1/2" data-controller="timezone">
-  <div class="flex flex-col px-6 py-4 border border-2 border-slate-300 rounded-lg shadow-sm divide-y-2 divide-slate-200">
-    <div class="flex flex-col justify-center">
-      <div class='flex flex-col justify-center text-center mb-3'>
-        <h1 class="text-2xl text-center font-bold underline underline-offset-4 mt-4 mb-4 md:text-4xl"><%= t(".title", username: Current.user.username.split(' ').map(&:capitalize).join(' ')) %></h1>
-      </div>
+<% user = Current.user %>
+<% display_name = user.username.split(" ").map(&:capitalize).join(" ") %>
+<% content_for :title, t(".title", username: display_name) %>
 
-      <div class='flex flex-col justify-center text-center mb-3'>
-        <div class="flex justify-center text-lg space-x-3 mb-2 md:text-2xl">
-          <strong class="capitalize"><%= t(".username") %></strong>
-          <div class="flex">
-            <%= Current.user.username.split(' ').map(&:capitalize).join(' ') %>
-          </div>
-        </div>
-
-        <div class="flex justify-center text-lg space-x-3 mb-2 md:text-2xl">
-          <strong class="capitalize"><%= t(".email") %></strong>
-          <div class="flex">
-            <%= Current.user.email_address %>
-          </div>
-        </div>
-        <% unless Current.user.email_confirmed? %>
-          <%# Until the address is confirmed the account can't invite or share (User#email_confirmed?). %>
-          <div id="email_unconfirmed" class="flex flex-col items-center gap-1 text-sm mb-2">
-            <p><%= t(".email_unconfirmed") %></p>
-            <% if demo_account? %>
-              <%= demo_locked_button t(".resend_confirmation") %>
-            <% else %>
-              <%= button_to t(".resend_confirmation"), resend_email_confirmation_path, method: :post,
-                    class: "text-grayishBlue underline decoration-2 decoration-grayishBlue hover:text-softRed hover:decoration-softRed" %>
-            <% end %>
-          </div>
-        <% end %>
-
-        <div class="flex justify-center text-lg space-x-3 mb-2 md:text-2xl">
-          <strong class="capitalize"><%= t(".timezone") %></strong>
-          <div class="flex">
-            <%= Current.user.timezone %>
-          </div>
-        </div>
-
-        <div class="flex justify-center text-lg space-x-3 mb-2 md:text-2xl">
-          <strong class="capitalize"><%= t(".pets_count") %></strong>
-          <div class="flex flex-col">
-            <%= Current.user.owned_pets.count %> <%= t(".pets") %>
-          </div>
-        </div>
-        <div class="flex justify-center text-lg space-x-3 mb-2 md:text-2xl">
-          <% Current.user.owned_pets.each do |pet| %>
-            <%= link_to "#{pet.petname.capitalize}", pet_path(pet), class: "text-grayishBlue underline decoration-2 decoration-grayishBlue transition duration-300 ease-in-out hover:text-softRed hover:decoration-softRed hover:scale-110" %>
-          <% end %>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="flex flex-col items-center text-center gap-2 py-4">
-      <% other_sessions_count = Current.user.sessions.where.not(id: Current.session.id).count %>
-      <p class="text-base md:text-lg"><%= t(".other_sessions", count: other_sessions_count) %></p>
-      <% if other_sessions_count.positive? && demo_account? %>
-        <%= demo_locked_button t(".sign_out_other_devices_button") %>
-      <% elsif other_sessions_count.positive? %>
-        <%= button_to t(".sign_out_other_devices_button"), other_sessions_path, method: :delete,
-              form: { data: { turbo_confirm: t(".sign_out_other_devices_confirm") } },
-              class: "px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-200 rounded shadow-md border-2 border-slate-200 hover:bg-white md:text-base" %>
-      <% end %>
-      <p class="text-sm italic text-gray-500 dark:text-gray-300"><%= t(".session_timeout_note", idle_days: Session::IDLE_TIMEOUT.in_days.to_i, absolute_days: Session::ABSOLUTE_TIMEOUT.in_days.to_i) %></p>
-    </div>
-
-    <%= render "users/sign_in_methods" %>
-
-    <%= render "users/reminder_channel" %>
-
-    <%= render "users/drive_backup" if Current.user.owned_household %>
-
-    <% memberships = Current.user.household_memberships.includes(household: :owner).order(:id) %>
-    <% if memberships.any? %>
-      <div id="households" class="flex flex-col items-center text-center gap-2 py-4">
-        <h2 class="text-lg font-semibold md:text-xl"><%= t(".households") %></h2>
-        <% memberships.each do |membership| %>
-          <div class="flex flex-wrap justify-center items-center gap-3">
-            <span><%= household_name(membership.household) %> · <%= t("households.roles.#{membership.role}") %></span>
-            <%= button_to t(".leave"), leave_household_path(household_id: membership.household_id), method: :delete,
-                  form: { data: { turbo_confirm: t(".leave_confirm", household: household_name(membership.household)) } },
-                  class: "text-sm text-red-600 underline cursor-pointer" %>
-          </div>
-        <% end %>
-        <% unless Current.user.owned_household %>
-          <%= link_to t(".add_my_own_cat"), new_pet_path, class: "mt-2 px-4 py-2 text-sm font-semibold text-orange-600 bg-orange-200 rounded shadow-md border-2 border-orange-200 hover:bg-white md:text-base" %>
-          <p class="text-sm italic text-gray-500 dark:text-gray-300">
-            <%= t(".add_my_own_cat_note", households: memberships.map { |membership| household_name(membership.household) }.to_sentence) %>
-          </p>
-        <% end %>
-      </div>
+<div id="account" class="w-full max-w-lg mx-auto px-4 py-6" data-controller="timezone">
+  <div class="flex items-center justify-between text-sm">
+    <span class="<%= settings_class(:muted) %>"><%= t(".my_account") %></span>
+    <%= link_to edit_users_path, class: settings_class(:primary) do %>
+      <%= profile_icon(:edit, "w-4 h-4") %><span><%= t(".edit") %></span>
     <% end %>
+  </div>
 
-    <div class="flex justify-center text-center space-x-4 mt-3">
-      <% if Current.user.helper_only? %>
-        <%= link_to t(".go_to_today"), today_path, class: "p-4 mt-4 text-sm font-semibold text-orange-600 bg-orange-200 rounded shadow-md border-2 border-orange-200 transition duration-300 ease-in-out hover:scale-110 md:text-base hover:bg-white hover:text-orange-500" %>
-      <% else %>
-      <%= link_to t(".go_to_cats_list", username: Current.user.username.split(" ").map(&:capitalize).join(" ")), pets_path, class: "p-4 mt-4 text-sm font-semibold text-orange-600 bg-orange-200 rounded shadow-md border-2 border-orange-200 transition duration-300 ease-in-out hover:scale-110 md:text-base hover:bg-white hover:text-orange-500 capitalize" %>
-      <% end %>
-      <% if Current.user.owned_household %>
-        <%= link_to t(".household_button"), household_path, class: "p-4 mt-4 text-sm font-semibold text-teal-600 bg-teal-200 rounded shadow-md border-2 border-teal-200 transition duration-300 ease-in-out hover:scale-110 md:text-base hover:bg-white hover:text-teal-500 capitalize" %>
-      <% end %>
-      <%= link_to t(".edit_profile_button"), edit_users_path, class: "p-4 mt-4 text-sm font-semibold text-green-600 bg-green-200 rounded shadow-md border-2 border-green-200 transition duration-300 ease-in-out hover:scale-110 md:text-base hover:bg-white hover:text-green-500 capitalize" %>
-      <% if demo_account? %>
-        <%= demo_locked_button t(".delete_profile_button"), wrapper_class: "mt-4" %>
-      <% else %>
-        <%= link_to t(".delete_profile_button"), users_path, class: "p-4 mt-4 text-sm font-semibold text-red-600 bg-red-200 rounded shadow-md border-2 border-red-200 transition duration-300 ease-in-out hover:scale-110 md:text-base hover:bg-white hover:text-red-500 capitalize", data: {"turbo-confirm":  t(".delete_confirm"), "turbo-method": "delete"} %>
-      <% end %>
+  <div class="mt-5 flex items-center gap-4">
+    <div class="w-16 h-16 rounded-full bg-orange-100 text-orange-700 grid place-items-center text-xl font-semibold ring-4 ring-white dark:ring-slate-700 shrink-0" aria-hidden="true">
+      <%= display_name.split.map(&:first).first(2).join.upcase %>
+    </div>
+    <div class="min-w-0">
+      <h1 class="text-3xl font-bold break-words"><%= display_name %></h1>
+      <p class="<%= settings_class(:muted) %> break-all"><%= user.email_address %></p>
     </div>
   </div>
+
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".account") %></h2>
+  <ul class="<%= settings_class(:group) %>">
+    <li class="<%= settings_class(:row) %> justify-between">
+      <span class="<%= settings_class(:muted) %>"><%= t(".email") %></span>
+      <span class="text-right break-all">
+        <%= user.email_address %>
+        <% if user.email_confirmed? %>
+          <span class="ml-1 text-green-600 dark:text-green-400" title="<%= t(".email_confirmed") %>">✓<span class="sr-only"> <%= t(".email_confirmed") %></span></span>
+        <% end %>
+      </span>
+    </li>
+    <% unless user.email_confirmed? %>
+      <%# Until the address is confirmed the account can't invite or share (User#email_confirmed?). %>
+      <li id="email_unconfirmed" class="<%= settings_class(:row) %> bg-amber-50 dark:bg-amber-900/20">
+        <span class="flex-1 text-sm text-amber-800 dark:text-amber-200"><%= t(".email_unconfirmed") %></span>
+        <% if demo_account? %>
+          <%= demo_locked_button t(".resend_confirmation"), note: false %>
+        <% else %>
+          <%= button_to t(".resend_confirmation"), resend_email_confirmation_path, method: :post, class: settings_class(:button) %>
+        <% end %>
+      </li>
+    <% end %>
+    <li class="<%= settings_class(:row) %> justify-between">
+      <span class="<%= settings_class(:muted) %>"><%= t(".timezone") %></span>
+      <span class="text-right"><%= user.timezone %></span>
+    </li>
+    <% if user.helper_only? %>
+      <li>
+        <%= link_to today_path, class: settings_class(:row_link) do %>
+          <span class="flex-1"><%= t(".go_to_today") %></span>
+          <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
+        <% end %>
+      </li>
+    <% else %>
+      <% pets = user.owned_pets.order(:id).to_a %>
+      <li>
+        <%= link_to pets_path, class: settings_class(:row_link) do %>
+          <span class="flex-1"><%= t(".cats") %></span>
+          <span class="text-sm text-right <%= settings_class(:muted) %>"><%= pets.any? ? pets.map { |pet| pet.petname.capitalize }.to_sentence : t(".no_cats") %></span>
+          <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
+        <% end %>
+      </li>
+    <% end %>
+    <% if user.owned_household %>
+      <li>
+        <%= link_to household_path, class: settings_class(:row_link) do %>
+          <span class="flex-1"><%= t(".my_household") %></span>
+          <span class="text-sm <%= settings_class(:muted) %>"><%= t("households.roles.owner") %></span>
+          <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <%= render "users/sign_in_methods" %>
+
+  <%= render "users/reminder_channel" %>
+
+  <%= render "users/drive_backup" if user.owned_household %>
+
+  <% other_sessions_count = user.sessions.where.not(id: Current.session.id).count %>
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".devices") %></h2>
+  <ul id="devices" class="<%= settings_class(:group) %>">
+    <li class="<%= settings_class(:row) %> justify-between">
+      <span><%= t(".other_sessions", count: other_sessions_count) %></span>
+      <% if other_sessions_count.positive? && demo_account? %>
+        <%= demo_locked_button t(".sign_out_other_devices_button"), note: false %>
+      <% elsif other_sessions_count.positive? %>
+        <%= button_to t(".sign_out_other_devices_button"), other_sessions_path, method: :delete,
+              form: { data: { turbo_confirm: t(".sign_out_other_devices_confirm") } }, class: settings_class(:button) %>
+      <% end %>
+    </li>
+  </ul>
+  <p class="<%= settings_class(:note) %>"><%= t(".session_timeout_note", idle_days: Session::IDLE_TIMEOUT.in_days.to_i, absolute_days: Session::ABSOLUTE_TIMEOUT.in_days.to_i) %></p>
+
+  <% memberships = user.household_memberships.includes(household: :owner).order(:id) %>
+  <% if memberships.any? %>
+    <h2 class="<%= settings_class(:heading) %>"><%= t(".households") %></h2>
+    <ul id="households" class="<%= settings_class(:group) %>">
+      <% memberships.each do |membership| %>
+        <li class="<%= settings_class(:row) %>">
+          <span class="flex-1"><%= household_name(membership.household) %> <span class="<%= settings_class(:muted) %>">· <%= t("households.roles.#{membership.role}") %></span></span>
+          <%= button_to t(".leave"), leave_household_path(household_id: membership.household_id), method: :delete,
+                form: { data: { turbo_confirm: t(".leave_confirm", household: household_name(membership.household)) } },
+                class: settings_class(:danger_link) %>
+        </li>
+      <% end %>
+      <% unless user.owned_household %>
+        <li>
+          <%= link_to new_pet_path, class: settings_class(:row_link) do %>
+            <span class="flex-1"><%= t(".add_my_own_cat") %></span>
+            <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <% unless user.owned_household %>
+      <p class="<%= settings_class(:note) %>"><%= t(".add_my_own_cat_note", households: memberships.map { |membership| household_name(membership.household) }.to_sentence) %></p>
+    <% end %>
+  <% end %>
+
+  <div class="mt-6">
+    <% if demo_account? %>
+      <%= demo_locked_button t(".delete_profile_button"), wrapper_class: "w-full" %>
+    <% else %>
+      <ul class="<%= settings_class(:group) %>">
+        <li>
+          <%= link_to users_path, class: settings_class(:danger_row), data: { turbo_confirm: t(".delete_confirm"), turbo_method: :delete } do %>
+            <%= profile_icon(:trash) %><span><%= t(".delete_profile_button") %></span>
+          <% end %>
+        </li>
+      </ul>
+    <% end %>
+  </div>
+
   <%= render "shared/legal_links" %>
 </div>

@@ -51,3 +51,31 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Asia/Taipei", @user.reload.timezone
   end
 end
+
+class AccountPageTest < ActionDispatch::IntegrationTest
+  test "the account page groups the account, settings and a delete row" do
+    user = users(:one)
+    log_in_as(user)
+    get users_url(locale: :en)
+    assert_response :success
+
+    assert_select "#account h1", text: "Userone"
+    assert_select "#account a[href=?]", edit_users_path(locale: :en), text: "Edit"
+    assert_select "#account li", text: /Email\s+one@example\.com\s+✓/
+    assert_select "#account li", text: /Time zone\s+Asia\/Taipei/
+    assert_select "#account a[href=?]", pets_path(locale: :en), text: /Cats\s+#{user.owned_pets.first.petname.capitalize}/
+    assert_select "#account a[href=?]", household_path(locale: :en), text: /My household\s+Owner/
+    %w[#sign-in-methods #reminder-channel #drive-backup #devices].each { |section| assert_select "#account #{section}" }
+    assert_select "#account a[href=?][data-turbo-method=delete][data-turbo-confirm]", users_path(locale: :en), text: "Delete my account…"
+  end
+
+  test "an unconfirmed address gets a warning row with the resend button" do
+    user = users(:one)
+    user.update_column(:email_confirmed_at, nil)
+    log_in_as(user)
+    get users_url(locale: :en)
+
+    assert_select "#email_unconfirmed", text: /Not confirmed yet/
+    assert_select "#email_unconfirmed button", text: "Send the link again"
+  end
+end
