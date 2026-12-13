@@ -1119,7 +1119,16 @@
       brand: "ブランド"
       description: "説明"
       food_score: "フードスコア"
-      score_summary: "%{score} · いつもより %{vs_usual} · %{count} 食"
+      legend: "フードスコア：このフードの全食事の平均（50点満点）で、最近の食事ほど重く数えます。いつも：%{petname}の同じ種類のフードの平均。⭐ = いつもより1点以上高い。"
+      out_of: "/ 50"
+      vs_usual:
+        above: "▲ いつもの%{type}のスコア（%{usual}）より %{diff} 高い"
+        below: "▼ いつもの%{type}のスコア（%{usual}）より %{diff} 低い"
+        same: "＝ いつもの%{type}のスコア（%{usual}）と同じ"
+      meals: "%{date} から %{count} 食"
+      hints:
+        few_meals: "食数が少なく、まだ判断できません"
+        only_of_type: "リストで唯一の%{type}"
       favorite_score: "ベストの日（食事スコア）"
       kibble_prices: "%{petname}のフード価格"
     index:

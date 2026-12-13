@@ -68,11 +68,22 @@ export default {
         "favorite_score": "best days (meal score)",
         "food_score": "food score",
         "food_type": "food type",
+        "hints": {
+          "few_meals": "too few meals to tell",
+          "only_of_type": "the only %{type} food listed"
+        },
         "kibble_prices": "%{petname}'s kibble prices",
+        "legend": "Food score: the average of all meals of this food, out of 50, with recent meals counting more. Usual: %{petname}'s average for all foods of that type. ⭐ = at least 1 point above usual.",
+        "meals": {
+          "one": "from 1 meal since %{date}",
+          "other": "from %{count} meals since %{date}"
+        },
         "no_record": "%{petname} does not have any eating record yet 😿",
-        "score_summary": {
-          "one": "%{score} · %{vs_usual} vs usual · %{count} meal",
-          "other": "%{score} · %{vs_usual} vs usual · %{count} meals"
+        "out_of": "/ 50",
+        "vs_usual": {
+          "above": "▲ %{diff} above the usual %{type} score (%{usual})",
+          "below": "▼ %{diff} below the usual %{type} score (%{usual})",
+          "same": "= the usual %{type} score (%{usual})"
         }
       },
       "food_types": {
@@ -291,9 +302,20 @@ export default {
         "favorite_score": "ベストの日（食事スコア）",
         "food_score": "フードスコア",
         "food_type": "食事の種類",
+        "hints": {
+          "few_meals": "食数が少なく、まだ判断できません",
+          "only_of_type": "リストで唯一の%{type}"
+        },
         "kibble_prices": "%{petname}のフード価格",
+        "legend": "フードスコア：このフードの全食事の平均（50点満点）で、最近の食事ほど重く数えます。いつも：%{petname}の同じ種類のフードの平均。⭐ = いつもより1点以上高い。",
+        "meals": "%{date} から %{count} 食",
         "no_record": "%{petname}にはまだ食事の記録がありません 😿",
-        "score_summary": "%{score} · いつもより %{vs_usual} · %{count} 食"
+        "out_of": "/ 50",
+        "vs_usual": {
+          "above": "▲ いつもの%{type}のスコア（%{usual}）より %{diff} 高い",
+          "below": "▼ いつもの%{type}のスコア（%{usual}）より %{diff} 低い",
+          "same": "＝ いつもの%{type}のスコア（%{usual}）と同じ"
+        }
       },
       "food_types": {
         "freeze_dried": "フリーズドライ",
@@ -511,9 +533,20 @@ export default {
         "favorite_score": "最佳日子（每餐分數）",
         "food_score": "食物分數",
         "food_type": "食物類型",
+        "hints": {
+          "few_meals": "餐數太少，還看不出來",
+          "only_of_type": "列表中唯一的%{type}"
+        },
         "kibble_prices": "%{petname} 的飼料價格",
+        "legend": "食物分數：這個食物所有餐的平均（滿分 50），近期的餐比重較高。平常：%{petname}同類食物的平均分數。⭐ = 比平常高 1 分以上。",
+        "meals": "根據 %{count} 餐，從 %{date} 起",
         "no_record": "%{petname}還沒有任何飲食記錄 😿",
-        "score_summary": "%{score} · 比平常 %{vs_usual} · %{count} 餐"
+        "out_of": "/ 50",
+        "vs_usual": {
+          "above": "▲ 比平常的%{type}分數（%{usual}）高 %{diff}",
+          "below": "▼ 比平常的%{type}分數（%{usual}）低 %{diff}",
+          "same": "＝ 平常的%{type}分數（%{usual}）"
+        }
       },
       "food_types": {
         "freeze_dried": "凍乾",

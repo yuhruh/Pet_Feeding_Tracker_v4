@@ -1119,9 +1119,18 @@ en:
       brand: "brand"
       description: "description"
       food_score: "food score"
-      score_summary:
-        one: "%{score} · %{vs_usual} vs usual · %{count} meal"
-        other: "%{score} · %{vs_usual} vs usual · %{count} meals"
+      legend: "Food score: the average of all meals of this food, out of 50, with recent meals counting more. Usual: %{petname}'s average for all foods of that type. ⭐ = at least 1 point above usual."
+      out_of: "/ 50"
+      vs_usual:
+        above: "▲ %{diff} above the usual %{type} score (%{usual})"
+        below: "▼ %{diff} below the usual %{type} score (%{usual})"
+        same: "= the usual %{type} score (%{usual})"
+      meals:
+        one: "from 1 meal since %{date}"
+        other: "from %{count} meals since %{date}"
+      hints:
+        few_meals: "too few meals to tell"
+        only_of_type: "the only %{type} food listed"
       favorite_score: "best days (meal score)"
       kibble_prices: "%{petname}'s kibble prices"
     index:

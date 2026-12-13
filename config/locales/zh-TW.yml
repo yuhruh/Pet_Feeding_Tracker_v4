@@ -1119,7 +1119,16 @@ zh-TW:
       brand: "品牌"
       description: "描述"
       food_score: "食物分數"
-      score_summary: "%{score} · 比平常 %{vs_usual} · %{count} 餐"
+      legend: "食物分數：這個食物所有餐的平均（滿分 50），近期的餐比重較高。平常：%{petname}同類食物的平均分數。⭐ = 比平常高 1 分以上。"
+      out_of: "/ 50"
+      vs_usual:
+        above: "▲ 比平常的%{type}分數（%{usual}）高 %{diff}"
+        below: "▼ 比平常的%{type}分數（%{usual}）低 %{diff}"
+        same: "＝ 平常的%{type}分數（%{usual}）"
+      meals: "根據 %{count} 餐，從 %{date} 起"
+      hints:
+        few_meals: "餐數太少，還看不出來"
+        only_of_type: "列表中唯一的%{type}"
       favorite_score: "最佳日子（每餐分數）"
       kibble_prices: "%{petname} 的飼料價格"
     index:

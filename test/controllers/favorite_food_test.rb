@@ -33,11 +33,12 @@ class FavoriteFoodTest < ActionDispatch::IntegrationTest
     assert_equal %w[2026/09/06 2026/09/05 2026/09/04 2026/09/03 2026/09/02], kibble["results"].map { |r| r["date"] }
     assert_equal [ 40, 37, 34, 31, 28 ], kibble["results"].map { |r| r["favorite_score"] }
     assert_equal %w[id date result favorite_score], kibble["results"].first.keys
+    assert_equal "2026/09/01", kibble["first_date"]
     assert_equal "2026/09/06", kibble["last_date"]
 
     # The only wet food is the usual wet food, and a favorite.
     tuna = foods.first
-    assert_equal [ 50.0, 50.0, 0.0, true ], tuna.values_at("score", "usual", "vs_usual", "favorite")
+    assert_equal [ 50.0, 50.0, 0.0, true, true ], tuna.values_at("score", "usual", "vs_usual", "favorite", "only_of_type")
   end
 
   test "filters by food type" do
@@ -51,7 +52,10 @@ class FavoriteFoodTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_match "royal canin", response.body
-    assert_match "50.0 · +0.0 vs usual · 1 meal", response.body
+    assert_match "Food score: the average of all meals of this food", response.body
+    assert_match "= the usual Wet score (50.0)", response.body
+    assert_match "from 1 meal since 2026/09/01 · too few meals to tell · the only Wet food listed", response.body
+    assert_match "from 7 meals since 2026/09/01 · the only Kibble food listed", response.body
   end
 
   private
