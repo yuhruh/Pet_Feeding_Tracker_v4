@@ -923,13 +923,18 @@ zh-TW:
       back_to_cat_list: "返回 %{username} 的貓清單"
     index:
       title: "%{username} 的寵物清單"
+      heading: "我的貓咪"
+      cats_count:
+        one: "1 隻貓"
+        other: "%{count} 隻貓"
+      cats: "貓咪"
       add_a_cat: "新增寵物"
-      show_profile: "顯示個人資料"
-      edit_profile: "編輯個人資料"
       add_record: "新增記錄"
-      destroy_profile: "刪除個人資料和記錄"
-      no_pets: "您目前沒有任何寵物。立即新增一隻？請按上方按鈕"
+      edit: "編輯"
+      destroy: "刪除…"
+      no_pets: "還沒有貓咪。新增第一隻貓咪，開始記錄吧。"
       shared_vet_visits_header: "與我分享的獸醫門診提問"
+      shared: "已分享"
       edit_shared_visit: "編輯分享的提問"
     new:
       title: "新增寵物"

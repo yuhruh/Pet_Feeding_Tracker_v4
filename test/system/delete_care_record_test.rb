@@ -33,7 +33,7 @@ class DeleteCareRecordTest < ApplicationSystemTestCase
 
   test "a caregiver deletes an accidental feeding and it disappears for everyone" do
     using_session(:owner) do
-      sign_in(@owner, lands_on: /cat list/i)
+      sign_in(@owner, lands_on: /my cats/i)
       visit today_url(locale: LOCALE)
       assert_selector entry, text: "Aji: fed · Mom"
     end

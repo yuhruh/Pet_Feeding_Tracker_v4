@@ -31,7 +31,7 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
     click_on "Sign in"
 
     if user.sign_in_count.to_i > 1
-      assert_selector "h1", text: /#{user.username}'s cat list/i
+      assert_selector "h1", text: /my cats/i
       assert_text "Welcome back to Cat Feeding Tracker, #{user.username.capitalize}"
     else
       assert_selector "h1", text: "Add A Cat"

@@ -923,13 +923,18 @@
       back_to_cat_list: "%{username}の猫リストに戻る"
     index:
       title: "%{username}の猫リスト"
+      heading: "私の猫"
+      cats_count:
+        one: "1匹"
+        other: "%{count}匹"
+      cats: "猫"
       add_a_cat: "猫を追加"
-      show_profile: "プロフィールを表示"
-      edit_profile: "プロフィールを編集"
       add_record: "記録を追加"
-      destroy_profile: "プロフィールと記録を破棄"
-      no_pets: "まだペットがいません。今すぐ追加しませんか？上のボタンを押してください"
+      edit: "編集"
+      destroy: "削除…"
+      no_pets: "まだ猫がいません。最初の猫を追加して記録を始めましょう。"
       shared_vet_visits_header: "共有された獣医の質問・記録"
+      shared: "共有"
       edit_shared_visit: "共有された記録を編集"
     new:
       title: "新しいペット"

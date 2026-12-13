@@ -50,7 +50,7 @@ class LitterObservationsTest < ApplicationSystemTestCase
     end
 
     click_on "Sign out", match: :first
-    sign_in(@owner, lands_on: /cat list/i)
+    sign_in(@owner, lands_on: /my cats/i)
     visit pet_trackers_url(pet_id: @pet, locale: LOCALE)
     within("#litter_observations") do
       assert_text "Upstairs box: scooped · Mom · pee normal · 2 poops · stool diarrhea · blood"
