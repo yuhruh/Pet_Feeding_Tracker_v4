@@ -41,7 +41,7 @@ share links and Drive backups are locked and marked "Not in the demo"; everythin
 *   **Care Records (owner):** Any day's records, filtered by cat or spot and by type, with Change and Delete for records of any age. Open it from the **My household ▾** menu (Today, Household settings, Care records).
 *   **Medications:** Doses at set times or as needed; each dose shows due, given, couldn't give or overdue, with a double-dose check.
 *   **Care Reminders:** For each litter box and water spot job, every few hours or days, or at set times; overdue doses too. Sent once, with one follow-up, the way each person chooses.
-*   **Dietary Tracking & Preference Analysis:** Log daily feeding records and identify your pet's favorite foods using a scoring algorithm based on their hunger, how much they loved the food, how much they left and how often they came back to it. For wet food, the form offers the brands and foods your household has logged before and fills in the amount from that food's last feeding.
+*   **Dietary Tracking & Preference Analysis:** Log daily feeding records and see your pet's favorite foods. Each meal is scored out of 50 from how hungry your pet was, how much it loved the food, how much of the bowl it ate and how often it came back (up to 5 times). A food's score is the average of its meals, with recent meals counting more (half as much for every 90 days older), and a food fed only once or twice stays close to your pet's usual score until more meals back it up, so one great day doesn't top the list. A **favorite** is at least 1 point above your pet's usual score for that type of food (kibble against kibble, wet food against wet food), or its only food of that type. The Favorite Food list spells it out for each food ("⭐ 41.6 / 50", "▲ 5.7 above the usual Kibble score (35.9)") with how many meals it comes from and since when. Meals with a hotel or boarding note are left out. For wet food, the form offers the brands and foods your household has logged before and fills in the amount from that food's last feeding.
 *   **Kibble Price Check:** On the 1st of every month, the app finds current Taiwan prices for the kibbles your pet has loved over the last 4 months, ranks them by **price per kg**, and emails you the list. See [Kibble Price Check](#kibble-price-check) below.
 *   **Smart Inventory Management:** Track dry food bags with automatic calculation of the food left and a predicted run-out date based on how fast your pet eats; restock a bag when you open a new one.
 *   **Comprehensive Data Visualization:** Interactive charts of food consumption (dry and wet) and weight over time, including separate tracking for boarding stays (meals whose note says hotel, boarding or 旅館). A **Care by day** chart counts each day's feedings, litter and water jobs, doses and litter observations, in soft colors. Download or share a chart as an image.
@@ -60,7 +60,7 @@ share links and Drive backups are locked and marked "Not in the demo"; everythin
 
 Pet Tracker compares what your pet's favorite kibbles cost in Taiwan's online shops, so you can buy the one your pet loves at the best price.
 
-- **Which kibbles:** the ones on your pet's favorite list with a favorite score of 30 or more, fed in the last 4 months (up to 5).
+- **Which kibbles:** the favorites on your pet's Favorite Food list (at least 1 point above its usual kibble score, or the only kibble it ate), fed in the last 4 months (up to 5).
 - **Where prices come from:**
   - **BigGo** (biggo.com.tw), a price-comparison site that lists many shops at once, including Shopee, momo, Yahoo, Coupang and Rakuten.
   - **PChome 24h**'s own search.
@@ -92,6 +92,7 @@ Defined in `config/recurring.yml` and run by Solid Queue in production (server t
 
 *   **Rails 8.1 monolith** with Hotwire (Turbo and Stimulus), Importmap and Tailwind CSS; the same views serve browsers, the PWA and the Hotwire Native Android app.
 *   **Solid Queue, Solid Cache and Solid Cable** for database-backed background jobs, caching and live updates (Turbo Streams page refreshes per household).
+*   **One scoring formula:** a meal's score is set by one `Tracker` callback before every save, so the form, CSV import and JSON agree (the three copies it replaced are gone, and a migration rescored every stored feeding). `Pet#favorite_foods` ranks foods by a recency-weighted average pulled toward the pet's usual score for the food type; the price check, feeding suggestions and wet-food dropdown all use the same favorites.
 *   **Households and roles** in one policy (`HouseholdPolicy`), with the household always taken from the cat, box or spot, never from a form.
 *   **Firebase Cloud Messaging** (HTTP v1) for Android notifications, and Google/LINE/GitHub sign-in in the Android app through a Chrome Custom Tab and a one-time code.
 *   **Gemini AI Integration** for reading health-check reports, with each user's own API key.
@@ -137,7 +138,7 @@ Sign-in with Google, LINE or GitHub needs their client IDs and secrets in the en
 1.  **Create an account:** Sign up, or sign in with Google, LINE or GitHub.
 2.  **Set your time zone** in your profile so feeding times are recorded correctly. The profile page also lists your **Sign-in methods** and, for owners, **☁️ Google Drive backup**.
 3.  **Add a pet** in the "Pets" section.
-4.  **Log meals** in "Trackers" (for wet food, pick a saved brand and food and the amount is filled in from last time). Charts show intake and weight trends, and the **Favorite Food** list shows your pet's most loved foods.
+4.  **Log meals** in "Trackers" (for wet food, pick a saved brand and food and the amount is filled in from last time). Charts show intake and weight trends, and the **Favorite Food** list shows your pet's most loved foods, each with its score against the usual for its type.
 5.  **Check kibble prices:** open your pet's profile → **Kibble Prices** to see where its favorite kibbles are cheapest per kg. Prices are checked on the 1st of every month and emailed to you; press **Refresh now** to check today.
 6.  **Manage food storage** in "Dry Foods". The app predicts when each bag will run out based on current feeding.
 7.  **Track health** in "Health Checks". Add your Gemini API key in your profile to have report photos read for you.
