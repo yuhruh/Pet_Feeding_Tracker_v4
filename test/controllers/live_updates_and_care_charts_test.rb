@@ -102,7 +102,8 @@ class LiveUpdatesAndCareChartsTest < ActionDispatch::IntegrationTest
     record(kind: :litter, care_spot: @box, actions: [ "scooped" ])
     log_in_as(@mom)
     get pet_trackers_url(@pet, **L)
-    assert_select "#care_chart", text: /Care by day/
+    assert_select "#care_chart_details summary", text: /Care by day/
+    assert_select "#care_chart_details #care_chart"
 
     link = @household.viewer_links.create!(name: "Grandma", created_by: @owner)
     get viewer_page_url(token: link.token, **L)

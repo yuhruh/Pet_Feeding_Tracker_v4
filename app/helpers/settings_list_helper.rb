@@ -4,6 +4,8 @@ module SettingsListHelper
   SETTINGS_CLASSES = {
     group: "rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 " \
            "divide-y divide-slate-200 dark:divide-slate-700 overflow-hidden",
+    # A plain card (no dividers, nothing clipped: chart tooltips and menus may overflow it).
+    card: "rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700",
     heading: "mt-6 mb-2 px-5 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400",
     note: "px-5 mt-2 text-xs text-slate-500 dark:text-slate-400",
     muted: "text-slate-500 dark:text-slate-400",

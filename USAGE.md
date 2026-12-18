@@ -17,6 +17,7 @@ This guide provides detailed instructions on how to use the key features of Pet 
   - [Adding Dry Food](#adding-dry-food)
   - [Managing Inventory](#managing-inventory)
 - [Trackers](#trackers)
+  - [The Trackers Page](#the-trackers-page)
   - [Creating a Tracker](#creating-a-tracker)
   - [Favorite Food](#favorite-food)
   - [Importing Trackers from CSV](#importing-trackers-from-csv)
@@ -112,10 +113,19 @@ The "Dry Food Management" feature helps you keep track of your pet's dry food in
 
 Trackers are used to log your pet's daily activities, such as feeding times, walks, and health observations.
 
+### The Trackers Page
+
+-   **At the top:** what your pet ate today, today's meals (and how many still need finishing), the average meal score of the last 7 days compared with the week before, and the latest weight.
+-   **Chart:** choose the range with 7d · 30d · 120d · 180d · YTD · All · Custom. "Care by day" opens under the chart.
+-   **Meals by day:** each day shows its number of meals and grams eaten. Meals still waiting for their revisit times or leftover come first under **To finish**, with a label saying what's missing (revisit times, leftover, or hungry / love). **New food** marks the first time a food was given.
+-   **Search:** one box searches the brand, food and note together; tap **Wet**, **Kibble** or **Freeze-Dried** to see one type. **More filters** searches the brand, description or note on their own.
+-   **Edit or delete:** tap a meal to edit it, or use its 🗑. Tick several meals and click "Delete Selected" to delete them at once.
+-   **More:** Import CSV, Export to CSV (all records, or only the ones your search found), Download Chart, and Share link settings.
+
 ### Creating a Tracker
 
 1.  **Go to Trackers:** Navigate to the "Trackers" section for a specific pet.
-2.  **New Tracker:** Click the "New Tracker" button.
+2.  **New meal:** Click the "+ New meal" button.
 3.  **Enter Details:** Fill in the activity details, such as the type of activity, time, and any notes.
 4.  **Save:** Click "Create Tracker" to log the activity.
 
@@ -139,7 +149,7 @@ The "Favorite Food" list ranks every food your pet has eaten by how much it love
 For bulk data entry, you can import trackers from a CSV file.
 
 1.  **Go to Trackers:** Navigate to the "Trackers" section for a specific pet.
-2.  **Import CSV:** Click the "Import CSV" button.
+2.  **Import CSV:** Open "More" and choose "Import CSV File".
 3.  **Choose File:** Select the CSV file you want to import.
 4.  **Upload:** Click "Import" to upload and process the file.
 

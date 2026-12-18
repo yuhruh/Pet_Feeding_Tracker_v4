@@ -1,4 +1,6 @@
 module TrackersHelper
+  TRACKER_LIST_PARAMS = %i[q food_type brand description note range start_date end_date].freeze
+
   # The search, chart range and per-page controls are separate GET forms, so each
   # sends only its own fields. Hidden copies of the others' current values keep
   # one form from wiping out what the others set.
@@ -18,7 +20,7 @@ module TrackersHelper
   # The search keywords and chart range now applied to the list, for exporting
   # only those records. "All time" isn't a filter.
   def tracker_filter_params
-    filters = params.slice(:food_type, :brand, :description, :note, :range, :start_date, :end_date).permit(:food_type, :brand, :description, :note, :range, :start_date, :end_date).to_h.compact_blank
+    filters = params.slice(*TRACKER_LIST_PARAMS).permit(*TRACKER_LIST_PARAMS).to_h.compact_blank
     filters.delete("range") if filters["range"] == "all"
     filters.except!("start_date", "end_date") unless filters["range"] == "custom"
     filters.symbolize_keys
@@ -70,15 +72,91 @@ module TrackersHelper
     Date.current.strftime("%Y-%m-%d")
   end
 
-  def tracker_row_class(tracker)
-    classes = []
+  # The list's search, range and paging values, changed by overrides, for links
+  # that switch one of them (a range button, a food type) and keep the rest.
+  def tracker_list_link_params(**overrides)
+    params.slice(*TRACKER_LIST_PARAMS, :per_page).permit(*TRACKER_LIST_PARAMS, :per_page).to_h.symbolize_keys
+          .merge(overrides).compact_blank
+  end
 
-    if first_occurrence?(tracker)
-      classes << "text-orange-600"
-    else
-      classes << "text-sky-700"
+  # What a meal still needs, for its label in the list (the same rules as the old
+  # table's row colors): its revisit times, its leftover, or hungry/love.
+  def meal_status(tracker)
+    if tracker.come_back_to_eat.blank? then :needs_revisits
+    elsif tracker.total_ate_amount.blank? then :needs_leftover
+    elsif tracker.result.blank? || tracker.hungry.blank? then :needs_details
     end
+  end
 
+  # Unfinished meals are listed first, under their own heading.
+  def unfinished_meal?(tracker)
+    tracker.come_back_to_eat.blank? || tracker.left_amount.nil?
+  end
+
+  MEAL_STATUS_CLASSES = {
+    needs_revisits: "bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300",
+    needs_leftover: "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
+    needs_details: "bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300",
+    new_food: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300"
+  }.freeze
+
+  def meal_pill(key)
+    tag.span(t("trackers.index.status.#{key}"),
+             class: "inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium #{MEAL_STATUS_CLASSES.fetch(key)}")
+  end
+
+  FOOD_TYPE_CLASSES = {
+    "wet" => "bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300",
+    "kibble" => "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
+    "freeze_dried" => "bg-violet-100 text-violet-800 dark:bg-violet-500/15 dark:text-violet-300"
+  }.freeze
+
+  def food_type_badge(food_type)
+    key = food_type.to_s.downcase
+    tag.span(t("trackers.food_types.#{key}", default: food_type.to_s),
+             class: "shrink-0 rounded-md px-2 py-0.5 text-xs font-medium #{FOOD_TYPE_CLASSES.fetch(key, "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200")}")
+  end
+
+  # Green for a meal it loved, amber for so-so, red below that (scores are out of 50).
+  def favorite_score_class(score)
+    if score.to_i >= 30 then "text-emerald-600 dark:text-emerald-400"
+    elsif score.to_i >= 15 then "text-amber-600 dark:text-amber-400"
+    else "text-rose-600 dark:text-rose-400"
+    end
+  end
+
+  # A bar under "45.2 / 70 g": how much of the bowl it ate.
+  def eaten_bar(tracker)
+    share = tracker.amount.to_f.positive? ? (tracker.total_ate_amount.to_f / tracker.amount.to_f * 100).clamp(0, 100).round : 0
+    color = if share >= 50 then "bg-emerald-500" elsif share >= 20 then "bg-amber-400" else "bg-rose-400" end
+    tag.div(class: "mt-1 h-1.5 w-full max-w-24 rounded-full bg-slate-200 dark:bg-slate-700") do
+      tag.div(class: "h-1.5 rounded-full #{color}", style: "width: #{share}%")
+    end
+  end
+
+  # "Today · 18 Dec", "Yesterday · 17 Dec", "Tue · 16 Dec".
+  def meal_day_heading(date, today)
+    day = l(date, format: t("trackers.index.day_format"))
+    case date
+    when today then t("trackers.index.today_heading", day: day)
+    when today - 1 then t("trackers.index.yesterday_heading", day: day)
+    else l(date, format: t("trackers.index.weekday_format"))
+    end
+  end
+
+  # The hungry answer without its "Yes, " / "No, " start, for the list's small print.
+  def short_hungry(tracker)
+    t("trackers.index.hungry_short.#{tracker.hungry}") if tracker.hungry.present?
+  end
+
+  # Grams without a needless ".0": 45.2, 70.
+  def grams(value)
+    number_with_precision(value.to_f, precision: 1, strip_insignificant_zeros: true)
+  end
+
+  # Row colors of the public share page's table.
+  def tracker_row_class(tracker)
+    classes = [ first_occurrence?(tracker) ? "text-orange-600" : "text-sky-700" ]
     if tracker.come_back_to_eat.blank?
       classes << "bg-yellow-100"
     elsif tracker.total_ate_amount.blank?
@@ -88,8 +166,6 @@ module TrackersHelper
     end
     classes.join(" ")
   end
-
-  private
 
   def first_occurrence?(tracker)
     @first_occurrence_ids ||= {}
@@ -101,6 +177,8 @@ module TrackersHelper
     end
     @first_occurrence_ids[tracker.pet_id].include?(tracker.id)
   end
+
+  private
 
   def normalize_description(desc)
     # Ignore x2, x3, etc. (including the × symbol, spaces, and parentheses) at the end of the description

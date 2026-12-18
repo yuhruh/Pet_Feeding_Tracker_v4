@@ -1,7 +1,8 @@
 require "application_system_test_case"
 
 # Searching the trackers on a phone: typing searches without taking the field
-# away (the keyboard stays open), and the fields are wide enough to read.
+# away (the keyboard stays open), the fields are wide enough to read, and
+# nothing on the page is wider than the screen.
 class TrackerSearchTest < ApplicationSystemTestCase
   LOCALE = I18n.default_locale
 
@@ -38,13 +39,13 @@ class TrackerSearchTest < ApplicationSystemTestCase
     visit pet_trackers_url(@pet, locale: LOCALE)
     assert_equal 2, chart_dates("pet-chart").size
 
-    field = find_field("brand")
+    field = find_field("q")
     page.execute_script("arguments[0].dataset.typedIn = 'yes'", field)
     field.click
     scrolled = page.evaluate_script("window.scrollY")
     field.send_keys "Aur"
 
-    assert_current_path(/brand=Aur/, wait: 5)
+    assert_current_path(/q=Aur/, wait: 5)
     assert_no_text "Orijen"
     # The same field, still focused: a replaced field would have closed a phone's keyboard.
     assert_equal "yes", page.evaluate_script("document.activeElement.dataset.typedIn")
@@ -52,16 +53,16 @@ class TrackerSearchTest < ApplicationSystemTestCase
     assert_equal [ "26/09/01" ], chart_dates("pet-chart")
 
     field.send_keys "ora"
-    assert_current_path(/brand=Aurora/, wait: 5)
-    assert_equal "Aurora", find_field("brand").value
+    assert_current_path(/q=Aurora/, wait: 5)
+    assert_equal "Aurora", find_field("q").value
   end
 
   test "the keyboard's Search key searches at once" do
     sign_in(@owner)
     phone_width
     visit pet_trackers_url(@pet, locale: LOCALE)
-    find_field("brand").send_keys "Orijen", :enter
-    assert_current_path(/brand=Orijen/, wait: 0.9) # before the typing delay would have searched
+    find_field("q").send_keys "Orijen", :enter
+    assert_current_path(/q=Orijen/, wait: 0.9) # before the typing delay would have searched
     assert_no_text "Aurora"
   end
 
@@ -70,13 +71,14 @@ class TrackerSearchTest < ApplicationSystemTestCase
     [ 360, 480, 699, 960, 1200 ].each do |width|
       phone_width(width)
       visit pet_trackers_url(@pet, locale: LOCALE)
-      %w[food_type brand description note].each do |name|
+      find("#more_filters summary").click
+      %w[q brand description note].each do |name|
         assert_operator page.evaluate_script("document.getElementById('#{name}').getBoundingClientRect().width"), :>=, 150, "#{name} at #{width}px"
       end
       wide = page.evaluate_script(<<~JS)
-        [...document.querySelectorAll('#trackers form:first-child *')].filter(e => e.getBoundingClientRect().right > #{width}).map(e => e.tagName + '#' + e.id)
+        [...document.querySelectorAll('#trackers_page *')].filter(e => e.getBoundingClientRect().right > #{width} + 1 && e.offsetParent !== null).map(e => e.tagName + '#' + e.id + '.' + e.className.toString().slice(0, 60))
       JS
-      assert_empty wide, "search fields wider than the screen at #{width}px"
+      assert_empty wide, "parts of the page wider than the screen at #{width}px"
     end
   end
 end

@@ -1,0 +1,48 @@
+<%# One search box (brand, description and note at once), food-type buttons, and
+    "More filters" for the brand, description and note on their own. Typing searches
+    without leaving the field (filter_form_controller.js); the page morphs in place. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60" %>
+<% typing = { action: "input->filter-form#submit compositionend->filter-form#submit" } %>
+<% chip = "rounded-full px-3 py-1 text-sm whitespace-nowrap" %>
+<% chip_on = "bg-slate-900 text-white dark:bg-white dark:text-slate-900" %>
+<% chip_off = "border border-slate-300 hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800" %>
+<% food_type = params[:food_type].to_s.strip.downcase %>
+<%= form_with url: pet_trackers_path(@pet), method: :get, id: "tracker_search",
+      data: { controller: "filter-form", turbo_action: "replace", action: "submit->filter-form#cancel turbo:before-morph-element->filter-form#keepTypedField" } do |form| %>
+  <%= hidden_list_params(form, :food_type, :range, :start_date, :end_date, :per_page) %>
+  <div class="relative">
+    <%= form.label :q, t('trackers.index.search_label'), class: "sr-only" %>
+    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 <%= settings_class(:muted) %>" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" /></svg>
+    </span>
+    <%= form.search_field :q, value: params[:q], placeholder: t('trackers.index.search_placeholder'), class: "#{field} pl-9",
+          autocomplete: "off", enterkeyhint: "search", data: typing %>
+  </div>
+
+  <div class="mt-3 flex flex-wrap items-center gap-2">
+    <%= link_to t('trackers.index.all_foods'), pet_trackers_path(@pet, **tracker_list_link_params(food_type: nil)), class: "#{chip} #{food_type.blank? ? chip_on : chip_off}" %>
+    <% %w[wet kibble freeze_dried].each do |type| %>
+      <%= link_to t("trackers.food_types.#{type}"), pet_trackers_path(@pet, **tracker_list_link_params(food_type: type)), class: "#{chip} #{food_type == type ? chip_on : chip_off}" %>
+    <% end %>
+  </div>
+
+  <% advanced = params.values_at(:brand, :description, :note).any?(&:present?) %>
+  <details id="more_filters" class="mt-3" <%= "open" if advanced %>>
+    <summary class="cursor-pointer select-none text-sm <%= settings_class(:muted) %>"><%= t('trackers.index.more_filters') %></summary>
+    <div class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+      <% %i[brand description note].each do |key| %>
+        <div class="flex flex-col">
+          <%= form.label key, t("trackers.index.#{key}"), class: "pb-1 text-sm font-medium #{settings_class(:muted)}" %>
+          <%= form.text_field key, value: params[key], class: field, autocomplete: "off", enterkeyhint: "search", data: typing %>
+        </div>
+      <% end %>
+    </div>
+  </details>
+
+  <div class="mt-3 flex items-center justify-end gap-3 text-sm">
+    <% if tracker_filter_params.except(:range, :start_date, :end_date).any? %>
+      <%= link_to t('trackers.index.clear'), pet_trackers_path(@pet, **tracker_list_link_params(q: nil, food_type: nil, brand: nil, description: nil, note: nil)), class: "#{settings_class(:muted)} hover:underline" %>
+    <% end %>
+    <%= form.submit t('trackers.index.search'), name: nil, class: "sr-only" %>
+  </div>
+<% end %>

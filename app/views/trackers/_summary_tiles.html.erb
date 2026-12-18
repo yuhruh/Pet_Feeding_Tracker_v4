@@ -1,0 +1,48 @@
+<%# Today at a glance (TrackerSummary): eaten today, today's meals, this week's average favorite score and the latest weight. %>
+<% tile = "#{settings_class(:card)} p-4" %>
+<% label = "text-xs font-medium uppercase tracking-wide #{settings_class(:muted)}" %>
+<% value = "mt-1 text-2xl font-bold tabular-nums" %>
+<% small = "mt-0.5 text-xs #{settings_class(:muted)}" %>
+<div id="tracker_summary" class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+  <div class="<%= tile %>">
+    <div class="<%= label %>"><%= t('trackers.index.tiles.eaten_today') %></div>
+    <div class="<%= value %>"><%= grams(summary.eaten_today) %> g</div>
+    <div class="<%= small %>"><%= t('trackers.index.tiles.of_served', grams: grams(summary.served_today)) %></div>
+  </div>
+
+  <div class="<%= tile %>">
+    <div class="<%= label %>"><%= t('trackers.index.tiles.meals_today') %></div>
+    <div class="<%= value %>"><%= summary.meals_today %></div>
+    <div class="<%= small %>">
+      <%= summary.unfinished_today.positive? ? t('trackers.index.tiles.unfinished', count: summary.unfinished_today) : t('trackers.index.tiles.all_finished') %>
+    </div>
+  </div>
+
+  <div class="<%= tile %>">
+    <div class="<%= label %>"><%= t('trackers.index.tiles.week_score') %></div>
+    <div class="<%= value %>"><%= summary.week_score ? grams(summary.week_score) : "—" %></div>
+    <div class="<%= small %>">
+      <% change = summary.week_score_change %>
+      <% if change.nil? %>
+        <%= t('trackers.index.tiles.out_of_50') %>
+      <% elsif change.positive? %>
+        <%= t('trackers.index.tiles.up', change: grams(change)) %>
+      <% elsif change.negative? %>
+        <%= t('trackers.index.tiles.down', change: grams(change.abs)) %>
+      <% else %>
+        <%= t('trackers.index.tiles.same') %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="<%= tile %>">
+    <div class="<%= label %>"><%= t('trackers.index.tiles.weight') %></div>
+    <% if (weighed = summary.latest_weight) %>
+      <div class="<%= value %>"><%= number_with_precision(weighed.weight, precision: 2, strip_insignificant_zeros: true) %> kg</div>
+      <div class="<%= small %>"><%= l(weighed.date, format: t('trackers.index.short_date_format')) %></div>
+    <% else %>
+      <div class="<%= value %>">—</div>
+      <div class="<%= small %>"><%= t('trackers.index.tiles.no_weight') %></div>
+    <% end %>
+  </div>
+</div>

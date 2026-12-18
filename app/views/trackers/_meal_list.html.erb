@@ -1,0 +1,70 @@
+<%# The page's meals: unfinished ones first under "To finish", then one group per
+    day with the day's meal count and grams eaten (@day_totals, over all pages).
+    Owners get checkboxes to delete several at once; caregivers read only. %>
+<% can_manage = household_policy.can?(:manage_trackers) %>
+<% meals = @trackers.select(&:persisted?) %>
+<% to_finish, finished = meals.partition { |meal| unfinished_meal?(meal) } %>
+<% today = @summary&.today || Date.current %>
+<% heading = "mb-2 mt-6 flex items-baseline justify-between gap-3 px-1 text-xs font-semibold uppercase tracking-wide #{settings_class(:muted)}" %>
+
+<%= form_with url: bulk_delete_pet_trackers_path(@pet), method: :delete, id: "meal_list",
+      data: { confirm: t('trackers.index.confirm_delete'), controller: (can_manage && meals.any? ? "bulk-delete" : nil) } do |form| %>
+  <% if meals.empty? %>
+    <p class="my-10 text-center <%= settings_class(:muted) %>"><%= t('trackers.index.no_trackers_found', petname: @pet.petname.capitalize) %></p>
+  <% else %>
+    <% if can_manage %>
+      <div class="mt-5 flex items-center justify-between px-1 text-sm">
+        <label class="flex items-center gap-2 <%= settings_class(:muted) %>">
+          <input type="checkbox" data-bulk-delete-target="selectAll" data-action="bulk-delete#toggleAll" class="h-4 w-4">
+          <%= t('trackers.index.select_all') %>
+        </label>
+        <% if demo_account? %>
+          <%= demo_locked_button t('trackers.index.delete_selected'), note: false %>
+        <% else %>
+          <%= form.submit t('trackers.index.delete_selected'), class: "#{settings_class(:danger_link)} bg-transparent" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if to_finish.any? %>
+      <h2 class="<%= heading %>">
+        <span><%= t('trackers.index.to_finish') %></span>
+        <span class="normal-case"><%= t('trackers.index.meals_count', count: to_finish.size, formatted: to_finish.size) %></span>
+      </h2>
+      <div id="meals_to_finish" class="<%= settings_class(:group) %>">
+        <% to_finish.each do |meal| %>
+          <%= render "trackers/meal_row", meal: meal, can_manage: can_manage, today: today, show_date: true %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% finished.group_by(&:date).each do |date, day_meals| %>
+      <% totals = @day_totals&.fetch(date, nil) %>
+      <h2 class="<%= heading %>">
+        <span><%= meal_day_heading(date, today) %></span>
+        <span class="normal-case">
+          <%= t('trackers.index.day_total', meals: t('trackers.index.meals_count', count: totals ? totals[:count] : day_meals.size, formatted: totals ? totals[:count] : day_meals.size),
+                grams: grams(totals ? totals[:eaten] : day_meals.sum { |meal| meal.total_ate_amount.to_f })) %>
+        </span>
+      </h2>
+      <div id="meals_<%= date.iso8601 %>" class="<%= settings_class(:group) %>">
+        <% day_meals.each do |meal| %>
+          <%= render "trackers/meal_row", meal: meal, can_manage: can_manage, today: today, show_date: false %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
+
+<div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm <%= settings_class(:muted) %>">
+  <span><%= page_entries_info @trackers if meals.any? %></span>
+  <%= form_with url: pet_trackers_path(@pet), method: :get, class: "flex items-center gap-2" do |form| %>
+    <%= hidden_list_params(form, :q, :food_type, :brand, :description, :note, :range, :start_date, :end_date) %>
+    <%= form.label :per_page, t('trackers.index.items_per_page') %>
+    <%= form.select :per_page, options_for_select(TrackersCalculable::PER_PAGE_CHOICES, current_per_page), {},
+          { data: { controller: "auto-submit", action: "change->auto-submit#submit" }, class: "rounded-lg border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600 dark:bg-slate-800" } %>
+  <% end %>
+</div>
+<div class="digg_pagination mt-3 flex justify-center">
+  <%= will_paginate @trackers, container: true, inner_window: 1, outer_window: 0, previous_label: "‹", next_label: "›" %>
+</div>

@@ -1,0 +1,129 @@
+<%# The cat, the page title, a "More" menu (import, export, download the chart, share) and
+    the "New meal" button. Import and share settings open as panels under the header. %>
+<% menu_item = "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer" %>
+<% panel = "mt-4 #{settings_class(:card)} p-4 text-sm" %>
+<% sharing = @pet.sharing? && household_policy.can?(:manage_share) %>
+<div data-controller="menu share-and-download"
+     data-share-and-download-share-url-value="<%= sharing ? shared_pet_trackers_url(share_token: @pet.share_token) : '' %>"
+     data-share-and-download-chart-id-value="pet-chart"
+     data-share-and-download-filename-value="<%= @pet.petname %>_feeding_chart">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-3 pt-6">
+    <div class="mr-auto flex min-w-0 items-center gap-3">
+      <%= render "pets/avatar", pet: @pet, size_class: "h-11 w-11" %>
+      <div class="min-w-0">
+        <h1 class="truncate text-2xl font-bold"><%= t('trackers.index.title', petname: @pet.petname.capitalize) %></h1>
+        <% if @summary&.last_meal %>
+          <% last = @summary.last_meal %>
+          <p class="text-sm <%= settings_class(:muted) %>">
+            <%= t('trackers.index.meals_count', count: @summary.total_meals, formatted: number_with_delimiter(@summary.total_meals)) %> ·
+            <%= last.date == @summary.today ? t('trackers.index.last_fed_today', time: last.feed_time&.strftime("%H:%M")) : t('trackers.index.last_fed_on', date: l(last.date, format: t('trackers.index.short_date_format')), time: last.feed_time&.strftime("%H:%M")) %>
+          </p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <details class="relative" data-menu-target="menu">
+        <summary class="list-none [&::-webkit-details-marker]:hidden <%= settings_class(:button) %> py-1.5">
+          <%= t('trackers.index.more') %> <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="absolute right-0 z-30 mt-1 w-60 rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+          <% if household_policy.can?(:manage_trackers) %>
+            <button type="button" class="<%= menu_item %>" data-action="menu#openPanel" data-menu-id-param="import_csv"><%= t('trackers.index.import_csv') %></button>
+          <% end %>
+          <% if household_policy.can?(:export_trackers) %>
+            <% if (filters = tracker_filter_params).any? %>
+              <%= link_to t('trackers.index.export_all_csv'), pet_trackers_path(@pet, format: :csv), class: menu_item %>
+              <%= link_to t('trackers.index.export_filtered_csv', count: @all_trackers.count), pet_trackers_path(@pet, format: :csv, **filters), class: menu_item %>
+            <% else %>
+              <%= link_to t('trackers.index.export_csv'), pet_trackers_path(@pet, format: :csv), class: menu_item %>
+            <% end %>
+          <% end %>
+          <button type="button" class="<%= menu_item %>" data-action="share-and-download#download"><%= t('trackers.index.download_chart') %></button>
+          <% if sharing %>
+            <button type="button" class="<%= menu_item %>" data-controller="share-bridge"
+                    data-action="click->share-and-download#copy click->share-bridge#trigger"
+                    data-url="<%= shared_pet_trackers_url(share_token: @pet.share_token) %>"
+                    data-title="Look at <%= @pet.petname %>'s tracker!"><span data-share-and-download-target="buttonText"><%= t('trackers.index.share_link') %></span></button>
+          <% end %>
+          <% if household_policy.can?(:manage_share) %>
+            <button type="button" class="<%= menu_item %>" data-action="menu#openPanel" data-menu-id-param="share_settings"><%= t('trackers.index.share_settings.title') %></button>
+          <% end %>
+        </div>
+      </details>
+
+      <% if household_policy.can?(:manage_trackers) %>
+        <%= link_to new_pet_tracker_path(@pet), class: "#{settings_class(:primary)} whitespace-nowrap" do %>
+          <span aria-hidden="true">+</span> <%= t('trackers.index.new_meal') %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if household_policy.can?(:manage_trackers) %>
+  <details id="import_csv" class="group">
+    <summary class="hidden"></summary>
+    <div class="<%= panel %>">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 class="font-semibold"><%= t('trackers.index.import_csv') %></h2>
+        <button type="button" class="<%= settings_class(:muted) %> hover:underline cursor-pointer" data-action="menu#closePanel" data-menu-id-param="import_csv"><%= t('trackers.index.close') %></button>
+      </div>
+      <%= form_with url: import_pet_trackers_path(@pet), method: :post, class: "flex flex-col gap-3 sm:flex-row sm:items-center" do |form| %>
+        <%= form.file_field :file, accept: ".csv", class: "min-w-0 flex-1 text-sm" %>
+        <%= form.button t('trackers.index.import_button'), class: settings_class(:primary) %>
+      <% end %>
+      <p class="mt-2 text-xs <%= settings_class(:muted) %>"><%= t('trackers.index.import_hint') %></p>
+    </div>
+  </details>
+  <% end %>
+
+  <% if household_policy.can?(:manage_share) %>
+  <%# Share link settings: anyone with the link can see this pet's feeding records without signing in. %>
+  <details id="share_settings" <%= "open" if flash[:share_settings_open] %>>
+    <summary class="hidden"></summary>
+    <div class="<%= panel %> flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-semibold"><%= t('trackers.index.share_settings.title') %></h2>
+        <button type="button" class="<%= settings_class(:muted) %> hover:underline cursor-pointer" data-action="menu#closePanel" data-menu-id-param="share_settings"><%= t('trackers.index.close') %></button>
+      </div>
+      <p>
+        <% if @pet.sharing? %>
+          <%= @pet.share_expires_at ? t('trackers.index.share_settings.status_expires', time: l(@pet.share_expires_at, format: :long)) : t('trackers.index.share_settings.status_no_expiry') %>
+        <% elsif @pet.share_expired? %>
+          <%= t('trackers.index.share_settings.status_expired') %>
+        <% else %>
+          <%= t('trackers.index.share_settings.status_off') %>
+        <% end %>
+      </p>
+      <% if @pet.sharing? %>
+        <% share_url = shared_pet_trackers_url(share_token: @pet.share_token) %>
+        <div class="flex w-full flex-col gap-2 sm:flex-row">
+          <label for="share_link_url" class="sr-only"><%= t('trackers.index.share_settings.link_label') %></label>
+          <input type="text" readonly id="share_link_url" value="<%= share_url %>" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-transparent px-3 py-1.5 text-sm dark:border-slate-600">
+          <button type="button" data-controller="copy" data-copy-text-value="<%= share_url %>" data-copy-done-value="<%= t('trackers.index.share_settings.copied') %>"
+                  data-action="copy#copy" class="<%= settings_class(:button) %>"><%= t('trackers.index.share_settings.copy') %></button>
+        </div>
+      <% end %>
+      <p class="text-xs <%= settings_class(:muted) %>"><%= t('trackers.index.share_settings.warning') %></p>
+
+      <%= form_with url: pet_share_path(@pet), method: :post, class: "flex flex-wrap items-center gap-2",
+            data: (@pet.sharing? ? { turbo_confirm: t('trackers.index.share_settings.new_link_confirm') } : {}) do |form| %>
+        <%= form.label :expires_in, t('trackers.index.share_settings.expires_in') %>
+        <%= form.select :expires_in, Pet::SHARE_DURATIONS.keys.map { |key| [ t("trackers.index.share_settings.durations.#{key}"), key ] }, { selected: "7_days" },
+              class: "rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-800" %>
+        <% if demo_account? %>
+          <%= demo_locked_button(@pet.sharing? ? t('trackers.index.share_settings.new_link_button') : t('trackers.index.share_settings.turn_on_button')) %>
+        <% else %>
+          <%= form.button (@pet.sharing? ? t('trackers.index.share_settings.new_link_button') : t('trackers.index.share_settings.turn_on_button')), class: settings_class(:primary) %>
+        <% end %>
+      <% end %>
+
+      <% if @pet.share_token.present? %>
+        <%= button_to t('trackers.index.share_settings.turn_off_button'), pet_share_path(@pet), method: :delete,
+              form: { data: { turbo_confirm: t('trackers.index.share_settings.turn_off_confirm') } },
+              class: settings_class(:danger_link) %>
+      <% end %>
+    </div>
+  </details>
+  <% end %>
+</div>

@@ -53,6 +53,8 @@ class TrackersController < ApplicationController
 
     respond_to do |format|
       format.html do
+        @summary = TrackerSummary.new(@pet, Current.user.timezone) if household_policy.can?(:view_trackers)
+        @day_totals = day_totals(@trackers.map(&:date).uniq)
         @litter_observations = @pet.care_events.kept.litter.where(occurred_at: LITTER_HISTORY.ago..)
                                    .includes(:actor, :care_spot).order(occurred_at: :desc)
       end
@@ -188,6 +190,17 @@ class TrackersController < ApplicationController
     end
 
     # Use callbacks to share common setup or constraints between actions.
+    # Each listed day's meal count and grams eaten, over every page (a day can be
+    # split between two pages) and within the search.
+    def day_totals(dates)
+      return {} if dates.empty?
+
+      scope = @all_trackers.unscope(:order).where(date: dates).group(:date)
+      counts = scope.count
+      eaten = scope.sum(:total_ate_amount)
+      counts.to_h { |date, count| [ date, { count: count, eaten: eaten[date].to_f } ] }
+    end
+
     def set_tracker
       # @tracker = Tracker.find(params.expect(:id))
       @tracker = @pet.trackers.find(params[:id])
