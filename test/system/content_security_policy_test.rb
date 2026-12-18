@@ -78,7 +78,7 @@ class ContentSecurityPolicyTest < ApplicationSystemTestCase
     assert_no_selector "#gemini-key-banner"
 
     visit pet_trackers_url(pet_id: @pet, locale: LOCALE)
-    find("select[name='per_page']").select("5")
+    find("#per_page_top").select("5")
     assert_current_path(/per_page=5/)
 
     visit new_pet_url(locale: LOCALE)
