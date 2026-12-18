@@ -23,11 +23,11 @@
     </div>
 
     <div class="flex items-center gap-2">
-      <details class="relative" data-menu-target="menu">
+      <details class="relative" data-menu-target="menu" data-action="toggle->menu#place">
         <summary class="list-none [&::-webkit-details-marker]:hidden <%= settings_class(:button) %> py-1.5">
           <%= t('trackers.index.more') %> <span aria-hidden="true">▾</span>
         </summary>
-        <div class="absolute right-0 z-30 mt-1 w-60 rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+        <div data-menu-target="list" class="invisible absolute right-0 z-30 mt-1 w-60 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
           <% if household_policy.can?(:manage_trackers) %>
             <button type="button" class="<%= menu_item %>" data-action="menu#openPanel" data-menu-id-param="import_csv"><%= t('trackers.index.import_csv') %></button>
           <% end %>

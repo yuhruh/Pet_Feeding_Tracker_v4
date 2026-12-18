@@ -81,4 +81,22 @@ class TrackerSearchTest < ApplicationSystemTestCase
       assert_empty wide, "parts of the page wider than the screen at #{width}px"
     end
   end
+
+  test "the More menu opens fully on screen, on small phones and on a laptop" do
+    sign_in(@owner)
+    [ 320, 360, 390, 480, 600, 760, 960, 1200 ].each do |width|
+      phone_width(width)
+      visit pet_trackers_url(@pet, locale: LOCALE)
+      find("summary", exact_text: "More ▾").click
+      assert_selector "button", text: "Import CSV", visible: true
+      box = page.evaluate_script(<<~JS)
+        (() => { const r = document.querySelector('details[data-menu-target="menu"] > div').getBoundingClientRect();
+                 return [r.left, r.right, document.documentElement.clientWidth] })()
+      JS
+      left, right, screen = box
+      assert_operator left, :>=, 0, "menu cut off on the left at #{width}px"
+      assert_operator right, :<=, screen, "menu cut off on the right at #{width}px"
+      find("summary", exact_text: "More ▾").click
+    end
+  end
 end
