@@ -38,4 +38,18 @@ class TrackerChartTest < ApplicationSystemTestCase
     assert_equal 2, chart("c.getOption().dataZoom.length")
     assert_equal [ 15, 44 ], chart("[c.getOption().dataZoom[0].startValue, c.getOption().dataZoom[0].endValue]")
   end
+
+  test "wet is soft teal and the averages dashed, in light and in dark mode, with short dates" do
+    feed(8)
+    open_shared_page
+    page.execute_script("document.documentElement.classList.remove('dark')")
+    colors = "c.getOption().series.map(s => [s.name, s.type === 'bar' ? s.itemStyle.color : s.lineStyle.color])"
+    assert_equal [ [ "Wet Food (g)", "#5bb5aa" ], [ "Dry Food (g)", "#ecc06a" ], [ "Wet 7-day avg", "#1f5c56" ], [ "Dry 7-day avg", "#7d5a14" ], [ "Weight (kg)", "#6f62c8" ] ], chart(colors)
+    assert_equal "dashed", chart("c.getOption().series[2].lineStyle.type")
+    assert_equal "09/01", chart("c.getOption().xAxis[0].axisLabel.formatter('26/09/01')")
+
+    page.execute_script("document.documentElement.classList.add('dark')")
+    assert_equal "#4fa69c", chart("c.getOption().series[0].itemStyle.color"), "dark mode kept the light colors"
+    assert_equal 5, chart("c.getOption().series.length")
+  end
 end

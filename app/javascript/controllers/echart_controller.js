@@ -11,7 +11,17 @@ import * as echarts from "echarts"
 // A tracker search morphs the page: the chart keeps its drawing and is given
 // the new options instead of being emptied by the morph.
 //
+// Series with a role (ChartsHelper#amount_chart_options) get their color from
+// ROLE_COLORS for the page's light or dark mode: soft teal for wet, amber for
+// dry, darker shades for hotel days and the dashed 7-day averages, violet for
+// the weight.
+//
 // Connects to data-controller="echart"
+const ROLE_COLORS = {
+  light: { wet: "#5bb5aa", wet_hotel: "#2f7d75", dry: "#ecc06a", dry_hotel: "#b98a2e", wet_avg: "#1f5c56", dry_avg: "#7d5a14", weight: "#6f62c8" },
+  dark: { wet: "#4fa69c", wet_hotel: "#2b6f68", dry: "#d9ad57", dry_hotel: "#a57b28", wet_avg: "#d3f1ec", dry_avg: "#f8e6b8", weight: "#b3a9f2" }
+}
+
 export default class extends Controller {
   static values = { options: Object, visibleDays: Number, dayWidth: { type: Number, default: 15 } }
 
@@ -103,10 +113,27 @@ export default class extends Controller {
     const shade = dark ? "rgba(148, 163, 184, 0.1)" : "rgba(148, 163, 184, 0.12)"
     const axis = { nameTextStyle: { color: muted, fontWeight: "bold" }, axisLabel: { color: muted }, axisLine: { lineStyle: { color: line } }, splitLine: { lineStyle: { color: line } } }
     const axes = key => [this.optionsValue[key]].flat().map(() => axis)
+    // "26/09/14" → "09/14", unless the chart spans more than one year.
+    const dates = [this.optionsValue.xAxis].flat()[0]?.data || []
+    const oneYear = dates.length === 0 || dates[0].slice(0, 2) === dates[dates.length - 1].slice(0, 2)
+    const dateLabel = { color: muted, fontSize: 11, hideOverlap: true, formatter: value => (oneYear ? value.slice(3) : value) }
+    const roles = ROLE_COLORS[dark ? "dark" : "light"]
+    const series = this.optionsValue.series.map(({ role, type }) => {
+      const color = roles[role]
+      if (!color) return {}
+      if (type === "bar") return { itemStyle: { color } }
+      if (role === "weight") return { lineStyle: { color }, itemStyle: { color, borderColor: dark ? "#1e293b" : "#ffffff" }, label: { color, textBorderColor: dark ? "#1e293b" : "#ffffff", textBorderWidth: 3 } }
+      // The dashed averages get a thin halo in the background color, to stay readable over the bars.
+      return { lineStyle: { color, shadowColor: dark ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.95)", shadowBlur: 4 }, itemStyle: { color } }
+    })
+    const yAxis = axes("yAxis").map(a => ({ ...a, splitLine: { lineStyle: { color: line, type: "dashed" } } }))
+    const weighted = this.optionsValue.series.find(series => series.role === "weight")
+    if (weighted && yAxis[1]) yAxis[1] = { ...yAxis[1], axisLabel: { color: roles.weight } }
     return {
       legend: { textStyle: { color: text } },
-      xAxis: axes("xAxis").map(a => ({ ...a, axisLabel: { color: muted, rotate: 45, fontSize: 10 }, splitArea: { areaStyle: { color: ["transparent", shade] } } })),
-      yAxis: axes("yAxis"),
+      xAxis: axes("xAxis").map(a => ({ ...a, axisLabel: dateLabel, axisTick: { show: false }, splitArea: { areaStyle: { color: ["transparent", shade] } } })),
+      yAxis,
+      series,
       // Only restyles the slider: a dataZoom entry here would create one when there is none.
       ...(this.zoom ? { dataZoom: [{}, { textStyle: { color: muted }, borderColor: line }] } : {})
     }

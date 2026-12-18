@@ -1298,6 +1298,8 @@ en:
       wet_food: "Wet Food (g)"
       dry_food: "Dry Food (g)"
       weight: "Weight (kg)"
+      wet_average: "Wet 7-day avg"
+      dry_average: "Dry 7-day avg"
     food_types:
       kibble: "Kibble"
       freeze_dried: "Freeze-Dried"
