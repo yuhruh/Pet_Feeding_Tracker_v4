@@ -1,0 +1,17 @@
+<%# Three tap tiles for one answer (radio buttons): emoji on top, words below.
+    choices: [[value, label], ...] where the label starts with its emoji. %>
+<div class="grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="<%= label_id %>">
+  <% choices.each do |value, label| %>
+    <% emoji, words = label.split(" ", 2) %>
+    <label class="block cursor-pointer">
+      <%= form.radio_button attribute, value, checked: value == checked, required: local_assigns[:required], class: "peer sr-only" %>
+      <span class="flex h-full flex-col items-center justify-center gap-1 rounded-lg border border-slate-300 px-1.5 py-2 text-center text-xs sm:text-sm hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-700/50
+                   peer-checked:border-slate-900 peer-checked:bg-slate-900 peer-checked:font-semibold peer-checked:text-white
+                   dark:peer-checked:border-white dark:peer-checked:bg-white dark:peer-checked:text-slate-900
+                   peer-focus-visible:ring-2 peer-focus-visible:ring-slate-400 peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-slate-900">
+        <span class="text-lg leading-none" aria-hidden="true"><%= emoji %></span>
+        <span><%= words %></span>
+      </span>
+    </label>
+  <% end %>
+</div>

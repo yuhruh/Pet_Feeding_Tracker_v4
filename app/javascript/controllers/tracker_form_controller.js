@@ -374,22 +374,16 @@ export default class extends Controller {
     if (this.hasAmountAlertTarget) {
       this.amountAlertTarget.textContent = text;
       this.amountAlertTarget.classList.remove("hidden");
-      if (ok) {
-        this.amountAlertTarget.classList.replace("text-red-500", "text-green-500");
-      } else {
-        this.amountAlertTarget.classList.replace("text-green-500", "text-red-500");
-      }
+      for (const name of ["text-emerald-700", "dark:text-emerald-400"]) this.amountAlertTarget.classList.toggle(name, ok);
+      for (const name of ["text-rose-600", "dark:text-rose-400"]) this.amountAlertTarget.classList.toggle(name, !ok);
     }
     this.setSubmitEnabled(ok);
   }
 
   setSubmitEnabled(enabled) {
     if (!this.hasSubmitButtonTarget) return;
-    const on = ["bg-softBlue", "hover:bg-white", "hover:text-softBlue", "hover:border-softBlue", "cursor-pointer"];
-    const off = ["bg-gray-400", "cursor-not-allowed"];
+    // The button's disabled: styles dim it.
     this.submitButtonTarget.disabled = !enabled;
-    this.submitButtonTarget.classList.remove(...(enabled ? off : on));
-    this.submitButtonTarget.classList.add(...(enabled ? on : off));
   }
 
   hideAlert() {

@@ -28,7 +28,7 @@ class TrackersTest < ApplicationSystemTestCase
     fill_in "tracker_description", with: @tracker.description
     fill_in "tracker_feed_time", with: @tracker.feed_time
     select @tracker.food_type.capitalize, from: "tracker_food_type"
-    select I18n.t("trackers.hungry_options.#{@tracker.hungry}"), from: "tracker_hungry"
+    choose "tracker_hungry_#{@tracker.hungry}", allow_label_click: true
     click_on "Add a record for #{@pet.petname.capitalize}"
 
     assert_text "Tracker was successfully created"
@@ -41,14 +41,18 @@ class TrackersTest < ApplicationSystemTestCase
       find("a[href*='edit']").click
     end
 
-    fill_in "tracker_come_back_to_eat", with: "10:00"
+    find("#come_back_time").execute_script("this.value = '10:00'")
+    click_on "Add time"
     fill_in "tracker_left_amount", with: 5
-    select "💕 Love it So Much", from: "tracker_love"
+    choose "Loves it", allow_label_click: true
     fill_in "tracker_note", with: "This is a test note."
     fill_in "tracker_weight", with: 5.5
-    click_on "Update Record"
+    click_on "Save changes"
 
     assert_selector ".alert-message", text: "Tracker was successfully updated"
+    @tracker.reload
+    assert_equal "10:00, MyString", @tracker.come_back_to_eat # the fixture's old free text stays as a chip
+    assert_equal "💕 Love it So Much", @tracker.love
   end
 
   test "should destroy Tracker" do

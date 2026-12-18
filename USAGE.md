@@ -120,6 +120,7 @@ Trackers are used to log your pet's daily activities, such as feeding times, wal
 -   **Meals by day:** each day shows its number of meals and grams eaten. Meals still waiting for their revisit times or leftover come first under **To finish**, with a label saying what's missing (revisit times, leftover, or hungry / love). **New food** marks the first time a food was given.
 -   **Search:** one box searches the brand, food and note together; tap **Wet**, **Kibble** or **Freeze-Dried** to see one type. **More filters** searches the brand, description or note on their own.
 -   **Edit or delete:** tap a meal to edit it, or use its 🗑. Tick several meals and click "Delete Selected" to delete them at once.
+-   **Editing a meal:** the meal is at the top ("Edit details" changes its date, time, food or amount). Below it, add each time your pet came back to the bowl (or tap "Didn't come back"), enter what was left in the bowl (the bar shows how much was eaten), and tap how hungry it was and whether it loved the food. Weight and a note are optional.
 -   **More:** Import CSV, Export to CSV (all records, or only the ones your search found), Download Chart, and Share link settings.
 
 ### Creating a Tracker

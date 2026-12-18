@@ -1,4 +1,11 @@
-<%= form_with(model: [@pet, tracker], id: "tracker-form", class: "contents",
+<%# The New meal form: the meal in one card, then how hungry the cat was.
+    tracker_form_controller.js shows the bag list or the wet-food choices for the food type,
+    fills brand, description and amount, and asks about the bag's last leftover. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60" %>
+<% label = "mb-1 block text-sm font-medium" %>
+<% req = tag.span(" *", class: "text-rose-500", aria: { hidden: true }) %>
+<% hint = "mt-1 text-xs #{settings_class(:muted)}" %>
+<%= form_with(model: [@pet, tracker], id: "tracker-form", class: "mt-5 block",
   data: {
     tracker_form_favorite_food_url_value: favorite_food_pet_trackers_url(@pet, locale: I18n.locale, format: :json),
     tracker_form_tracker_url_value: pet_tracker_url(@pet, ":id", locale: I18n.locale, format: :json),
@@ -8,105 +15,76 @@
   <% if @care_event %>
     <%= hidden_field_tag :care_event_id, @care_event.id %>
   <% end %>
-  <div class="flex flex-col justify-center mb-4 md:flex-row">
-    <%= render 'shared/errors', obj: @tracker %>
-  </div>
+  <%= render 'shared/errors', obj: @tracker %>
 
-  
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :date, t('trackers.form.date'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
+  <h2 class="<%= settings_class(:heading) %> !mt-0"><%= t('trackers.form.meal_heading') %></h2>
+  <section class="<%= settings_class(:card) %> space-y-4 p-4">
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <%= form.label :date, class: label do %><%= t('trackers.form.date') %><%= req %><% end %>
+        <%= form.date_field :date, required: true, value: @prefill_date || set_current_date, class: field %>
+      </div>
+      <div>
+        <%= form.label :feed_time, class: label do %><%= t('trackers.form.feed_time') %><%= req %><% end %>
+        <%= form.time_field :feed_time, required: true, value: @prefill_time || set_current_time, class: field %>
+      </div>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.date_field :date, required: true, value: @prefill_date || set_current_date, class: "input-field mt-2" %>
-    </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :feed_time, t('trackers.form.feed_time'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
+    <div>
+      <%= form.label :food_type, class: label do %><%= t('trackers.form.food_type') %><%= req %><% end %>
+      <%= form.select :food_type, Tracker.food_types.keys.map { |ft| [t("trackers.food_types.#{ft}"), ft.to_s] }, { prompt: t('trackers.form.prompt') },
+            required: true, class: field, data: { action: "change->tracker-form#toggleDryFoodOptions", tracker_form_target: "foodType" } %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.time_field :feed_time, required: true, value: @prefill_time || set_current_time, class: "input-field mt-2" %>
-    </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :food_type, t('trackers.form.food_type'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
+    <div id="dry-food-options" data-tracker-form-target="dryFoodOptions" class="hidden">
+      <%= form.label :dry_food_id, t('trackers.form.dry_food_list'), class: label %>
+      <%= form.collection_select :dry_food_id, @pet.household.dry_foods, :id, :brand_with_description, { prompt: t('trackers.form.select_dry_food') },
+            class: field, data: { action: "change->tracker-form#fillDryFoodFields", tracker_form_target: "dryFoodSelect" } %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">   
-      <%= form.select :food_type, Tracker.food_types.keys.map { |ft| [t("trackers.food_types.#{ft}"), ft.to_s] }, { prompt: t('trackers.form.prompt') }, required: true, class: "input-field mt-2", data: { action: "change->tracker-form#toggleDryFoodOptions", tracker_form_target: "foodType" } %>
-    </div>
-  </div>
 
-  <div id="dry-food-options" data-tracker-form-target="dryFoodOptions" class="hidden flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :dry_food_id, t('trackers.form.dry_food_list'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
+    <div id="wet-food-options" data-tracker-form-target="wetFoodOptions" class="hidden">
+      <%= form.label :wet_food_list, t('trackers.form.wet_food_list'), class: label %>
+      <%= form.select :wet_food_list, [], { prompt: t('trackers.form.select_favorite_or_enter_manually') },
+            class: field, data: { action: "change->tracker-form#fillWetFoodFields", tracker_form_target: "wetFoodSelect" } %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.collection_select :dry_food_id, @pet.household.dry_foods, :id, :brand_with_description, { prompt: t('trackers.form.select_dry_food') }, class: "input-field mt-2", data: { action: "change->tracker-form#fillDryFoodFields", tracker_form_target: "dryFoodSelect" } %>
-    </div>
-  </div>
 
-  <div id="wet-food-options" data-tracker-form-target="wetFoodOptions" class="hidden flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :wet_food_list, t('trackers.form.wet_food_list'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.select :wet_food_list, [], { prompt: t('trackers.form.select_favorite_or_enter_manually') }, class: "input-field mt-2", data: { action: "change->tracker-form#fillWetFoodFields", tracker_form_target: "wetFoodSelect" } %>
-    </div>
-  </div>
-
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :brand, t('trackers.form.brand'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.text_field :brand, required: true, class: "input-field mt-2", data: { tracker_form_target: "brand", action: "input->tracker-form#brandTyped" } %>
+    <div>
+      <%= form.label :brand, class: label do %><%= t('trackers.form.brand') %><%= req %><% end %>
+      <%= form.text_field :brand, required: true, class: field, data: { tracker_form_target: "brand", action: "input->tracker-form#brandTyped" } %>
       <%# Wet food only: the household's saved brands, and the chosen brand's saved foods. Typing something new is fine. %>
       <datalist id="wet-brand-list" data-tracker-form-target="brandList"></datalist>
-      <span class="hidden italic text-sm mt-1" data-tracker-form-target="brandHint"></span>
+      <p class="hidden <%= hint %>" data-tracker-form-target="brandHint"></p>
     </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :description, t('trackers.form.description'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.text_field :description, required: true, class: "input-field mt-2", data: { tracker_form_target: "description", action: "input->tracker-form#refreshWetDescriptions" } %>
+    <div>
+      <%= form.label :description, class: label do %><%= t('trackers.form.description') %><%= req %><% end %>
+      <%= form.text_field :description, required: true, class: field, data: { tracker_form_target: "description", action: "input->tracker-form#refreshWetDescriptions" } %>
       <datalist id="wet-description-list" data-tracker-form-target="descriptionList"></datalist>
-      <span class="hidden italic text-sm mt-1" data-tracker-form-target="descriptionHint"></span>
+      <p class="hidden <%= hint %>" data-tracker-form-target="descriptionHint"></p>
     </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :hungry, t('trackers.form.hungry'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.select :hungry, Tracker.hungries.keys.map { |key| [t("trackers.hungry_options.#{key}"), key] }, { prompt: t('trackers.form.hungry_prompt', petname: @pet.petname.capitalize) }, required: true, class: "input-field mt-2" %>
-    </div>
-  </div>
-
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :amount, t('trackers.form.amount'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.number_field :amount, step: :any, placeholder: t('trackers.form.amount_placeholder'), class: "input-field mt-2", required: true, min: 0, data: { tracker_form_target: "amount", action: "input->tracker-form#amountTyped input->tracker-form#validateAmount" } %>
-      <span class="hidden text-sm mt-1 text-green-600 dark:text-green-400" data-tracker-form-target="wetAmountNote"></span>
-      <span class="italic text-sm mt-2"><%= t('trackers.form.amount_hint') %><span>
-      <div data-tracker-form-target="lastLeftoverOption" class="hidden flex flex-col items-center md:items-start mt-2">
-        <%= label_tag :last_feeding_left_amount, "", class: "text-sm", data: { tracker_form_target: "lastLeftoverLabel" } %>
-        <%= number_field_tag :last_feeding_left_amount, params[:last_feeding_left_amount], step: :any, min: 0, placeholder: t('trackers.form.amount_placeholder'), class: "input-field mt-1", data: { tracker_form_target: "lastLeftover", action: "input->tracker-form#validateAmount" } %>
+    <div>
+      <%= form.label :amount, class: label do %><%= t('trackers.form.amount') %><%= req %><% end %>
+      <%= form.number_field :amount, step: :any, placeholder: t('trackers.form.amount_placeholder'), class: "#{field} sm:!w-48", required: true, min: 0,
+            data: { tracker_form_target: "amount", action: "input->tracker-form#amountTyped input->tracker-form#validateAmount" } %>
+      <p class="hidden mt-1 text-xs font-medium text-emerald-700 dark:text-emerald-400" data-tracker-form-target="wetAmountNote"></p>
+      <p class="<%= hint %>"><%= t('trackers.form.amount_hint') %></p>
+      <div data-tracker-form-target="lastLeftoverOption" class="hidden mt-3 rounded-lg bg-slate-50 p-3 dark:bg-slate-900/40">
+        <%= label_tag :last_feeding_left_amount, "", class: "block text-sm", data: { tracker_form_target: "lastLeftoverLabel" } %>
+        <%= number_field_tag :last_feeding_left_amount, params[:last_feeding_left_amount], step: :any, min: 0, placeholder: t('trackers.form.amount_placeholder'),
+              class: "#{field} mt-1 sm:!w-48", data: { tracker_form_target: "lastLeftover", action: "input->tracker-form#validateAmount" } %>
       </div>
-      <label data-tracker-form-target="discardLeftoverOption" class="hidden flex items-center gap-1 mt-2 text-sm">
+      <label data-tracker-form-target="discardLeftoverOption" class="hidden mt-2 flex items-center gap-2 text-sm">
         <%= check_box_tag :discard_bowl_leftover, "1", params[:discard_bowl_leftover] == "1", data: { tracker_form_target: "discardLeftover", action: "change->tracker-form#validateAmount" } %>
         <%= t('trackers.form.discard_bowl_leftover') %>
       </label>
-      <div id="amount-alert" data-tracker-form-target="amountAlert" class="text-red-500 italic mt-1 hidden"></div>
+      <div id="amount-alert" data-tracker-form-target="amountAlert" class="hidden mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"></div>
     </div>
-  </div>
+
+    <div>
+      <span id="hungry_label" class="<%= label %>"><%= t('trackers.form.hungry') %><%= req %></span>
+      <%= render "choice_tiles", form: form, attribute: :hungry, label_id: "hungry_label", required: true, checked: tracker.hungry,
+            choices: Tracker.hungries.keys.map { |key| [ key, t("trackers.index.hungry_short.#{key}") ] } %>
+    </div>
+  </section>
 <% end %>

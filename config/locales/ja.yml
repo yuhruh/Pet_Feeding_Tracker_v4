@@ -523,6 +523,7 @@
               - "食事は日ごとにまとまり、その日の食事の数と食べたグラム数が表示されます。戻って食べた時間や残量の入力を待っている食事は「未完了」として先頭に並び、何が足りないかが表示されます。「初めてのフード」は、そのフードを初めてあげた食事の印です。"
               - "ひとつの検索欄でブランド・フード・メモを検索するか、ウェット・ドライフード・フリーズドライを選びます。「詳細な絞り込み」では、ブランド・説明・メモを別々に検索できます。"
               - "食事をタップすると編集できます。「+ 食事を追加」で追加、「その他」に「CSVファイルをインポート」「CSVにエクスポート」「チャートをダウンロード」「共有リンクの設定」があります。"
+              - "食事の編集：いちばん上に食事が表示されます（「詳細を編集」で日付・時刻・フード・量を変えられます）。その下で、食べに戻った時刻を追加し（戻らなかったときは「戻ってこなかった」）、お皿の残りを入力し（バーで食べた量がわかります）、お腹の空き具合と気に入ったかをタップします。体重とメモは任意です。"
           - title: "お気に入りのフード"
             ordered: true
             items:
@@ -1074,6 +1075,7 @@
       page_plural: "ページ"
   trackers:
     form:
+      meal_heading: "食事"
       date: "日付"
       feed_time: "給餌時間"
       food_type: "食事の種類"
@@ -1118,22 +1120,36 @@
     edit:
       title: "%{petname}のトラッカーを編集"
       header: "%{petname}のトラッカーを編集"
-      feed_time_readonly: "給餌時間は読み取り専用で、編集フォームでは更新できません"
-      come_back_to_eat_hint_html: "区切り文字として「,」を使用してください。例：07:45, 10:33,...<br>もし%{petname}が食べに戻ってこなかった場合は、「-」を使用してください"
       left_amount: "残量(g)"
-      feeding_amount: "給餌量："
       leftover_discarded: "残りは捨てた（継ぎ足していない）"
       love_prompt: "%{petname}はこれを気に入りましたか？"
-      select_love_prompt: "%{petname}が気に入ったかどうか選択してください..."
       love_option_1: "💕 とても気に入った"
       love_option_2: "🔺 まあまあ"
       love_option_3: "❌ 全然!!!"
       weight: "体重"
-      weight_placeholder: "0〜100の範囲で数値を入力してください"
+      weight_placeholder: "例：4.5"
       note: "メモ"
-      note_hint: "%{petname}が吐いたときなど、メモしたいことは何でも追加できます 🤮"
-      update_button: "記録を更新"
-      cancel_button: "キャンセル...%{petname}のトラッカーに戻る"
+      note_hint: "そのほかのメモ。例：%{petname}が吐いたとき。"
+      update_button: "変更を保存"
+      cancel_button: "キャンセル"
+      finish_header: "食事を記録"
+      edit_meal_header: "食事を編集"
+      served_at_html: "%{time} に %{amount}"
+      edit_details: "詳細を編集"
+      finish_heading: "この食事を記録"
+      optional_heading: "任意"
+      come_back_label: "また食べに来た時刻"
+      come_back_hint: "%{petname}が食べに戻った時刻を追加します。"
+      add_time: "時刻を追加"
+      didnt_come_back: "戻ってこなかった"
+      remove_time: "%{time} を削除"
+      left_in_bowl: "お皿の残り"
+      of_served: "g（%{amount} g 中）"
+      weight_kg: "体重 (kg)"
+      love_short:
+        love_option_1: "💕 大好き"
+        love_option_2: "🔺 まあまあ"
+        love_option_3: "❌ 好きじゃない"
     favorite_food:
       no_record: "%{petname}にはまだ食事の記録がありません 😿"
       food_type: "食事の種類"
@@ -1305,7 +1321,7 @@
       other: "その他"
     new:
       title: "新しいトラッカー"
-      header: "新しいトラッカー"
+      header: "食事を追加"
       add_button: "%{petname}の記録を追加"
       back_button: "%{petname}の記録に戻る"
     show:
@@ -1643,6 +1659,7 @@
         JSONオブジェクトのみを返してください。すべての画像で値が見つからない場合は、nullを使用してください。
   javascript:
     left_amount_controller:
+      eaten: "%{eaten} g 食べた · %{percent}%"
       greater_than_alert: "%{amount}g を超えることはできません。"
       valid_amount: "%{amount}g は有効です。"
       total_ate: "完食：%{amount}(g)"

@@ -523,6 +523,7 @@ zh-TW:
               - "餐點依日期分組，顯示每天的餐數和吃了幾克。還在等回來吃的時間或剩餘量的餐點會排在最前面的「待完成」，並標示缺少什麼；「新食物」表示第一次吃這個食物。"
               - "用一個搜尋框搜尋品牌、食物或備註，或點選濕食、乾飼料、凍乾。「更多篩選」可以分別搜尋品牌、描述或備註。"
               - "點一餐即可編輯。「+ 新增餐點」新增一筆；「更多」裡有上傳 CSV 檔案、下載為CSV、下載圖表和分享連結設定。"
+              - "編輯一餐：最上方是這一餐（「編輯詳細資料」可以改日期、時間、食物或份量）。下面加入寵物每次回來吃的時間（或點「沒有回來吃」），輸入碗裡剩下多少（長條會顯示吃了多少），再點選有多餓、喜不喜歡。體重和備註可以不填。"
           - title: "最愛食物"
             ordered: true
             items:
@@ -1074,6 +1075,7 @@ zh-TW:
       page_plural: "頁"
   trackers:
     form:
+      meal_heading: "這一餐"
       date: "日期"
       feed_time: "餵食時間"
       food_type: "食物類型"
@@ -1118,22 +1120,36 @@ zh-TW:
     edit:
       title: "編輯%{petname}的紀錄"
       header: "編輯%{petname}的紀錄"
-      feed_time_readonly: "餵食時間為唯讀，無法在編輯表單中更新"
-      come_back_to_eat_hint_html: "請使用「,」作為分隔符號。例如：07:45, 10:33,...<br>如果%{petname}沒有回來吃，請使用「-」"
       left_amount: "剩餘份量(克)"
-      feeding_amount: "餵食量："
       leftover_discarded: "剩餘的已倒掉（沒有補添）"
       love_prompt: "%{petname}喜歡嗎？"
-      select_love_prompt: "請選擇%{petname}是否喜歡..."
       love_option_1: "💕 非常喜歡"
       love_option_2: "🔺 普通"
       love_option_3: "❌ 不!!!"
       weight: "體重"
-      weight_placeholder: "請輸入0~100範圍內的數字"
+      weight_placeholder: "例如 4.5"
       note: "備註"
-      note_hint: "您可以新增任何您想註記的內容，例如%{petname}嘔吐的時間 🤮"
-      update_button: "更新紀錄"
-      cancel_button: "取消...返回%{petname}的飲食紀錄"
+      note_hint: "其他想記下的事，例如%{petname}吐了。"
+      update_button: "儲存變更"
+      cancel_button: "取消"
+      finish_header: "完成這一餐"
+      edit_meal_header: "編輯這一餐"
+      served_at_html: "%{time} 餵了 %{amount}"
+      edit_details: "編輯詳細資料"
+      finish_heading: "完成這一餐"
+      optional_heading: "選填"
+      come_back_label: "回來吃的時間"
+      come_back_hint: "加入%{petname}每次回來吃的時間。"
+      add_time: "新增時間"
+      didnt_come_back: "沒有回來吃"
+      remove_time: "移除 %{time}"
+      left_in_bowl: "碗裡剩下"
+      of_served: "g，共 %{amount} g"
+      weight_kg: "體重 (kg)"
+      love_short:
+        love_option_1: "💕 很喜歡"
+        love_option_2: "🔺 普通"
+        love_option_3: "❌ 不喜歡"
     favorite_food:
       no_record: "%{petname}還沒有任何飲食記錄 😿"
       food_type: "食物類型"
@@ -1305,7 +1321,7 @@ zh-TW:
       other: "其他"
     new:
       title: "新增紀錄"
-      header: "新增紀錄"
+      header: "新增一餐"
       add_button: "為%{petname}新增飲食紀錄"
       back_button: "返回%{petname}的飲食紀錄"
     show:
@@ -1643,6 +1659,7 @@ zh-TW:
         僅返回一個 JSON 對象。如果所有圖片中都缺少某個值，請使用 null。
   javascript:
     left_amount_controller:
+      eaten: "吃了 %{eaten} g · %{percent}%"
       greater_than_alert: "不應超過 %{amount} 克。"
       valid_amount: "%{amount} 克是有效數量。"
       total_ate: "總共吃: %{amount}(克)"
