@@ -115,7 +115,7 @@ Trackers are used to log your pet's daily activities, such as feeding times, wal
 
 ### The Trackers Page
 
--   **At the top:** what your pet ate today, today's meals (and how many still need finishing), the average meal score of the last 7 days compared with the week before, and the latest weight.
+-   **At the top:** the wet and the dry food your pet ate today (grams eaten of grams served; dry is split into kibble and freeze-dried), the average meal score of the last 7 days compared with the week before, and the latest weight.
 -   **Chart:** choose the range with 7d · 30d · 120d · 180d · YTD · All · Custom. "Care by day" opens under the chart.
 -   **Meals by day:** each day shows its number of meals and grams eaten. Meals still waiting for their revisit times or leftover come first under **To finish**, with a label saying what's missing (revisit times, leftover, or hungry / love). **New food** marks the first time a food was given.
 -   **Search:** one box searches the brand, food and note together; tap **Wet**, **Kibble** or **Freeze-Dried** to see one type. **More filters** searches the brand, description or note on their own.

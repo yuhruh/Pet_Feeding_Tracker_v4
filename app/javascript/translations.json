@@ -232,21 +232,21 @@
           "new_food": "New food"
         },
         "tiles": {
-          "all_finished": "all finished",
           "down": "▼ %{change} vs the week before",
-          "eaten_today": "Eaten today",
-          "meals_today": "Meals today",
-          "no_weight": "not weighed yet",
-          "of_served": "of %{grams} g served",
-          "out_of_50": "favorite score, out of 50",
-          "same": "same as the week before",
-          "unfinished": {
-            "one": "1 to finish",
-            "other": "%{count} to finish"
+          "dry_today": "Dry today",
+          "meals": {
+            "one": "1 meal",
+            "other": "%{count} meals"
           },
+          "no_weight": "not weighed yet",
+          "none_yet": "none yet today",
+          "out_of_50": "favorite score, out of 50",
+          "percent_eaten": "%{percent}% eaten",
+          "same": "same as the week before",
           "up": "▲ %{change} vs the week before",
           "week_score": "Avg score (7 days)",
-          "weight": "Weight"
+          "weight": "Weight",
+          "wet_today": "Wet today"
         },
         "title": "%{petname}'s Trackers",
         "to_finish": "To finish",
@@ -528,21 +528,21 @@
           "new_food": "初めてのフード"
         },
         "tiles": {
-          "all_finished": "すべて完了",
           "down": "▼ 前週より %{change} 低い",
-          "eaten_today": "今日食べた量",
-          "meals_today": "今日の食事",
-          "no_weight": "まだ測っていません",
-          "of_served": "%{grams} g 中",
-          "out_of_50": "お気に入りスコア（50点満点）",
-          "same": "前週と同じ",
-          "unfinished": {
-            "one": "未完了 1 食",
-            "other": "未完了 %{count} 食"
+          "dry_today": "今日のドライ",
+          "meals": {
+            "one": "1 食",
+            "other": "%{count} 食"
           },
+          "no_weight": "まだ測っていません",
+          "none_yet": "今日はまだなし",
+          "out_of_50": "お気に入りスコア（50点満点）",
+          "percent_eaten": "%{percent}% 食べた",
+          "same": "前週と同じ",
           "up": "▲ 前週より %{change} 高い",
           "week_score": "平均スコア（7日）",
-          "weight": "体重"
+          "weight": "体重",
+          "wet_today": "今日のウェット"
         },
         "title": "%{petname}のトラッカー",
         "to_finish": "未完了",
@@ -824,21 +824,21 @@
           "new_food": "新食物"
         },
         "tiles": {
-          "all_finished": "全部完成",
           "down": "▼ 比前一週低 %{change}",
-          "eaten_today": "今天吃了",
-          "meals_today": "今天餐數",
-          "no_weight": "還沒量過",
-          "of_served": "共放了 %{grams} g",
-          "out_of_50": "喜愛分數，滿分 50",
-          "same": "與前一週相同",
-          "unfinished": {
-            "one": "1 餐待完成",
-            "other": "%{count} 餐待完成"
+          "dry_today": "今天乾食",
+          "meals": {
+            "one": "1 餐",
+            "other": "%{count} 餐"
           },
+          "no_weight": "還沒量過",
+          "none_yet": "今天還沒有",
+          "out_of_50": "喜愛分數，滿分 50",
+          "percent_eaten": "吃了 %{percent}%",
+          "same": "與前一週相同",
           "up": "▲ 比前一週高 %{change}",
           "week_score": "平均分數（7 天）",
-          "weight": "體重"
+          "weight": "體重",
+          "wet_today": "今天濕食"
         },
         "title": "%{petname}的紀錄",
         "to_finish": "待完成",

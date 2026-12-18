@@ -1,8 +1,21 @@
-# The four tiles at the top of a cat's trackers page: what it ate today, today's
-# meals, its average favorite score this week, and its latest weight. Always from
+# The four tiles at the top of a cat's trackers page: the wet and the dry food it
+# ate today, its average favorite score this week, and its latest weight. Always from
 # all of the cat's meals (not the searched ones), with "today" on the given clock.
 class TrackerSummary
   WEEK = 7
+
+  # Grams served and eaten over some of today's meals. A meal without its
+  # leftover yet counts as served but not eaten.
+  Totals = Data.define(:meals, :served, :eaten) do
+    def self.of(trackers)
+      new(meals: trackers.size,
+          served: trackers.sum { |meal| meal.amount.to_f }.round(1),
+          eaten: trackers.sum { |meal| meal.total_ate_amount.to_f }.round(1))
+    end
+
+    # Share of the served grams eaten, 0-100, or nil when nothing was served.
+    def percent = (served.positive? ? (eaten / served * 100).clamp(0, 100).round : nil)
+  end
 
   attr_reader :today
 
@@ -16,14 +29,11 @@ class TrackerSummary
     @todays_meals ||= @pet.trackers.where(date: today).to_a
   end
 
-  def served_today = todays_meals.sum { |meal| meal.amount.to_f }.round(1)
-  def eaten_today = todays_meals.sum { |meal| meal.total_ate_amount.to_f }.round(1)
-  def meals_today = todays_meals.size
-
-  # Today's meals still waiting for their revisit times or leftover.
-  def unfinished_today
-    todays_meals.count { |meal| meal.come_back_to_eat.blank? || meal.left_amount.nil? }
-  end
+  def wet_today = Totals.of(todays_meals.select(&:wet?))
+  # Dry is kibble and freeze-dried, as in the chart.
+  def dry_today = Totals.of(todays_meals.select { |meal| meal.kibble? || meal.freeze_dried? })
+  def kibble_today = Totals.of(todays_meals.select(&:kibble?))
+  def freeze_dried_today = Totals.of(todays_meals.select(&:freeze_dried?))
 
   # The average favorite score of the finished meals of the last 7 days (today
   # included), or nil without any.

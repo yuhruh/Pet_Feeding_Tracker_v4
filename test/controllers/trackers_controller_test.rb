@@ -224,6 +224,20 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
   end
 
   # users(:one) is in Asia/Taipei: 00:20 is stored as 16:20 UTC and 09:25 as 01:25 UTC.
+  test "the top tiles show today's wet and dry food, with kibble and freeze-dried apart" do
+    travel_to Time.utc(2026, 12, 18, 4, 0) do # noon in Taipei
+      @pet.trackers.create!(date: "2026-12-18", feed_time: "08:00", food_type: "wet", brand: "Ciao", description: "Tuna cup", amount: 50, left_amount: 7.5, total_ate_amount: 42.5, come_back_to_eat: "09:00")
+      @pet.trackers.create!(date: "2026-12-18", feed_time: "09:00", food_type: "kibble", brand: "Orijen", description: "Six fish", amount: 20, left_amount: 7, total_ate_amount: 13, come_back_to_eat: "10:00")
+      @pet.trackers.create!(date: "2026-12-18", feed_time: "10:00", food_type: "freeze_dried", brand: "Ziwi", description: "Venison", amount: 5, left_amount: 0, total_ate_amount: 5, come_back_to_eat: "11:00")
+
+      get pet_trackers_url(@pet, locale: :en)
+      assert_response :success
+      assert_select "#tile_wet_today", text: /Wet today\s+42\.5 g\s+\/ 50 g.*1 meal\s+85% eaten/m
+      assert_select "#tile_dry_today", text: /Dry today\s+18 g\s+\/ 25 g.*Kibble\s+13 g\s+Freeze-Dried\s+5 g/m
+      assert_select "#tracker_summary", text: /Meals today/, count: 0
+    end
+  end
+
   test "index lists a day's feedings by local feed time, latest first" do
     create_finished_feedings_at("00:20", "09:25")
     get pet_trackers_url(@pet)
