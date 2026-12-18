@@ -1,19 +1,42 @@
 <% content_for :title, t('trackers.show.title') %>
-
-<div class="md:w-2/3 w-full">
-  <% if notice.present? %>
-    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+<%# One meal's details as a settings-style list; the trackers list links here for caregivers. %>
+<% rows = [
+     [ t('trackers.tracker.date'), l(@tracker.date, format: :long) ],
+     [ t('trackers.tracker.time'), @tracker.feed_time&.strftime("%H:%M") ],
+     [ t('trackers.tracker.food_type'), t("trackers.food_types.#{@tracker.food_type.to_s.downcase}", default: @tracker.food_type.to_s) ],
+     [ t('trackers.tracker.brand'), @tracker.brand ],
+     [ t('trackers.tracker.description'), @tracker.description ],
+     [ t('trackers.tracker.hungry'), (@tracker.hungry.present? ? t("trackers.hungry_options.#{@tracker.hungry}") : nil) ],
+     [ t('trackers.tracker.come_back_to_eat'), @tracker.come_back_to_eat ],
+     [ t('trackers.tracker.amount'), grams(@tracker.amount) ],
+     [ t('trackers.tracker.left_amount'), (grams(@tracker.left_amount) unless @tracker.left_amount.nil?) ],
+     [ t('trackers.tracker.total_ate_amount'), (grams(@tracker.total_ate_amount) unless @tracker.total_ate_amount.nil?) ],
+     [ t('trackers.tracker.result'), @tracker.result ],
+     [ t('trackers.tracker.favorite_score'), (@tracker.favorite_score if @tracker.rated?) ],
+     [ t('trackers.tracker.weight'), @tracker.weight ],
+     [ t('trackers.tracker.note'), @tracker.note ]
+   ] %>
+<div class="mx-auto w-full max-w-lg px-4 py-6 text-slate-900 dark:text-slate-100">
+  <%= link_to pet_trackers_path(@pet), class: "inline-flex items-center gap-1.5 text-sm #{settings_class(:muted)} hover:underline" do %>
+    <span aria-hidden="true">‹</span> <%= t('trackers.show.back_button') %>
   <% end %>
 
-  <h1 class="font-bold text-4xl"><%= t('trackers.show.header') %></h1>
+  <h1 class="mt-4 text-2xl font-bold"><%= t('trackers.show.header') %></h1>
+  <% if (status = meal_status(@tracker)) %><div class="mt-2"><%= meal_pill(status) %></div><% end %>
 
-  <%= render 'tracker' %>
+  <div class="mt-4 <%= settings_class(:group) %>">
+    <% rows.each do |label, value| %>
+      <div class="<%= settings_class(:row) %> justify-between text-sm">
+        <span class="<%= settings_class(:muted) %> capitalize"><%= label %></span>
+        <span class="text-right"><%= value.presence || "—" %></span>
+      </div>
+    <% end %>
+  </div>
 
   <% if household_policy.can?(:manage_trackers) %>
-  <%= link_to t('trackers.show.edit_button'), edit_pet_tracker_path(@pet, @tracker), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <% end %>
-  <%= link_to t('trackers.show.back_button'), pet_trackers_path(@pet), class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <% if household_policy.can?(:manage_trackers) %>
-  <%= button_to t('trackers.show.destroy_button'), pet_tracker_path(@pet, @tracker), method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: t('trackers.show.confirm') } %>
+    <div class="mt-6 flex flex-wrap items-center gap-4">
+      <%= link_to t('trackers.show.edit_button'), edit_pet_tracker_path(@pet, @tracker), class: settings_class(:primary) %>
+      <%= button_to t('trackers.show.destroy_button'), pet_tracker_path(@pet, @tracker), method: :delete, class: settings_class(:danger_link), data: { turbo_confirm: t('trackers.show.confirm') } %>
+    </div>
   <% end %>
 </div>

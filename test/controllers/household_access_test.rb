@@ -131,7 +131,17 @@ class HouseholdAccessTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "#trackers", count: 0
     assert_no_match(/ciao/i, response.body)
-    assert_select "form[action='#{pet_trackers_path(@pet)}'] select[name=range]", minimum: 1, message: "the chart range is still there"
+    assert_select "a[href*='#{pet_trackers_path(@pet)}?range=30']", minimum: 1, message: "the chart range is still there"
+  end
+
+  test "a viewer's search words don't narrow the chart" do
+    log_in_as(@viewer)
+    get pet_trackers_url(@pet, **L)
+    full_chart = css_select("#pet-chart").first["data-echart-options-value"]
+
+    # Otherwise the chart would answer "does that day's note contain …?".
+    get pet_trackers_url(@pet, q: "no meal has this", **L)
+    assert_equal full_chart, css_select("#pet-chart").first["data-echart-options-value"]
   end
 
   test "refused JSON requests get 403 and not-found ones 404" do

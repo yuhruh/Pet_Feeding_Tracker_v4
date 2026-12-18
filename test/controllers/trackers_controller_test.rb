@@ -33,7 +33,47 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
     assert_select "form:has(input[name=brand]) input[type=hidden][name=range][value='30']"
     assert_select "select[name=per_page] option[selected][value='50']"
     assert_select "form:has(select[name=per_page]) input[type=hidden][name=brand][value='Ciao']"
-    assert_select "form:has(select[name=range]) input[type=hidden][name=brand][value='Ciao']"
+    assert_select "a[href*='range=7'][href*='brand=Ciao']" # per page stays in the session
+  end
+
+  test "the one search box looks in the brand, description and note at once" do
+    @pet.trackers.create!(date: "2026-01-02", feed_time: "09:00", food_type: "kibble", brand: "Orijen", description: "Six fish", amount: 30, total_ate_amount: 30)
+    @pet.trackers.create!(date: "2026-01-03", feed_time: "09:00", food_type: "kibble", brand: "Acana", description: "Wild coast", amount: 30, total_ate_amount: 30, note: "vomited the fish skin")
+
+    get pet_trackers_url(@pet, q: "fish", per_page: 50)
+    assert_response :success
+    assert_match(/orijen/i, response.body)
+    assert_match(/acana/i, response.body)
+    assert_no_match(/imc-222/i, response.body)
+
+    get pet_trackers_url(@pet, q: "果凍杯", per_page: 50)
+    assert_match(/imc-222/i, response.body)
+    assert_no_match(/orijen/i, response.body)
+
+    # % is a letter, not a wildcard.
+    get pet_trackers_url(@pet, q: "%", per_page: 50)
+    assert_select "#meal_list [id^='tracker_']", count: 0
+  end
+
+  test "exporting while searching exports only what the search found" do
+    @pet.trackers.create!(date: "2026-01-02", feed_time: "09:00", food_type: "kibble", brand: "Orijen", description: "Six fish", amount: 30, total_ate_amount: 30)
+
+    get pet_trackers_url(@pet, q: "fish")
+    assert_select "a[href=?]", pet_trackers_path(@pet, format: :csv, q: "fish"), text: /\(1\)/
+
+    get pet_trackers_url(@pet, format: :csv, q: "fish")
+    assert_match(/orijen/i, response.body)
+    assert_no_match(/ciao/i, response.body)
+  end
+
+  test "meals waiting for their revisits or leftover are listed first under To finish" do
+    waiting = @pet.trackers.create!(date: "2026-01-05", feed_time: "08:00", food_type: "wet", brand: "Axia", description: "Gold can", amount: 70)
+
+    get pet_trackers_url(@pet, per_page: 50)
+    assert_select "#meals_to_finish ##{ActionView::RecordIdentifier.dom_id(waiting)}"
+    assert_select "#meals_to_finish", text: /#{I18n.t("trackers.index.status.needs_revisits")}/
+    assert_select "#meals_2026-01-01 ##{ActionView::RecordIdentifier.dom_id(@tracker)}"
+    assert_operator response.body.index("meals_to_finish"), :<, response.body.index("meals_2026-01-01")
   end
 
   test "export offers the filtered records beside all of them only while a filter is on" do
@@ -205,10 +245,13 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
       end
     end
 
+    # The times as listed: table cells on the share page, meal rows on the trackers page.
     def assert_local_order(earlier, later)
       assert_response :success
-      assert_includes response.body, "#{earlier}</td>"
-      assert_includes response.body, "#{later}</td>"
-      assert_operator response.body.index("#{earlier}</td>"), :<, response.body.index("#{later}</td>"), "#{earlier} should be listed before #{later}"
+      list = response.body[(response.body.index('id="meal_list"') || 0)..]
+      first, second = [ earlier, later ].map { |time| list =~ />\s*#{Regexp.escape(time)}\s*</ }
+      assert first, "#{earlier} is listed"
+      assert second, "#{later} is listed"
+      assert_operator first, :<, second, "#{earlier} should be listed before #{later}"
     end
 end

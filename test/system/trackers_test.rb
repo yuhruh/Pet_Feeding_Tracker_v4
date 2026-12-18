@@ -20,7 +20,7 @@ class TrackersTest < ApplicationSystemTestCase
   test "should create tracker" do
     sign_in_as @user
     visit pet_trackers_url(locale: I18n.default_locale, pet_id: @pet.id)
-    click_on "New tracker for #{@pet.petname.capitalize}"
+    click_on "New meal"
 
     fill_in "tracker_amount", with: @tracker.amount
     fill_in "tracker_brand", with: @tracker.brand

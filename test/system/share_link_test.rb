@@ -15,7 +15,8 @@ class ShareLinkTest < ApplicationSystemTestCase
 
     visit pet_trackers_url(pet, locale: LOCALE)
     old_token = pet.share_token
-    find("#share_settings summary").click
+    find("summary", exact_text: "More ▾").click
+    click_on "Share link settings"
     select "30 days", from: "expires_in"
     accept_confirm { click_on "Create a new link" }
 

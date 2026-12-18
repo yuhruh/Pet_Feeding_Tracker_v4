@@ -1,16 +1,20 @@
-<%# The amount and weight chart; uses @data, @min_weight, @max_weight, @dry_properties and @wet_properties. %>
-<div class="w-full px-4 py-6 md:px-12 mx-auto">
+<%# The amount and weight chart; uses @data, @min_weight, @max_weight, @dry_properties and @wet_properties.
+    bare: true leaves out its title and frame, for a page that puts it in its own card. %>
+<% bare = local_assigns[:bare] %>
+<div class="<%= bare ? "w-full" : "w-full px-4 py-6 md:px-12 mx-auto" %>">
+  <% unless bare %>
   <h3 class="text-center capitalize font-bold text-lg text-gray-700 dark:text-gray-200 mb-2"><%= t('trackers.index.chart_title') %></h3>
+  <% end %>
   <% if @dry_properties.present? || @wet_properties.present? %>
-    <div class="w-full border border-gray-100 rounded-lg shadow-sm bg-white dark:bg-slate-800 dark:border-slate-700 p-2">
+    <div class="<%= bare ? "w-full" : "w-full border border-gray-100 rounded-lg shadow-sm bg-white dark:bg-slate-800 dark:border-slate-700 p-2" %>">
       <%# Opens on the last 30 days; the slider underneath moves through the rest. %>
       <div id="pet-chart" style="height: 400px;" data-controller="echart" data-action="turbo:before-morph-element->echart#keep"
            data-echart-options-value="<%= amount_chart_options(@data, min_weight: @min_weight, max_weight: @max_weight).to_json %>"
            data-echart-visible-days-value="30" data-echart-day-width-value="15"></div>
     </div>
   <% else %>
-    <div class="text-center p-8 my-4 bg-gray-100 rounded-lg shadow-lg">
-      <p class="font-semibold text-gray-700"><%= t('trackers.index.no_data_for_chart') %></p>
+    <div class="<%= bare ? "py-8 text-center" : "text-center p-8 my-4 bg-gray-100 rounded-lg shadow-lg" %>">
+      <p class="<%= bare ? "text-sm text-slate-500 dark:text-slate-400" : "font-semibold text-gray-700" %>"><%= t('trackers.index.no_data_for_chart') %></p>
     </div>
   <% end %>
 </div>

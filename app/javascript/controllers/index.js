@@ -46,6 +46,9 @@ application.register("keep-on-refresh", KeepOnRefreshController)
 import LeftAmountController from "controllers/left_amount_controller"
 application.register("left-amount", LeftAmountController)
 
+import MenuController from "controllers/menu_controller"
+application.register("menu", MenuController)
+
 import OcrUploadController from "controllers/ocr_upload_controller"
 application.register("ocr-upload", OcrUploadController)
 

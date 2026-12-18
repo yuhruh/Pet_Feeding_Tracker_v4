@@ -78,6 +78,11 @@ class Tracker < ApplicationRecord
     end
   end
 
+  # Latest first by date, then by the local time of day the app shows.
+  def self.newest_first(timezone)
+    reorder(date: :desc).order(Arel.sql(local_feed_time_sql(timezone)).desc)
+  end
+
   def rated?
     hungry.present? && love.present?
   end

@@ -2,8 +2,10 @@ module TrackersCalculable
   extend ActiveSupport::Concern
 
   # The search box's filters. They narrow the records by their text, so only
-  # someone who may read the records (view_trackers) gets to use them.
-  TEXT_FILTERS = %i[food_type brand description note].freeze
+  # someone who may read the records (view_trackers) gets to use them. q is the
+  # one search box: it looks in the brand, description and note at once.
+  TEXT_FILTERS = %i[q food_type brand description note].freeze
+  QUICK_SEARCH_COLUMNS = %i[brand description note].freeze
   # How the records can be paged.
   PER_PAGE_CHOICES = [ 5, 10, 20, 50 ].freeze
 
@@ -43,7 +45,9 @@ module TrackersCalculable
       value = params[key]
       next unless value.is_a?(String) && value.strip.present?
 
-      all_trackers = all_trackers.where(trackers_table[key].matches("%#{ActiveRecord::Base.sanitize_sql_like(value.strip)}%"))
+      pattern = "%#{ActiveRecord::Base.sanitize_sql_like(value.strip)}%"
+      columns = key == :q ? QUICK_SEARCH_COLUMNS : [ key ]
+      all_trackers = all_trackers.where(columns.map { |column| trackers_table[column].matches(pattern) }.inject(:or))
     end
 
     hotel_conditions = Tracker.hotel_condition
