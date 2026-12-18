@@ -5,7 +5,7 @@
 <% small = "mt-0.5 text-xs #{settings_class(:muted)}" %>
 <div id="tracker_summary" class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
   <%# Wet and dry food eaten today, each with a bar of eaten / served. Dry lists kibble and freeze-dried. %>
-  <% [ [ :wet, summary.wet_today, "bg-sky-400" ], [ :dry, summary.dry_today, "bg-orange-400" ] ].each do |kind, totals, color| %>
+  <% [ [ :wet, summary.wet_today, "bg-[#5bb5aa] dark:bg-[#4fa69c]" ], [ :dry, summary.dry_today, "bg-[#ecc06a] dark:bg-[#d9ad57]" ] ].each do |kind, totals, color| %>
     <div id="tile_<%= kind %>_today" class="<%= tile %>">
       <div class="<%= label %> flex items-center gap-1.5">
         <span class="h-2 w-2 flex-none rounded-full <%= color %>" aria-hidden="true"></span><%= t("trackers.index.tiles.#{kind}_today") %>

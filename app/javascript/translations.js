@@ -31,8 +31,10 @@ export default {
         "notice": "Selected trackers were successfully deleted."
       },
       "chart": {
+        "dry_average": "Dry 7-day avg",
         "dry_food": "Dry Food (g)",
         "weight": "Weight (kg)",
+        "wet_average": "Wet 7-day avg",
         "wet_food": "Wet Food (g)"
       },
       "create": {
@@ -330,8 +332,10 @@ export default {
         "notice": "選択したトラッカーは正常に削除されました。"
       },
       "chart": {
+        "dry_average": "ドライ 7日平均",
         "dry_food": "ドライフード (g)",
         "weight": "体重 (kg)",
+        "wet_average": "ウェット 7日平均",
         "wet_food": "ウェットフード (g)"
       },
       "create": {
@@ -626,8 +630,10 @@ export default {
         "notice": "已成功刪除所選的飲食紀錄。"
       },
       "chart": {
+        "dry_average": "乾糧 7 日平均",
         "dry_food": "乾糧 (克)",
         "weight": "體重 (公斤)",
+        "wet_average": "濕食 7 日平均",
         "wet_food": "濕食 (克)"
       },
       "create": {

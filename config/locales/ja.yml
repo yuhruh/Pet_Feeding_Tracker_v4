@@ -1296,6 +1296,8 @@
       wet_food: "ウェットフード (g)"
       dry_food: "ドライフード (g)"
       weight: "体重 (kg)"
+      wet_average: "ウェット 7日平均"
+      dry_average: "ドライ 7日平均"
     food_types:
       kibble: "ドライフード"
       freeze_dried: "フリーズドライ"
