@@ -26,6 +26,19 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "the pager shows above the meal list and below it" do
+    11.times { |i| @pet.trackers.create!(date: "2026-01-02", feed_time: "09:#{10 + i}", food_type: "wet", brand: "Ciao", description: "Tuna cup", amount: 30) }
+    get pet_trackers_url(@pet, per_page: 10)
+
+    %w[top bottom].each do |place|
+      assert_select "#pager_#{place} select#per_page_#{place}[name=per_page] option[selected][value='10']"
+      assert_select "#pager_#{place} .pagination a[href*='page=2']"
+      assert_select "#pager_#{place}", text: /Displaying Trackers/
+    end
+    assert_select "#pager_top ~ #meal_list"
+    assert_select "#meal_list ~ #pager_bottom"
+  end
+
   test "searching keeps the chosen per page, and choosing per page keeps the search" do
     get pet_trackers_url(@pet, per_page: 50)
     get pet_trackers_url(@pet, brand: "Ciao", range: "30")
