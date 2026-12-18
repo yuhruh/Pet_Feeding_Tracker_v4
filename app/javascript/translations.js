@@ -5,6 +5,7 @@ export default {
         "hello_world": "Hello World!"
       },
       "left_amount_controller": {
+        "eaten": "%{eaten} g eaten · %{percent}%",
         "greater_than_alert": "Should not greater than %{amount}g.",
         "total_ate": "Total Ate: %{amount}(g)",
         "valid_amount": "%{amount}g is valid."
@@ -45,24 +46,39 @@ export default {
         "notice": "Tracker was successfully destroyed."
       },
       "edit": {
-        "cancel_button": "Cancel...Go back to %{petname}'s trackers",
-        "come_back_to_eat_hint_html": "Please use ',' as a separations. Ex: 07:45, 10:33,...<br>If %{petname} did not come back to eat, please use '-'",
-        "feed_time_readonly": "Feed time is readonly, can not edit",
-        "feeding_amount": "Feeding Amount:",
+        "add_time": "Add time",
+        "cancel_button": "Cancel",
+        "come_back_hint": "Add each time %{petname} came back to the bowl.",
+        "come_back_label": "Came back to eat at",
+        "didnt_come_back": "Didn't come back",
+        "edit_details": "Edit details",
+        "edit_meal_header": "Edit meal",
+        "finish_header": "Finish meal",
+        "finish_heading": "Finish this meal",
         "header": "Edit %{petname}'s tracker",
         "left_amount": "Left Amount(g)",
+        "left_in_bowl": "Left in the bowl",
         "leftover_discarded": "Leftover thrown away (not topped up)",
         "love_option_1": "💕 Love it So Much",
         "love_option_2": "🔺 So So",
         "love_option_3": "❌ No!!!",
         "love_prompt": "Does %{petname} love it?",
+        "love_short": {
+          "love_option_1": "💕 Loves it",
+          "love_option_2": "🔺 So so",
+          "love_option_3": "❌ No!"
+        },
         "note": "Note",
-        "note_hint": "You can add whatever you want to note, such as when %{petname} vomit 🤮",
-        "select_love_prompt": "Please Select if %{petname} love it...",
+        "note_hint": "Anything else, e.g. when %{petname} vomited.",
+        "of_served": "g of %{amount} g",
+        "optional_heading": "Optional",
+        "remove_time": "Remove %{time}",
+        "served_at_html": "%{amount} served at %{time}",
         "title": "Edit %{petname}'s Tracker",
-        "update_button": "Update Record",
+        "update_button": "Save changes",
         "weight": "Weight",
-        "weight_placeholder": "Please enter a number of range 0~100"
+        "weight_kg": "Weight (kg)",
+        "weight_placeholder": "e.g. 4.5"
       },
       "favorite_food": {
         "brand": "brand",
@@ -109,6 +125,7 @@ export default {
         "hungry": "Hungry",
         "hungry_prompt": "Is %{petname} hungry? Please select...",
         "kibble": "🧆 Kibble",
+        "meal_heading": "The meal",
         "no_storage_message": "There is no \"%{type}\" storage in dry food. Please add it first.",
         "other": "🌯 Other",
         "prompt": "Please Select Food Type",
@@ -260,7 +277,7 @@ export default {
       "new": {
         "add_button": "Add a record for %{petname}",
         "back_button": "Back to %{petname}'s record",
-        "header": "New tracker",
+        "header": "New meal",
         "title": "New Tracker"
       },
       "set_tracker": {
@@ -306,6 +323,7 @@ export default {
         "hello_world": "こんにちは、世界！"
       },
       "left_amount_controller": {
+        "eaten": "%{eaten} g 食べた · %{percent}%",
         "greater_than_alert": "%{amount}g を超えることはできません。",
         "total_ate": "完食：%{amount}(g)",
         "valid_amount": "%{amount}g は有効です。"
@@ -346,24 +364,39 @@ export default {
         "notice": "トラッカーは正常に削除されました。"
       },
       "edit": {
-        "cancel_button": "キャンセル...%{petname}のトラッカーに戻る",
-        "come_back_to_eat_hint_html": "区切り文字として「,」を使用してください。例：07:45, 10:33,...<br>もし%{petname}が食べに戻ってこなかった場合は、「-」を使用してください",
-        "feed_time_readonly": "給餌時間は読み取り専用で、編集フォームでは更新できません",
-        "feeding_amount": "給餌量：",
+        "add_time": "時刻を追加",
+        "cancel_button": "キャンセル",
+        "come_back_hint": "%{petname}が食べに戻った時刻を追加します。",
+        "come_back_label": "また食べに来た時刻",
+        "didnt_come_back": "戻ってこなかった",
+        "edit_details": "詳細を編集",
+        "edit_meal_header": "食事を編集",
+        "finish_header": "食事を記録",
+        "finish_heading": "この食事を記録",
         "header": "%{petname}のトラッカーを編集",
         "left_amount": "残量(g)",
+        "left_in_bowl": "お皿の残り",
         "leftover_discarded": "残りは捨てた（継ぎ足していない）",
         "love_option_1": "💕 とても気に入った",
         "love_option_2": "🔺 まあまあ",
         "love_option_3": "❌ 全然!!!",
         "love_prompt": "%{petname}はこれを気に入りましたか？",
+        "love_short": {
+          "love_option_1": "💕 大好き",
+          "love_option_2": "🔺 まあまあ",
+          "love_option_3": "❌ 好きじゃない"
+        },
         "note": "メモ",
-        "note_hint": "%{petname}が吐いたときなど、メモしたいことは何でも追加できます 🤮",
-        "select_love_prompt": "%{petname}が気に入ったかどうか選択してください...",
+        "note_hint": "そのほかのメモ。例：%{petname}が吐いたとき。",
+        "of_served": "g（%{amount} g 中）",
+        "optional_heading": "任意",
+        "remove_time": "%{time} を削除",
+        "served_at_html": "%{time} に %{amount}",
         "title": "%{petname}のトラッカーを編集",
-        "update_button": "記録を更新",
+        "update_button": "変更を保存",
         "weight": "体重",
-        "weight_placeholder": "0〜100の範囲で数値を入力してください"
+        "weight_kg": "体重 (kg)",
+        "weight_placeholder": "例：4.5"
       },
       "favorite_food": {
         "brand": "ブランド",
@@ -407,6 +440,7 @@ export default {
         "hungry": "空腹",
         "hungry_prompt": "%{petname}はお腹が空いていますか？選択してください...",
         "kibble": "🧆 ドライフード",
+        "meal_heading": "食事",
         "no_storage_message": "ドライフードに「%{type}」の保管場所がありません。先に追加してください。",
         "other": "🌯 その他",
         "prompt": "食事の種類を選択してください",
@@ -558,7 +592,7 @@ export default {
       "new": {
         "add_button": "%{petname}の記録を追加",
         "back_button": "%{petname}の記録に戻る",
-        "header": "新しいトラッカー",
+        "header": "食事を追加",
         "title": "新しいトラッカー"
       },
       "set_tracker": {
@@ -604,6 +638,7 @@ export default {
         "hello_world": "你好，世界！"
       },
       "left_amount_controller": {
+        "eaten": "吃了 %{eaten} g · %{percent}%",
         "greater_than_alert": "不應超過 %{amount} 克。",
         "total_ate": "總共吃: %{amount}(克)",
         "valid_amount": "%{amount} 克是有效數量。"
@@ -644,24 +679,39 @@ export default {
         "notice": "飲食紀錄已成功刪除。"
       },
       "edit": {
-        "cancel_button": "取消...返回%{petname}的飲食紀錄",
-        "come_back_to_eat_hint_html": "請使用「,」作為分隔符號。例如：07:45, 10:33,...<br>如果%{petname}沒有回來吃，請使用「-」",
-        "feed_time_readonly": "餵食時間為唯讀，無法在編輯表單中更新",
-        "feeding_amount": "餵食量：",
+        "add_time": "新增時間",
+        "cancel_button": "取消",
+        "come_back_hint": "加入%{petname}每次回來吃的時間。",
+        "come_back_label": "回來吃的時間",
+        "didnt_come_back": "沒有回來吃",
+        "edit_details": "編輯詳細資料",
+        "edit_meal_header": "編輯這一餐",
+        "finish_header": "完成這一餐",
+        "finish_heading": "完成這一餐",
         "header": "編輯%{petname}的紀錄",
         "left_amount": "剩餘份量(克)",
+        "left_in_bowl": "碗裡剩下",
         "leftover_discarded": "剩餘的已倒掉（沒有補添）",
         "love_option_1": "💕 非常喜歡",
         "love_option_2": "🔺 普通",
         "love_option_3": "❌ 不!!!",
         "love_prompt": "%{petname}喜歡嗎？",
+        "love_short": {
+          "love_option_1": "💕 很喜歡",
+          "love_option_2": "🔺 普通",
+          "love_option_3": "❌ 不喜歡"
+        },
         "note": "備註",
-        "note_hint": "您可以新增任何您想註記的內容，例如%{petname}嘔吐的時間 🤮",
-        "select_love_prompt": "請選擇%{petname}是否喜歡...",
+        "note_hint": "其他想記下的事，例如%{petname}吐了。",
+        "of_served": "g，共 %{amount} g",
+        "optional_heading": "選填",
+        "remove_time": "移除 %{time}",
+        "served_at_html": "%{time} 餵了 %{amount}",
         "title": "編輯%{petname}的紀錄",
-        "update_button": "更新紀錄",
+        "update_button": "儲存變更",
         "weight": "體重",
-        "weight_placeholder": "請輸入0~100範圍內的數字"
+        "weight_kg": "體重 (kg)",
+        "weight_placeholder": "例如 4.5"
       },
       "favorite_food": {
         "brand": "品牌",
@@ -705,6 +755,7 @@ export default {
         "hungry": "飢餓程度",
         "hungry_prompt": "%{petname}餓了嗎？請選擇...",
         "kibble": "🧆 乾飼料",
+        "meal_heading": "這一餐",
         "no_storage_message": "乾糧中沒有「%{type}」的庫存。請先新增。",
         "other": "🌯 其他",
         "prompt": "請選擇食物類型",
@@ -856,7 +907,7 @@ export default {
       "new": {
         "add_button": "為%{petname}新增飲食紀錄",
         "back_button": "返回%{petname}的飲食紀錄",
-        "header": "新增紀錄",
+        "header": "新增一餐",
         "title": "新增紀錄"
       },
       "set_tracker": {

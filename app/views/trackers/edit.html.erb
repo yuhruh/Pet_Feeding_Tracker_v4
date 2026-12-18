@@ -1,176 +1,147 @@
 <% content_for :title, t('trackers.edit.title', petname: @pet.petname.capitalize) %>
+<%# "Finish first": the meal as a summary (its details open under "Edit details"), then
+    what is filled in after the meal, then the optional weight and note. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60" %>
+<% label = "mb-1 block text-sm font-medium" %>
+<% req = tag.span(" *", class: "text-rose-500", aria: { hidden: true }) %>
+<% petname = @pet.petname.capitalize %>
+<% served_time = @tracker.feed_time_in_database&.strftime("%H:%M") %>
+<% served = @tracker.amount_in_database %>
+<% details_error = (@tracker.errors.attribute_names & %i[date feed_time brand description amount]).any? %>
+<% love_options = (1..3).map { |n| t("trackers.edit.love_option_#{n}") } %>
+<%# Love answers are kept as the words of the language they were given in; the emoji decides. %>
+<% love_checked = love_options.find { |option| option[0] == @tracker.love.to_s[0] } %>
+<% chip = "inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm" %>
 
-<div class="container mx-auto md:w-2/3 w-full">
-  <div class="flex flex-row justify-center gap-4 mb-4 p-4 sm:p-6">
-    <%= image_tag('tracker_removebg.png', width: '48px', height: '40px') %>
-    <h1 class="text-center font-bold text-2xl mt-4 capitalize lg:text-4xl"><%= t('trackers.edit.header', petname: @pet.petname) %></h1>
-  </div>
+<div class="mx-auto w-full max-w-2xl px-4 pb-10 text-slate-900 dark:text-slate-100">
+  <%= render "form_header",
+        title: t(@tracker.left_amount_in_database.nil? ? 'trackers.edit.finish_header' : 'trackers.edit.edit_meal_header'),
+        subline: [ (l(@tracker.date_in_database, format: t('trackers.index.weekday_format')) if @tracker.date_in_database), served_time ].compact.join(" · ") %>
 
-  <%= form_with(model: [@pet, @tracker], id: "left-amount", class: "contents", data: { controller: "left-amount" }) do |form| %>
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <%= render 'shared/errors', obj: @tracker %>
-    </div>
+  <%= form_with(model: [ @pet, @tracker ], id: "left-amount", class: "mt-5 block",
+        data: { controller: "left-amount", left_amount_of_served_value: t('trackers.edit.of_served', amount: "__AMOUNT__") }) do |form| %>
+    <%= render 'shared/errors', obj: @tracker %>
     <%= form.hidden_field :page, value: params[:page] %>
-    
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :date, t('trackers.form.date'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.date_field :date, value: @tracker.date, class: "input-field mt-2" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :feed_time, t('trackers.form.feed_time'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
-      </div>
-      <div class="relative flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.time_field :feed_time, value: @tracker.feed_time.strftime("%H:%M"), data: { left_amount_target: "feed_time" }, class: "input-field mt-0 pr-10 bg-gray-100 dark:bg-gray-300", readonly: true %>
-        <div class="relative flex flex-col justify-end items-end w-full px-4">
-          <button type="button" data-action="click->left-amount#toggleReadonly" data-target-name="feed_time" class="absolute right-2 -translate-y-1/2 z-10 text-gray-400 hover:text-softBlue transition-all duration-300" title="Edit Feed Time">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :come_back_to_eat, t('trackers.tracker.come_back_to_eat'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.text_field :come_back_to_eat, class: "input-field mt-2" %>
-        <span class="mt-2 text-sm italic"><%= t('trackers.edit.come_back_to_eat_hint_html', petname: h(@pet.petname.capitalize)).html_safe %></span>
-      </div>
-    </div>
-
     <% if @tracker.dry_food_id.present? %>
-      <div class="hidden flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :dry_food_id, "Dry Food Id", class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.text_field :dry_food_id, value: @tracker.dry_food_id, class: "input-field mt-2" %>
-        </div>
-      </div>
+      <%= form.hidden_field :dry_food_id %>
     <% end %>
 
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :brand, t('trackers.form.brand'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
+    <section id="meal_summary" class="relative <%= settings_class(:card) %> p-4">
+      <div class="min-w-0 pr-28">
+        <div class="flex min-w-0 items-center gap-2">
+          <%= food_type_badge(@tracker.food_type) %>
+          <span class="truncate font-semibold"><%= @tracker.brand_in_database %></span>
+        </div>
+        <p class="mt-0.5 truncate text-sm <%= settings_class(:muted) %>"><%= @tracker.description_in_database %></p>
+        <p class="mt-1 text-sm"><%= t('trackers.edit.served_at_html', amount: tag.b("#{grams(served)} g"), time: tag.b(served_time)) %></p>
       </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.text_field :brand, value: @tracker.brand, data: { left_amount_target: "brand" }, class: "input-field mt-0 pr-10 bg-gray-100 dark:bg-gray-300", readonly: true %>
-        <div class="relative flex flex-col justify-end items-end w-full px-4">
-          <button type="button" data-action="click->left-amount#toggleReadonly" data-target-name="brand" class="absolute right-2 -translate-y-1/2 text-gray-400 hover:text-softBlue transition-all duration-300" title="Edit Brand">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-            </svg>
+      <details <%= "open" if details_error %>>
+        <summary class="absolute right-4 top-4 list-none [&::-webkit-details-marker]:hidden <%= settings_class(:button) %>">
+          <%= t('trackers.edit.edit_details') %>
+        </summary>
+        <div class="mt-4 grid gap-4 border-t border-slate-200 pt-4 dark:border-slate-700 sm:grid-cols-2">
+          <div>
+            <%= form.label :date, t('trackers.form.date'), class: label %>
+            <%= form.date_field :date, required: true, class: field %>
+          </div>
+          <div>
+            <%= form.label :feed_time, t('trackers.form.feed_time'), class: label %>
+            <%= form.time_field :feed_time, value: @tracker.feed_time&.strftime("%H:%M"), required: true, class: field %>
+          </div>
+          <div class="sm:col-span-2">
+            <%= form.label :brand, t('trackers.form.brand'), class: label %>
+            <%= form.text_field :brand, required: true, class: field %>
+          </div>
+          <div class="sm:col-span-2">
+            <%= form.label :description, t('trackers.form.description'), class: label %>
+            <%= form.text_field :description, required: true, class: field %>
+          </div>
+          <div>
+            <%= form.label :amount, t('trackers.form.amount'), class: label %>
+            <%= form.number_field :amount, step: :any, min: 0, required: true, class: field,
+                  data: { left_amount_target: "amount", action: "input->left-amount#validate" } %>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <h2 class="<%= settings_class(:heading) %>"><%= t('trackers.edit.finish_heading') %></h2>
+    <section class="<%= settings_class(:card) %> space-y-6 p-4">
+      <div data-controller="come-back" data-come-back-remove-label-value="<%= t('trackers.edit.remove_time', time: '__TIME__') %>">
+        <span id="come_back_label" class="<%= label %>"><%= t('trackers.edit.come_back_label') %></span>
+        <%= form.hidden_field :come_back_to_eat, data: { come_back_target: "field" } %>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-labelledby="come_back_label">
+          <span class="contents" data-come-back-target="list"></span>
+          <template data-come-back-target="chip">
+            <span class="<%= chip %> bg-slate-100 dark:bg-slate-700">
+              <span data-time></span>
+              <button type="button" class="-mr-1 rounded-full px-1 text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" data-action="come-back#remove">✕</button>
+            </span>
+          </template>
+          <button type="button" data-come-back-target="none" data-action="come-back#toggleNone" aria-pressed="false"
+                  class="<%= chip %> border border-slate-300 dark:border-slate-600 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900">
+            <%= t('trackers.edit.didnt_come_back') %>
           </button>
         </div>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :description, t('trackers.form.description'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.text_field :description, value: @tracker.description, data: { left_amount_target: "description" }, class: "input-field mt-0 pr-10 bg-gray-100 dark:bg-gray-300", readonly: true %>
-        <div class="relative flex flex-col justify-end items-end w-full px-4">
-          <button type="button" data-action="click->left-amount#toggleReadonly" data-target-name="description" class="absolute right-2 -translate-y-1/2 text-gray-400 hover:text-softBlue transition-all duration-300" title="Edit Description">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-            </svg>
-          </button>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <%# form="": not part of the form, so a half-typed time can't stop saving (it is never sent). %>
+          <input type="time" id="come_back_time" form="" aria-label="<%= t('trackers.edit.add_time') %>" class="<%= field %> !w-36 py-1.5"
+                 data-come-back-target="time" data-action="keydown.enter->come-back#add">
+          <button type="button" class="<%= settings_class(:button) %> py-1.5" data-action="come-back#add">+ <%= t('trackers.edit.add_time') %></button>
         </div>
+        <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t('trackers.edit.come_back_hint', petname: petname) %></p>
       </div>
-    </div>
 
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :hungry, t('trackers.form.hungry'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.select :hungry, Tracker.hungries.keys.map { |key| [t("trackers.hungry_options.#{key}"), key] }, { prompt: t('trackers.form.hungry_prompt', petname: @pet.petname.capitalize) }, required: true, class: "input-field mt-2" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :love, t('trackers.edit.love_prompt', petname: @pet.petname.capitalize), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.select :love, [t('trackers.edit.love_option_1'), t('trackers.edit.love_option_2'), t('trackers.edit.love_option_3')], { prompt: t('trackers.edit.select_love_prompt', petname: @pet.petname.capitalize) }, class: "input-field mt-2"%>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :amount, t('trackers.form.amount'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :amount, value: @tracker.amount, data: { left_amount_target: "amount" }, class: "input-field mt-0 pr-10 bg-gray-100 dark:bg-gray-300", readonly: true %>
-        <div class="relative flex flex-col justify-end items-end w-full px-4">
-          <button type="button" data-action="click->left-amount#toggleReadonly" data-target-name="amount" class="absolute right-2 -translate-y-1/2 text-gray-400 hover:text-softBlue transition-all duration-300" title="Edit Amount">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-            </svg>
-          </button>
+      <div>
+        <%= form.label :left_amount, class: label do %><%= t('trackers.edit.left_in_bowl') %><%= req %><% end %>
+        <div class="flex items-center gap-2">
+          <%= form.number_field :left_amount, step: :any, min: 0, max: served, placeholder: "0", class: "#{field} !w-32 text-lg font-semibold",
+                data: { left_amount_target: "leftAmount", action: "input->left-amount#validate" } %>
+          <span class="text-sm <%= settings_class(:muted) %>" data-left-amount-target="ofServed"><%= t('trackers.edit.of_served', amount: grams(served)) %></span>
         </div>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :left_amount, t('trackers.edit.left_amount'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :left_amount, step: :any, placeholder: t('trackers.form.amount_placeholder'), class: "input-field mt-2", min: 0, max: @tracker.amount, data: { left_amount_target: "leftAmount", action: "input->left-amount#validateLeftAmount" } %>
-        <span class="mt-2 text-sm italic"><%= t('trackers.edit.feeding_amount') %> <%= @tracker.amount %>(g)</span>
+        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+          <div class="h-full rounded-full <%= @tracker.wet? ? 'bg-[#5bb5aa] dark:bg-[#4fa69c]' : 'bg-[#ecc06a] dark:bg-[#d9ad57]' %>" style="width: 0%" data-left-amount-target="bar"></div>
+        </div>
+        <p id="eaten_line" class="mt-1 min-h-4 text-xs font-medium text-emerald-700 dark:text-emerald-400" data-left-amount-target="eaten"></p>
+        <p id="left-amount-alert" class="hidden mt-1 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert" data-left-amount-target="alert"></p>
         <% if @tracker.dry_food_id.present? %>
-          <label class="flex items-center gap-1 mt-2 text-sm">
+          <label class="mt-2 flex items-center gap-2 text-sm">
             <%= form.check_box :leftover_discarded %>
             <%= t('trackers.edit.leftover_discarded') %>
           </label>
         <% end %>
-        <div class="flex items-center mt-1">
-          <div id="left-amount-alert" data-left-amount-target="leftAmountAlert" class="text-red-500 italic hidden"></div>
-          <span data-left-amount-target="separator" class="mx-1 text-green-500 hidden">/</span>
-          <div id="total-ate-amount" data-left-amount-target="totalAteAmount" class="text-green-500 italic hidden"></div>
-        </div>
       </div>
-    </div>
 
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :weight, t('trackers.edit.weight'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
+      <div>
+        <span id="hungry_label" class="<%= label %>"><%= t('trackers.form.hungry') %><%= req %></span>
+        <%= render "choice_tiles", form: form, attribute: :hungry, label_id: "hungry_label", required: true, checked: @tracker.hungry,
+              choices: Tracker.hungries.keys.map { |key| [ key, t("trackers.index.hungry_short.#{key}") ] } %>
       </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :weight, step: :any, placeholder: t('trackers.edit.weight_placeholder'), class: "input-field mt-2", max: 100, min: 0.0 %>
-      </div>
-    </div>
 
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :note, t('trackers.edit.note'), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
+      <div>
+        <span id="love_label" class="<%= label %>"><%= t('trackers.edit.love_prompt', petname: petname) %><%= req %></span>
+        <%= render "choice_tiles", form: form, attribute: :love, label_id: "love_label", checked: love_checked,
+              choices: love_options.each_with_index.map { |option, i| [ option, t("trackers.edit.love_short.love_option_#{i + 1}") ] } %>
       </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.text_field :note, class: "input-field mt-2" %>
-        <span><%= t('trackers.edit.note_hint', petname: @pet.petname.capitalize) %></span>
-      </div>
-    </div>
+    </section>
 
-    <div class="flex flex-col justify-center items-center space-x-4 mb-4 md:flex-row">
-      <div class="mb-4">
-        <%= form.submit t('trackers.edit.update_button'), class: "text-center rounded-md px-3.5 py-2.5 text-white bg-softBlue hover:bg-white hover:text-softBlue hover:border-2 hover:border-softBlue inline-block font-medium cursor-pointer", data: { left_amount_target: "submitButton" } %>
+    <h2 class="<%= settings_class(:heading) %>"><%= t('trackers.edit.optional_heading') %></h2>
+    <section class="<%= settings_class(:card) %> grid gap-4 p-4 md:grid-cols-2">
+      <div>
+        <%= form.label :weight, t('trackers.edit.weight_kg'), class: label %>
+        <%= form.number_field :weight, step: :any, min: 0, max: 100, placeholder: t('trackers.edit.weight_placeholder'), class: field %>
       </div>
-      <div class="mb-4">
-        <%= link_to t('trackers.edit.cancel_button', petname: @pet.petname.capitalize), pet_trackers_path(@pet, page: params[:page]), class: "text-center rounded-md px-3.5 py-2.5 text-white bg-grayishBlue hover:bg-white hover:text-grayishBlue hover:border-2 hover:border-grayishBlue inline-block font-medium cursor-pointer" %>
+      <div>
+        <%= form.label :note, t('trackers.edit.note'), class: label %>
+        <%= form.text_field :note, class: field %>
+        <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t('trackers.edit.note_hint', petname: petname) %></p>
       </div>
+    </section>
+
+    <div class="mt-6 flex items-center justify-end gap-2">
+      <%= link_to t('trackers.edit.cancel_button'), pet_trackers_path(@pet, page: params[:page]), class: "#{settings_class(:button)} px-4 py-2" %>
+      <%= form.submit t('trackers.edit.update_button'), class: "#{settings_class(:primary)} px-4 py-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
+            data: { left_amount_target: "submitButton" } %>
     </div>
   <% end %>
 </div>

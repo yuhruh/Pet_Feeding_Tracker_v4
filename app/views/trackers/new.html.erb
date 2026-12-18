@@ -1,22 +1,16 @@
 <% content_for :title, t('trackers.new.title') %>
 
 <%# Stimulus reads values from the controller's own element, not the form inside it. %>
-<div class="container mx-auto md:w-2/3 w-full" data-controller="tracker-form" data-tracker-form-last-feedings-value="<%= last_bag_feedings(@pet).to_json %>" data-tracker-form-wet-foods-value="<%= @wet_food_choices.to_json %>">
-
-  <div class="flex flex-row justify-center gap-4 mb-4 p-4 sm:p-6">
-    <%= image_tag('tracker_removebg.png', width: '48px', height: '40px') %>
-    <h1 class="text-center font-bold text-2xl mt-4 capitalize lg:text-4xl"><%= t('trackers.new.header') %></h1>
-  </div>
+<div class="mx-auto w-full max-w-2xl px-4 pb-10 text-slate-900 dark:text-slate-100" data-controller="tracker-form"
+     data-tracker-form-last-feedings-value="<%= last_bag_feedings(@pet).to_json %>" data-tracker-form-wet-foods-value="<%= @wet_food_choices.to_json %>">
+  <%= render "form_header", title: t('trackers.new.header') %>
 
   <%= render "form", tracker: @tracker %>
 
-  <div class="flex flex-col justify-center items-center gap-4 mb-4 pt-4 md:flex-row">
-    <div class="flex justify-center">
-      <%= button_tag(t('trackers.new.add_button', petname: @pet.petname.capitalize), type: "submit", form: "tracker-form", class: "btn text-center rounded-md px-3.5 py-2.5 text-white bg-softBlue hover:bg-white hover:text-softBlue hover:border-2 hover:border-softBlue inline-block font-medium cursor-pointer capitalize", data: { tracker_form_target: "submitButton" }) %>
-    </div>
-    <div class="flex justify-center">
-      <%= link_to t('trackers.new.back_button', petname: @pet.petname), pet_trackers_path, class: "text-center rounded-md px-3.5 py-2.5 text-white bg-gray-500 hover:bg-white hover:text-gray-500 hover:border-2 hover:border-gray-500 inline-block font-medium cursor-pointer capitalize" %>
-    </div>
+  <div class="mt-6 flex items-center justify-end gap-2">
+    <%= link_to t('trackers.edit.cancel_button'), pet_trackers_path(@pet), class: "#{settings_class(:button)} px-4 py-2" %>
+    <%= button_tag t('trackers.new.add_button', petname: @pet.petname.capitalize), type: "submit", form: "tracker-form",
+          class: "#{settings_class(:primary)} px-4 py-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
+          data: { tracker_form_target: "submitButton" } %>
   </div>
-
 </div>

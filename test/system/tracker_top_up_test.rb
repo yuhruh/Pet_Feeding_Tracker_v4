@@ -33,7 +33,7 @@ class TrackerTopUpTest < ApplicationSystemTestCase
     assert_text "no more than that can be left"
     find("#last_feeding_left_amount").set("14.5")
 
-    select "💖 Yes, eat right away", from: "tracker_hungry"
+    choose "tracker_hungry_eat_right_away", allow_label_click: true
     find("[data-tracker-form-target=submitButton]").click
     assert_text "Tracker was successfully created."
     assert_equal 14.5, morning.reload.left_amount

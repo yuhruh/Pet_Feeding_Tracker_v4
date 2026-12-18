@@ -198,6 +198,26 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "the edit page opens Edit details only when one of the meal's details is wrong" do
+    meal = @pet.trackers.create!(date: "2026-12-18", feed_time: "08:58", food_type: "wet", brand: "Ciao", description: "Tuna cup", amount: 70)
+
+    get edit_pet_tracker_url(@pet, meal)
+    assert_select "h1", "Finish meal"
+    assert_select "#meal_summary details:not([open])"
+    assert_select "input[type=radio][name='tracker[hungry]']", 3
+    assert_select "input[type=radio][name='tracker[love]']", 3
+    assert_select "input[type=hidden]#tracker_come_back_to_eat"
+
+    patch pet_tracker_url(@pet, meal), params: { tracker: { left_amount: 80 } }
+    assert_response :unprocessable_entity
+    assert_select "#error-explanation"
+    assert_select "#meal_summary details:not([open])"
+
+    patch pet_tracker_url(@pet, meal), params: { tracker: { amount: 0, left_amount: 0 } }
+    assert_response :unprocessable_entity
+    assert_select "#meal_summary details[open]"
+  end
+
   test "should update tracker" do
     patch pet_tracker_url(@pet, @tracker), params: { tracker: { come_back_to_eat: @tracker.come_back_to_eat, date: @tracker.date, description: @tracker.description, dry_food_id: @tracker.dry_food_id, favorite_score: @tracker.favorite_score, feed_time: @tracker.feed_time, food_type: @tracker.food_type, frequency: @tracker.frequency, hungry: @tracker.hungry, left_amount: @tracker.left_amount, love: @tracker.love, note: @tracker.note, pet_id: @tracker.pet_id, result: @tracker.result, total_ate_amount: @tracker.total_ate_amount, weight: @tracker.weight, page: 1 } }
     assert_redirected_to pet_trackers_url(@pet, page: 1, locale: I18n.default_locale)

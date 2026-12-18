@@ -523,6 +523,7 @@ en:
               - "Meals are grouped by day, with each day's number of meals and grams eaten. Meals still waiting for their revisit times or leftover come first under 'To finish', with a label saying what's missing; 'New food' marks the first time a food was given."
               - "Search one box for a brand, food or note, or tap Wet, Kibble or Freeze-Dried. 'More filters' searches the brand, description or note on their own."
               - "Tap a meal to edit it. '+ New meal' adds one; 'More' holds Import CSV, Export to CSV, Download Chart and Share link settings."
+              - "Editing a meal: the meal is at the top ('Edit details' changes its date, time, food or amount). Below it, add each time your pet came back to the bowl (or tap 'Didn't come back'), enter what was left in the bowl (the bar shows how much was eaten), and tap how hungry it was and whether it loved the food. Weight and a note are optional."
           - title: "Favorite Food"
             ordered: true
             items:
@@ -1074,6 +1075,7 @@ en:
       page_plural: "pages"
   trackers:
     form:
+      meal_heading: "The meal"
       date: "Date"
       feed_time: "Feed time"
       food_type: "Food type"
@@ -1118,22 +1120,36 @@ en:
     edit:
       title: "Edit %{petname}'s Tracker"
       header: "Edit %{petname}'s tracker"
-      feed_time_readonly: "Feed time is readonly, can not edit"
-      come_back_to_eat_hint_html: "Please use ',' as a separations. Ex: 07:45, 10:33,...<br>If %{petname} did not come back to eat, please use '-'"
       left_amount: "Left Amount(g)"
-      feeding_amount: "Feeding Amount:"
       leftover_discarded: "Leftover thrown away (not topped up)"
       love_prompt: "Does %{petname} love it?"
-      select_love_prompt: "Please Select if %{petname} love it..."
       love_option_1: "💕 Love it So Much"
       love_option_2: "🔺 So So"
       love_option_3: "❌ No!!!"
       weight: "Weight"
-      weight_placeholder: "Please enter a number of range 0~100"
+      weight_placeholder: "e.g. 4.5"
       note: "Note"
-      note_hint: "You can add whatever you want to note, such as when %{petname} vomit 🤮"
-      update_button: "Update Record"
-      cancel_button: "Cancel...Go back to %{petname}'s trackers"
+      note_hint: "Anything else, e.g. when %{petname} vomited."
+      update_button: "Save changes"
+      cancel_button: "Cancel"
+      finish_header: "Finish meal"
+      edit_meal_header: "Edit meal"
+      served_at_html: "%{amount} served at %{time}"
+      edit_details: "Edit details"
+      finish_heading: "Finish this meal"
+      optional_heading: "Optional"
+      come_back_label: "Came back to eat at"
+      come_back_hint: "Add each time %{petname} came back to the bowl."
+      add_time: "Add time"
+      didnt_come_back: "Didn't come back"
+      remove_time: "Remove %{time}"
+      left_in_bowl: "Left in the bowl"
+      of_served: "g of %{amount} g"
+      weight_kg: "Weight (kg)"
+      love_short:
+        love_option_1: "💕 Loves it"
+        love_option_2: "🔺 So so"
+        love_option_3: "❌ No!"
     favorite_food:
       no_record: "%{petname} does not have any eating record yet 😿"
       food_type: "food type"
@@ -1307,7 +1323,7 @@ en:
       other: "Other"
     new:
       title: "New Tracker"
-      header: "New tracker"
+      header: "New meal"
       add_button: "Add a record for %{petname}"
       back_button: "Back to %{petname}'s record"
     show:
@@ -1645,6 +1661,7 @@ en:
         Return ONLY a JSON object. If a value is missing across all images, use null.
   javascript:
     left_amount_controller:
+      eaten: "%{eaten} g eaten · %{percent}%"
       greater_than_alert: "Should not greater than %{amount}g."
       valid_amount: "%{amount}g is valid."
       total_ate: "Total Ate: %{amount}(g)"

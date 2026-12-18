@@ -27,7 +27,7 @@ class WetFoodInputTest < ApplicationSystemTestCase
 
     fill_in "tracker_description", with: "Mideast feast"
     fill_in "tracker_amount", with: 85
-    select "💖 Yes, eat right away", from: "tracker_hungry"
+    choose "tracker_hungry_eat_right_away", allow_label_click: true
     find("[data-tracker-form-target=submitButton]").click
     assert_text "Tracker was successfully created."
     assert @pet.trackers.wet.exists?(brand: "weruva", description: "mideast feast")

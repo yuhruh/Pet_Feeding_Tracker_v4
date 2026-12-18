@@ -46,6 +46,9 @@ application.register("keep-on-refresh", KeepOnRefreshController)
 import LeftAmountController from "controllers/left_amount_controller"
 application.register("left-amount", LeftAmountController)
 
+import ComeBackController from "controllers/come_back_controller"
+application.register("come-back", ComeBackController)
+
 import MenuController from "controllers/menu_controller"
 application.register("menu", MenuController)
 
