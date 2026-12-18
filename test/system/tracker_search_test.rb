@@ -99,4 +99,15 @@ class TrackerSearchTest < ApplicationSystemTestCase
       find("summary", exact_text: "More ▾").click
     end
   end
+
+  test "the page uses the screen: up to 1280px wide, 16px sides on a phone and 24px from 960px" do
+    sign_in(@owner)
+    { 360 => [ 328, 16 ], 960 => [ 960, 24 ], 1600 => [ 1280, 24 ] }.each do |width, (page_width, side)|
+      phone_width(width)
+      visit pet_trackers_url(@pet, locale: LOCALE)
+      box = page.evaluate_script("(p => [p.getBoundingClientRect().width, parseFloat(getComputedStyle(p).paddingLeft)])(document.getElementById('trackers_page'))")
+      assert_in_delta page_width + (width == 360 ? 2 * side : 0), box[0], 1, "page width at #{width}px"
+      assert_equal side, box[1], "side padding at #{width}px"
+    end
+  end
 end
