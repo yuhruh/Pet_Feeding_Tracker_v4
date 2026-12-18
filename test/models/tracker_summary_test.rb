@@ -22,23 +22,27 @@ class TrackerSummaryTest < ActiveSupport::TestCase
 
       summary = TrackerSummary.new(@pet, "Asia/Taipei")
       assert_equal Date.new(2026, 12, 19), summary.today
-      assert_equal 1, summary.meals_today
-      assert_equal 45.2, summary.eaten_today
-      assert_equal 70.0, summary.served_today
+      assert_equal 1, summary.wet_today.meals
+      assert_equal 45.2, summary.wet_today.eaten
+      assert_equal 70.0, summary.wet_today.served
     end
   end
 
-  test "counts today's meals still waiting for their revisits or leftover" do
+  test "splits today into wet and dry, and dry into kibble and freeze-dried" do
     travel_to Time.utc(2026, 12, 18, 4, 0) do
-      meal("2026-12-18", amount: 20)               # nothing filled in yet
-      meal("2026-12-18", amount: 70, eaten: 45)    # finished
-      meal("2026-12-18", amount: 70, come_back_to_eat: "10:14") # back, no leftover yet
+      meal("2026-12-18", amount: 20)                                   # wet, no leftover yet: served, not eaten
+      meal("2026-12-18", amount: 70, eaten: 45)                        # wet
+      meal("2026-12-18", amount: 25, eaten: 13, food_type: "kibble")
+      meal("2026-12-18", amount: 10, eaten: 5, food_type: "freeze_dried")
+      meal("2026-12-18", amount: 30, eaten: 30, food_type: "other")    # in neither card
+      meal("2026-12-17", amount: 40, eaten: 40, food_type: "kibble")   # yesterday
 
       summary = TrackerSummary.new(@pet, "Asia/Taipei")
-      assert_equal 3, summary.meals_today
-      assert_equal 2, summary.unfinished_today
-      assert_equal 45.0, summary.eaten_today
-      assert_equal 160.0, summary.served_today
+      assert_equal TrackerSummary::Totals.new(meals: 2, served: 90.0, eaten: 45.0), summary.wet_today
+      assert_equal 50, summary.wet_today.percent
+      assert_equal TrackerSummary::Totals.new(meals: 2, served: 35.0, eaten: 18.0), summary.dry_today
+      assert_equal 13.0, summary.kibble_today.eaten
+      assert_equal 5.0, summary.freeze_dried_today.eaten
     end
   end
 
@@ -69,7 +73,8 @@ class TrackerSummaryTest < ActiveSupport::TestCase
       assert_nil summary.week_score
       assert_nil summary.latest_weight
       assert_nil summary.last_meal
-      assert_equal 0, summary.meals_today
+      assert_equal 0, summary.wet_today.meals
+      assert_nil summary.dry_today.percent
     end
   end
 

@@ -519,7 +519,7 @@ en:
           - title: "The Trackers Page"
             ordered: false
             items:
-              - "At the top: what your pet ate today, today's meals (and how many still need finishing), the average meal score of the last 7 days compared with the week before, and the latest weight."
+              - "At the top: the wet and the dry food your pet ate today (grams eaten of grams served; dry is split into kibble and freeze-dried), the average meal score of the last 7 days compared with the week before, and the latest weight."
               - "Meals are grouped by day, with each day's number of meals and grams eaten. Meals still waiting for their revisit times or leftover come first under 'To finish', with a label saying what's missing; 'New food' marks the first time a food was given."
               - "Search one box for a brand, food or note, or tap Wet, Kibble or Freeze-Dried. 'More filters' searches the brand, description or note on their own."
               - "Tap a meal to edit it. '+ New meal' adds one; 'More' holds Import CSV, Export to CSV, Download Chart and Share link settings."
@@ -1232,13 +1232,13 @@ en:
       day_total: "%{meals} · %{grams} g eaten"
       to_finish: "To finish"
       tiles:
-        eaten_today: "Eaten today"
-        of_served: "of %{grams} g served"
-        meals_today: "Meals today"
-        unfinished:
-          one: "1 to finish"
-          other: "%{count} to finish"
-        all_finished: "all finished"
+        wet_today: "Wet today"
+        dry_today: "Dry today"
+        meals:
+          one: "1 meal"
+          other: "%{count} meals"
+        percent_eaten: "%{percent}% eaten"
+        none_yet: "none yet today"
         week_score: "Avg score (7 days)"
         out_of_50: "favorite score, out of 50"
         up: "▲ %{change} vs the week before"

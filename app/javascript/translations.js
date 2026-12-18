@@ -126,8 +126,10 @@ export default {
         "notice": "%{petname}'s trackers imported!"
       },
       "index": {
+        "all_foods": "All",
         "all_time": "All time",
         "apply_custom_range": "Apply Custom Range",
+        "back_at": "back at %{times}",
         "brand": "Brand",
         "chart_h_axis_title": "Date",
         "chart_range": "Chart Range:",
@@ -135,15 +137,27 @@ export default {
         "chart_v_axis_amount": "Amount (g)",
         "chart_v_axis_weight": "Weight (kg)",
         "clear": "Clear",
+        "close": "Close",
         "confirm_delete": "Are you sure you want to delete the selected trackers?",
         "custom": "Custom",
+        "custom_range_title": "%{from} – %{to}",
+        "day_format": "%-d %b",
+        "day_total": "%{meals} · %{grams} g eaten",
         "delete_selected": "Delete Selected",
         "description": "Description",
         "download_chart": "Download Chart",
+        "end_date": "To",
         "export_all_csv": "Export all records",
         "export_csv": "Export to CSV",
         "export_filtered_csv": "Export filtered records (%{count})",
         "food_type": "Food Type",
+        "grams_eaten": "%{grams} g eaten",
+        "grams_served": "%{grams} g served",
+        "hungry_short": {
+          "ate_a_little": "🔺 Ate a little",
+          "eat_right_away": "💖 Ate right away",
+          "not_interested": "❌ Not interested"
+        },
         "import_button": "Import",
         "import_csv": "Import CSV File",
         "import_hint": "Only CSV file can be imported",
@@ -153,16 +167,38 @@ export default {
         "last_180_days": "Last 180 days",
         "last_30_days": "Last 30 days",
         "last_7_days": "Last 7 days",
+        "last_fed_on": "last fed %{date} %{time}",
+        "last_fed_today": "last fed %{time} today",
         "litter_observations": {
           "empty": "None in the last 30 days.",
           "title": "Litter observations, last 30 days"
         },
+        "meals_count": {
+          "one": "1 meal",
+          "other": "%{formatted} meals"
+        },
+        "more": "More",
+        "more_filters": "More filters",
+        "new_meal": "New meal",
         "new_tracker_link": "New tracker for %{petname}",
         "no_data_for_chart": "No tracking data available to display the chart.",
         "no_data_in_range": "No data available in the selected date range.",
+        "no_revisit": "didn't come back",
         "no_trackers_found": "No %{petname}'s trackers found.",
         "note": "Note",
+        "range_short": {
+          "all_time": "All",
+          "last_120_days": "120d",
+          "last_180_days": "180d",
+          "last_30_days": "30d",
+          "last_7_days": "7d",
+          "year_to_date": "YTD"
+        },
         "search": "Search",
+        "search_label": "Search meals",
+        "search_placeholder": "Search brand, food or note…",
+        "select_all": "Select all",
+        "select_meal": "Select the %{time} %{brand} meal",
         "share_link": "Share Page",
         "share_settings": {
           "copied": "Copied ✅",
@@ -187,8 +223,37 @@ export default {
           "turn_on_button": "Turn on share link",
           "warning": "Anyone with the link can see this pet's feeding records and charts without signing in."
         },
+        "short_date_format": "%-d %b",
+        "start_date": "From",
+        "status": {
+          "needs_details": "Needs hungry / love",
+          "needs_leftover": "Needs leftover",
+          "needs_revisits": "Needs revisit times",
+          "new_food": "New food"
+        },
+        "tiles": {
+          "down": "▼ %{change} vs the week before",
+          "dry_today": "Dry today",
+          "meals": {
+            "one": "1 meal",
+            "other": "%{count} meals"
+          },
+          "no_weight": "not weighed yet",
+          "none_yet": "none yet today",
+          "out_of_50": "favorite score, out of 50",
+          "percent_eaten": "%{percent}% eaten",
+          "same": "same as the week before",
+          "up": "▲ %{change} vs the week before",
+          "week_score": "Avg score (7 days)",
+          "weight": "Weight",
+          "wet_today": "Wet today"
+        },
         "title": "%{petname}'s Trackers",
-        "year_to_date": "Year To Date"
+        "to_finish": "To finish",
+        "today_heading": "Today · %{day}",
+        "weekday_format": "%a · %-d %b",
+        "year_to_date": "Year To Date",
+        "yesterday_heading": "Yesterday · %{day}"
       },
       "new": {
         "add_button": "Add a record for %{petname}",
@@ -357,8 +422,10 @@ export default {
         "notice": "%{petname}のトラッカーがインポートされました！"
       },
       "index": {
+        "all_foods": "すべて",
         "all_time": "全期間",
         "apply_custom_range": "カスタム範囲を適用",
+        "back_at": "戻って食べた：%{times}",
         "brand": "ブランド",
         "chart_h_axis_title": "日付",
         "chart_range": "チャート範囲：",
@@ -366,15 +433,27 @@ export default {
         "chart_v_axis_amount": "量 (g)",
         "chart_v_axis_weight": "体重 (kg)",
         "clear": "クリア",
+        "close": "閉じる",
         "confirm_delete": "選択したトラッカーを削除してもよろしいですか？",
         "custom": "カスタム",
+        "custom_range_title": "%{from} – %{to}",
+        "day_format": "%-m月%-d日",
+        "day_total": "%{meals} · %{grams} g 食べた",
         "delete_selected": "選択した項目を削除",
         "description": "説明",
         "download_chart": "チャートをダウンロード",
+        "end_date": "終了",
         "export_all_csv": "すべての記録をエクスポート",
         "export_csv": "CSVにエクスポート",
         "export_filtered_csv": "絞り込んだ記録をエクスポート（%{count}件）",
         "food_type": "食事の種類",
+        "grams_eaten": "%{grams} g 食べた",
+        "grams_served": "%{grams} g あげた",
+        "hungry_short": {
+          "ate_a_little": "🔺 少し食べた",
+          "eat_right_away": "💖 すぐ食べた",
+          "not_interested": "❌ 興味なし"
+        },
         "import_button": "インポート",
         "import_csv": "CSVファイルをインポート",
         "import_hint": "CSVファイルのみインポートできます",
@@ -384,16 +463,38 @@ export default {
         "last_180_days": "過去180日間",
         "last_30_days": "過去30日間",
         "last_7_days": "過去7日間",
+        "last_fed_on": "最後の食事：%{date} %{time}",
+        "last_fed_today": "最後の食事：今日 %{time}",
         "litter_observations": {
           "empty": "過去30日はありません。",
           "title": "トイレの観察（過去30日）"
         },
+        "meals_count": {
+          "one": "1 食",
+          "other": "%{formatted} 食"
+        },
+        "more": "その他",
+        "more_filters": "詳細な絞り込み",
+        "new_meal": "食事を追加",
         "new_tracker_link": "%{petname}の新しいトラッカー",
         "no_data_for_chart": "チャートを表示するための追跡データがありません。",
         "no_data_in_range": "選択した日付範囲に利用できるデータがありません。",
+        "no_revisit": "戻ってこなかった",
         "no_trackers_found": "%{petname}のトラッカーが見つかりません。",
         "note": "メモ",
+        "range_short": {
+          "all_time": "全期間",
+          "last_120_days": "120日",
+          "last_180_days": "180日",
+          "last_30_days": "30日",
+          "last_7_days": "7日",
+          "year_to_date": "今年"
+        },
         "search": "検索",
+        "search_label": "食事を検索",
+        "search_placeholder": "ブランド・フード・メモを検索…",
+        "select_all": "すべて選択",
+        "select_meal": "%{time} の %{brand} を選択",
         "share_link": "ページを共有",
         "share_settings": {
           "copied": "コピーしました ✅",
@@ -418,8 +519,37 @@ export default {
           "turn_on_button": "共有リンクをオンにする",
           "warning": "リンクを知っている人は誰でも、サインインせずにこのペットの給餌記録とグラフを閲覧できます。"
         },
+        "short_date_format": "%-m/%-d",
+        "start_date": "開始",
+        "status": {
+          "needs_details": "空腹／好みが未入力",
+          "needs_leftover": "残量が未入力",
+          "needs_revisits": "戻った時間が未入力",
+          "new_food": "初めてのフード"
+        },
+        "tiles": {
+          "down": "▼ 前週より %{change} 低い",
+          "dry_today": "今日のドライ",
+          "meals": {
+            "one": "1 食",
+            "other": "%{count} 食"
+          },
+          "no_weight": "まだ測っていません",
+          "none_yet": "今日はまだなし",
+          "out_of_50": "お気に入りスコア（50点満点）",
+          "percent_eaten": "%{percent}% 食べた",
+          "same": "前週と同じ",
+          "up": "▲ 前週より %{change} 高い",
+          "week_score": "平均スコア（7日）",
+          "weight": "体重",
+          "wet_today": "今日のウェット"
+        },
         "title": "%{petname}のトラッカー",
-        "year_to_date": "今年"
+        "to_finish": "未完了",
+        "today_heading": "今日 · %{day}",
+        "weekday_format": "%-m月%-d日（%a）",
+        "year_to_date": "今年",
+        "yesterday_heading": "昨日 · %{day}"
       },
       "new": {
         "add_button": "%{petname}の記録を追加",
@@ -588,8 +718,10 @@ export default {
         "notice": "%{petname}的飲食紀錄已匯入！"
       },
       "index": {
+        "all_foods": "全部",
         "all_time": "所有時間",
         "apply_custom_range": "套用自訂範圍",
+        "back_at": "回來吃：%{times}",
         "brand": "品牌",
         "chart_h_axis_title": "日期",
         "chart_range": "圖表範圍：",
@@ -597,15 +729,27 @@ export default {
         "chart_v_axis_amount": "進食量 (克)",
         "chart_v_axis_weight": "體重 (公斤)",
         "clear": "清除",
+        "close": "關閉",
         "confirm_delete": "您確定要刪除所選的飲食紀錄嗎？",
         "custom": "自訂",
+        "custom_range_title": "%{from} – %{to}",
+        "day_format": "%-m月%-d日",
+        "day_total": "%{meals} · 吃了 %{grams} g",
         "delete_selected": "刪除所選項目",
         "description": "描述",
         "download_chart": "下載圖表",
+        "end_date": "到",
         "export_all_csv": "下載全部紀錄",
         "export_csv": "下載為CSV",
         "export_filtered_csv": "下載篩選後的紀錄（%{count}筆）",
         "food_type": "食物類型",
+        "grams_eaten": "吃了 %{grams} g",
+        "grams_served": "放了 %{grams} g",
+        "hungry_short": {
+          "ate_a_little": "🔺 吃了一點",
+          "eat_right_away": "💖 馬上吃",
+          "not_interested": "❌ 沒興趣"
+        },
         "import_button": "上傳",
         "import_csv": "上傳 CSV 檔案",
         "import_hint": "只能上傳CSV檔案",
@@ -615,16 +759,38 @@ export default {
         "last_180_days": "最近180天",
         "last_30_days": "最近30天",
         "last_7_days": "最近7天",
+        "last_fed_on": "最後餵食：%{date} %{time}",
+        "last_fed_today": "最後餵食：今天 %{time}",
         "litter_observations": {
           "empty": "近 30 天沒有紀錄。",
           "title": "近 30 天的貓砂盆觀察"
         },
+        "meals_count": {
+          "one": "1 餐",
+          "other": "%{formatted} 餐"
+        },
+        "more": "更多",
+        "more_filters": "更多篩選",
+        "new_meal": "新增餐點",
         "new_tracker_link": "為%{petname}新增飲食紀錄",
         "no_data_for_chart": "沒有可用的數據來顯示圖表。",
         "no_data_in_range": "所選日期範圍內沒有可用資料。",
+        "no_revisit": "沒有回來吃",
         "no_trackers_found": "找不到%{petname}的紀錄。",
         "note": "備註",
+        "range_short": {
+          "all_time": "全部",
+          "last_120_days": "120天",
+          "last_180_days": "180天",
+          "last_30_days": "30天",
+          "last_7_days": "7天",
+          "year_to_date": "今年"
+        },
         "search": "搜尋",
+        "search_label": "搜尋餐點",
+        "search_placeholder": "搜尋品牌、食物或備註…",
+        "select_all": "全選",
+        "select_meal": "選擇 %{time} 的 %{brand}",
         "share_link": "分享頁面",
         "share_settings": {
           "copied": "已複製 ✅",
@@ -649,8 +815,37 @@ export default {
           "turn_on_button": "開啟分享連結",
           "warning": "任何取得連結的人都可以不必登入就查看這隻寵物的餵食紀錄與圖表。"
         },
+        "short_date_format": "%-m/%-d",
+        "start_date": "從",
+        "status": {
+          "needs_details": "待填飢餓／喜愛",
+          "needs_leftover": "待填剩餘量",
+          "needs_revisits": "待填回來吃的時間",
+          "new_food": "新食物"
+        },
+        "tiles": {
+          "down": "▼ 比前一週低 %{change}",
+          "dry_today": "今天乾食",
+          "meals": {
+            "one": "1 餐",
+            "other": "%{count} 餐"
+          },
+          "no_weight": "還沒量過",
+          "none_yet": "今天還沒有",
+          "out_of_50": "喜愛分數，滿分 50",
+          "percent_eaten": "吃了 %{percent}%",
+          "same": "與前一週相同",
+          "up": "▲ 比前一週高 %{change}",
+          "week_score": "平均分數（7 天）",
+          "weight": "體重",
+          "wet_today": "今天濕食"
+        },
         "title": "%{petname}的紀錄",
-        "year_to_date": "今年迄今"
+        "to_finish": "待完成",
+        "today_heading": "今天 · %{day}",
+        "weekday_format": "%-m月%-d日（%a）",
+        "year_to_date": "今年迄今",
+        "yesterday_heading": "昨天 · %{day}"
       },
       "new": {
         "add_button": "為%{petname}新增飲食紀錄",
