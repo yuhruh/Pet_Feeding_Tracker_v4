@@ -81,7 +81,7 @@ class CareEventsTest < ApplicationSystemTestCase
     visit today_url(locale: LOCALE)
     within("##{ActionView::RecordIdentifier.dom_id(fed)}") { click_on "Add to trackers" }
     assert_field "tracker[brand]", with: "Aurora"
-    select "💖 Yes, eat right away", from: "tracker[hungry]" # the owner adds what only they record
+    choose "tracker_hungry_eat_right_away", allow_label_click: true # the owner adds what only they record
     click_on "Add a record for Aji", match: :first
     assert eventually { fed.reload.tracker_id }, "the feeding is linked to the new tracker"
     assert_equal fed.tracker, @pet.trackers.order(:id).last
