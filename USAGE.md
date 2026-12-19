@@ -139,7 +139,7 @@ The "Favorite Food" list ranks every food your pet has eaten by how much it love
 
 -   **Meal score (out of 50):** how hungry your pet was (💖 10 · 🔺 5 · ❌ 0), how much it loved the food (💕 15 · 🔺 5 · ❌ 0), how much of the bowl it ate (up to 15; a leftover not recorded yet counts as half), and 2 for each time it came back to eat, up to 5 times.
 -   **Food score:** the average of the food's meal scores, with recent meals counting more (a meal counts half as much for every 90 days it is older). A food fed only once or twice stays close to your pet's usual score until more meals back it up.
--   **Favorites:** a food at least 1 point above your pet's usual score for that type of food (kibble is compared with kibble, wet food with wet food), or your pet's only food of that type. The list shows each food's score, how it compares with the usual, its number of meals and its five best days.
+-   **Favorites:** a food at least 1 point above your pet's usual score for that type of food (kibble is compared with kibble, wet food with wet food), or your pet's only food of that type. Favorite wet foods fed in the last 30 days are suggested on the new meal form, and favorite kibbles get their prices checked (see [Kibble Prices](#kibble-prices)). The page shows each food's score, how far it is above or below the usual, and its number of meals; tap a food for its five best days.
 -   Meals with a hotel or boarding note (hotel, boarding, resort, 旅館, 貓旅) are left out.
 
 1.  **Open the list:** In the menu, open "Trackers" → "*Pet*'s Favorite List".
