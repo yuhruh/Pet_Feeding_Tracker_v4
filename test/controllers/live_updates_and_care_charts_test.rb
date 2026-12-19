@@ -50,6 +50,9 @@ class LiveUpdatesAndCareChartsTest < ActionDispatch::IntegrationTest
   end
 
   test "Care by day counts the household's litter and water jobs and the cat's own records, per local day" do
+    # Midday in the household's zone: records default to an hour ago, which just after
+    # midnight is still yesterday there.
+    travel_to Time.current.in_time_zone(@zone).change(hour: 12)
     today = Time.current.in_time_zone(@zone).to_date
     record(kind: :litter, care_spot: @box, actions: [ "scooped" ])
     record(kind: :litter, care_spot: @box, actions: [ "full_change" ], pet: @umi, details: { stool: "soft" })
