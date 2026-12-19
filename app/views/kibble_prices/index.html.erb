@@ -1,107 +1,109 @@
 <% petname = @pet.petname.split(" ").map(&:capitalize).join(" ") %>
 <% content_for :title, t(".title", petname: petname) %>
-
-<div class="container mx-auto w-full px-2 md:w-2/3 mb-8">
-  <div class="flex flex-col items-center text-center mb-4">
-    <h1 class="font-bold text-3xl md:text-4xl mb-2"><%= t(".title", petname: petname) %></h1>
-    <p class="text-sm text-gray-600 dark:text-gray-300"><%= t(".intro", petname: petname) %></p>
-  </div>
-
-  <div class="flex flex-col md:flex-row justify-center items-center gap-3 mb-6">
-    <% if @check %>
-      <span class="text-sm text-gray-700 dark:text-gray-200"><%= t(".checked_on", date: l(@check.checked_on, format: :long)) %></span>
-    <% end %>
-    <% if @checked_today %>
-      <span class="text-sm italic text-gray-500 dark:text-gray-400"><%= t(".refresh_tomorrow") %></span>
+<%# The latest check, a card per favorite kibble: how many shops and the price range per kg,
+    the three cheapest per kg (🥇🥈🥉), then "Show all" for the rest. Each shop opens its page. %>
+<% short_date = ->(date) { l(date, format: t("trackers.index.short_date_format")) } %>
+<% empty_card = "mt-6 #{settings_class(:card)} px-5 py-8 text-center #{settings_class(:muted)}" %>
+<% shop_row = lambda do |price, rank| %>
+  <% url = kibble_shop_url(price) %>
+  <% content = capture do %>
+    <% if rank <= 3 %>
+      <span class="w-6 shrink-0 text-center text-lg leading-none" aria-label="#<%= rank %>"><%= { 1 => "🥇", 2 => "🥈", 3 => "🥉" }[rank] %></span>
     <% else %>
-      <%= button_to t(".refresh"), pet_kibble_prices_path(@pet), class: "rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium transition duration-300 hover:bg-gray-100 hover:border-sky-600 cursor-pointer" %>
+      <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold dark:bg-slate-700 <%= settings_class(:muted) %>" aria-label="#<%= rank %>"><%= rank %></span>
     <% end %>
-    <%= link_to t(".favorite_list", petname: petname), favorite_food_pet_trackers_path(@pet), class: "rounded-md px-3.5 py-2 text-rose-600 bg-rose-100 border-2 border-rose-100 font-medium transition duration-300 hover:bg-gray-100 hover:border-rose-600" %>
+    <span class="min-w-0 flex-1">
+      <span class="block truncate text-sm font-semibold"><%= price.store %></span>
+      <span class="block truncate text-xs <%= settings_class(:muted) %>" title="<%= [ price.product_title, price.variant ].compact_blank.join(" · ") %>"><%= [ price.product_title, price.variant ].compact_blank.join(" · ") %></span>
+      <span class="block text-xs <%= settings_class(:muted) %>"><%= kibble_twd(price.price_twd) %> · <%= kibble_bag_size(price) %></span>
+    </span>
+    <span class="shrink-0 whitespace-nowrap text-right font-bold tabular-nums"><%= kibble_twd(price.price_per_kg) %><span class="ml-1 text-xs font-normal <%= settings_class(:muted) %>"><%= t(".per_kg_short") %></span></span>
+    <% if url %><span class="shrink-0 <%= settings_class(:muted) %>" aria-hidden="true">›</span><% end %>
+  <% end %>
+  <li>
+    <% if url %>
+      <%= link_to content, url, target: "_blank", rel: "noopener noreferrer nofollow", class: "flex items-center gap-3 rounded-lg px-1 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-700/40" %>
+    <% else %>
+      <div class="flex items-center gap-3 px-1 py-1.5"><%= content %></div>
+    <% end %>
+  </li>
+<% end %>
+
+<div id="kibble_prices" class="mx-auto w-full max-w-3xl px-4 pb-10 text-slate-900 dark:text-slate-100">
+  <div class="pt-6">
+    <%= web_back_link "‹ #{t('trackers.favorite_food.list.title', petname: petname)}", favorite_food_pet_trackers_path(@pet), class: "text-sm #{settings_class(:muted)} hover:underline" %>
+    <div class="mt-2 flex flex-wrap items-center gap-3">
+      <div class="mr-auto flex min-w-0 items-center gap-3">
+        <%= render "pets/avatar", pet: @pet, size_class: "h-11 w-11" %>
+        <div class="min-w-0">
+          <h1 class="truncate text-2xl font-bold"><%= t(".title", petname: petname) %></h1>
+          <p class="text-sm <%= settings_class(:muted) %>">
+            <% next_check = short_date.(Date.current.next_month.beginning_of_month) %>
+            <%= @check ? t(".checked_next", date: short_date.(@check.checked_on), next: next_check) : t(".next_only", next: next_check) %>
+          </p>
+        </div>
+      </div>
+      <% if @checked_today %>
+        <span class="text-sm <%= settings_class(:muted) %>"><%= t(".refresh_tomorrow") %></span>
+      <% else %>
+        <%= button_to pet_kibble_prices_path(@pet), class: "#{settings_class(:button)} py-1.5 cursor-pointer" do %>
+          <span aria-hidden="true">↻</span> <%= t(".refresh") %>
+        <% end %>
+      <% end %>
+    </div>
+    <p class="mt-3 text-sm <%= settings_class(:muted) %>"><%= t(".intro", petname: petname) %></p>
   </div>
 
   <% if @check.nil? %>
-    <div class="p-8 border-2 border-orange-200 bg-orange-100 rounded-lg shadow-lg text-center text-gray-700">
-      <%= t(".no_check_yet", petname: petname) %>
-    </div>
+    <div class="<%= empty_card %>"><%= t(".no_check_yet") %></div>
   <% elsif @check.pending? %>
-    <div class="p-8 border-2 border-sky-200 bg-sky-50 rounded-lg shadow-lg text-center text-gray-700">
-      <%= t(".pending") %>
-    </div>
+    <div class="<%= empty_card %>"><%= t(".pending") %></div>
   <% elsif @check.failed? %>
-    <div class="p-8 border-2 border-red-200 bg-red-50 rounded-lg shadow-lg text-center text-gray-700">
-      <%= t(".failed") %>
-    </div>
+    <div class="<%= empty_card %>"><%= t(".failed") %></div>
   <% elsif @check.kibbles.empty? %>
-    <div class="p-8 border-2 border-orange-200 bg-orange-100 rounded-lg shadow-lg text-center text-gray-700">
-      <%= t(".no_favorites", petname: petname, months: Pet::FAVORITE_KIBBLE_WINDOW.in_months.to_i) %>
-    </div>
+    <div class="<%= empty_card %>"><%= t(".no_favorites", petname: petname, months: Pet::FAVORITE_KIBBLE_WINDOW.in_months.to_i) %></div>
   <% else %>
     <% @check.kibbles.each do |kibble| %>
-      <% prices = @check.prices_for(kibble["brand"], kibble["description"]) %>
-      <section class="mb-6 border-2 border-slate-200 rounded-xl shadow-lg overflow-hidden">
-        <div class="flex flex-wrap justify-between items-baseline gap-2 px-4 py-3 bg-gray-100 dark:bg-slate-800">
-          <h2 class="font-semibold text-lg capitalize"><%= kibble["brand"] %> · <%= kibble["description"] %></h2>
-          <span class="text-sm text-gray-600 dark:text-gray-300"><%= t(".favorite_score", score: kibble["favorite_score"]) %></span>
+      <% prices = @check.prices_for(kibble["brand"], kibble["description"]).to_a %>
+      <section class="kibble">
+        <div class="mb-2 mt-6 flex items-baseline justify-between gap-3 px-1">
+          <h2 class="font-semibold">
+            <%= food_type_badge("kibble") %>
+            <span class="capitalize"><%= kibble["brand"] %> · <%= kibble["description"] %></span>
+          </h2>
+          <span class="whitespace-nowrap text-xs <%= settings_class(:muted) %>"><%= t(".score") %> <b class="text-slate-700 dark:text-slate-200"><%= kibble["favorite_score"] %></b></span>
         </div>
 
-        <% if prices.empty? %>
-          <p class="px-4 py-4 text-gray-700 dark:text-gray-200"><%= t(".no_listings") %></p>
-        <% else %>
-          <%# Phones: one card per price, as a seven-column table is too narrow there. %>
-          <ol class="md:hidden divide-y-2 divide-slate-200 dark:bg-slate-100 dark:text-gray-800">
-            <% prices.each_with_index do |price, index| %>
-              <li class="px-4 py-3 text-sm <%= "bg-emerald-50" if index.zero? %>">
-                <div class="flex justify-between items-baseline gap-2">
-                  <span class="font-semibold"><%= index + 1 %>. <%= kibble_twd(price.price_per_kg, precision: 1) %> / kg</span>
-                  <span class="rounded-full px-2 py-0.5 text-xs bg-emerald-100 text-emerald-700 whitespace-nowrap">✔ <%= t(".listed", source: price.source_before_type_cast) %></span>
-                </div>
-                <div class="mt-1"><%= kibble_product_link(price, class: "text-sky-700 hover:underline") %></div>
-                <% if price.variant.present? %><div class="text-xs text-gray-500"><%= price.variant %></div><% end %>
-                <div class="mt-1 text-gray-600"><%= price.store %> · <%= kibble_twd(price.price_twd) %> · <%= kibble_bag_size(price) %></div>
-              </li>
+        <div class="<%= settings_class(:card) %> p-4">
+          <% if prices.empty? %>
+            <p class="text-sm <%= settings_class(:muted) %>"><%= t(".no_listings") %></p>
+          <% else %>
+            <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span class="<%= settings_class(:muted) %>"><%= t(".shops_count", count: prices.size) %></span>
+              <span class="tabular-nums"><%= t(".range_html", min: tag.b(kibble_twd(prices.first.price_per_kg)), max: kibble_twd(prices.last.price_per_kg), per_kg: tag.span(t(".per_kg_short"), class: settings_class(:muted))) %></span>
+            </div>
+            <ol class="space-y-1">
+              <% prices.first(3).each_with_index { |price, index| shop_row.(price, index + 1) } %>
+            </ol>
+            <% if prices.size > 3 %>
+              <details class="group mt-1">
+                <summary class="cursor-pointer list-none py-1 text-center text-sm font-medium underline hover:no-underline [&::-webkit-details-marker]:hidden">
+                  <span class="group-open:hidden"><%= t(".show_all", count: prices.size) %></span>
+                  <span class="hidden group-open:inline"><%= t(".show_fewer") %></span>
+                </summary>
+                <ol class="mt-1 space-y-1">
+                  <% prices.drop(3).each_with_index { |price, index| shop_row.(price, index + 4) } %>
+                </ol>
+              </details>
             <% end %>
-          </ol>
-          <div class="hidden md:block overflow-x-auto">
-            <table class="table-auto w-full text-sm dark:bg-slate-100 dark:text-gray-800">
-              <thead>
-                <tr class="border-b-4 bg-gray-50">
-                  <th class="p-2 text-center">#</th>
-                  <th class="p-2 text-left"><%= t(".store") %></th>
-                  <th class="p-2 text-left"><%= t(".product") %></th>
-                  <th class="p-2 text-right"><%= t(".price") %></th>
-                  <th class="p-2 text-right"><%= t(".bag_size") %></th>
-                  <th class="p-2 text-right"><%= t(".per_kg") %></th>
-                  <th class="p-2 text-center"><%= t(".source") %></th>
-                </tr>
-              </thead>
-              <tbody>
-                <% prices.each_with_index do |price, index| %>
-                  <tr class="border-b-2 <%= "bg-emerald-50" if index.zero? %>">
-                    <td class="p-2 text-center font-semibold"><%= index + 1 %></td>
-                    <td class="p-2"><%= price.store %></td>
-                    <td class="p-2">
-                      <%= kibble_product_link(price, class: "text-sky-700 hover:underline") %>
-                      <% if price.variant.present? %><div class="text-xs text-gray-500"><%= price.variant %></div><% end %>
-                    </td>
-                    <td class="p-2 text-right whitespace-nowrap"><%= kibble_twd(price.price_twd) %></td>
-                    <td class="p-2 text-right whitespace-nowrap"><%= kibble_bag_size(price) %></td>
-                    <td class="p-2 text-right whitespace-nowrap font-semibold"><%= kibble_twd(price.price_per_kg, precision: 1) %></td>
-                    <td class="p-2 text-center whitespace-nowrap">
-                      <span class="inline-block rounded-full px-2 py-0.5 text-xs bg-emerald-100 text-emerald-700" title="<%= t(".listed_note", source: price.source_before_type_cast, date: l(@check.checked_on)) %>">✔ <%= t(".listed", source: price.source_before_type_cast) %></span>
-                    </td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          </div>
-          <p class="px-4 py-2 text-xs text-gray-500 dark:text-gray-400">
-            <%= t(".listed_note", source: prices.map(&:source_before_type_cast).uniq.to_sentence, date: l(@check.checked_on)) %>
-          </p>
+          <% end %>
+        </div>
+        <% if prices.any? %>
+          <p class="mt-1 px-1 text-xs <%= settings_class(:muted) %>"><%= t(".listed_note", source: prices.map(&:source_before_type_cast).uniq.to_sentence, date: short_date.(@check.checked_on)) %></p>
         <% end %>
-
       </section>
     <% end %>
   <% end %>
 
-  <p class="text-xs text-center text-gray-500 dark:text-gray-400"><%= t(".disclaimer") %></p>
+  <p class="mt-8 text-center text-xs <%= settings_class(:muted) %>"><%= t(".disclaimer") %></p>
 </div>
