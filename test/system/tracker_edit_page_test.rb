@@ -138,6 +138,17 @@ class TrackerEditPageTest < ApplicationSystemTestCase
     assert_selector "h1", text: "Finish meal"
   end
 
+  test "in dark mode the time and date boxes draw their clock and calendar icons light" do
+    visit edit_pet_tracker_url(@pet, @tracker, locale: :en)
+    schemes = -> { page.evaluate_script("[...document.querySelectorAll('#come_back_time, #tracker_date, #tracker_feed_time')].map(i => getComputedStyle(i).colorScheme)") }
+
+    # The page starts in the computer's own light or dark mode, so set each one.
+    page.execute_script("document.documentElement.classList.remove('dark')")
+    assert_equal %w[normal normal normal], schemes.()
+    page.execute_script("document.documentElement.classList.add('dark')")
+    assert_equal %w[dark dark dark], schemes.()
+  end
+
   test "nothing is wider than the screen, phone to laptop, light and dark" do
     visit edit_pet_tracker_url(@pet, @tracker, locale: :en)
     [ 320, 360, 390, 760, 1280 ].each do |width|

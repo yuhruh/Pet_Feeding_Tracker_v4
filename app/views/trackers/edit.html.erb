@@ -1,7 +1,8 @@
 <% content_for :title, t('trackers.edit.title', petname: @pet.petname.capitalize) %>
 <%# "Finish first": the meal as a summary (its details open under "Edit details"), then
     what is filled in after the meal, then the optional weight and note. %>
-<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60" %>
+<%# dark:[color-scheme:dark]: date and time boxes draw their calendar and clock icons light on the dark field. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60 dark:[color-scheme:dark]" %>
 <% label = "mb-1 block text-sm font-medium" %>
 <% req = tag.span(" *", class: "text-rose-500", aria: { hidden: true }) %>
 <% petname = @pet.petname.capitalize %>
