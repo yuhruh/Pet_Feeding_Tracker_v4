@@ -31,10 +31,13 @@ class KibblePricesTest < ApplicationSystemTestCase
     click_on "Kibble prices"
 
     assert_selector "h1", text: "#{@pet.petname.capitalize}'s Kibble Prices"
-    within("table") do
-      assert_equal [ "PChome 24h購物", "Yahoo拍賣" ], all("tbody tr td:nth-child(2)").map(&:text)
-      assert_text "NT$507.0"
-      assert_text "✔ Listed · PChome"
+    within("section.kibble", match: :first) do
+      # the cheapest per kg first, with a medal
+      assert_equal [ "PChome 24h購物", "Yahoo拍賣" ], all("ol li").map { |row| row.text.lines.second.strip }
+      assert_selector "ol li:first-child", text: "🥇"
+      assert_selector "ol li:first-child", text: "NT$507"
+      assert_selector "ol li:first-child a[href='https://24h.pchome.com.tw/prod/DEBV7O'][target='_blank']"
+      assert_text "Listed prices found via PChome and BigGo"
     end
     assert_text "Can't find this kibble in shops right now."
   end
@@ -54,7 +57,7 @@ class KibblePricesTest < ApplicationSystemTestCase
     assert_text "Checked today; you can refresh again tomorrow."
   end
 
-  test "phones get one card per price instead of the table" do
+  test "phones get the same cards, nothing wider than the screen" do
     add_check(owners_today)
     sign_in_as @user
     page.driver.browser.manage.window.resize_to(390, 900)
@@ -62,8 +65,9 @@ class KibblePricesTest < ApplicationSystemTestCase
     visit pet_kibble_prices_url(@pet, locale: I18n.default_locale)
 
     assert_no_selector "table"
-    assert_selector "ol li", count: 2
-    assert_selector "ol li:first-child", text: "1. NT$507.0 / kg"
+    assert_selector "section.kibble ol li", count: 2
+    assert_selector "ol li:first-child", text: "NT$507"
+    assert page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), "the page scrolls sideways on a phone"
   ensure
     page.driver.browser.manage.window.resize_to(1400, 1400)
   end
