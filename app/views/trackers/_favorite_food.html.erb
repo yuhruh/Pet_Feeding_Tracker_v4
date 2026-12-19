@@ -1,0 +1,43 @@
+<%# One favorite food. style: :hero (the group's best, wide, with its meal count), :tile (2nd to
+    5th on the podium) or :row. Tapping it opens its best days (each opens that meal) and a link
+    to all its meals. %>
+<% medal = { 1 => "🥇", 2 => "🥈", 3 => "🥉" }[rank] %>
+<% hero = style == :hero %>
+<% rank_mark = capture do %>
+  <% if medal && style != :row %>
+    <span class="text-xl leading-none" aria-label="#<%= rank %>"><%= medal %></span>
+  <% else %>
+    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold tabular-nums dark:bg-slate-700 <%= settings_class(:muted) %>" aria-label="#<%= rank %>"><%= rank %></span>
+  <% end %>
+<% end %>
+<details class="group <%= style == :row ? "" : "#{settings_class(:card)} p-3" %> <%= "col-span-2 md:col-span-4" if hero %>" id="favorite_food_<%= food[:food_type] %>_<%= rank %>">
+  <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden <%= "px-3 py-3 hover:bg-slate-50 dark:hover:bg-slate-700/40" if style == :row %>">
+    <div class="flex items-start gap-2 <%= "items-center gap-3" if style == :row %>">
+      <%= rank_mark %>
+      <div class="min-w-0 flex-1">
+        <div class="truncate text-sm font-semibold capitalize"><%= food[:brand] %></div>
+        <div class="text-xs <%= settings_class(:muted) %> <%= style == :tile ? "line-clamp-2" : (hero ? "" : "truncate") %>"><span class="capitalize"><%= food[:description] %></span><%= " · #{t('trackers.favorite_food.list.meals_short', count: food[:count])}" if style == :row %></div>
+      </div>
+      <div class="shrink-0 text-right">
+        <div class="<%= hero ? "text-2xl" : "text-lg" %> font-bold tabular-nums leading-tight"><%= format("%.1f", food[:score]) %></div>
+        <div class="text-xs"><%= favorite_vs_usual(food) %></div>
+      </div>
+      <% if style == :row %><span class="shrink-0 <%= settings_class(:muted) %>" aria-hidden="true">›</span><% end %>
+    </div>
+    <div class="mt-2 <%= "pl-9 pr-5" if style == :row %>"><%= favorite_bar(food, height: hero ? "h-2" : "h-1.5") %></div>
+    <% if hero %><p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= favorite_meals_line(food) %></p><% end %>
+  </summary>
+  <div class="mt-3 text-xs <%= "px-3 pb-3 pl-12" if style == :row %>">
+    <% unless hero %><p class="mb-2 <%= settings_class(:muted) %>"><%= favorite_meals_line(food) %></p><% end %>
+    <p class="mb-1 font-medium"><%= t("trackers.favorite_food.list.best_days") %></p>
+    <div class="flex flex-wrap gap-1.5">
+      <% food[:results].each do |day| %>
+        <%= link_to pet_tracker_path(@pet, day[:id]), class: "inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 hover:bg-slate-200 dark:bg-slate-700/60 dark:hover:bg-slate-700" do %>
+          <span class="tabular-nums"><%= day[:date] %></span> <span><%= day[:result] %></span> <b class="tabular-nums"><%= day[:favorite_score] %></b>
+        <% end %>
+      <% end %>
+    </div>
+    <%= link_to t("trackers.favorite_food.list.see_meals"), pet_trackers_path(@pet, brand: food[:brand], description: food[:description]),
+          class: "mt-2 inline-block font-medium underline hover:no-underline" %>
+  </div>
+</details>

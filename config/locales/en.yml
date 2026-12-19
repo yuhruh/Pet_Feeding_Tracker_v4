@@ -532,8 +532,8 @@ en:
             items:
               - "Open the list: In the menu, open 'Trackers' → 'Petname's Favorite List'."
               - "Read the score: Each meal gets a score out of 50 from how hungry your pet was, how much it loved the food, how much of the bowl it ate and how often it came back to eat (counted up to 5 times). A food's score averages its meals, with recent meals counting more; a food fed only once or twice stays close to your pet's usual score until more meals back it up. Foods at least 1 point above the usual for their type are favorites. Each food also shows its five best days. Meals with a hotel or boarding note are left out."
-              - "Filter by food type if you only want to see, for example, kibble."
-              - "See prices: Use the 'Kibble prices' link at the top to see where your pet's favorite kibbles are cheapest."
+              - "Read the page: foods are grouped by type (Wet, Kibble, Freeze-Dried), and each heading gives your pet's usual score for that type. The top 5 of each type stand on a podium (🥇 🥈 🥉 4 5), then come the next three and 'See all'. The bar is the food's score out of 50 and the │ mark is the usual score; ▲ or ▼ says how far above or below usual it is. Tap a food to see its five best days (each opens that meal) and 'See its meals'. Tap Wet, Kibble or Freeze-Dried to see one type page by page, or search for a brand or food."
+              - "See prices: Use the 'Kibble prices' button at the top to see where your pet's favorite kibbles are cheapest."
           - title: "Charts"
             ordered: false
             items:
@@ -1224,12 +1224,7 @@ en:
         love_option_3: "❌ No!"
     favorite_food:
       no_record: "%{petname} does not have any eating record yet 😿"
-      food_type: "food type"
-      brand: "brand"
-      description: "description"
-      food_score: "food score"
-      legend: "Food score: the average of all meals of this food, out of 50, with recent meals counting more. Usual: %{petname}'s average for all foods of that type. ⭐ = at least 1 point above usual."
-      out_of: "/ 50"
+      legend: "The score is the average of all meals of this food, out of 50, with recent meals counting more. The bar shows the score, and the │ mark shows %{petname}'s usual score for that food type: the average of all its foods of that type. ▲ is above usual, ▼ below."
       vs_usual:
         above: "▲ %{diff} above the usual %{type} score (%{usual})"
         below: "▼ %{diff} below the usual %{type} score (%{usual})"
@@ -1240,8 +1235,25 @@ en:
       hints:
         few_meals: "too few meals to tell"
         only_of_type: "the only %{type} food listed"
-      favorite_score: "best days (meal score)"
       kibble_prices: "%{petname}'s kibble prices"
+      list:
+        title: "%{petname}'s favorite foods"
+        foods_count:
+          one: "1 food"
+          other: "%{count} foods"
+        best_first: "best first"
+        meals_short:
+          one: "1 meal"
+          other: "%{count} meals"
+        search_label: "Search favorite foods"
+        search_placeholder: "Search brand or food"
+        how: "How is the score worked out?"
+        usual: "usual score"
+        see_all: "See all %{count} %{type} foods ›"
+        best_days: "Best days"
+        see_meals: "See its meals ›"
+        no_match: "No foods match your search."
+        bar_label: "Score %{score} out of 50; usual %{usual}"
     index:
       litter_observations:
         title: "Litter observations, last 30 days"

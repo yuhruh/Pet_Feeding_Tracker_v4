@@ -1,89 +1,127 @@
-<% if household_policy.can?(:view_kibble_prices) %>
-<div class="flex justify-center mt-4">
-  <%= link_to "🏷️ " + t(".kibble_prices", petname: @pet.petname.split(" ").map(&:capitalize).join(" ")), pet_kibble_prices_path(@pet), class: "rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium transition duration-300 hover:bg-gray-100 hover:border-sky-700" %>
-</div>
+<% petname = @pet.petname.split(" ").map(&:capitalize).join(" ") %>
+<% content_for :title, t("trackers.favorite_food.list.title", petname: petname) %>
+<% content_for :head, turbo_refreshes_with(method: :morph, scroll: :preserve) %>
+<%# The pet's foods ranked by food score. All foods: a group per food type, each with its usual
+    score in the heading, a top-5 podium, three more rows and "See all". One food type (a chip or
+    "See all"): that type page by page, the podium on page 1. Every food has a bar (score out of
+    50, a tick at the usual score) and opens its best days. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60" %>
+<% chip = "rounded-full px-3 py-1 text-sm whitespace-nowrap" %>
+<% chip_on = "bg-slate-900 text-white dark:bg-white dark:text-slate-900" %>
+<% chip_off = "border border-slate-300 hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800" %>
+<% list_params = ->(**changes) { { q: params[:q].presence, food_type: @food_type, per_page: (current_per_page if @food_type) }.merge(changes).compact } %>
+<% type_name = ->(type) { t("trackers.food_types.#{type}", default: type.to_s.humanize) } %>
+<% heading = lambda do |type, foods_count, usual| %>
+  <div class="mb-2 mt-6 flex items-baseline justify-between gap-3 px-1">
+    <h2 class="text-sm font-semibold"><span aria-hidden="true"><%= TrackersHelper::FAVORITE_TYPE_EMOJI[type] %></span> <%= type_name.(type) %>
+      <span class="font-normal <%= settings_class(:muted) %>">· <%= t("trackers.favorite_food.list.foods_count", count: foods_count) %></span></h2>
+    <span class="whitespace-nowrap text-xs <%= settings_class(:muted) %>"><%= t("trackers.favorite_food.list.usual") %>
+      <b class="text-slate-700 dark:text-slate-200"><%= format("%.1f", usual) %></b>
+      <span class="inline-block h-3 w-0.5 rounded bg-slate-600 align-middle dark:bg-slate-200" aria-hidden="true"></span></span>
+  </div>
 <% end %>
-<div class="flex justify-center">
-  <% if @favorite_foods.blank? %>
-    <div class="items-center p-8 mb-8 border-2 border-orange-200 bg-orange-100 rounded-lg shadow-lg">
-      <h3 class="text-center text-gray-700 font-semibold md:text-lg"><span class="underline decoration-double"><%= t('trackers.favorite_food.no_record', petname: @pet.petname.capitalize) %></span></h3>
+<% podium = lambda do |foods, start| %>
+  <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
+    <% foods.first(5).each_with_index do |food, index| %>
+      <%= render "trackers/favorite_food", food: food, rank: start + index + 1, style: index.zero? && start.zero? ? :hero : :tile %>
+    <% end %>
+  </div>
+<% end %>
+<% rows = lambda do |foods, start| %>
+  <% if foods.any? %>
+    <div class="mt-2 <%= settings_class(:card) %> divide-y divide-slate-200 overflow-hidden dark:divide-slate-700">
+      <% foods.each_with_index do |food, index| %>
+        <%= render "trackers/favorite_food", food: food, rank: start + index + 1, style: :row %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+
+<div id="favorite_foods" class="mx-auto w-full max-w-3xl px-4 pb-10 text-slate-900 dark:text-slate-100">
+  <div class="pt-6">
+    <%= web_back_link "‹ #{t('trackers.index.title', petname: @pet.petname.capitalize)}", pet_trackers_path(@pet), class: "text-sm #{settings_class(:muted)} hover:underline" %>
+    <div class="mt-2 flex flex-wrap items-center gap-3">
+      <div class="mr-auto flex min-w-0 items-center gap-3">
+        <%= render "pets/avatar", pet: @pet, size_class: "h-11 w-11" %>
+        <div class="min-w-0">
+          <h1 class="truncate text-2xl font-bold"><%= t("trackers.favorite_food.list.title", petname: petname) %></h1>
+          <p class="text-sm <%= settings_class(:muted) %>"><%= t("trackers.favorite_food.list.foods_count", count: @favorite_total) %> · <%= t("trackers.favorite_food.list.best_first") %></p>
+        </div>
+      </div>
+      <% if household_policy.can?(:view_kibble_prices) %>
+        <%= link_to "🏷️ #{t('.kibble_prices', petname: petname)}", pet_kibble_prices_path(@pet), class: "#{settings_class(:button)} py-1.5" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center gap-2">
+    <%= link_to t("trackers.index.all_foods"), favorite_food_pet_trackers_path(@pet, **list_params.(food_type: nil, per_page: nil)), class: "#{chip} #{@food_type ? chip_off : chip_on}" %>
+    <% %w[wet kibble freeze_dried].each do |type| %>
+      <%= link_to type_name.(type), favorite_food_pet_trackers_path(@pet, **list_params.(food_type: type)), class: "#{chip} #{@food_type == type ? chip_on : chip_off}" %>
+    <% end %>
+  </div>
+
+  <%= form_with url: favorite_food_pet_trackers_path(@pet), method: :get, id: "favorite_search", class: "mt-3",
+        data: { controller: "filter-form", turbo_action: "replace", action: "submit->filter-form#cancel turbo:before-morph-element->filter-form#keepTypedField" } do |form| %>
+    <%= hidden_list_params(form, :food_type) %>
+    <%= hidden_list_params(form, :per_page) if @food_type %>
+    <div class="relative">
+      <%= form.label :q, t("trackers.favorite_food.list.search_label"), class: "sr-only" %>
+      <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 <%= settings_class(:muted) %>" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" /></svg>
+      </span>
+      <%= form.search_field :q, value: params[:q], placeholder: t("trackers.favorite_food.list.search_placeholder"), class: "#{field} pl-9",
+            autocomplete: "off", enterkeyhint: "search", data: { action: "input->filter-form#submit compositionend->filter-form#submit" } %>
+    </div>
+    <%= form.submit t("trackers.index.search"), name: nil, class: "sr-only" %>
+  <% end %>
+
+  <details class="mt-3 text-sm">
+    <summary class="cursor-pointer select-none <%= settings_class(:muted) %>"><%= t("trackers.favorite_food.list.how") %></summary>
+    <p class="mt-2 leading-relaxed"><%= t("trackers.favorite_food.legend", petname: petname) %></p>
+  </details>
+
+  <% if @favorite_total.zero? %>
+    <div class="mt-6 <%= settings_class(:card) %> px-5 py-8 text-center <%= settings_class(:muted) %>">
+      <%= params[:q].present? ? t("trackers.favorite_food.list.no_match") : t("trackers.favorite_food.no_record", petname: petname) %>
+    </div>
+  <% elsif @food_type %>
+    <% start = (@favorite_foods.current_page - 1) * @favorite_foods.per_page %>
+    <% heading.(@food_type, @favorite_total, @favorite_foods.first[:usual]) %>
+    <% if start.zero? %>
+      <% podium.(@favorite_foods, 0) %>
+      <% rows.(@favorite_foods.drop(5), 5) %>
+    <% else %>
+      <% rows.(@favorite_foods, start) %>
+    <% end %>
+    <div id="favorite_pager" class="mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-sm <%= settings_class(:muted) %>">
+        <span><%= page_entries_info @favorite_foods %></span>
+        <%= form_with url: favorite_food_pet_trackers_path(@pet), method: :get, class: "flex items-center gap-2" do |form| %>
+          <%= hidden_list_params(form, :q, :food_type) %>
+          <%= form.label :per_page, t("trackers.index.items_per_page"), for: "favorite_per_page" %>
+          <%= form.select :per_page, options_for_select(TrackersCalculable::PER_PAGE_CHOICES, current_per_page), {},
+                { id: "favorite_per_page", data: { controller: "auto-submit", action: "change->auto-submit#submit" },
+                  class: "rounded-lg border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600 dark:bg-slate-800" } %>
+        <% end %>
+      </div>
+      <div class="digg_pagination mt-3 flex justify-center">
+        <%= will_paginate @favorite_foods, container: true, inner_window: 1, outer_window: 0, previous_label: "‹", next_label: "›" %>
+      </div>
     </div>
   <% else %>
-    <div class="container mx-auto w-full overflow-auto mb-4 md:w-2/3">
-      <div class="flex flex-col digg_pagination justify-center italic mt-4">
-        <div class="text-center page_info">
-          <%= page_entries_info @favorite_foods %>
-        </div>
-
-        <div class="flex digg_pagination justify-center mt-4 mb-4">
-          <%= will_paginate @favorite_foods, :container => true %>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="flex flex-col justify-start items-start">
-            <%= form_with url: favorite_food_pet_trackers_path(@pet), method: :get, class: "flex flex-row items-center gap-2" do |form| %>
-              <% if @favorite_foods.any? %>
-                <%= form.label :food_type, "Food Type", class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base whitespace-nowrap" %>
-                <%= form.text_field :food_type, value: params[:food_type], class: "block shadow-sm rounded-md border px-3 py-2 w-full dark:text-black" %>
-                <%= hidden_list_params(form, :per_page) %>
-                <%= form.submit "Search", class: "p-1.5 rounded-md shadow-lg font-semibold border-2 border-blue-300 text-gray-700 bg-sky-200 hover:bg-gray-200 hover:border-gray-400 hover:text-sky-700" %>
-              <% end %>
-            <% end %>
+    <% @favorite_groups.each do |type, foods| %>
+      <section id="favorite_<%= type %>">
+        <% heading.(type, foods.size, foods.first[:usual]) %>
+        <% podium.(foods, 0) %>
+        <% rows.(foods[5, 3] || [], 5) %>
+        <% if foods.size > 8 %>
+          <div class="mt-2 text-center">
+            <%= link_to t("trackers.favorite_food.list.see_all", count: foods.size, type: type_name.(type)), favorite_food_pet_trackers_path(@pet, **list_params.(food_type: type)),
+                  class: "text-sm font-medium underline hover:no-underline" %>
           </div>
-          <div class="flex flex-col justify-end items-end">
-            <%= form_with url: favorite_food_pet_trackers_path(@pet), method: :get, class: "flex items-center" do |form| %>
-              <%= hidden_list_params(form, :food_type) %>
-              <span class="mr-2 text-sm font-medium text-gray-700 dark:text-gray-100 capitalize md:text-base whitespace-nowrap"><%= t('trackers.index.items_per_page') %></span>
-              <%= form.select :per_page, options_for_select([5, 10, 20, 50], current_per_page), {}, { data: { controller: "auto-submit", action: "change->auto-submit#submit" }, class: "block w-full px-3 py-2 rounded-md shadow-lg font-semibold border-2 border-blue-300 text-gray-700 bg-sky-200 hover:bg-gray-200 hover:border-gray-400 hover:text-sky-700" } %>
-            <% end %>
-          </div>
-        </div>
-      </div>
-      <p class="text-xs text-gray-600 dark:text-gray-300 mt-4 px-1 leading-relaxed"><%= t('trackers.favorite_food.legend', petname: @pet.petname.capitalize) %></p>
-      <div class="container mx-auto w-full shadow-lg rounded-xl mb-4 mt-2">
-        <div class="flex flex-col justify-center">
-          <table class="table-auto mb-2 px-2 w-full dark:bg-slate-100">
-            <thead>
-              <tr class="border-b-4 bg-gray-100 dark:bg-black">
-                <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.food_type') %></th>
-                <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.brand') %></th>
-                <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.description') %></th>
-                <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.food_score') %></th>
-                <th class="text-center test-sm capitalize p-2 dark:text-white"><%= t('trackers.favorite_food.favorite_score') %></th>
-              </tr>
-            </thead>
-            <tbody>
-              <% @favorite_foods.each do |tracker| %>
-                <tr class="border-b-2">
-                  <td class="capitalize text-sky-700 text-center text-sm p-2"><%= tracker[:food_type] %></td>
-                  <td class="capitalize text-sky-700 text-center text-sm p-2"><%= tracker[:brand] %></td>
-                  <td class="capitalize text-sky-700 text-center text-sm p-2"><%= tracker[:description] %></td>
-                  <td class="text-center text-sm p-2">
-                    <div class="text-lg font-bold <%= tracker[:favorite] ? 'text-green-700' : 'text-sky-700' %>">
-                      <%= "⭐ " if tracker[:favorite] %><%= format("%.1f", tracker[:score]) %>
-                      <span class="text-xs font-normal text-gray-500"><%= t('trackers.favorite_food.out_of') %></span>
-                    </div>
-                    <%= favorite_vs_usual(tracker) %>
-                    <div class="text-xs text-gray-500"><%= favorite_meals_line(tracker) %></div>
-                  </td>
-                  <td class="capitalize text-sky-700 text-center text-sm p-2">
-                    <% tracker[:results].each do |result| %>
-                      <%= result[:date]%>: <%= result[:result]%> (<%= result[:favorite_score] %>)<br>
-                    <%end %>
-                  </td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="flex digg_pagination justify-center mb-4 mt-4">
-        <div class="page_info italic">
-          <%= page_entries_info @favorite_foods %>
-        </div>
-      </div>
-      <div class="flex digg_pagination justify-center mt-4 mb-4 italic">
-        <%= will_paginate @favorite_foods, :container => true %>
-      </div>
-    </div>
+        <% end %>
+      </section>
+    <% end %>
   <% end %>
 </div>

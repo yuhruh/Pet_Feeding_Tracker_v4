@@ -143,8 +143,10 @@ The "Favorite Food" list ranks every food your pet has eaten by how much it love
 -   Meals with a hotel or boarding note (hotel, boarding, resort, 旅館, 貓旅) are left out.
 
 1.  **Open the list:** In the menu, open "Trackers" → "*Pet*'s Favorite List".
-2.  **Filter** by food type if you only want to see, for example, kibble.
-3.  **See prices:** use the "Kibble prices" link at the top to see where your pet's favorite kibbles are cheapest (see [Kibble Prices](#kibble-prices)).
+2.  **Read the page:** foods are grouped by type (Wet, Kibble, Freeze-Dried), and each heading gives your pet's usual score for that type. The top 5 of each type stand on a podium (🥇 🥈 🥉 4 5), then come the next three and "See all". The bar is the food's score out of 50 and the │ mark is the usual score; ▲ or ▼ says how far above or below usual it is.
+3.  **Open a food:** tap it to see its five best days (each opens that meal) and "See its meals".
+4.  **Narrow the list:** tap Wet, Kibble or Freeze-Dried to see one type page by page, or search for a brand or food.
+5.  **See prices:** use the "Kibble prices" button at the top to see where your pet's favorite kibbles are cheapest (see [Kibble Prices](#kibble-prices)).
 
 ### Importing Trackers from CSV
 
