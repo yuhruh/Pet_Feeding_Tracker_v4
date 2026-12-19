@@ -289,13 +289,13 @@ Keep your pet's checkups and blood test results in one place and see how they ch
 ### Adding a Health Check
 
 1.  **Open it:** from your pet's profile, go to **Health Checks** and add a new one.
-2.  **Enter the results:** the exam date, then the values from the report, sorted by body system: **blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart**, and **infections** (FeLV, FIV). The chips at the top jump to each section and show how many of its values are filled (e.g. `Kidney · 2/3`), and each box shows its unit.
-3.  **Save:** tap **Save report** at the bottom. The results are listed by date, and you can delete several at once.
+2.  **Enter the results:** the exam date, then the values from the report, sorted by body system: **blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart**, and **infections** (FeLV, FIV). Each box shows its unit; leave out values your report doesn't have. The chips at the top jump to each section and show how many of its values are filled (e.g. `Kidney · 2/3`).
+3.  **Save:** tap **Save report** at the bottom. The results are listed by date, and you can delete several at once. To fix one, open it, edit it and tap **Save changes**.
 
 ### Reading Reports with AI
 
 1.  **Add your Gemini API key:** in your account settings, paste your own Google Gemini API key (the page explains how to get one).
-2.  **Fill it from photos:** on the health check form, tap **Choose** under **Fill it from photos** and pick photos of the report (up to 5 images, 10 MB each, 14 MB in total).
+2.  **Fill it from photos:** on the health check form, tap **Choose** under **Fill it from photos** and pick photos of the report (up to 5 photos, 10 MB each, 14 MB in total).
 3.  **Check the results:** Gemini fills in the values it finds and says how many it filled (e.g. `Filled 34 of 41 values`). Filled boxes stay **outlined in green** until you change them. Check them against the report, then save; nothing is saved until you do.
 
 ## Progressive Web App (PWA)
