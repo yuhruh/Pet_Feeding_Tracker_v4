@@ -45,7 +45,7 @@ en:
       water_fountain: "Water fountain"
   care_chart:
     title: "Care by day"
-    explanation: "Litter and water jobs are the household's; feedings, doses and litter observations are this cat's."
+    explanation: "Litter and water jobs are the household's; feedings, doses and litter observations are this %{pet}'s."
     series:
       fed: "🍽 Fed (taps)"
       litter: "🚽 Litter jobs"
@@ -59,7 +59,7 @@ en:
       back: "Back to household"
       explanation: "Every record for one day, in your household's time zone. You can change or delete any record, of any day."
       date: "Day"
-      subject: "Cat or spot"
+      subject: "%{Pet} or spot"
       kind: "Type"
       all: "All"
       show: "Show"
@@ -183,7 +183,7 @@ en:
     observations:
       title: "Litter observations"
       optional: "(all optional)"
-      which_cat: "Which cat (if known)"
+      which_cat: "Which %{pet} (if known)"
       not_sure: "Not sure"
       pee: "Pee clumps"
       poop_count: "Poops"
@@ -239,7 +239,7 @@ en:
     suggestions:
       bag: "%{food} (%{left} g left)"
       favorite: "%{food} (a favorite, last %{date})"
-    not_found: "That cat or spot isn't in your households."
+    not_found: "That pet or spot isn't in your households."
     not_allowed: "Only the owner and caregivers can record care."
     someone: "Someone"
     save: "Save"
@@ -323,7 +323,7 @@ en:
     show:
       title: "Take over a household"
       offer: "%{owner} wants to hand %{household} to you."
-      what_it_means: "You'll become the owner of the cats, food bags and records, and %{owner} stays on as a caregiver."
+      what_it_means: "You'll become the owner of the %{pets}, food bags and records, and %{owner} stays on as a caregiver."
       accept: "Accept and become the owner"
       accept_confirm: "Become the owner of %{household}?"
       expires: "This offer is open until %{date}."
@@ -336,15 +336,15 @@ en:
       title: "%{household} · shared with %{name}"
       read_only_note: "Read-only: how much they eat and their weight."
       status: "Today"
-      no_cats: "No cats here yet."
+      no_cats: "No pets here yet."
       charts: "Charts"
-      cat: "Cat"
+      cat: "%{Pet}"
       show: "Show"
-      follow_title: "Want to see all the cats you follow in one place?"
+      follow_title: "Want to see all the %{pets} you follow in one place?"
       sign_up: "Sign up"
       sign_in: "Sign in"
       add_to_account: "Add to my account"
-      already_following: "These cats are in your account."
+      already_following: "These %{pets} are in your account."
       go_to_today: "Go to Today"
     inactive:
       title: "This link is no longer active"
@@ -386,8 +386,8 @@ en:
           line: "LINE"
           email: "email"
       title: "Today"
-      nothing_yet: "You don't have any cats here yet."
-      add_a_cat: "Add a cat"
+      nothing_yet: "You don't have any pets here yet."
+      add_a_cat: "Add a pet"
       my_cats:
         cat: "My cats"
         dog: "My dogs"
@@ -395,7 +395,7 @@ en:
       you_are_a:
         caregiver: "you're a caregiver"
         viewer: "you're a viewer"
-      no_cats: "No cats here yet."
+      no_cats: "No pets here yet."
       pet_trackers: "%{pet}'s trackers and charts"
       pet_charts: "%{pet}'s charts"
       transfer_offer: "%{owner} wants to hand %{household} to you."
@@ -432,7 +432,7 @@ en:
     creating_account_step_2c: "Line: Using Line to create account."
     creating_account_step_2d: "Using line to sign up, the page will redirect to the form for filling email and password"
     creating_account_step_3: "Register: Click the 'Sign Up' button to create your account."
-    creating_account_confirm_email: "Confirm your email: signing up with the form sends a link to your address. Until you open it, you can add cats and record care, but can't invite caregivers, make viewer or share links, or share vet visits, and others can't share vet visits with you. Send the link again from your profile page. Signing up with Google, LINE or GitHub, or from a caregiver invitation, needs no confirmation. Changing your email on the profile asks you to confirm the new address."
+    creating_account_confirm_email: "Confirm your email: signing up with the form sends a link to your address. Until you open it, you can add pets and record care, but can't invite caregivers, make viewer or share links, or share vet visits, and others can't share vet visits with you. Send the link again from your profile page. Signing up with Google, LINE or GitHub, or from a caregiver invitation, needs no confirmation. Changing your email on the profile asks you to confirm the new address."
     signing_in_title: "Signing In"
     signing_in_step_1: "Sign In: Go to the 'Sign In' page."
     signing_in_step_2: "Enter Your Credentials: Enter your email and password."
@@ -449,7 +449,7 @@ en:
     adding_pet_step_3: "Enter Pet Details: The About card has a photo (tap 'Add photo'; it shows before you save), the name, Cat or Dog, and the gender. The Details card has the birthday, the weight and the breed. Name, species, gender and weight are required (*)."
     adding_pet_step_4: "Save: Tap 'Add pet'. From then on the pages call it a cat or a dog, and say 'pets' when you have both."
     viewing_editing_pets_title: "Viewing and Editing Pets"
-    viewing_editing_pets_description: "'My cats' shows one row per cat: photo, name, gender, breed, age and weight. Tap a row to open the cat's profile, with its details (birthday, age, weight, gender, breed) and links to its records. Under each row are Add record, Edit and Delete."
+    viewing_editing_pets_description: "'My cats' ('My dogs', 'My pets') shows one row per pet: photo, name, gender, breed, age and weight. Tap a row to open the pet's profile, with its details (birthday, age, weight, gender, breed) and links to its records. Under each row are Add record, Edit and Delete."
     viewing_editing_pets_step_1: "Edit: Tap 'Edit' at the top of the profile, or under its row on the list. The form is the same as for adding; tap 'Save changes', or 'Cancel' to leave without saving. In the Android app, the back arrow in the top bar takes you back."
     dry_food_storage_title: "Dry Food Storage"
     dry_food_storage_description: "The 'Dry Food Storage' feature helps you keep track of your pet's dry food inventory."
@@ -469,7 +469,7 @@ en:
     creating_tracker_step_3: "Select Pet: Choose the 'Petname's Tracker' in the dropdown menu."
     creating_tracker_step_4: "Enter Details: Fill in the dietary details, such as the type of food, feeding time, and any notes."
     creating_tracker_step_5: "Save: Click 'Add A Record For petname' to log the dietary information you want to create for."
-    creating_tracker_wet_tip: "Wet food: after you choose Wet, Brand offers the brands your household has fed before, and Description then offers that brand's saved foods. Pick one or type a new one. When both match a saved food, Amount is filled in from its last feeding (this cat's, or else another cat's in the household); change it if today's portion is different. Changing the brand clears the description and the filled-in amount."
+    creating_tracker_wet_tip: "Wet food: after you choose Wet, Brand offers the brands your household has fed before, and Description then offers that brand's saved foods. Pick one or type a new one. When both match a saved food, Amount is filled in from its last feeding (this pet's, or else another pet's in the household); change it if today's portion is different. Changing the brand clears the description and the filled-in amount."
     importing_trackers_title: "Importing Trackers from CSV"
     importing_trackers_description: "For bulk data entry, you can import trackers from a CSV file."
     importing_trackers_step_1: "Go to Trackers: Navigate to the 'Trackers' section."
@@ -477,7 +477,7 @@ en:
     importing_trackers_step_3: "Choose File: Select the CSV file you want to import."
     importing_trackers_step_4: "Upload: Click 'Import' to upload and process the file."
     import_guide_title: "📋 Import Guide Summary"
-    import_guide_description: "To successfully import your cat's diet records, please ensure your CSV file includes the following columns and follows these value conventions:"
+    import_guide_description: "To successfully import your pet's diet records, please ensure your CSV file includes the following columns and follows these value conventions:"
     table_column_name: "Column Name"
     table_column_description: "Description"
     table_column_example: "Example Value"
@@ -500,7 +500,7 @@ en:
     table_amount_description: "Total amount served (g)"
     table_amount_example: "105"
     table_hungry_name: "hungry"
-    table_hungry_description: "Cat's appetite status"
+    table_hungry_description: "Pet's appetite status"
     table_hungry_example: "See below"
     hungry_options_title: "🥣 'Hungry' Column Options"
     hungry_options_description: "Please use one of these exact phrases (including the symbols) for the hungry column:"
@@ -510,7 +510,7 @@ en:
     csv_example_title: "💡 CSV Example Row"
     csv_example_description: "You can use this format for your file to import:"
     import_format_note: "The file must be semicolon-separated (;), in the same format as the CSV you download from the Trackers page, so the easiest start is to export first and edit that file. Every row is checked before anything is saved: dates must be valid and not before your pet's birthday, and amounts and weight must be numbers. If any row has a problem, nothing is imported and you'll see which rows to fix."
-    viewing_editing_pets_step_2: "Delete: Tap the red 'Delete … and all records' row at the bottom of the profile (or 'Delete…' on 'My cats') and confirm. The pet's records are removed with it."
+    viewing_editing_pets_step_2: "Delete: Tap the red 'Delete … and all records' row at the bottom of the profile (or 'Delete…' on the list) and confirm. The pet's records are removed with it."
     managing_inventory_step_3: "Restock: When you open a new bag, click 'Restock' and enter its amount, and how much is still left in the old bag (the app fills in its estimate). The food left starts again from the new bag plus what was kept, and the first feeding after it still only tops up what is in the bowl."
     managing_inventory_step_4: "Run-out date: Each kibble tracker draws the bag down, so the app shows how much is left and predicts when it will run out."
     contents_title: "Contents"
@@ -544,7 +544,7 @@ en:
               - "From 'More', download the chart as an image, or share it."
       - id: "households"
         title: "Households: Caregivers and Viewers"
-        description: "Your cats, food bags, litter boxes and water spots form your household. You're its owner and manage everything; family and pet sitters can help. Open it from the menu (My household ▾ → 🏠 Household settings) or your account page."
+        description: "Your pets, food bags, litter boxes and water spots form your household. You're its owner and manage everything; family and pet sitters can help. Open it from the menu (My household ▾ → 🏠 Household settings) or your account page."
         groups:
           - title: "Who can do what"
             ordered: false
@@ -557,7 +557,7 @@ en:
             items:
               - "Enter their email under 'Invite a caregiver' and send the invitation."
               - "They open the link in the email, create an account (or sign in with Google or LINE using the same email) and join. The link works once, for 7 days, and only for that email."
-              - "They land on the Today page, with buttons for your cats."
+              - "They land on the Today page, with buttons for your pets."
           - title: "Viewer Links"
             ordered: true
             items:
@@ -574,10 +574,10 @@ en:
             items:
               - "Remove a caregiver or viewer from the household page; they can also 'Leave' from their account page."
               - "Hand the household over to a member: once they accept, they become the owner and you stay on as a caregiver."
-              - "Someone who only helps can still add their own cat from their account page ('Add my own cat'), which creates their own household."
+              - "Someone who only helps can still add their own pet from their account page ('Add my own pet'), which creates their own household."
       - id: "today"
         title: "The Today Page"
-        description: "Today shows each household you're in: a row per litter box and water spot, a card per cat, and a timeline of the last 24 hours. Everyone's changes appear without reloading."
+        description: "Today shows each household you're in: a row per litter box and water spot, a card per pet, and a timeline of the last 24 hours. Everyone's changes appear without reloading."
         groups:
           - title: "Recording Care"
             ordered: false
@@ -585,7 +585,7 @@ en:
               - "One tap records what you did, now: 🍽 Fed, ⚖️ Weight (enter the kg), 💊 Meds, 🚽 Scooped / ♻️ Full change / 🧽 Box cleaned, 💧 Refilled / 🧽 Cleaned / 🔄 Filter changed."
               - "A notice appears with Undo (10 seconds), '5 · 10 · 15 min ago' to change the time, and 'Add details'."
               - "'Record it again?' appears if the same care was just recorded by anyone in the last 30 minutes."
-              - "Feeding details suggest your household's food bags and your cat's favorites. The owner can turn a feeding into a full tracker with 'Add to trackers'."
+              - "Feeding details suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with 'Add to trackers'."
           - title: "Fixing a Record"
             ordered: false
             items:
@@ -596,13 +596,13 @@ en:
           - title: "Litter Observations"
             ordered: false
             items:
-              - "In a litter record's 'Add details': which cat (if you know), pee clumps, the number of poops, the stool, and anything unusual (blood, very large clumps, other)."
-              - "Diarrhea and anything unusual show in red. With a cat chosen, they also appear on that cat's trackers page for 30 days."
+              - "In a litter record's 'Add details': which pet (if you know), pee clumps, the number of poops, the stool, and anything unusual (blood, very large clumps, other)."
+              - "Diarrhea and anything unusual show in red. With a pet chosen, they also appear on that pet's trackers page for 30 days."
           - title: "Care Records (owner)"
             ordered: false
             items:
               - "Open it from the menu (My household ▾ → 📋 Care records) or the household page's 'View and change care records' button."
-              - "Pick a day (or Previous day, Next day, Today), and filter by cat or spot and by type."
+              - "Pick a day (or Previous day, Next day, Today), and filter by pet or spot and by type."
               - "Every record has Change and Delete, on any day. Afterwards you're back on the same day, with the same filters."
               - "To keep a copy of everything, use 'Download care records (CSV)' on the household page."
       - id: "medications"
@@ -612,7 +612,7 @@ en:
           - title: "Giving Medicine"
             ordered: true
             items:
-              - "Add medications: The owner adds them per cat (cat profile → Medications): name, dose, up to 4 times a day (or none for 'as needed'), and dates."
+              - "Add medications: The owner adds them per pet (pet profile → Medications): name, dose, up to 4 times a day (or none for 'as needed'), and dates."
               - "Record a dose: 💊 Meds on Today offers today's doses not yet recorded: 'Given', or 'Couldn't give' with a reason."
               - "Check the status: Each dose shows due, given (green), couldn't give (amber) or overdue (red, an hour after its time). Recording a dose already given asks first."
       - id: "reminders"
@@ -631,7 +631,7 @@ en:
               - "A job due on a day is sent at 9am in your time zone; a shorter interval when it's due, between 9am and 9pm; a set time at that time. If it's still not done, there's one follow-up. Overdue doses are reminded once."
               - "Choose how reminders reach you on your account page, under '🔔 How you get reminders': App notification, LINE (if you signed in with LINE) or Email. It's one choice for all your reminders. Until you choose, it's the Android app if you use it, else LINE, else email. Today shows which one, with a 'How reminders come' link."
               - "If an app notification or LINE message can't be sent (no phone signed in, notifications turned off for the app on your phone, LINE not connected, or the send failed), the reminder is emailed instead with a note saying why, and your account page shows what went wrong."
-              - "Weight reminders (owners): when a cat hasn't been weighed for 14 days (or since it was added), and again every 14 days until it is, sent between 9am and 9pm in your time zone, the way you chose. They stop if you haven't used the app for 15 days."
+              - "Weight reminders (owners): when a pet hasn't been weighed for 14 days (or since it was added), and again every 14 days until it is, sent between 9am and 9pm in your time zone, the way you chose. They stop if you haven't used the app for 15 days."
       - id: "kibble_prices"
         title: "Kibble Prices"
         description: "Pet Tracker checks what your pet's favorite kibbles cost in Taiwan's online shops, so you can buy the one your pet loves at the best price."
@@ -698,7 +698,7 @@ en:
               - "Export trackers as CSV from the trackers page's 'More' menu, and tick several meals to delete at once."
               - "The owner can download every care record (feeding taps, weight, litter, water, medicine) from the household page, in the household's time zone."
               - "A CSV backup of your trackers is emailed to you every day you've changed them."
-              - "Google Drive backup (owners): on your profile page, connect Google Drive and choose a time. Every day a CSV file per cat, named with the date, goes to the “Pet Tracker Backups” folder; files older than 30 days go to your Drive trash. “Back up now” makes one at once. Pet Tracker can only see the files it creates. Connect on the website; Google doesn't allow it inside the Android app."
+              - "Google Drive backup (owners): on your profile page, connect Google Drive and choose a time. Every day a CSV file per pet, named with the date, goes to the “Pet Tracker Backups” folder; files older than 30 days go to your Drive trash. “Back up now” makes one at once. Pet Tracker can only see the files it creates. Connect on the website; Google doesn't allow it inside the Android app."
           - title: "Your Account"
             ordered: false
             items:
@@ -906,7 +906,7 @@ en:
     update:
       notice: "Password has been reset."
       notice_disconnected: "Password has been reset. To keep the account yours alone, sign-in with %{providers} was disconnected from it. Sign in with your new password; you can connect it again on your profile page."
-      household_reviewed: "Pending invitations and ownership offers from your household were cancelled. Others who can see your cats are listed on the My household page; remove anyone you don't know."
+      household_reviewed: "Pending invitations and ownership offers from your household were cancelled. Others who can see your %{pets} are listed on the My household page; remove anyone you don't know."
       household_revoked: "This account's email address had never been confirmed, so whoever opened it may not have been you: its household's members, viewer links, share links, invitations and ownership offers were removed. Add the people you want again on the My household page."
       alert: "Passwords did not match."
     set_user_by_token:
@@ -919,6 +919,16 @@ en:
       notice: "Sharing is off. The link no longer works."
   pets:
     not_found: "Pet not found."
+    words:
+      cat:
+        one: "cat"
+        other: "cats"
+      dog:
+        one: "dog"
+        other: "dogs"
+      pet:
+        one: "pet"
+        other: "pets"
     form:
       pet_avatar: "Pet avatar"
       petname: "Petname"
@@ -955,7 +965,7 @@ en:
       weight: "Weight (kg)"
       gender: "Gender"
       breed: "Breed"
-      cat_parent: "Cat parent"
+      cat_parent: "Pet parent"
     edit:
       title: "Edit %{petname}'s profile"
       heading: "Edit profile"
@@ -989,7 +999,7 @@ en:
       add_record: "Add record"
       edit: "Edit"
       destroy: "Delete…"
-      no_pets: "No cats yet. Add your first cat to start tracking."
+      no_pets: "No pets yet. Add your first pet to start tracking."
       shared_vet_visits_header: "Vet visits shared with me"
       shared: "Shared"
       edit_shared_visit: "Edit Shared Visit"
@@ -1058,7 +1068,7 @@ en:
   registrations:
     create:
       alert_rate_limit: "Too many sign-up attempts. Please wait a while and try again."
-      notice: "Hello, %{username} 👋. You've successfully signed up to Cat Feeding Tracker App and this is your first time to sign in, please add a new cat first for further tracker. Welcome %{username}!"
+      notice: "Hello, %{username} 👋. You've successfully signed up to Cat Feeding Tracker App and this is your first time to sign in, please add your first pet to start tracking. Welcome %{username}!"
     new:
       linking_provider: "This new account will be linked to the %{provider} account you just signed in with, so it can sign in with %{provider}."
       title: "🐾 Sign up Cat Trackers App 🐾"
@@ -1086,7 +1096,7 @@ en:
       notice: "Signed out of your other devices."
     create:
       alert_rate_limit: "Too many sign-in attempts. Please wait a moment and try again later."
-      notice_new_user: "Hello, %{username} 👋. This is your first time to sign in, please add a new cat first for further tracker."
+      notice_new_user: "Hello, %{username} 👋. This is your first time to sign in, please add your first pet to start tracking."
       notice_welcome_back: "Welcome back to Cat Feeding Tracker, %{username}"
       alert_invalid_credentials: "Invalid email or password. Please check both, or use “Forgot password?” to reset it. Signed up with Google, LINE or GitHub? Use that button. New here? Please sign up first."
     destroy:
@@ -1391,7 +1401,7 @@ en:
       destroy_button: "Destroy this tracker"
       confirm: "Are you sure?"
   drive_backups:
-    owner_only: "Only owners can back up their cats' records to Google Drive."
+    owner_only: "Only owners can back up their pets' records to Google Drive."
     not_connected: "Google Drive isn't connected."
     callback:
       connected: "Google Drive connected (%{email}). The first backup is on its way."
@@ -1435,7 +1445,7 @@ en:
       title: "Reminders"
     drive_backup:
       title: "Google Drive backup"
-      description: "Save a copy of each cat's feeding records (CSV) to your Google Drive every day, at a time you choose."
+      description: "Save a copy of each %{pet}'s feeding records (CSV) to your Google Drive every day, at a time you choose."
       connect: "Connect Google Drive"
       reconnect: "Reconnect Google Drive"
       access_removed: "Google Drive access for %{email} was removed, so backups have stopped. Reconnect to start them again."
@@ -1448,7 +1458,7 @@ en:
       back_up_now: "Back up now"
       disconnect: "Disconnect"
       disconnect_confirm: "Stop backing up to Google Drive? Files already in your Drive stay there."
-      versions_note: "Each day adds one file per cat to the \"Pet Tracker Backups\" folder, named with the date. Files older than 30 days go to your Drive trash. You can move or rename the folder in Drive; backups keep going there."
+      versions_note: "Each day adds one file per %{pet} to the \"Pet Tracker Backups\" folder, named with the date. Files older than 30 days go to your Drive trash. You can move or rename the folder in Drive; backups keep going there."
       backing_up_to: "Backing up to"
       last_backup_label: "Last backup"
     edit:
@@ -1488,8 +1498,8 @@ en:
       title: "%{username}'s Profile"
       households: "Households you help with"
       leave: "Leave"
-      leave_confirm: "Leave %{household}? You'll no longer see these cats."
-      add_my_own_cat: "🐱 Add my own cat"
+      leave_confirm: "Leave %{household}? You'll no longer see these %{pets}."
+      add_my_own_cat: "Add my own pet"
       add_my_own_cat_note: "This creates your own household. %{households} won't change."
       go_to_today: "Go to Today"
       my_account: "My account"
@@ -1503,18 +1513,18 @@ en:
       my_household: "My household"
       devices: "Devices"
       delete_profile_button: "Delete my account…"
-      delete_confirm: "Delete your account? Your cats, records and household are deleted too, and this can't be undone."
+      delete_confirm: "Delete your account? Your %{pets}, records and household are deleted too, and this can't be undone."
     update:
       current_password_incorrect: "Your current password is incorrect. Enter it to change your email or password."
       alert_rate_limit: "Too many profile updates. Please wait a few minutes and try again."
       notice: "Account was successfully updated."
     destroy:
       alert: "%{name} and all associated records were successfully deleted."
-      transfer_first: "Other people help with your cats. Hand your household to one of them first, or delete it with your account below."
+      transfer_first: "Other people help with your %{pets}. Hand your household to one of them first, or delete it with your account below."
   households:
     owner_only: "Only %{petname}'s owner can do that."
-    default_name: "%{owner}'s cats"
-    needs_a_cat: "Add a cat first; your household is created with it."
+    default_name: "%{owner}'s %{pets}"
+    needs_a_cat: "Add a pet first; your household is created with it."
     roles:
       owner: "Owner"
       caregiver: "Caregiver"
@@ -1545,7 +1555,7 @@ en:
       care_records_explanation: "Every feeding, litter, water, medicine and weight record, in your household's time zone."
       view_care_records: "View and change care records"
       download_care_records: "Download care records (CSV)"
-      intro: "The people who help look after your cats."
+      intro: "The people who help look after your %{pets}."
       members: "Caregivers and viewers"
       no_members: "No one yet. Invite a caregiver below."
       remove: "Remove"
@@ -1558,7 +1568,7 @@ en:
       expires: "link expires %{date}"
       cancel: "Cancel"
       viewer_links: "Viewer links"
-      viewer_links_explanation: "A personal link for someone who just wants to look, like Grandma: your cats' charts and today's records, read-only, no account needed. You can turn each link off at any time."
+      viewer_links_explanation: "A personal link for someone who just wants to look, like Grandma: your %{pets}' charts and today's records, read-only, no account needed. You can turn each link off at any time."
       new_link_once: "Here's the new link. Copy it now and send it by LINE or email; it won't be shown again."
       copy: "Copy"
       copied: "Copied!"
@@ -1579,14 +1589,14 @@ en:
       turn_off: "Turn off"
       turn_off_confirm: "Turn off %{name}'s link? It stops working right away."
       transfer: "Hand the household to someone else"
-      transfer_explanation: "The member you choose becomes the owner of your cats, food bags and records once they accept. You stay on as a caregiver and can leave afterwards."
+      transfer_explanation: "The member you choose becomes the owner of your %{pets}, food bags and records once they accept. You stay on as a caregiver and can leave afterwards."
       transfer_waiting: "Waiting for %{name} to accept (until %{date})."
       transfer_confirm: "Offer your household to this member? They become the owner if they accept."
       transfer_button: "Offer household"
       transfer_needs_member: "Invite a caregiver first; the household can only go to one of its members."
-      delete_anyway_explanation: "Or delete your account together with your household, its cats and their records. Your members lose access."
-      delete_anyway: "Delete my account, household and cats"
-      delete_anyway_confirm: "Delete your account, your household, its cats and all their records? This can't be undone."
+      delete_anyway_explanation: "Or delete your account together with your household, its %{pets} and their records. Your members lose access."
+      delete_anyway: "Delete my account, household and %{pets}"
+      delete_anyway_confirm: "Delete your account, your household, its %{pets} and all their records? This can't be undone."
       care_spots: "Litter boxes and water spots"
       care_spots_explanation: "Each one gets its own buttons on the Today page. A fountain also has 🔄 Filter changed."
       spot_name: "Name"
@@ -1615,13 +1625,13 @@ en:
     ownership_transfer:
       subject: "%{owner} wants to hand their household to you"
       intro: "%{owner} wants to hand their household on Pet Tracker, with %{pets}, to you."
-      what_it_means: "If you accept, you become the owner of the cats, food bags and records, and %{owner} stays on as a caregiver."
+      what_it_means: "If you accept, you become the owner of the %{pets}, food bags and records, and %{owner} stays on as a caregiver."
       review: "Review the offer"
       fine_print: "Sign in with this email address to accept. The offer is open until %{date}. If you weren't expecting it, you can ignore this email."
     invitation:
-      subject: "You're invited to help look after cats on Pet Tracker"
+      subject: "You're invited to help look after %{pets} on Pet Tracker"
       intro: "%{owner} invited you to help look after %{pets} on Pet Tracker, as a caregiver."
-      their_cats: "their cats"
+      their_cats: "their pets"
       what_you_can_do: "As a caregiver you can record feeding, litter, water and meds with one tap, and see their trackers and charts."
       join: "Join %{owner}'s household"
       fine_print: "This invitation is for %{email} only and works once, until %{date}. If you weren't expecting it, you can ignore this email."
@@ -1936,7 +1946,7 @@ en:
         care_event:
           attributes:
             medication:
-              other_cat: "That medication is for another cat."
+              other_cat: "That medication is for another pet."
               present: "Only a medicine record has a medication."
             dose_status:
               inclusion: "Choose Given or Couldn't give."
@@ -1967,16 +1977,16 @@ en:
               inclusion: "That job doesn't fit this spot."
               present: "Only litter boxes and water spots have jobs."
             pet:
-              present: "Only a litter observation names a cat."
-              other_household: "That cat is in another household."
-              blank: "Pick a cat."
+              present: "Only a litter observation names a pet."
+              other_household: "That pet is in another household."
+              blank: "Pick a pet."
             care_spot:
               blank: "Pick a litter box or water spot."
               invalid: "That job doesn't fit this spot."
             household:
               invalid: "That doesn't belong to this household."
             tracker:
-              invalid: "That tracker is for another cat."
+              invalid: "That tracker is for another pet."
             kind:
               inclusion: "Unknown kind of care."
         ownership_transfer:
@@ -1986,7 +1996,7 @@ en:
               wrong_person: "This offer is for someone else."
               still_owner_changed: "The household has a different owner now."
               not_a_member_anymore: "You are no longer a member of this household."
-              already_owns: "You already have a household of your own. Hand it to someone, or delete its cats, first."
+              already_owns: "You already have a household of your own. Hand it to someone, or delete its pets, first."
             to_user:
               not_a_member: "You can only hand the household to one of its members."
               already_owns: "That person already has a household of their own."
@@ -2084,7 +2094,7 @@ en:
       create:
         connected: "%{provider} connected"
         connected_elsewhere: "That %{provider} account already signs in to another Pet Tracker account, so it wasn't connected to this one."
-        first_time_sign_in: "This is your first time to sign in, please add a new cat first for further tracker."
+        first_time_sign_in: "This is your first time to sign in, please add your first pet to start tracking."
         welcome_back: "You have been signed in. Welcome back to Cat Feeding Tracker App. %{username}"
         email_exists: "There's already an account with this email address. Please sign in with it using your %{service_methods} account to associate it with this service."
         enter_email_line: "Please enter an email address to complete your LINE registration."

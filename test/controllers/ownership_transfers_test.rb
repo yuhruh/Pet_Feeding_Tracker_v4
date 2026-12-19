@@ -92,7 +92,7 @@ class OwnershipTransfersTest < ActionDispatch::IntegrationTest
     delete users_url(**L)
 
     assert_redirected_to household_url(anchor: "transfer", **L)
-    assert_equal I18n.t("users.destroy.transfer_first"), flash[:alert]
+    assert_equal I18n.t("users.destroy.transfer_first", **Pet.words("cat")), flash[:alert]
     assert User.exists?(@owner.id)
 
     follow_redirect!

@@ -92,7 +92,7 @@ class ViewerPagesTest < ActionDispatch::IntegrationTest
     post page_url
     assert @household.memberships.viewer.exists?(user: gran)
     get page_url
-    assert_select "#follow", text: /#{I18n.t("viewer_pages.show.already_following")}/
+    assert_select "#follow", text: /#{I18n.t("viewer_pages.show.already_following", **Pet.words("cat"))}/
 
     mom = new_user("mom")
     @household.memberships.create!(user: mom, role: :caregiver)

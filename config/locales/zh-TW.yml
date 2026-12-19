@@ -45,7 +45,7 @@ zh-TW:
       water_fountain: "飲水機"
   care_chart:
     title: "每日照顧紀錄"
-    explanation: "貓砂盆與水是全家的紀錄；餵食、給藥與貓砂盆觀察是這隻貓的。"
+    explanation: "貓砂盆與水是全家的紀錄；餵食、給藥與貓砂盆觀察是這隻%{pet}的。"
     series:
       fed: "🍽 餵食（按鈕）"
       litter: "🚽 貓砂盆"
@@ -59,7 +59,7 @@ zh-TW:
       back: "回到家庭"
       explanation: "一天內的所有紀錄，以家庭的時區顯示。你可以修改或刪除任何一天的任何紀錄。"
       date: "日期"
-      subject: "貓咪或地點"
+      subject: "%{Pet}或地點"
       kind: "類型"
       all: "全部"
       show: "顯示"
@@ -183,7 +183,7 @@ zh-TW:
     observations:
       title: "貓砂盆觀察"
       optional: "（皆可不填）"
-      which_cat: "哪隻貓（若知道）"
+      which_cat: "哪隻%{pet}（若知道）"
       not_sure: "不確定"
       pee: "尿塊"
       poop_count: "便便數"
@@ -239,7 +239,7 @@ zh-TW:
     suggestions:
       bag: "%{food}（剩 %{left} g）"
       favorite: "%{food}（最愛，上次 %{date}）"
-    not_found: "這隻貓或這個地點不在你的家庭裡。"
+    not_found: "這隻寵物或這個地點不在你的家庭裡。"
     not_allowed: "只有主人和照顧者可以記錄照顧。"
     someone: "某人"
     save: "儲存"
@@ -323,7 +323,7 @@ zh-TW:
     show:
       title: "接手家庭"
       offer: "%{owner} 想把 %{household} 移交給你。"
-      what_it_means: "你會成為貓咪、飼料袋和紀錄的主人，%{owner} 會以照顧者身分留下。"
+      what_it_means: "你會成為%{pets}、飼料袋和紀錄的主人，%{owner} 會以照顧者身分留下。"
       accept: "接受並成為主人"
       accept_confirm: "要成為 %{household} 的主人嗎？"
       expires: "這個移交在 %{date} 前有效。"
@@ -336,15 +336,15 @@ zh-TW:
       title: "%{household} · 與 %{name} 分享"
       read_only_note: "唯讀：食量與體重。"
       status: "今天"
-      no_cats: "這裡還沒有貓咪。"
+      no_cats: "這裡還沒有寵物。"
       charts: "圖表"
-      cat: "貓咪"
+      cat: "%{Pet}"
       show: "顯示"
-      follow_title: "想在同一個地方看到你關注的所有貓咪嗎？"
+      follow_title: "想在同一個地方看到你關注的所有%{pets}嗎？"
       sign_up: "註冊"
       sign_in: "登入"
       add_to_account: "加入我的帳號"
-      already_following: "這些貓咪已在你的帳號中。"
+      already_following: "這些%{pets}已在你的帳號中。"
       go_to_today: "前往今天頁面"
     inactive:
       title: "這個連結已失效"
@@ -386,8 +386,8 @@ zh-TW:
           line: "LINE"
           email: "Email"
       title: "今天"
-      nothing_yet: "這裡還沒有貓咪。"
-      add_a_cat: "新增貓咪"
+      nothing_yet: "這裡還沒有寵物。"
+      add_a_cat: "新增寵物"
       my_cats:
         cat: "我的貓咪"
         dog: "我的狗狗"
@@ -395,7 +395,7 @@ zh-TW:
       you_are_a:
         caregiver: "你是照顧者"
         viewer: "你是觀看者"
-      no_cats: "這裡還沒有貓咪。"
+      no_cats: "這裡還沒有寵物。"
       pet_trackers: "%{pet} 的紀錄與圖表"
       pet_charts: "%{pet} 的圖表"
       transfer_offer: "%{owner} 想把 %{household} 移交給你。"
@@ -432,7 +432,7 @@ zh-TW:
     creating_account_step_2c: "Line：使用 Line 建立帳戶。"
     creating_account_step_2d: "使用 Line 註冊，頁面將重新導向至填寫電子郵件和密碼的表單。"
     creating_account_step_3: "註冊：按一下「註冊」按鈕以建立您的帳戶。"
-    creating_account_confirm_email: "確認電子郵件：用表單註冊後，我們會寄一封含連結的信到你的地址。打開連結之前，你可以新增貓咪和記錄照顧，但無法邀請照顧者、建立檢視或分享連結、分享就診紀錄，別人也無法和你分享就診紀錄。可在個人資料頁重新寄送連結。用 Google、LINE 或 GitHub 註冊，或從照顧者邀請註冊，不需要確認。在個人資料頁變更電子郵件後，需要確認新的地址。"
+    creating_account_confirm_email: "確認電子郵件：用表單註冊後，我們會寄一封含連結的信到你的地址。打開連結之前，你可以新增寵物和記錄照顧，但無法邀請照顧者、建立檢視或分享連結、分享就診紀錄，別人也無法和你分享就診紀錄。可在個人資料頁重新寄送連結。用 Google、LINE 或 GitHub 註冊，或從照顧者邀請註冊，不需要確認。在個人資料頁變更電子郵件後，需要確認新的地址。"
     signing_in_title: "登入"
     signing_in_step_1: "登入：前往「登入」頁面。"
     signing_in_step_2: "輸入您的憑證：輸入您的電子郵件和密碼。"
@@ -449,7 +449,7 @@ zh-TW:
     adding_pet_step_3: "輸入寵物詳細資料：「基本資料」卡片有照片（點「新增照片」，儲存前就會顯示）、名稱、貓或狗，以及性別；「其他資料」卡片有生日、體重和品種。名稱、物種、性別和體重為必填（*）。"
     adding_pet_step_4: "儲存：點「新增寵物」。之後各頁面會依物種稱它為貓咪或狗狗，兩種都有時稱為寵物。"
     viewing_editing_pets_title: "顯示和編輯寵物"
-    viewing_editing_pets_description: "「我的貓咪」每隻貓一列：照片、名字、性別、品種、年齡和體重。點一列就會打開這隻貓的個人資料，有詳細資料（生日、年齡、體重、性別、品種）和各項紀錄的連結。每一列下方有「新增記錄」、「編輯」和「刪除」。"
+    viewing_editing_pets_description: "「我的貓咪」（或「我的狗狗」、「我的寵物」）每隻寵物一列：照片、名字、性別、品種、年齡和體重。點一列就會打開這隻寵物的個人資料，有詳細資料（生日、年齡、體重、性別、品種）和各項紀錄的連結。每一列下方有「新增記錄」、「編輯」和「刪除」。"
     viewing_editing_pets_step_1: "編輯：點個人資料最上方的「編輯」，或清單中那一列下方的「編輯」。表單和新增時相同；點「儲存變更」，或點「取消」不儲存離開。在 Android App 中，用上方列的返回箭頭回到上一頁。"
     dry_food_storage_title: "乾糧儲存"
     dry_food_storage_description: "「乾糧儲存」功能可協助您追蹤寵物的乾糧庫存。"
@@ -469,7 +469,7 @@ zh-TW:
     creating_tracker_step_3: "選取寵物：在下拉式選單中選擇「寵物姓名的飲食紀錄」。"
     creating_tracker_step_4: "輸入詳細資料：填寫飲食詳細資料，例如食物類型、餵食時間和任何注意事項。"
     creating_tracker_step_5: "儲存：按一下「為寵物姓名新增記錄」以記錄您要建立的飲食資訊。"
-    creating_tracker_wet_tip: "濕食：選擇「濕食」後，「品牌」會列出家庭裡餵過的品牌，選好品牌後，「描述」會列出該品牌存過的食物。可以從中挑選，也可以輸入新的。品牌和描述都對上存過的食物時，「份量」會帶入那種食物上次餵食的份量（先找這隻貓的，沒有的話找家庭裡其他貓的）；今天份量不同的話再修改。換品牌時，描述和帶入的份量會清空。"
+    creating_tracker_wet_tip: "濕食：選擇「濕食」後，「品牌」會列出家庭裡餵過的品牌，選好品牌後，「描述」會列出該品牌存過的食物。可以從中挑選，也可以輸入新的。品牌和描述都對上存過的食物時，「份量」會帶入那種食物上次餵食的份量（先找這隻寵物的，沒有的話找家庭裡其他寵物的）；今天份量不同的話再修改。換品牌時，描述和帶入的份量會清空。"
     importing_trackers_title: "從 CSV 上傳飲食紀錄"
     importing_trackers_description: "對於大量資料輸入，您可以從 CSV 檔案上傳飲食紀錄。"
     importing_trackers_step_1: "前往飲食紀錄：導覽至「飲食紀錄」部分。"
@@ -500,7 +500,7 @@ zh-TW:
     table_amount_description: "提供的總份量（克）"
     table_amount_example: "105"
     table_hungry_name: "飢餓程度"
-    table_hungry_description: "貓的食慾狀況"
+    table_hungry_description: "寵物的食慾狀況"
     table_hungry_example: "見下文"
     hungry_options_title: "🥣 “飢餓”列選項"
     hungry_options_description: "請選擇以下飢餓程度（包括符號）："
@@ -510,7 +510,7 @@ zh-TW:
     csv_example_title: "💡 CSV 範例"
     csv_example_description: "您需使用此格式的文件上傳："
     import_format_note: "檔案必須以分號（;）分隔，格式與在紀錄表頁面下載的 CSV 相同，所以最簡單的方式是先匯出，再編輯那個檔案。儲存前會檢查每一列：日期必須正確且不早於寵物的生日，份量與體重必須是數字。只要有任何一列有問題，就不會匯入任何資料，並會告訴您要修正哪幾列。"
-    viewing_editing_pets_step_2: "刪除：點個人資料最下方紅色的刪除列（或「我的貓咪」中的「刪除…」）並確認，寵物的紀錄也會一起刪除。"
+    viewing_editing_pets_step_2: "刪除：點個人資料最下方紅色的刪除列（或清單中的「刪除…」）並確認，寵物的紀錄也會一起刪除。"
     managing_inventory_step_3: "補貨：開新的一包時，按「補貨」並輸入份量，以及舊袋還剩多少（App 會先填入估計值）。剩餘量會從新的一包加上舊袋留下的重新計算，補貨後的第一餐仍只算補進碗裡的份量。"
     managing_inventory_step_4: "吃完日期：每筆乾糧紀錄都會從這包扣除，App 會顯示剩下多少，並預測什麼時候會吃完。"
     contents_title: "目錄"
@@ -544,7 +544,7 @@ zh-TW:
               - "可以從「更多」把圖表下載成圖片，或分享出去。"
       - id: "households"
         title: "家庭：照顧者與觀看者"
-        description: "您的貓、飼料、貓砂盆和喝水地點組成您的家庭。您是擁有者，可以管理一切；家人和保母也可以幫忙。從選單（我的家庭 ▾ → 🏠 家庭設定）或帳號頁面打開。"
+        description: "您的寵物、飼料、貓砂盆和喝水地點組成您的家庭。您是擁有者，可以管理一切；家人和保母也可以幫忙。從選單（我的家庭 ▾ → 🏠 家庭設定）或帳號頁面打開。"
         groups:
           - title: "誰可以做什麼"
             ordered: false
@@ -557,7 +557,7 @@ zh-TW:
             items:
               - "在「邀請照顧者」輸入對方的 email 並寄出邀請。"
               - "對方打開信中的連結，建立帳號（或用同一個 email 以 Google 或 LINE 登入）後加入。連結只能用一次，7 天內有效，且只限該 email。"
-              - "對方會來到今天頁面，看到您貓咪的按鈕。"
+              - "對方會來到今天頁面，看到您寵物的按鈕。"
           - title: "觀看連結"
             ordered: true
             items:
@@ -574,10 +574,10 @@ zh-TW:
             items:
               - "在家庭頁面移除照顧者或觀看者；他們也可以在自己的帳號頁面按「離開」。"
               - "把家庭移交給成員：對方接受後就成為擁有者，您則留下來當照顧者。"
-              - "只是來幫忙的人，也可以在帳號頁面新增自己的貓（「新增我自己的貓」），這會建立他自己的家庭。"
+              - "只是來幫忙的人，也可以在帳號頁面新增自己的寵物（「新增我自己的寵物」），這會建立他自己的家庭。"
       - id: "today"
         title: "今天頁面"
-        description: "今天頁面顯示您所在的每個家庭：每個貓砂盆和喝水地點一行、每隻貓一張卡片，以及過去 24 小時的時間軸。每個人的變更都會即時出現，不用重新整理。"
+        description: "今天頁面顯示您所在的每個家庭：每個貓砂盆和喝水地點一行、每隻寵物一張卡片，以及過去 24 小時的時間軸。每個人的變更都會即時出現，不用重新整理。"
         groups:
           - title: "記錄照顧"
             ordered: false
@@ -585,7 +585,7 @@ zh-TW:
               - "按一下就記錄您剛做的事：🍽 餵食、⚖️ 體重（輸入公斤）、💊 用藥、🚽 清貓砂 / ♻️ 全部更換 / 🧽 洗貓砂盆、💧 加水 / 🧽 清洗 / 🔄 換濾心。"
               - "會出現提示，可以「復原」（10 秒內）、用「5 · 10 · 15 分鐘前」改時間，以及「加入細節」。"
               - "如果 30 分鐘內已經有人記錄過同樣的照顧，會問「要再記錄一次嗎？」。"
-              - "餵食細節會建議家裡的飼料和貓咪的最愛。擁有者可以用「加入紀錄表」把一次餵食變成完整的紀錄。"
+              - "餵食細節會建議家裡的飼料和寵物的最愛。擁有者可以用「加入紀錄表」把一次餵食變成完整的紀錄。"
           - title: "修正紀錄"
             ordered: false
             items:
@@ -596,13 +596,13 @@ zh-TW:
           - title: "貓砂觀察"
             ordered: false
             items:
-              - "在貓砂紀錄的「加入細節」：哪隻貓（如果知道）、尿塊、便便數量、便便狀態，以及任何異常（血、特別大的尿塊、其他）。"
-              - "拉肚子和異常會以紅色顯示。選了貓咪的話，也會在那隻貓的紀錄表頁面顯示 30 天。"
+              - "在貓砂紀錄的「加入細節」：哪隻寵物（如果知道）、尿塊、便便數量、便便狀態，以及任何異常（血、特別大的尿塊、其他）。"
+              - "拉肚子和異常會以紅色顯示。選了寵物的話，也會在那隻寵物的紀錄表頁面顯示 30 天。"
           - title: "照顧紀錄（擁有者）"
             ordered: false
             items:
               - "從選單（我的家庭 ▾ → 📋 照顧紀錄）或家庭頁面的「查看與修改照顧紀錄」按鈕打開。"
-              - "選一天（或前一天、後一天、今天），並依貓咪或地點、以及類型篩選。"
+              - "選一天（或前一天、後一天、今天），並依寵物或地點、以及類型篩選。"
               - "每筆紀錄都可以「修改」和「刪除」，不論哪一天。完成後會回到同一天、同樣的篩選。"
               - "想保留全部紀錄，可以在家庭頁面「下載照顧紀錄（CSV）」。"
       - id: "medications"
@@ -612,7 +612,7 @@ zh-TW:
           - title: "餵藥"
             ordered: true
             items:
-              - "新增藥物：擁有者為每隻貓新增（貓咪檔案 → 用藥）：名稱、劑量、一天最多 4 次（或不設時間代表「需要時」），以及日期。"
+              - "新增藥物：擁有者為每隻寵物新增（寵物檔案 → 用藥）：名稱、劑量、一天最多 4 次（或不設時間代表「需要時」），以及日期。"
               - "記錄一劑：今天頁面上的 💊 用藥會列出今天還沒記錄的劑量：「已給藥」，或「沒給成」並寫下原因。"
               - "看狀態：每一劑會顯示該給、已給（綠色）、沒給成（橘色）或逾時（紅色，超過時間一小時後）。記錄已經給過的劑量前會先詢問。"
       - id: "reminders"
@@ -631,7 +631,7 @@ zh-TW:
               - "某天到期的工作會在您時區的早上 9 點送出；較短的間隔會在到期時送出（早上 9 點到晚上 9 點之間）；固定時間則在那個時間送出。如果還沒做，會再提醒一次。逾時的用藥會提醒一次。"
               - "在帳號頁面的「🔔 提醒的通知方式」選擇：App 通知、LINE（用 LINE 登入才有）或 Email。所有提醒都用同一個方式。還沒選的話，有用 Android App 就用 App，否則 LINE，再不然 Email。今天頁面會顯示目前的方式，並有「通知方式」連結。"
               - "如果 App 通知或 LINE 訊息送不出去（沒有手機登入、手機上的 App 通知已關閉、沒有連結 LINE，或傳送失敗），會改用 Email 寄出提醒並說明原因，帳號頁面也會顯示問題。"
-              - "體重提醒（擁有者）：貓咪 14 天沒量體重（或新增後一直沒量），之後每 14 天再提醒，直到量了為止；在您時區的早上 9 點到晚上 9 點之間，用您選的方式送出。15 天沒使用 App 就不再寄送。"
+              - "體重提醒（擁有者）：寵物 14 天沒量體重（或新增後一直沒量），之後每 14 天再提醒，直到量了為止；在您時區的早上 9 點到晚上 9 點之間，用您選的方式送出。15 天沒使用 App 就不再寄送。"
       - id: "kibble_prices"
         title: "飼料價格"
         description: "Pet Tracker 會查詢寵物最愛的飼料在台灣網路商店的價格，讓您用最好的價格買到牠喜歡的那一款。"
@@ -698,7 +698,7 @@ zh-TW:
               - "在紀錄表頁面的「更多」選單將紀錄匯出為 CSV，也可以勾選多餐一次刪除。"
               - "擁有者可以在家庭頁面下載所有照顧紀錄（餵食、體重、貓砂、喝水、用藥），以家庭的時區顯示。"
               - "每天只要有修改紀錄，就會用 email 寄給您一份 CSV 備份。"
-              - "Google 雲端硬碟備份（擁有者）：在個人資料頁連結 Google 雲端硬碟並選擇時間。每天會為每隻貓在「Pet Tracker Backups」資料夾存一個以日期命名的 CSV 檔，超過 30 天的檔案會移到雲端硬碟的垃圾桶。按「立即備份」可以馬上備份一次。Pet Tracker 只看得到它自己建立的檔案。請在網站上連結；Google 不允許在 Android App 裡連結。"
+              - "Google 雲端硬碟備份（擁有者）：在個人資料頁連結 Google 雲端硬碟並選擇時間。每天會為每隻寵物在「Pet Tracker Backups」資料夾存一個以日期命名的 CSV 檔，超過 30 天的檔案會移到雲端硬碟的垃圾桶。按「立即備份」可以馬上備份一次。Pet Tracker 只看得到它自己建立的檔案。請在網站上連結；Google 不允許在 Android App 裡連結。"
           - title: "您的帳號"
             ordered: false
             items:
@@ -906,7 +906,7 @@ zh-TW:
     update:
       notice: "密碼已重設。"
       notice_disconnected: "密碼已重設。為了確保帳號只有你能使用，已解除這個帳號與 %{providers} 登入的連結。請用新密碼登入；之後可以在個人資料頁重新連結。"
-      household_reviewed: "已取消你的家庭尚未接受的邀請和移交。其他能看到你的貓的人列在「我的家庭」頁面；請移除你不認識的人。"
+      household_reviewed: "已取消你的家庭尚未接受的邀請和移交。其他能看到你的%{pets}的人列在「我的家庭」頁面；請移除你不認識的人。"
       household_revoked: "這個帳號的電子郵件地址從未確認過，開設帳號的人可能不是你：已移除家庭的成員、檢視連結、分享連結、邀請和移交。請在「我的家庭」頁面重新加入你想要的人。"
       alert: "密碼不符。"
     set_user_by_token:
@@ -919,6 +919,16 @@ zh-TW:
       notice: "分享已關閉，連結已失效。"
   pets:
     not_found: "找不到寵物。"
+    words:
+      cat:
+        one: "貓"
+        other: "貓咪"
+      dog:
+        one: "狗"
+        other: "狗狗"
+      pet:
+        one: "寵物"
+        other: "寵物"
     form:
       pet_avatar: "寵物頭像"
       petname: "寵物名稱"
@@ -989,7 +999,7 @@ zh-TW:
       add_record: "新增記錄"
       edit: "編輯"
       destroy: "刪除…"
-      no_pets: "還沒有貓咪。新增第一隻貓咪，開始記錄吧。"
+      no_pets: "還沒有寵物。新增第一隻寵物，開始記錄吧。"
       shared_vet_visits_header: "與我分享的獸醫門診提問"
       shared: "已分享"
       edit_shared_visit: "編輯分享的提問"
@@ -1389,7 +1399,7 @@ zh-TW:
       destroy_button: "刪除此飲食紀錄"
       confirm: "您確定嗎？"
   drive_backups:
-    owner_only: "只有飼主可以把貓咪的紀錄備份到 Google 雲端硬碟。"
+    owner_only: "只有飼主可以把寵物的紀錄備份到 Google 雲端硬碟。"
     not_connected: "尚未連結 Google 雲端硬碟。"
     callback:
       connected: "已連結 Google 雲端硬碟（%{email}），第一次備份已開始。"
@@ -1433,7 +1443,7 @@ zh-TW:
       title: "提醒"
     drive_backup:
       title: "Google 雲端硬碟備份"
-      description: "每天在你選擇的時間，把每隻貓的餵食紀錄（CSV）存到你的 Google 雲端硬碟。"
+      description: "每天在你選擇的時間，把每隻%{pet}的餵食紀錄（CSV）存到你的 Google 雲端硬碟。"
       connect: "連結 Google 雲端硬碟"
       reconnect: "重新連結 Google 雲端硬碟"
       access_removed: "%{email} 的 Google 雲端硬碟存取權已被移除，備份已停止。重新連結即可恢復。"
@@ -1446,7 +1456,7 @@ zh-TW:
       back_up_now: "立即備份"
       disconnect: "取消連結"
       disconnect_confirm: "要停止備份到 Google 雲端硬碟嗎？已在雲端硬碟中的檔案會保留。"
-      versions_note: "每天會在「Pet Tracker Backups」資料夾中為每隻貓新增一個以日期命名的檔案。超過 30 天的檔案會移到雲端硬碟的垃圾桶。你可以在雲端硬碟中移動或重新命名這個資料夾，備份會繼續存到那裡。"
+      versions_note: "每天會在「Pet Tracker Backups」資料夾中為每隻%{pet}新增一個以日期命名的檔案。超過 30 天的檔案會移到雲端硬碟的垃圾桶。你可以在雲端硬碟中移動或重新命名這個資料夾，備份會繼續存到那裡。"
       backing_up_to: "備份到"
       last_backup_label: "上次備份"
     edit:
@@ -1486,8 +1496,8 @@ zh-TW:
       title: "%{username} 的個人資料"
       households: "你協助照顧的家庭"
       leave: "離開"
-      leave_confirm: "要離開 %{household} 嗎？離開後就看不到這些貓咪了。"
-      add_my_own_cat: "🐱 新增我自己的貓"
+      leave_confirm: "要離開 %{household} 嗎？離開後就看不到這些%{pets}了。"
+      add_my_own_cat: "新增我自己的寵物"
       add_my_own_cat_note: "這會建立你自己的家庭，%{households} 不受影響。"
       go_to_today: "前往今天頁面"
       my_account: "我的帳號"
@@ -1501,18 +1511,18 @@ zh-TW:
       my_household: "我的家庭"
       devices: "裝置"
       delete_profile_button: "刪除我的帳號…"
-      delete_confirm: "要刪除您的帳號嗎？您的貓咪、記錄和家庭也會一併刪除，且無法復原。"
+      delete_confirm: "要刪除您的帳號嗎？您的%{pets}、記錄和家庭也會一併刪除，且無法復原。"
     update:
       current_password_incorrect: "目前的密碼不正確。變更電子郵件或密碼時，請輸入目前的密碼。"
       alert_rate_limit: "更新個人資料的次數過多。請稍候幾分鐘再試。"
       notice: "帳戶已成功更新。"
     destroy:
       alert: "%{name}及其所有相關紀錄已成功刪除。"
-      transfer_first: "有其他人在幫忙照顧你的貓咪。請先把家庭移交給其中一位，或用下方按鈕連同帳號一起刪除。"
+      transfer_first: "有其他人在幫忙照顧你的%{pets}。請先把家庭移交給其中一位，或用下方按鈕連同帳號一起刪除。"
   households:
     owner_only: "只有 %{petname} 的主人可以這麼做。"
-    default_name: "%{owner} 的貓咪"
-    needs_a_cat: "請先新增一隻貓，新增時會建立你的家庭。"
+    default_name: "%{owner} 的%{pets}"
+    needs_a_cat: "請先新增一隻寵物，新增時會建立你的家庭。"
     roles:
       owner: "主人"
       caregiver: "照顧者"
@@ -1543,7 +1553,7 @@ zh-TW:
       care_records_explanation: "所有餵食、貓砂盆、水、給藥與體重紀錄，以家庭的時區顯示。"
       view_care_records: "查看與修改照顧紀錄"
       download_care_records: "下載照顧紀錄（CSV）"
-      intro: "幫忙照顧你的貓咪的人。"
+      intro: "幫忙照顧你的%{pets}的人。"
       members: "照顧者與觀看者"
       no_members: "目前還沒有人。可以在下方邀請照顧者。"
       remove: "移除"
@@ -1556,7 +1566,7 @@ zh-TW:
       expires: "連結 %{date} 到期"
       cancel: "取消"
       viewer_links: "觀看連結"
-      viewer_links_explanation: "給只想看看的人（例如奶奶）的個人連結：唯讀查看貓咪的圖表和今天的紀錄，不需要帳號。你隨時可以關閉任何一個連結。"
+      viewer_links_explanation: "給只想看看的人（例如奶奶）的個人連結：唯讀查看%{pets}的圖表和今天的紀錄，不需要帳號。你隨時可以關閉任何一個連結。"
       new_link_once: "這是新的連結，請現在複製，用 LINE 或 Email 傳給對方；之後不會再顯示。"
       copy: "複製"
       copied: "已複製！"
@@ -1577,14 +1587,14 @@ zh-TW:
       turn_off: "關閉"
       turn_off_confirm: "要關閉 %{name} 的連結嗎？會立即失效。"
       transfer: "把家庭移交給別人"
-      transfer_explanation: "你選的成員接受後，會成為貓咪、飼料袋和紀錄的主人。你會以照顧者身分留下，之後可以離開。"
+      transfer_explanation: "你選的成員接受後，會成為%{pets}、飼料袋和紀錄的主人。你會以照顧者身分留下，之後可以離開。"
       transfer_waiting: "等待 %{name} 接受（%{date} 前）。"
       transfer_confirm: "要把家庭移交給這位成員嗎？對方接受後就會成為主人。"
       transfer_button: "提出移交"
       transfer_needs_member: "請先邀請照顧者；家庭只能移交給成員。"
-      delete_anyway_explanation: "或者，連同帳號一起刪除你的家庭、貓咪和所有紀錄。成員將無法再查看。"
-      delete_anyway: "刪除我的帳號、家庭和貓咪"
-      delete_anyway_confirm: "要刪除你的帳號、家庭、貓咪和所有紀錄嗎？此動作無法復原。"
+      delete_anyway_explanation: "或者，連同帳號一起刪除你的家庭、%{pets}和所有紀錄。成員將無法再查看。"
+      delete_anyway: "刪除我的帳號、家庭和%{pets}"
+      delete_anyway_confirm: "要刪除你的帳號、家庭、%{pets}和所有紀錄嗎？此動作無法復原。"
       care_spots: "貓砂盆與喝水地點"
       care_spots_explanation: "每一個在今天頁面都有自己的按鈕。飲水機另外有「🔄 換濾心」。"
       spot_name: "名稱"
@@ -1613,13 +1623,13 @@ zh-TW:
     ownership_transfer:
       subject: "%{owner} 想把家庭移交給你"
       intro: "%{owner} 想把 Pet Tracker 上的家庭（%{pets}）移交給你。"
-      what_it_means: "接受後，你會成為貓咪、飼料袋和紀錄的主人，%{owner} 會以照顧者身分留下。"
+      what_it_means: "接受後，你會成為%{pets}、飼料袋和紀錄的主人，%{owner} 會以照顧者身分留下。"
       review: "查看移交"
       fine_print: "請用這個 Email 登入後接受。移交在 %{date} 前有效。如果你沒有預期收到這封信，可以忽略。"
     invitation:
-      subject: "你受邀在 Pet Tracker 一起照顧貓咪"
+      subject: "你受邀在 Pet Tracker 一起照顧%{pets}"
       intro: "%{owner} 邀請你在 Pet Tracker 當照顧者，一起照顧 %{pets}。"
-      their_cats: "他的貓咪"
+      their_cats: "他的寵物"
       what_you_can_do: "照顧者可以一鍵記錄餵食、貓砂、飲水和用藥，也能查看紀錄和圖表。"
       join: "加入 %{owner} 的家庭"
       fine_print: "這份邀請只限 %{email} 使用，只能用一次，%{date} 前有效。如果你沒有預期收到這封信，可以直接忽略。"
@@ -1919,7 +1929,7 @@ zh-TW:
         care_event:
           attributes:
             medication:
-              other_cat: "那個藥是另一隻貓的。"
+              other_cat: "那個藥是另一隻寵物的。"
               present: "只有給藥紀錄才有藥物。"
             dose_status:
               inclusion: "請選擇「已給」或「沒給成」。"
@@ -1950,16 +1960,16 @@ zh-TW:
               inclusion: "這項工作不適用於這個地點。"
               present: "只有貓砂盆和水的地點有工作項目。"
             pet:
-              present: "只有貓砂盆觀察可以選貓。"
-              other_household: "那隻貓屬於另一個家庭。"
-              blank: "請選擇一隻貓。"
+              present: "只有貓砂盆觀察可以選寵物。"
+              other_household: "那隻寵物屬於另一個家庭。"
+              blank: "請選擇一隻寵物。"
             care_spot:
               blank: "請選擇貓砂盆或水的地點。"
               invalid: "這項工作不適用於這個地點。"
             household:
               invalid: "這不屬於這個家庭。"
             tracker:
-              invalid: "那筆紀錄是另一隻貓的。"
+              invalid: "那筆紀錄是另一隻寵物的。"
             kind:
               inclusion: "未知的照顧類型。"
         ownership_transfer:
@@ -1969,7 +1979,7 @@ zh-TW:
               wrong_person: "這個移交是給別人的。"
               still_owner_changed: "這個家庭已經換了主人。"
               not_a_member_anymore: "你已經不是這個家庭的成員了。"
-              already_owns: "你已經有自己的家庭。請先移交它，或刪除其中的貓咪。"
+              already_owns: "你已經有自己的家庭。請先移交它，或刪除其中的寵物。"
             to_user:
               not_a_member: "只能交給家庭裡的成員。"
               already_owns: "這個人已經有自己的家庭了。"
@@ -2067,7 +2077,7 @@ zh-TW:
       create:
         connected: "%{provider} 已連結"
         connected_elsewhere: "這個 %{provider} 帳號已經用來登入另一個 Pet Tracker 帳號，所以沒有連結到這個帳號。"
-        first_time_sign_in: "這是您第一次登入，請先新增一隻貓以進行後續追蹤。"
+        first_time_sign_in: "這是您第一次登入，請先新增一隻寵物以進行後續追蹤。"
         welcome_back: "您已登入。歡迎回到貓咪餵食追蹤 App，%{username}"
         email_exists: "已有使用此電子郵件地址的帳號。請使用您的 %{service_methods} 帳號登入，以與此服務關聯。"
         enter_email_line: "請輸入電子郵件地址以完成您的 LINE 註冊。"
