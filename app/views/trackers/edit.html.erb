@@ -84,9 +84,10 @@
           </button>
         </div>
         <div class="mt-2 flex flex-wrap items-center gap-2">
-          <%# form="": not part of the form, so a half-typed time can't stop saving (it is never sent). %>
+          <%# form="": not part of the form, so a half-typed time can't stop saving (it is never sent).
+              It starts at the time it is now (come_back_controller#prefill). %>
           <input type="time" id="come_back_time" form="" aria-label="<%= t('trackers.edit.add_time') %>" class="<%= field %> !w-36 py-1.5"
-                 data-come-back-target="time" data-action="keydown.enter->come-back#add">
+                 data-come-back-target="time" data-action="input->come-back#touch change->come-back#touch keydown.enter->come-back#add">
           <button type="button" class="<%= settings_class(:button) %> py-1.5" data-action="come-back#add">+ <%= t('trackers.edit.add_time') %></button>
         </div>
         <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t('trackers.edit.come_back_hint', petname: petname) %></p>

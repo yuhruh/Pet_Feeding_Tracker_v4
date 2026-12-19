@@ -19,7 +19,12 @@ class TrackerEditPageTest < ApplicationSystemTestCase
 
   # The browser's time box is typed in its own 12- or 24-hour form, so set it as a picker would.
   def pick_time(time)
-    find("#come_back_time").execute_script("this.value = arguments[0]", time)
+    find("#come_back_time").execute_script("this.value = arguments[0]; this.dispatchEvent(new Event('input', { bubbles: true }))", time)
+  end
+
+  # The browser's clock, "19:52", as the time box shows it.
+  def browser_now
+    page.evaluate_script("(d => [d.getHours(), d.getMinutes()].map(n => String(n).padStart(2, '0')).join(':'))(new Date())")
   end
 
   def come_back_value
@@ -55,6 +60,42 @@ class TrackerEditPageTest < ApplicationSystemTestCase
     assert_text "Tracker was successfully updated"
     assert_equal "10:00, 12:30", @tracker.reload.come_back_to_eat
     assert_equal 2, @tracker.frequency
+  end
+
+  # Within a minute of the browser's clock, so a minute ticking over mid-test is fine.
+  def assert_about_now(time)
+    assert_match(/\A\d{2}:\d{2}\z/, time)
+    minutes = ->(t) { t.split(":").then { |h, m| h.to_i * 60 + m.to_i } }
+    gap = (minutes.(browser_now) - minutes.(time)) % 1440
+    assert_includes [ 0, 1 ], gap, "#{time} isn't the time it is now (#{browser_now})"
+  end
+
+  test "the time box starts at the time it is now, and Add time adds it" do
+    @tracker.update!(come_back_to_eat: "")
+    visit edit_pet_tracker_url(@pet, @tracker, locale: :en)
+
+    shown = find("#come_back_time").value
+    assert_about_now shown
+    click_on "Add time"
+    assert_equal shown, come_back_value
+    # Ready for the next one: back at the time it is now.
+    assert_about_now find("#come_back_time").value
+  end
+
+  test "saving doesn't add the time filled in for you, only one you picked" do
+    @tracker.update!(come_back_to_eat: "")
+    visit edit_pet_tracker_url(@pet, @tracker, locale: :en)
+    assert_not_empty find("#come_back_time").value
+
+    click_on "Save changes"
+    assert_text "Tracker was successfully updated"
+    assert_equal "", @tracker.reload.come_back_to_eat.to_s
+
+    visit edit_pet_tracker_url(@pet, @tracker, locale: :en)
+    pick_time "09:40"
+    click_on "Save changes"
+    assert_text "Tracker was successfully updated"
+    assert_equal "09:40", @tracker.reload.come_back_to_eat
   end
 
   test "come-back times after midnight go after the evening ones" do

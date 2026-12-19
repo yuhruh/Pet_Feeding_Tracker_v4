@@ -5,6 +5,8 @@ import { Controller } from "@hotwired/stimulus"
 // ("2:14, 4:11, 6:46,") show as they are, one chip per comma-separated part.
 // Times keep the order they happened in, counted from the meal time, so for a 20:39
 // meal 08:19 the next morning comes after 23:57.
+// The time box starts at the current time. A time only filled in that way is never
+// saved by itself: only one the person changed, or added with "Add time".
 export default class extends Controller {
   static targets = ["field", "list", "chip", "time", "none"]
   static values = { removeLabel: String }
@@ -14,14 +16,19 @@ export default class extends Controller {
     this.resort = () => this.sort()
     this.feedTime?.addEventListener("change", this.resort)
     this.sort()
+    this.prefill()
+    // Back on a page left open: show the time it is now, unless one was typed.
+    this.refresh = () => { if (document.visibilityState === "visible") this.prefill() }
+    document.addEventListener("visibilitychange", this.refresh)
     // A time picked but not added yet is kept when the meal is saved.
     this.form = this.element.closest("form")
-    this.addPending = () => this.add()
+    this.addPending = () => this.addPendingTime()
     this.form?.addEventListener("submit", this.addPending)
   }
 
   disconnect() {
     this.form?.removeEventListener("submit", this.addPending)
+    document.removeEventListener("visibilitychange", this.refresh)
     this.feedTime?.removeEventListener("change", this.resort)
   }
 
@@ -32,8 +39,27 @@ export default class extends Controller {
 
     const times = this.times().filter((t) => t !== "-")
     if (!times.includes(time)) times.push(time)
-    this.timeTarget.value = ""
+    this.touched = false
+    this.prefill()
     this.write(this.sorted(times))
+  }
+
+  // On saving: adds a time the person picked, not the one filled in for them.
+  addPendingTime() {
+    if (this.touched) this.add()
+  }
+
+  // The person changed the time box.
+  touch() {
+    this.touched = true
+  }
+
+  // The time box shows the time it is now ("19:52"), until the person changes it.
+  prefill() {
+    if (this.touched) return
+    const now = new Date()
+    const pad = (n) => String(n).padStart(2, "0")
+    this.timeTarget.value = `${pad(now.getHours())}:${pad(now.getMinutes())}`
   }
 
   // Puts the chips in order; the field is only rewritten when the order changes.
