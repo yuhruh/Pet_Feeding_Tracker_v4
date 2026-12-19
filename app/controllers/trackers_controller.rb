@@ -141,18 +141,27 @@ class TrackersController < ApplicationController
     end
   end
 
+  # The page groups the foods by type (each with a top-5 podium) or, with a food type
+  # chosen, lists that type page by page. The JSON keeps its old food_type filter.
   def favorite_food
-    all_favorite_foods = @pet.favorite_foods(food_type: params[:food_type])
-
-    require "will_paginate/array"
-    per_page = remember_per_page
-    @favorite_foods = all_favorite_foods.paginate(page: params[:page], per_page: per_page)
-
     respond_to do |format|
-      format.html
-      format.json do
-       render json: all_favorite_foods
+      format.html do
+        foods = @pet.favorite_foods
+        if (query = params[:q].to_s.squish.downcase).present?
+          foods = foods.select { |food| "#{food[:brand]} #{food[:description]}".include?(query) }
+        end
+        @food_type = params[:food_type].to_s.downcase.tr("-", "_").presence_in(TrackersHelper::FAVORITE_TYPE_ORDER)
+        if @food_type
+          require "will_paginate/array"
+          @favorite_foods = foods.select { |food| food[:food_type] == @food_type }.paginate(page: params[:page], per_page: remember_per_page)
+          @favorite_total = @favorite_foods.total_entries
+        else
+          @favorite_groups = foods.group_by { |food| food[:food_type] }
+                                  .sort_by { |type, _| TrackersHelper::FAVORITE_TYPE_ORDER.index(type) || TrackersHelper::FAVORITE_TYPE_ORDER.size }
+          @favorite_total = foods.size
+        end
       end
+      format.json { render json: @pet.favorite_foods(food_type: params[:food_type]) }
     end
   end
 

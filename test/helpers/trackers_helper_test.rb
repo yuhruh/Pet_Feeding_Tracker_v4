@@ -1,6 +1,8 @@
 require "test_helper"
 
 class TrackersHelperTest < ActionView::TestCase
+  include SettingsListHelper
+
   # pets(:one) belongs to users(:one), who is in Asia/Taipei:
   # 00:20 is stored as 16:20 UTC and 09:25 as 01:25 UTC.
   test "first occurrence of a food follows the local clock, not UTC" do
@@ -45,10 +47,17 @@ class TrackersHelperTest < ActionView::TestCase
     newcomer = favorite.merge(score: 20.4, vs_usual: 0.4, favorite: false, count: 1)
     only_wet = favorite.merge(food_type: "wet", score: 24.1, usual: 24.1, vs_usual: -0.0, only_of_type: true, count: 6)
 
-    assert_dom_equal '<div class="text-green-700 font-semibold">▲ 3.9 above the usual Kibble score (20.0)</div>', favorite_vs_usual(favorite)
-    assert_dom_equal '<div class="text-orange-700">▼ 2.3 below the usual Kibble score (20.0)</div>', favorite_vs_usual(below)
-    assert_dom_equal '<div class="text-gray-600">▲ 0.4 above the usual Kibble score (20.0)</div>', favorite_vs_usual(newcomer)
-    assert_dom_equal '<div class="text-green-700 font-semibold">= the usual Wet score (24.1)</div>', favorite_vs_usual(only_wet)
+    up = "whitespace-nowrap font-semibold text-emerald-600 dark:text-emerald-400"
+    assert_dom_equal %(<span class="#{up}" title="▲ 3.9 above the usual Kibble score (20.0)">▲ 3.9</span>), favorite_vs_usual(favorite)
+    assert_dom_equal %(<span class="whitespace-nowrap font-semibold text-orange-600 dark:text-orange-400" title="▼ 2.3 below the usual Kibble score (20.0)">▼ 2.3</span>), favorite_vs_usual(below)
+    assert_dom_equal %(<span class="#{up}" title="▲ 0.4 above the usual Kibble score (20.0)">▲ 0.4</span>), favorite_vs_usual(newcomer)
+    assert_dom_equal %(<span class="whitespace-nowrap font-semibold #{settings_class(:muted)}" title="= the usual Wet score (24.1)">=</span>), favorite_vs_usual(only_wet)
+
+    # The bar: score out of 50, colored like the meal scores, a tick at the usual score.
+    bar = Nokogiri::HTML.fragment(favorite_bar(favorite))
+    assert_equal "Score 23.9 out of 50; usual 20.0", bar.at("[role=img]")["aria-label"]
+    assert_equal [ "width: 47.8%", "left: 40.0%" ], bar.css("[style]").map { |part| part["style"] }
+    assert_includes bar.at("[style^=width]")["class"], "bg-amber-400"
 
     assert_equal "from 10 meals since 2025/03/04", favorite_meals_line(favorite)
     assert_equal "from 1 meal since 2025/03/04 · too few meals to tell", favorite_meals_line(newcomer)

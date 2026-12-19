@@ -81,23 +81,38 @@
         "weight_placeholder": "e.g. 4.5"
       },
       "favorite_food": {
-        "brand": "brand",
-        "description": "description",
-        "favorite_score": "best days (meal score)",
-        "food_score": "food score",
-        "food_type": "food type",
         "hints": {
           "few_meals": "too few meals to tell",
           "only_of_type": "the only %{type} food listed"
         },
         "kibble_prices": "%{petname}'s kibble prices",
-        "legend": "Food score: the average of all meals of this food, out of 50, with recent meals counting more. Usual: %{petname}'s average for all foods of that type. ⭐ = at least 1 point above usual.",
+        "legend": "The score is the average of all meals of this food, out of 50, with recent meals counting more. The bar shows the score, and the │ mark shows %{petname}'s usual score for that food type: the average of all its foods of that type. ▲ is above usual, ▼ below.",
+        "list": {
+          "bar_label": "Score %{score} out of 50; usual %{usual}",
+          "best_days": "Best days",
+          "best_first": "best first",
+          "foods_count": {
+            "one": "1 food",
+            "other": "%{count} foods"
+          },
+          "how": "How is the score worked out?",
+          "meals_short": {
+            "one": "1 meal",
+            "other": "%{count} meals"
+          },
+          "no_match": "No foods match your search.",
+          "search_label": "Search favorite foods",
+          "search_placeholder": "Search brand or food",
+          "see_all": "See all %{count} %{type} foods ›",
+          "see_meals": "See its meals ›",
+          "title": "%{petname}'s favorite foods",
+          "usual": "usual score"
+        },
         "meals": {
           "one": "from 1 meal since %{date}",
           "other": "from %{count} meals since %{date}"
         },
         "no_record": "%{petname} does not have any eating record yet 😿",
-        "out_of": "/ 50",
         "vs_usual": {
           "above": "▲ %{diff} above the usual %{type} score (%{usual})",
           "below": "▼ %{diff} below the usual %{type} score (%{usual})",
@@ -401,20 +416,35 @@
         "weight_placeholder": "例：4.5"
       },
       "favorite_food": {
-        "brand": "ブランド",
-        "description": "説明",
-        "favorite_score": "ベストの日（食事スコア）",
-        "food_score": "フードスコア",
-        "food_type": "食事の種類",
         "hints": {
           "few_meals": "食数が少なく、まだ判断できません",
           "only_of_type": "リストで唯一の%{type}"
         },
         "kibble_prices": "%{petname}のフード価格",
-        "legend": "フードスコア：このフードの全食事の平均（50点満点）で、最近の食事ほど重く数えます。いつも：%{petname}の同じ種類のフードの平均。⭐ = いつもより1点以上高い。",
+        "legend": "スコアはこのフードの全食事の平均（50点満点）で、最近の食事ほど重く数えます。バーがスコア、│ の印は%{petname}のそのフードタイプのいつものスコア（そのタイプの全フードの平均）です。▲ はいつもより上、▼ は下。",
+        "list": {
+          "bar_label": "スコア %{score}（50点満点）、いつもは %{usual}",
+          "best_days": "ベストな日",
+          "best_first": "好きな順",
+          "foods_count": {
+            "one": "1種類",
+            "other": "%{count}種類"
+          },
+          "how": "スコアの計算方法",
+          "meals_short": {
+            "one": "1食",
+            "other": "%{count}食"
+          },
+          "no_match": "検索に合うフードはありません。",
+          "search_label": "お気に入りフードを検索",
+          "search_placeholder": "ブランドやフードで検索",
+          "see_all": "%{type}フード%{count}種類をすべて見る ›",
+          "see_meals": "このフードの食事を見る ›",
+          "title": "%{petname}のお気に入りフード",
+          "usual": "いつものスコア"
+        },
         "meals": "%{date} から %{count} 食",
         "no_record": "%{petname}にはまだ食事の記録がありません 😿",
-        "out_of": "/ 50",
         "vs_usual": {
           "above": "▲ いつもの%{type}のスコア（%{usual}）より %{diff} 高い",
           "below": "▼ いつもの%{type}のスコア（%{usual}）より %{diff} 低い",
@@ -718,20 +748,35 @@
         "weight_placeholder": "例如 4.5"
       },
       "favorite_food": {
-        "brand": "品牌",
-        "description": "描述",
-        "favorite_score": "最佳日子（每餐分數）",
-        "food_score": "食物分數",
-        "food_type": "食物類型",
         "hints": {
           "few_meals": "餐數太少，還看不出來",
           "only_of_type": "列表中唯一的%{type}"
         },
         "kibble_prices": "%{petname} 的飼料價格",
-        "legend": "食物分數：這個食物所有餐的平均（滿分 50），近期的餐比重較高。平常：%{petname}同類食物的平均分數。⭐ = 比平常高 1 分以上。",
+        "legend": "分數是這個食物所有餐點的平均（滿分 50），越近的餐點算得越多。長條是分數，│ 記號是%{petname}這類食物的平常分數：牠吃過的這類食物的平均。▲ 高於平常，▼ 低於平常。",
+        "list": {
+          "bar_label": "分數 %{score}（滿分 50）；平常 %{usual}",
+          "best_days": "最佳的日子",
+          "best_first": "最愛的排前面",
+          "foods_count": {
+            "one": "1 種食物",
+            "other": "%{count} 種食物"
+          },
+          "how": "分數怎麼算？",
+          "meals_short": {
+            "one": "1 餐",
+            "other": "%{count} 餐"
+          },
+          "no_match": "沒有符合搜尋的食物。",
+          "search_label": "搜尋最愛的食物",
+          "search_placeholder": "搜尋品牌或食物",
+          "see_all": "看全部 %{count} 種%{type}食物 ›",
+          "see_meals": "看這個食物的餐點 ›",
+          "title": "%{petname} 最愛的食物",
+          "usual": "平常分數"
+        },
         "meals": "根據 %{count} 餐，從 %{date} 起",
         "no_record": "%{petname}還沒有任何飲食記錄 😿",
-        "out_of": "/ 50",
         "vs_usual": {
           "above": "▲ 比平常的%{type}分數（%{usual}）高 %{diff}",
           "below": "▼ 比平常的%{type}分數（%{usual}）低 %{diff}",

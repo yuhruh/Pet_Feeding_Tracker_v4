@@ -28,18 +28,33 @@ module TrackersHelper
 
   # The Favorite List's comparison line: how far a food's score is from the
   # pet's usual score for that food type. Green for a favorite, orange below usual.
+  # Favorite foods are grouped in this order; each group's heading has its emoji.
+  FAVORITE_TYPE_ORDER = %w[wet kibble freeze_dried other].freeze
+  FAVORITE_TYPE_EMOJI = { "wet" => "🥫", "kibble" => "🥣", "freeze_dried" => "🧊", "other" => "🍽️" }.freeze
+
+  # "▲ 6.7" against the usual score for the food's type; the full sentence is its title.
   def favorite_vs_usual(food)
     key = if food[:vs_usual].positive? then :above
     elsif food[:vs_usual].negative? then :below
     else :same
     end
-    css = if food[:favorite] then "text-green-700 font-semibold"
-    elsif key == :below then "text-orange-700"
-    else "text-gray-600"
+    css = { above: "text-emerald-600 dark:text-emerald-400", below: "text-orange-600 dark:text-orange-400", same: settings_class(:muted) }.fetch(key)
+    text = key == :same ? "=" : "#{key == :above ? "▲" : "▼"} #{format("%.1f", food[:vs_usual].abs)}"
+    sentence = t("trackers.favorite_food.vs_usual.#{key}", type: t("trackers.food_types.#{food[:food_type]}", default: food[:food_type].to_s),
+                 usual: format("%.1f", food[:usual]), diff: format("%.1f", food[:vs_usual].abs))
+    tag.span(text, class: "whitespace-nowrap font-semibold #{css}", title: sentence)
+  end
+
+  # The score out of 50 as a bar, colored like the meal scores, with a tick at the
+  # usual score for the food's type.
+  def favorite_bar(food, height: "h-1.5")
+    share = ->(score) { (score.to_f / 50 * 100).clamp(0, 100).round(1) }
+    color = if food[:score] >= 30 then "bg-emerald-500" elsif food[:score] >= 15 then "bg-amber-400" else "bg-rose-400" end
+    label = t("trackers.favorite_food.list.bar_label", score: format("%.1f", food[:score]), usual: format("%.1f", food[:usual]))
+    tag.div(class: "relative #{height} rounded-full bg-slate-200 dark:bg-slate-700", role: "img", aria: { label: label }) do
+      tag.div(class: "#{height} rounded-full #{color}", style: "width: #{share.(food[:score])}%") +
+        tag.div(class: "absolute -top-1 -bottom-1 w-0.5 rounded bg-slate-600 dark:bg-slate-200", style: "left: #{share.(food[:usual])}%")
     end
-    text = t("trackers.favorite_food.vs_usual.#{key}", type: t("trackers.food_types.#{food[:food_type]}"),
-             usual: format("%.1f", food[:usual]), diff: format("%.1f", food[:vs_usual].abs))
-    tag.div(text, class: css)
   end
 
   # How many meals a food's score comes from and since when, plus why it may
