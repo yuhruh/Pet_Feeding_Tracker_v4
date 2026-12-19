@@ -988,6 +988,13 @@ en:
         pet:
           one: "1 pet"
           other: "%{count} pets"
+      species_counts:
+        cat:
+          one: "1 cat"
+          other: "%{count} cats"
+        dog:
+          one: "1 dog"
+          other: "%{count} dogs"
       cats:
         cat: "Cats"
         dog: "Dogs"

@@ -988,6 +988,13 @@ zh-TW:
         pet:
           one: "1 隻寵物"
           other: "%{count} 隻寵物"
+      species_counts:
+        cat:
+          one: "1 隻貓"
+          other: "%{count} 隻貓"
+        dog:
+          one: "1 隻狗"
+          other: "%{count} 隻狗"
       cats:
         cat: "貓咪"
         dog: "狗狗"

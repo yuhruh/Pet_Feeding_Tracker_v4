@@ -5,7 +5,9 @@ class PetsController < ApplicationController
 
   # GET /pets or /pets.json
   def index
-    @pets = Current.user.owned_pets.paginate(page: params[:page], per_page: 5)
+    # Cats first, then dogs, oldest first: with both, each species' group stays together across pages.
+    @pets = Current.user.owned_pets.order(:species, :id).paginate(page: params[:page], per_page: 5)
+    @species_counts = Current.user.owned_pets.group(:species).count
   end
 
   # GET /pets/1 or /pets/1.json

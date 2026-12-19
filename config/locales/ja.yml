@@ -988,6 +988,13 @@
         pet:
           one: "1匹"
           other: "%{count}匹"
+      species_counts:
+        cat:
+          one: "猫1匹"
+          other: "猫%{count}匹"
+        dog:
+          one: "犬1匹"
+          other: "犬%{count}匹"
       cats:
         cat: "猫"
         dog: "犬"

@@ -21,6 +21,7 @@ class Pet < ApplicationRecord
   # Chosen on the pet form. The monthly kibble price check uses it to leave out the
   # other species' food, and the pages use it to say "cat" or "dog" (Pet.kind_of).
   enum :species, { cat: "cat", dog: "dog" }, default: "cat", validate: true
+  SPECIES_EMOJI = { "cat" => "🐱", "dog" => "🐶" }.freeze
 
   # What to call these pets on a page: "cat" or "dog" when they are all one species,
   # "pet" when there are both or none yet.
