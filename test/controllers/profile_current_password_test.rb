@@ -15,6 +15,19 @@ class ProfileCurrentPasswordTest < ActionDispatch::IntegrationTest
     assert_select "#current_password_hint a[href=?]", new_password_path(locale: I18n.default_locale)
   end
 
+  test "the edit page: every field, grouped, with the current password box closed until it's needed" do
+    get edit_users_url
+
+    assert_select "h1", text: "Edit profile"
+    %w[username email_address password password_confirmation current_password gemini_api_key timezone].each do |name|
+      assert_select "#edit_profile input[name='user[#{name}]']", 1
+    end
+    assert_select "#current_password_box.hidden[data-profile-form-target=current]"
+    assert_select "input[name='user[timezone]'][readonly]"
+    assert_select "input[type=submit][value='Save changes']"
+    assert_select "#edit_profile a[href=?]", users_path(locale: I18n.default_locale), text: "Cancel"
+  end
+
   test "a new password without the current password is refused" do
     patch users_url, params: { user: { password: "new-password1", password_confirmation: "new-password1" } }
     assert_refused
@@ -78,5 +91,6 @@ class ProfileCurrentPasswordTest < ActionDispatch::IntegrationTest
       assert_response :unprocessable_entity
       assert_select "#current_password_hint ~ p", text: I18n.t("users.update.current_password_incorrect")
       assert_select "input[name='user[current_password]'][aria-invalid=true]"
+      assert_select "#current_password_box:not(.hidden)"
     end
 end

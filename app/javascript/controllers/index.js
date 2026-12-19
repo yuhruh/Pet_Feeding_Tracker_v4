@@ -22,6 +22,9 @@ application.register("copy", CopyController)
 import HealthFormController from "controllers/health_form_controller"
 application.register("health-form", HealthFormController)
 
+import ProfileFormController from "controllers/profile_form_controller"
+application.register("profile-form", ProfileFormController)
+
 import DismissController from "controllers/dismiss_controller"
 application.register("dismiss", DismissController)
 

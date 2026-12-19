@@ -71,7 +71,7 @@ Your **profile page** lists every way into your account under **Sign-in methods*
 
 ### Timezone
 
-The app will automatically detect your local timezone when setting up your account to ensure all tracking data is accurate. You can also manually update your timezone in your user settings.
+Your time zone is taken from your device when you create your account, so times and reminders match your day. It shows on your account page and on **Edit profile**, and can't be changed by hand.
 
 ## Pet Management
 
@@ -294,7 +294,7 @@ Keep your pet's checkups and blood test results in one place and see how they ch
 
 ### Reading Reports with AI
 
-1.  **Add your Gemini API key:** in your account settings, paste your own Google Gemini API key (the page explains how to get one).
+1.  **Add your Gemini API key:** on your account page, tap **Edit** and paste your own Google Gemini API key under **Health report photos** (tap **How to get a free key** for the steps).
 2.  **Fill it from photos:** on the health check form, tap **Choose** under **Fill it from photos** and pick photos of the report (up to 5 photos, 10 MB each, 14 MB in total).
 3.  **Check the results:** Gemini fills in the values it finds and says how many it filled (e.g. `Filled 34 of 41 values`). Filled boxes stay **outlined in green** until you change them. Check them against the report, then save; nothing is saved until you do.
 

@@ -1,160 +1,111 @@
-<div class="container mx-auto mb-4 mt-2">
-  <div class="flex flex-col justify-center bg-gray-50 dark:bg-gray-800 border-2 border-gray-300 shadow-md rounded-lg p-4 sm:p-6">
-    <div class="mx-auto mb-6">
-      <h1 class="text-center font-semibold text-xl capitalize md:text-2xl lg:text-4xl"><%= t(".title", username: Current.user.username.split(' ').map(&:capitalize).join(" ")) %></h1>
+<%# Edit profile, in the account page's look. "Current password" shows only when it's needed:
+    once a new password is typed or the email changed (profile_form_controller), or after
+    a refused save. UsersController#update decides; this only saves a box nobody needs. %>
+<% display_name = @user.username_was.to_s.split(" ").map(&:capitalize).join(" ") %>
+<% content_for :title, t(".title") %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-100" %>
+<% bad = "!border-red-500" %>
+<% label = "mb-1 block text-sm font-medium" %>
+<% optional = tag.span(t(".optional"), class: "font-normal #{settings_class(:muted)}") %>
+<% error = ->(messages) { safe_join(messages.map { |message| tag.p(message, class: "mt-1 text-sm text-red-600 dark:text-red-400") }) } %>
+<% needs_current = @user.errors[:current_password].any? || @user.errors[:password].any? || @user.errors[:password_confirmation].any? || @user.will_save_change_to_email_address? %>
+
+<div id="edit_profile" class="mx-auto w-full max-w-lg px-4 pt-6 text-slate-900 dark:text-slate-100">
+  <%= web_back_link "‹ #{t('.back')}", users_path, class: "text-sm #{settings_class(:muted)} hover:underline" %>
+  <div class="mt-3 flex items-center gap-3">
+    <div class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-orange-100 font-semibold text-orange-700" aria-hidden="true">
+      <%= display_name.split.map(&:first).first(2).join.upcase %>
     </div>
-
-    <%= form_with(model: @user, url: users_path, method: :patch) do |form| %>
-      <%# The demo account's profile is shown, not changed (DemoAccountGuard). %>
-      <fieldset <%= "disabled" if demo_account? %> class="contents">
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-right"><%= t(".username") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.text_field :username, value: @user.username, class: "shadow-md rounded-md border border-gray-400 focus:outline-softBlue px-3 py-2 w-1/2 dark:text-black", :required => true %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-right"><%= t(".email") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.email_field :email_address, required: true, value: @user.email_address, class: "dark:text-black shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:email_address].any?}" %>
-          <% form.object.errors.full_messages_for(:email_address).each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1">
-              <%= message %>
-            </p> 
-          <% end %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 optional capitalize md:text-right"><%= t(".password") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.password_field :password, autocomplete: "new-password", minlength: User::MINIMUM_PASSWORD_LENGTH, aria: { describedby: "password_hint" }, placeholder: t(".password_placeholder"), class: "dark:text-black shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:password].any?}" %>
-          <span id="password_hint" class="mt-2 text-sm italic"><%= t(".password_hint", count: User::MINIMUM_PASSWORD_LENGTH) %></span>
-          <% form.object.errors.full_messages_for(:password).each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1">
-              <%= message %>
-            </p>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 optional capitalize md:text-right"><%= t(".password_confirmation") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.password_field :password_confirmation, autocomplete: "new-password", placeholder: t(".password_confirmation_placeholder"), class: "dark:text-black shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:password_confirmation].any?}" %>
-          <% form.object.errors.full_messages_for(:password_confirmation).each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1">
-              <%= message %>
-            </p>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :current_password, t(".current_password"), class: "text-base font-medium text-gray-700 dark:text-gray-100 optional capitalize md:text-right" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.password_field :current_password, autocomplete: "current-password", placeholder: t(".current_password_placeholder"),
-                aria: { describedby: "current_password_hint", invalid: form.object.errors[:current_password].any? },
-                class: "dark:text-black shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:current_password].any?}" %>
-          <span id="current_password_hint" class="mt-2 text-sm italic w-1/2">
-            <%= t(".current_password_hint") %>
-            <%= link_to t(".current_password_forgot_link"), new_password_path, class: "underline text-softBlue" %>
-          </span>
-          <% form.object.errors[:current_password].each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1"><%= message %></p>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :gemini_api_key, class: "text-base font-medium text-gray-700 dark:text-gray-100 optional capitalize md:text-right" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.password_field :gemini_api_key, value: (User::SAVED_GEMINI_KEY_MASK if @user.gemini_api_key_was.present?), placeholder: "AIza...", autocomplete: "off", class: "shadow-md rounded-md border border-gray-400 focus:outline-softBlue px-3 py-2 w-1/2 bg-white text-gray-900" %>
-          
-          <details class="w-1/2 mt-4 bg-amber-50 dark:bg-gray-700 border border-amber-200 dark:border-gray-600 rounded-lg p-3 shadow-sm transition-all duration-300">
-            <summary class="text-sm font-bold text-amber-800 dark:text-amber-400 cursor-pointer hover:text-amber-600 list-none flex items-center">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <%= t(".gemini_api_key_instruction.title") %>
-            </summary>
-            
-            <div class="mt-4 space-y-4 text-xs md:text-sm text-gray-700 dark:text-gray-200">
-              <div class="flex items-start space-x-3">
-                <div class="flex-shrink-0 w-6 h-6 bg-amber-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
-                <div>
-                  <%= t(".gemini_api_key_instruction.step_1") %>:
-                  <a href="https://aistudio.google.com/" target="_blank" class="text-blue-600 dark:text-blue-400 underline font-semibold">
-                    <%= t(".gemini_api_key_instruction.step_1_link") %>
-                  </a>
-                </div>
-              </div>
-
-              <div class="flex items-start space-x-3 border-l-2 border-amber-200 dark:border-gray-500 ml-3 pl-4">
-                <div class="flex-shrink-0 w-6 h-6 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
-                <p class="pt-1"><%= t(".gemini_api_key_instruction.step_2") %></p>
-              </div>
-
-              <div class="flex items-start space-x-3 border-l-2 border-amber-200 dark:border-gray-500 ml-3 pl-4">
-                <div class="flex-shrink-0 w-6 h-6 bg-amber-400 text-white rounded-full flex items-center justify-center font-bold">3</div>
-                <p class="pt-1"><%= t(".gemini_api_key_instruction.step_3") %></p>
-              </div>
-
-              <div class="flex items-start space-x-3 border-l-2 border-amber-200 dark:border-gray-500 ml-3 pl-4">
-                <div class="flex-shrink-0 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
-                <p class="pt-1"><%= t(".gemini_api_key_instruction.step_4") %></p>
-              </div>
-              
-              <div class="bg-white dark:bg-gray-800 p-2 rounded border border-gray-200 dark:border-gray-600 mt-2 italic text-[10px] text-gray-500">
-                <%= t("shared.gemini_key_banner.message") %>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row" data-controller="time-zone">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :timezone, t(".timezone"), class: "text-base font-medium text-gray-700 dark:text-gray-100 capitalize md:text-right" %>
-        </div>
-        <% if @user.timezone.blank? %>
-          <div class="flex flex-col items-center md:items-start md:w-5/6">
-            <%= form.text_field :timezone, data: {"time_zone_target" => "tz"}, class: "dark:text-black shadow-md rounded-md border border-gray-400 bg-gray-100 px-3 py-2 w-1/2 focus:outline-none", readonly: true %>
-          </div>
-        <% else %>
-          <div class="flex flex-col items-center md:items-start md:w-5/6">
-            <%= form.text_field :timezone, value: @user.timezone, class: "dark:text-black dark:bg-gray-300 shadow-md rounded-md border border-gray-400 bg-gray-100 px-3 py-2 w-1/2 focus:outline-none", readonly: true %>
-            <span class="mt-2 text-sm italic"><%= t(".timezone_readonly_note") %></span>
-          </div>
-        <% end %>
-      </div>
-
-      </fieldset>
-      <div class="flex flex-col justify-center items-center space-x-4 mb-4 md:flex-row">
-        <div class="mb-4">
-          <% if demo_account? %>
-            <%= demo_locked_button t(".update_profile_button") %>
-          <% else %>
-          <%= form.submit t(".update_profile_button"), class: "text-center rounded-md px-3.5 py-2.5 text-white bg-softBlue hover:bg-white hover:text-softBlue hover:border-2 hover:border-softBlue inline-block font-medium cursor-pointer" %>
-          <% end %>
-        </div>
-        <div class="mb-4">
-          <%= link_to t(".cancel_button", username: @user.username.split(" ").map(&:capitalize).join(" ")), users_path, class: "text-center rounded-md px-3.5 py-2.5 text-white bg-grayishBlue hover:bg-white hover:text-grayishBlue hover:border-2 hover:border-grayishBlue inline-block font-medium cursor-pointer" %>
-        </div>
-      </div>
-    <% end %>
+    <div class="min-w-0">
+      <h1 class="text-2xl font-bold"><%= t(".heading") %></h1>
+      <p class="break-words text-sm <%= settings_class(:muted) %>"><%= display_name %></p>
+    </div>
   </div>
+
+  <%= form_with(model: @user, url: users_path, method: :patch, data: { controller: "profile-form", profile_form_email_value: @user.email_address_was }) do |form| %>
+    <%# The demo account's profile is shown, not changed (DemoAccountGuard). %>
+    <fieldset <%= "disabled" if demo_account? %> class="contents">
+      <h2 class="<%= settings_class(:heading) %>"><%= t(".profile") %></h2>
+      <div class="<%= settings_class(:card) %> space-y-4 p-5">
+        <div>
+          <%= form.label :username, t(".username"), class: label %>
+          <%= form.text_field :username, required: true, autocomplete: "nickname", class: "#{field} #{bad if @user.errors[:username].any?}" %>
+          <%= error.(@user.errors.full_messages_for(:username)) %>
+        </div>
+        <div>
+          <%= form.label :email_address, t(".email"), class: label %>
+          <%= form.email_field :email_address, required: true, autocomplete: "email", class: "#{field} #{bad if @user.errors[:email_address].any?}",
+                data: { profile_form_target: "email", action: "input->profile-form#update" } %>
+          <%= error.(@user.errors.full_messages_for(:email_address)) %>
+        </div>
+      </div>
+
+      <h2 class="<%= settings_class(:heading) %>"><%= t(".change_password") %></h2>
+      <div class="<%= settings_class(:card) %> space-y-4 p-5">
+        <div>
+          <%= form.label :password, class: label do %><%= t(".password") %> <%= optional %><% end %>
+          <%= form.password_field :password, autocomplete: "new-password", minlength: User::MINIMUM_PASSWORD_LENGTH, aria: { describedby: "password_hint" },
+                placeholder: t(".password_placeholder"), class: "#{field} #{bad if @user.errors[:password].any?}",
+                data: { profile_form_target: "password", action: "input->profile-form#update" } %>
+          <p id="password_hint" class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t(".password_hint", count: User::MINIMUM_PASSWORD_LENGTH) %></p>
+          <%= error.(@user.errors.full_messages_for(:password)) %>
+        </div>
+        <div>
+          <%= form.label :password_confirmation, class: label do %><%= t(".password_confirmation") %> <%= optional %><% end %>
+          <%= form.password_field :password_confirmation, autocomplete: "new-password", placeholder: t(".password_confirmation_placeholder"),
+                class: "#{field} #{bad if @user.errors[:password_confirmation].any?}",
+                data: { profile_form_target: "password", action: "input->profile-form#update" } %>
+          <%= error.(@user.errors.full_messages_for(:password_confirmation)) %>
+        </div>
+
+        <div id="current_password_box" data-profile-form-target="current" class="<%= 'hidden' unless needs_current %> rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-700/60 dark:bg-amber-500/10">
+          <%= form.label :current_password, class: "mb-1 block text-sm font-semibold" do %><span aria-hidden="true">🔒</span> <%= t(".current_password") %><% end %>
+          <%= form.password_field :current_password, autocomplete: "current-password", placeholder: t(".current_password_placeholder"),
+                aria: { describedby: "current_password_hint", invalid: @user.errors[:current_password].any? },
+                class: "#{field} #{bad if @user.errors[:current_password].any?}" %>
+          <p id="current_password_hint" class="mt-1 text-xs <%= settings_class(:muted) %>">
+            <%= t(".current_password_hint") %>
+            <%= link_to t(".current_password_forgot_link"), new_password_path, class: "text-sky-600 underline dark:text-sky-400" %>
+          </p>
+          <%= error.(@user.errors[:current_password]) %>
+        </div>
+      </div>
+
+      <h2 class="<%= settings_class(:heading) %>"><%= t(".photos") %></h2>
+      <div class="<%= settings_class(:card) %> p-5">
+        <%= form.label :gemini_api_key, class: label do %><%= t(".gemini_api_key") %> <%= optional %><% end %>
+        <%= form.password_field :gemini_api_key, value: (User::SAVED_GEMINI_KEY_MASK if @user.gemini_api_key_was.present?), placeholder: "AIza…", autocomplete: "off",
+              aria: { describedby: "gemini_api_key_note" }, class: field %>
+        <p id="gemini_api_key_note" class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t(".gemini_note") %></p>
+        <details class="mt-2">
+          <summary class="cursor-pointer list-none text-sm font-medium text-amber-700 hover:underline dark:text-amber-400">ⓘ <%= t(".gemini_api_key_instruction.title") %> ›</summary>
+          <ol class="ml-5 mt-2 list-decimal space-y-1 text-sm <%= settings_class(:muted) %>">
+            <li><%= t(".gemini_api_key_instruction.step_1") %>: <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-sky-600 underline dark:text-sky-400"><%= t(".gemini_api_key_instruction.step_1_link") %></a></li>
+            <li><%= t(".gemini_api_key_instruction.step_2") %></li>
+            <li><%= t(".gemini_api_key_instruction.step_3") %></li>
+            <li><%= t(".gemini_api_key_instruction.step_4") %></li>
+          </ol>
+        </details>
+      </div>
+
+      <%# Read-only: set from the device. A blank one is filled in from the browser (time_zone_controller). %>
+      <div class="mt-6 <%= settings_class(:card) %> flex items-center justify-between gap-3 px-5 py-3.5" data-controller="time-zone">
+        <%= form.label :timezone, t(".timezone"), class: "shrink-0 whitespace-nowrap #{settings_class(:muted)}" %>
+        <span class="flex min-w-0 flex-col items-end">
+          <%= form.text_field :timezone, readonly: true, data: ({ time_zone_target: "tz" } if @user.timezone.blank?),
+                class: "w-full min-w-0 border-0 bg-transparent p-0 text-right focus:outline-none focus:ring-0", aria: { describedby: "timezone_note" } %>
+          <span id="timezone_note" class="text-xs <%= settings_class(:muted) %>"><%= t(".timezone_note") %></span>
+        </span>
+      </div>
+    </fieldset>
+
+    <div class="sticky bottom-0 z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-700 dark:bg-[#1e2433]/95">
+      <%= link_to t(".cancel_button"), users_path, class: "#{settings_class(:button)} !py-1.5" %>
+      <% if demo_account? %>
+        <%= demo_locked_button t(".update_profile_button"), note: false %>
+      <% else %>
+        <%= form.submit t(".update_profile_button"), class: "#{settings_class(:primary)} cursor-pointer" %>
+      <% end %>
+    </div>
+  <% end %>
 </div>
