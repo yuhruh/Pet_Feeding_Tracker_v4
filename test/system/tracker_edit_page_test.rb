@@ -57,6 +57,17 @@ class TrackerEditPageTest < ApplicationSystemTestCase
     assert_equal 2, @tracker.frequency
   end
 
+  test "come-back times after midnight go after the evening ones" do
+    Time.use_zone(@pet.timezone) { @tracker.update!(feed_time: "20:39", come_back_to_eat: "08:19, 21:13") }
+    visit edit_pet_tracker_url(@pet, @tracker, locale: :en)
+
+    assert_equal %w[21:13 08:19], all("[data-chip]").map { |chip| chip["data-chip"] }
+    pick_time "23:57"
+    click_on "Add time"
+    assert_equal "21:13, 23:57, 08:19", come_back_value
+    assert_equal %w[21:13 23:57 08:19], all("[data-chip]").map { |chip| chip["data-chip"] }
+  end
+
   test "the leftover shows what was eaten, and more than was served can't be saved" do
     visit edit_pet_tracker_url(@pet, @tracker, locale: :en)
     assert_text "g of 70 g"
