@@ -41,16 +41,36 @@ class HealthCheckOcrUploadSystemTest < ApplicationSystemTestCase
     assert_equal 0, page.evaluate_script("window.__ocrUploads")
   end
 
-  test "a valid image is uploaded and fills in the form" do
+  test "a valid image is uploaded and fills in the form: green boxes, a count, the sections' counts" do
     fake_service = Object.new
-    fake_service.define_singleton_method(:call) { { "crea" => 1.2 } }
+    fake_service.define_singleton_method(:call) { { "crea" => 1.2, "bun" => 24, "rbc" => 9.8, "felv" => "Negative", "sdma" => 12, "alt" => nil } }
     # a lambda: minitest calls any stub value that responds to #call instead of returning it
     GeminiOcrService.stub(:new, ->(*) { fake_service }) do
       attach_file "ocr_file_upload", [ @png ], make_visible: true
-      assert_selector "[data-ocr-upload-target='status']", text: I18n.t("shared.ocr_auto_fill.status_success"), wait: 10
-      assert_field "health_check_crea", with: "1.2"
+      assert_selector "[data-ocr-upload-target='status']", text: "✓ Filled 4 of 41 values.", wait: 10
     end
     assert_equal 1, page.evaluate_script("window.__ocrUploads")
+    assert_field "health_check_crea", with: "1.2"
+    assert_field "health_check_felv", with: "Negative"
+    assert_selector "#health_check_crea.ring-emerald-500"
+    assert_selector "a[href='#health_section_kidney']", text: "Kidney · 2/3"
+    assert_selector "#health_section_blood h2", text: "1 of 18 filled"
+
+    # The green outline stays until the box is changed by hand.
+    sleep 0.2
+    assert_selector "#health_check_bun.ring-emerald-500"
+    fill_in "health_check_bun", with: "25"
+    assert_no_selector "#health_check_bun.ring-emerald-500"
+    assert_selector "#health_check_crea.ring-emerald-500"
+  end
+
+  test "photos with no values say so" do
+    fake_service = Object.new
+    fake_service.define_singleton_method(:call) { {} }
+    GeminiOcrService.stub(:new, ->(*) { fake_service }) do
+      attach_file "ocr_file_upload", [ @png ], make_visible: true
+      assert_selector "[data-ocr-upload-target='status']", text: I18n.t("shared.ocr_auto_fill.status_none"), wait: 10
+    end
   end
 
   private

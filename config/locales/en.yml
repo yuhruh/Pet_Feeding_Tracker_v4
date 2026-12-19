@@ -664,14 +664,14 @@ en:
             ordered: true
             items:
               - "Open it: From your pet's profile, go to 'Health Checks' and add a new one."
-              - "Enter the results: The exam date and the values from the report: blood count, kidney, liver, pancreas, heart and other results such as FIV and FeLV."
-              - "Save: The results are listed by date, and you can delete several at once."
+              - "Enter the results: The exam date, then the values from the report, sorted by body system: blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart, and infections (FeLV, FIV). The chips at the top jump to each section and show how many of its values are filled, and each box shows its unit."
+              - "Save: Tap Save report at the bottom. The results are listed by date, and you can delete several at once."
           - title: "Reading Reports with AI"
             ordered: true
             items:
               - "Add your Gemini API key: In your account settings, paste your own Google Gemini API key (the page explains how to get one)."
-              - "Upload photos: On the health check form, upload photos of the report (up to 5 images, 10 MB each)."
-              - "Check the results: Gemini fills in the values it finds. Check them against the report before saving."
+              - "Fill it from photos: On the health check form, tap Choose under 'Fill it from photos' and pick photos of the report (up to 5 images, 10 MB each)."
+              - "Check the results: Gemini fills in the values it finds and says how many it filled. Filled boxes stay outlined in green until you change them. Check them against the report, then save; nothing is saved until you do."
       - id: "vet_visits"
         title: "Vet Visits"
         description: "Prepare questions before a vet visit and record the vet's answers afterwards."
@@ -1136,15 +1136,16 @@ en:
       cta: "Get Key & Add to Profile"
       dismiss: "Dismiss"
     ocr_auto_fill:
-      title: "AI Auto-Fill Report"
-      description: "Upload up to %{max_files} images of your lab report (PNG, JPEG, WebP or HEIC · up to %{max_file_size} each, %{max_total_size} in total) and let Gemini AI fill out the numbers for you automatically!"
-      select_button: "Select Report Image"
-      status_reading: "Reading %{count} report %{pages} with AI..."
-      status_success: "Data extracted successfully!"
+      title: "Fill it from photos"
+      description: "Up to %{max_files} photos of the lab report (PNG, JPEG, WebP or HEIC · up to %{max_file_size} each, %{max_total_size} in total). Gemini fills in the numbers for you to check."
+      select_button: "Choose"
+      status_reading: "Reading %{count} %{pages}…"
+      status_success: "✓ Filled %{filled} of %{total} values. Check the green boxes against the report, then save."
+      status_none: "No values were found in the photos. Try clearer photos, or type the values."
       status_error: "Error: %{error}"
       status_failed: "Failed to extract data."
-      page_singular: "page"
-      page_plural: "pages"
+      page_singular: "photo"
+      page_plural: "photos"
   trackers:
     form:
       meal_heading: "The meal"
@@ -2068,16 +2069,28 @@ en:
       delete: "delete"
     new:
       title: "New %{petname}'s health check"
-      header: "Add Annual Health Check-up Report"
-      add_button: "Add new report"
-      back_link: "Back to %{petname}'s health checks index"
+      add_button: "Save report"
     edit:
       title: "Edit %{petname}'s health check"
-      header: "Edit Annual Health Check-up Report"
-      update_button: "Update Health Check"
-      back_link: "Back to %{petname}'s health checks index"
+      update_button: "Save changes"
     form:
-      blood_test: "blood test"
+      back: "%{petname}'s health checks"
+      subline: "%{petname} · blood test report"
+      new_title: "New health check"
+      edit_title: "Edit health check"
+      sections: "Sections"
+      section_names:
+        blood: "Blood count"
+        kidney: "Kidney"
+        liver: "Liver"
+        protein: "Protein"
+        electrolytes: "Electrolytes"
+        sugar_fat: "Sugar & fat"
+        pancreas: "Pancreas"
+        heart: "Heart"
+        infections: "Infections"
+      filled: "%{count} of %{total} filled"
+      cancel: "Cancel"
     show:
       title: "Showing health check"
       back: "Back to health checks"

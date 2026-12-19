@@ -664,14 +664,14 @@
             ordered: true
             items:
               - "開く：ペットのプロフィールから「健康診断」に進み、新しく追加します。"
-              - "結果を入力：検査日と、報告書の数値（血球、腎臓、肝臓、膵臓、心臓、FIV や FeLV などのその他の結果）。"
-              - "保存：結果は日付順に並び、まとめて削除することもできます。"
+              - "結果を入力：検査日を入れてから、報告書の数値を体の部位ごとに入力します：血球、腎臓、肝臓、タンパク質、電解質、血糖と脂質、膵臓、心臓、感染症（FeLV、FIV）。上のチップで各項目へ移動でき、入力済みの数も表示されます。各欄には単位が付いています。"
+              - "保存：下の「報告書を保存」をタップします。結果は日付順に並び、まとめて削除することもできます。"
           - title: "AI で報告書を読み取る"
             ordered: true
             items:
               - "Gemini API キーを追加：アカウント設定に自分の Google Gemini API キーを貼り付けます（取得方法はページに説明があります）。"
-              - "写真をアップロード：健康診断のフォームで報告書の写真をアップロードします（最大5枚、各10 MB まで）。"
-              - "結果を確認：Gemini が読み取った数値を入力します。保存する前に報告書と見比べてください。"
+              - "写真から入力：健康診断のフォームの「写真から入力」で「選ぶ」をタップし、報告書の写真を選びます（最大5枚、各10 MB まで）。"
+              - "結果を確認：Gemini が読み取った数値を入力し、いくつ入力したかを表示します。入力された欄は変更するまで緑の枠で表示されます。報告書と見比べてから保存してください。保存するまでは記録されません。"
       - id: "vet_visits"
         title: "通院"
         description: "受診の前に質問を準備し、受診後に獣医さんの答えを記録します。"
@@ -1136,15 +1136,16 @@
       cta: "キーを取得してプロフィールに追加"
       dismiss: "閉じる"
     ocr_auto_fill:
-      title: "AI 自動入力レポート"
-      description: "検査報告書の画像を最大%{max_files}枚アップロードすると（PNG・JPEG・WebP・HEIC、1枚%{max_file_size}まで、合計%{max_total_size}まで）、Gemini AI が数値を自動的に入力します。"
-      select_button: "報告書の画像を選択"
-      status_reading: "AIで %{count} ページの報告書を読み取り中..."
-      status_success: "データの抽出に成功しました！"
+      title: "写真から入力"
+      description: "検査報告書の写真を%{max_files}枚まで（PNG、JPEG、WebP、HEIC・1枚%{max_file_size}まで、合計%{max_total_size}まで）。Geminiが数値を入力するので、確認してください。"
+      select_button: "選ぶ"
+      status_reading: "%{count}%{pages}を読み取り中…"
+      status_success: "✓ %{total}項目中%{filled}項目を入力しました。緑の枠を報告書と見比べてから保存してください。"
+      status_none: "写真から数値が見つかりませんでした。はっきりした写真にするか、手で入力してください。"
       status_error: "エラー: %{error}"
       status_failed: "データの抽出に失敗しました。"
-      page_singular: "ページ"
-      page_plural: "ページ"
+      page_singular: "枚"
+      page_plural: "枚"
   trackers:
     form:
       meal_heading: "食事"
@@ -2051,16 +2052,28 @@
       delete: "削除"
     new:
       title: "新規 %{petname}の健康診断"
-      header: "年次健康診断レポートを追加"
-      add_button: "新しいレポートを追加"
-      back_link: "%{petname}の健康診断一覧に戻る"
+      add_button: "報告書を保存"
     edit:
       title: "%{petname}の健康診断を編集"
-      header: "年次健康診断レポートを編集"
-      update_button: "健康診断レポートを更新"
-      back_link: "%{petname}の健康診断一覧に戻る"
+      update_button: "変更を保存"
     form:
-      blood_test: "血液検査"
+      back: "%{petname}の健康診断"
+      subline: "%{petname} · 血液検査の報告書"
+      new_title: "健康診断を追加"
+      edit_title: "健康診断を編集"
+      sections: "項目"
+      section_names:
+        blood: "血球"
+        kidney: "腎臓"
+        liver: "肝臓"
+        protein: "タンパク質"
+        electrolytes: "電解質"
+        sugar_fat: "血糖と脂質"
+        pancreas: "膵臓"
+        heart: "心臓"
+        infections: "感染症"
+      filled: "%{count}/%{total} 入力済み"
+      cancel: "キャンセル"
     show:
       title: "健康診断を表示中"
       back: "健康診断一覧に戻る"

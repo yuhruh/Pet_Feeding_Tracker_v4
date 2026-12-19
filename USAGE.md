@@ -40,6 +40,9 @@ This guide provides detailed instructions on how to use the key features of Pet 
   - [Which Kibbles Are Checked](#which-kibbles-are-checked)
   - [Reading the Prices Page](#reading-the-prices-page)
   - [Refreshing and the Monthly Email](#refreshing-and-the-monthly-email)
+- [Health Checks](#health-checks)
+  - [Adding a Health Check](#adding-a-health-check)
+  - [Reading Reports with AI](#reading-reports-with-ai)
 - [Progressive Web App (PWA)](#progressive-web-app-pwa)
 
 ## User Account
@@ -278,6 +281,22 @@ Prices are approximate and shops change them often, so check the shop before buy
 
 -   Prices are checked automatically on the **1st of every month**, and you get an email with the results when prices were found. The email is in 繁體中文, 日本語 or English, based on your time zone.
 -   Click **Refresh now** on the page to check today. You can refresh once a day per pet; the results appear after a minute or so, so reload the page.
+
+## Health Checks
+
+Keep your pet's checkups and blood test results in one place and see how they change over time.
+
+### Adding a Health Check
+
+1.  **Open it:** from your pet's profile, go to **Health Checks** and add a new one.
+2.  **Enter the results:** the exam date, then the values from the report, sorted by body system: **blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart**, and **infections** (FeLV, FIV). The chips at the top jump to each section and show how many of its values are filled (e.g. `Kidney · 2/3`), and each box shows its unit.
+3.  **Save:** tap **Save report** at the bottom. The results are listed by date, and you can delete several at once.
+
+### Reading Reports with AI
+
+1.  **Add your Gemini API key:** in your account settings, paste your own Google Gemini API key (the page explains how to get one).
+2.  **Fill it from photos:** on the health check form, tap **Choose** under **Fill it from photos** and pick photos of the report (up to 5 images, 10 MB each, 14 MB in total).
+3.  **Check the results:** Gemini fills in the values it finds and says how many it filled (e.g. `Filled 34 of 41 values`). Filled boxes stay **outlined in green** until you change them. Check them against the report, then save; nothing is saved until you do.
 
 ## Progressive Web App (PWA)
 
