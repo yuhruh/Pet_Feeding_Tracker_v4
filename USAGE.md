@@ -76,16 +76,16 @@ The "Pets" section allows you to create and manage profiles for each of your pet
 
 ### Adding a Pet
 
-1.  **Go to your cats:** In the menu, open "My Account & Pets" → "Cat List".
-2.  **New Pet:** Click "Add a cat" at the top of "My cats".
-3.  **Enter Pet Details:** Fill in your pet's name, species (Cat or Dog), and other relevant information.
-4.  **Save:** Click "Add a cat" to save the profile.
+1.  **Go to your pets:** In the menu, open "My Account & Pets" → "Cat List" ("Dog List" if you only have dogs, "Pet List" if you have both).
+2.  **New Pet:** Click "Add a cat" at the top of "My cats" ("Add a dog" or "Add a pet" in the same way).
+3.  **Enter Pet Details:** The **About** card has a photo (tap "Add photo"; it shows before you save), the name, **Cat** or **Dog**, and the gender. The **Details** card has the birthday, the weight and the breed. Name, species, gender and weight are required (*).
+4.  **Save:** Tap "Add pet". From then on the pages call it a cat or a dog, and say "pets" when you have both.
 
 ### Viewing and Editing Pets
 
 -   **My cats:** one row per cat: photo, name, gender, breed, age and weight. Under each row are **Add record**, **Edit** and **Delete**.
 -   **View:** Tap a row to open the cat's profile: its details (birthday, age, weight, gender, breed) and links to its records.
--   **Edit:** Tap "Edit" at the top of the profile, or under the cat's row on "My cats".
+-   **Edit:** Tap "Edit" at the top of the profile, or under its row on the list. The form is the same as for adding; tap "Save changes", or "Cancel" to leave without saving. In the Android app, the back arrow in the top bar takes you back.
 
 ### Deleting a Pet
 
