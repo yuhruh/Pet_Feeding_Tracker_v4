@@ -1244,6 +1244,8 @@ zh-TW:
       today_heading: "今天 · %{day}"
       yesterday_heading: "昨天 · %{day}"
       day_total: "%{meals} · 吃了 %{grams} g"
+      day_wet: "濕食 %{grams} g"
+      day_dry: "乾食 %{grams} g"
       to_finish: "待完成"
       tiles:
         wet_today: "今天濕食"

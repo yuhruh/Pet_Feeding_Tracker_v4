@@ -5,7 +5,7 @@
 <% meals = @trackers.select(&:persisted?) %>
 <% to_finish, finished = meals.partition { |meal| unfinished_meal?(meal) } %>
 <% today = @summary&.today || Date.current %>
-<% heading = "mb-2 mt-6 flex items-baseline justify-between gap-3 px-1 text-xs font-semibold uppercase tracking-wide #{settings_class(:muted)}" %>
+<% heading = "mb-2 mt-6 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1 text-xs font-semibold uppercase tracking-wide #{settings_class(:muted)}" %>
 
 <%= render "trackers/pager", place: "top" if meals.any? %>
 
@@ -45,8 +45,7 @@
       <h2 class="<%= heading %>">
         <span><%= meal_day_heading(date, today) %></span>
         <span class="normal-case">
-          <%= t('trackers.index.day_total', meals: t('trackers.index.meals_count', count: totals ? totals[:count] : day_meals.size, formatted: totals ? totals[:count] : day_meals.size),
-                grams: grams(totals ? totals[:eaten] : day_meals.sum { |meal| meal.total_ate_amount.to_f })) %>
+          <%= day_total_line(totals || day_totals_of(day_meals)) %>
         </span>
       </h2>
       <div id="meals_<%= date.iso8601 %>" class="<%= settings_class(:group) %>">

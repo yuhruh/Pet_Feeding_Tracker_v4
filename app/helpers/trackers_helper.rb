@@ -164,6 +164,30 @@ module TrackersHelper
     end.map(&:first)
   end
 
+  # A day heading's small print: "8 meals · ● wet 120.5 g · ● dry 20.4 g", with the
+  # dots in the Wet/Dry today tiles' colors. A part shows only on a day with that kind
+  # of meal (wet/dry nil otherwise); a day of only "Other" food keeps "X g eaten".
+  def day_total_line(totals)
+    meals = t("trackers.index.meals_count", count: totals[:count], formatted: totals[:count])
+    parts = { wet: "bg-[#5bb5aa] dark:bg-[#4fa69c]", dry: "bg-[#ecc06a] dark:bg-[#d9ad57]" }.filter_map do |kind, color|
+      next if totals[kind].nil?
+
+      tag.span(class: "inline-flex items-center gap-1") do
+        tag.span(class: "inline-block h-2 w-2 rounded-full #{color}", aria: { hidden: true }) + t("trackers.index.day_#{kind}", grams: grams(totals[kind]))
+      end
+    end
+    return t("trackers.index.day_total", meals: meals, grams: grams(totals[:eaten])) if parts.empty?
+
+    safe_join([ meals, *parts ], " · ")
+  end
+
+  # The same totals as TrackersController#day_totals, from one day's meals on this page.
+  def day_totals_of(meals)
+    eaten = ->(list) { list.sum { |meal| meal.total_ate_amount.to_f } if list.any? }
+    { count: meals.size, eaten: eaten.(meals).to_f,
+      wet: eaten.(meals.select(&:wet?)), dry: eaten.(meals.select { |meal| meal.kibble? || meal.freeze_dried? }) }
+  end
+
   # Grams without a needless ".0": 45.2, 70.
   def grams(value)
     number_with_precision(value.to_f, precision: 1, strip_insignificant_zeros: true)
