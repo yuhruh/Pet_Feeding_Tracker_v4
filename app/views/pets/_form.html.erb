@@ -1,81 +1,81 @@
-<%= form_with(model: pet, id: "pet-form", class: "contents") do |form| %>
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <%= render 'shared/errors', obj: @pet %>
-  </div>
+<%# The pet form (Add a pet, Edit profile), laid out like the meal pages: an About card
+    (photo, name, species, gender) and a Details card (birthday, weight, breed).
+    Locals: pet, submit (the button's words), cancel_path. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60" %>
+<% label = "mb-1 block text-sm font-medium" %>
+<% hint = "mt-1 text-xs #{settings_class(:muted)}" %>
+<% req = tag.span(" *", class: "text-rose-500", aria: { hidden: true }) %>
+<%# variable?: a file that isn't a picture (stored before photos were checked) must not break the page. %>
+<% has_photo = pet.pet_avatar.attached? && pet.pet_avatar.variable? %>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :pet_avatar, t(".pet_avatar"), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize optional md:text-base"%>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.file_field :pet_avatar, direct_upload: true, accept: "image/*" %>
-    </div>
-  </div>
+<%= form_with(model: pet, id: "pet-form", class: "mt-5 block") do |form| %>
+  <%= render "shared/errors", obj: pet %>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :petname, t(".petname"), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base" %>
+  <h2 class="<%= settings_class(:heading) %>"><%= t("pets.form.about") %></h2>
+  <section class="<%= settings_class(:card) %> space-y-5 p-4">
+    <div class="flex items-center gap-3" data-controller="photo-preview">
+      <% ring = "h-14 w-14 shrink-0 rounded-full object-cover shadow-md ring-4 ring-white dark:ring-slate-700" %>
+      <%= image_tag(has_photo ? pet.pet_avatar.variant(resize_to_limit: [ 160, 160 ]) : "", alt: "", class: ring,
+            hidden: !has_photo, data: { photo_preview_target: "image" }) %>
+      <% unless has_photo %>
+        <span data-photo-preview-target="placeholder">
+          <% if pet.petname_in_database.present? %>
+            <%= render "pets/avatar", pet: pet, size_class: "h-14 w-14" %>
+          <% else %>
+            <span class="<%= ring %> flex items-center justify-center bg-amber-100 text-2xl" aria-hidden="true">🐾</span>
+          <% end %>
+        </span>
+      <% end %>
+      <%# The file box itself is hidden; its label is the button. %>
+      <%= form.label :pet_avatar, class: "#{settings_class(:button)} py-1.5" do %>
+        <%= t(has_photo || pet.persisted? ? "pets.form.change_photo" : "pets.form.add_photo") %>
+      <% end %>
+      <%= form.file_field :pet_avatar, direct_upload: true, accept: "image/*", class: "sr-only",
+            data: { photo_preview_target: "input", action: "photo-preview#show" } %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.text_field :petname, required: true, class: "input-field mt-2" %>
-      <span class="mt-2 text-sm italic"><%= t(".petname_hint") %></span>
-    </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row" data-controller="species-choice">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <span class="text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base"><%= t(".species") %></span>
+    <div>
+      <%= form.label :petname, class: label do %><%= t("pets.form.petname") %><%= req %><% end %>
+      <%= form.text_field :petname, required: true, class: field %>
+      <p class="<%= hint %>"><%= t("pets.form.petname_hint") %></p>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6 w-full">
-      <div class="mt-2 grid grid-cols-2 gap-2 w-full" role="radiogroup" aria-label="<%= t(".species") %>">
-        <% Pet.species.each_key do |species| %>
-          <label class="cursor-pointer">
-            <%= form.radio_button :species, species, class: "sr-only peer", data: { action: "species-choice#show" } %>
-            <span class="flex items-center justify-center gap-2 rounded-md border border-gray-400 bg-white dark:bg-gray-100 dark:text-black px-3 py-2 font-medium peer-checked:bg-softBlue peer-checked:text-white peer-checked:border-softBlue peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600"><%= t(".species_#{species}") %></span>
-          </label>
-        <% end %>
-      </div>
+
+    <div data-controller="species-choice">
+      <span id="species_label" class="<%= label %>"><%= t("pets.form.species") %><%= req %></span>
+      <%= render "trackers/choice_tiles", form: form, attribute: :species, label_id: "species_label", checked: pet.species, cols: 2,
+            data: { action: "species-choice#show" },
+            choices: Pet.species.keys.map { |species| [ species, t("pets.form.species_#{species}") ] } %>
       <% Pet.species.each_key do |species| %>
-        <span class="mt-2 text-sm italic <%= "hidden" unless pet.species == species %>" data-species-choice-target="hint" data-species="<%= species %>"><%= t(".species_#{species}_hint") %></span>
+        <p class="<%= hint %> <%= "hidden" unless pet.species == species %>" data-species-choice-target="hint" data-species="<%= species %>"><%= t("pets.form.species_#{species}_hint") %></p>
       <% end %>
     </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :birthday, t(".birthday"), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize optional md:text-base"  %>
+    <div>
+      <span id="gender_label" class="<%= label %>"><%= t("pets.form.gender") %><%= req %></span>
+      <%= render "trackers/choice_tiles", form: form, attribute: :gender, label_id: "gender_label", checked: pet.gender, required: true,
+            choices: [ [ "♂️ Male", t("pets.form.gender_tiles.male") ], [ "♀️ Female", t("pets.form.gender_tiles.female") ],
+                       [ "🙊 Rather Not to Answer", t("pets.form.gender_tiles.not_to_answer") ] ] %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.date_field :birthday, class: "input-field mt-2" %>
-    </div>
-  </div>
+  </section>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label "weight (kg)", t(".weight"), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base"  %>
+  <h2 class="<%= settings_class(:heading) %>"><%= t("pets.form.details") %></h2>
+  <section class="<%= settings_class(:card) %> grid grid-cols-2 gap-4 p-4">
+    <div>
+      <%= form.label :birthday, t("pets.form.birthday"), class: label %>
+      <%= form.date_field :birthday, class: field %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.number_field :weight, max: 100, min: 0.0, step: :any, required: true, class: "input-field mt-2" %>
-      <span class="mt-2 text-sm italic"><%= t(".weight_hint") %></span>
+    <div>
+      <%= form.label :weight, class: label do %><%= t("pets.form.weight") %><%= req %><% end %>
+      <%= form.number_field :weight, max: 100, min: 0.0, step: :any, required: true, class: field %>
     </div>
-  </div>
+    <div class="col-span-2">
+      <%= form.label :breed, t("pets.form.breed"), class: label %>
+      <%= form.text_field :breed, class: field %>
+    </div>
+  </section>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :gender, t(".gender"), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize required md:text-base"  %>
-    </div>
-    <div class="flex flex-col item-center md:items-start md:w-5/6">
-      <%= form.select :gender, [[t('.male'), "♂️ Male"], [t('.female'), "♀️ Female"], [t('.not_to_answer'), "🙊 Rather Not to Answer"]], { prompt: t(".select_gender") }, required: true, class: "input-field mt-2" %>
-    </div>
+  <div class="mt-6 flex items-center justify-end gap-2">
+    <%= link_to t("pets.form.cancel"), cancel_path, class: "#{settings_class(:button)} px-4 py-2" %>
+    <%= form.submit submit, class: "#{settings_class(:primary)} px-4 py-2 cursor-pointer" %>
   </div>
-
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :breed, t(".breed"), class: "text-sm font-medium text-gray-700 dark:text-gray-100 capitalize optional md:text-base"  %>
-    </div>
-    <div class="flex flex-col item-center md:items-start md:w-5/6">
-      <%= form.text_field :breed, class: "input-field mt-2" %>
-    </div>
-  </div>
-  
 <% end %>

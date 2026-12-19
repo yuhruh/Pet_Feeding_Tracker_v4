@@ -79,6 +79,9 @@ application.register("share-bridge", ShareBridgeController)
 import SpeciesChoiceController from "controllers/species_choice_controller"
 application.register("species-choice", SpeciesChoiceController)
 
+import PhotoPreviewController from "controllers/photo_preview_controller"
+application.register("photo-preview", PhotoPreviewController)
+
 import TimeZoneController from "controllers/time_zone_controller"
 application.register("time-zone", TimeZoneController)
 

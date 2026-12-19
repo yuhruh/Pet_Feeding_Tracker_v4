@@ -27,7 +27,7 @@
       <%# Live updates: everyone's changes in this household refresh the page in place. %>
       <%= turbo_stream_from household %>
       <h2 class="font-semibold text-xl mb-3">
-        <%= role ? household_name(household) : t(".my_cats") %>
+        <%= role ? household_name(household) : t(".my_cats.#{Pet.kind_of(household.pets)}") %>
         <% if role %>
           <span class="ml-2 rounded-full px-2 py-0.5 text-xs bg-sky-100 text-sky-700 align-middle"><%= t(".you_are_a.#{role}") %></span>
         <% end %>

@@ -1,6 +1,6 @@
-<%# The meal pages' top: a link back to the list, the cat and the page title. %>
+<%# The meal pages' top: a link back to the list (browsers only), the cat and the page title. %>
 <div class="pt-6">
-  <%= link_to "‹ #{t('trackers.index.title', petname: @pet.petname.capitalize)}", pet_trackers_path(@pet, page: params[:page]),
+  <%= web_back_link "‹ #{t('trackers.index.title', petname: @pet.petname.capitalize)}", pet_trackers_path(@pet, page: params[:page]),
         class: "text-sm #{settings_class(:muted)} hover:underline" %>
   <div class="mt-2 flex min-w-0 items-center gap-3">
     <%= render "pets/avatar", pet: @pet, size_class: "h-11 w-11" %>
