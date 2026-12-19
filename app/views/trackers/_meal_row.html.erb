@@ -2,7 +2,7 @@
     The row opens the meal (edit for owners, details for caregivers). show_date: the
     "To finish" group mixes days, so its rows say which day. %>
 <% status = meal_status(meal) %>
-<% revisits = meal.come_back_to_eat.to_s.split(",").map(&:strip).reject(&:blank?) %>
+<% revisits = revisit_times(meal) %>
 <% link = can_manage ? edit_pet_tracker_path(@pet, meal, page: params[:page]) : pet_tracker_path(@pet, meal) %>
 <% eaten = meal.total_ate_amount.present? %>
 <div id="<%= dom_id(meal) %>" class="flex items-center gap-2 pl-3 pr-2 hover:bg-slate-50 dark:hover:bg-slate-700/40 md:gap-3 md:pl-4">

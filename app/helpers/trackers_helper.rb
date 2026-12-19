@@ -149,6 +149,21 @@ module TrackersHelper
     t("trackers.index.hungry_short.#{tracker.hungry}") if tracker.hungry.present?
   end
 
+  # The times a cat came back to its bowl, in the order they happened: counted from the
+  # meal time, so for a 20:39 meal "08:19, 21:13, 23:57" reads 21:13, 23:57, 08:19.
+  # "-" (didn't come back) stays as it is; parts that aren't times go last.
+  def revisit_times(tracker)
+    times = tracker.come_back_to_eat.to_s.split(",").map(&:strip).reject(&:blank?)
+    meal = tracker.feed_time && (tracker.feed_time.hour * 60 + tracker.feed_time.min)
+    times.each_with_index.sort_by do |time, index|
+      match = /\A(\d{1,2}):(\d{2})\z/.match(time)
+      next [ 1, index ] unless match
+
+      minutes = match[1].to_i * 60 + match[2].to_i
+      [ 0, meal ? (minutes - meal) % 1440 : minutes, index ]
+    end.map(&:first)
+  end
+
   # Grams without a needless ".0": 45.2, 70.
   def grams(value)
     number_with_precision(value.to_f, precision: 1, strip_insignificant_zeros: true)

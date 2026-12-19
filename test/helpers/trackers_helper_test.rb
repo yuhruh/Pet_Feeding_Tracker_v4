@@ -15,6 +15,20 @@ class TrackersHelperTest < ActionView::TestCase
     assert_not first_occurrence?(morning_feed)
   end
 
+  test "come-back times read in the order they happened, counted from the meal time" do
+    meal = Tracker.new(feed_time: "20:39", come_back_to_eat: "08:19, 21:13, 23:57")
+    assert_equal %w[21:13 23:57 08:19], revisit_times(meal)
+
+    meal.come_back_to_eat = "-"
+    assert_equal %w[-], revisit_times(meal)
+
+    meal.assign_attributes(feed_time: "00:16", come_back_to_eat: "2:14, 4:11, 6:46,")
+    assert_equal %w[2:14 4:11 6:46], revisit_times(meal)
+
+    meal.assign_attributes(feed_time: "12:45", come_back_to_eat: "later, 2:12, 21:29")
+    assert_equal %w[21:29 2:12 later], revisit_times(meal)
+  end
+
   test "the favorite list says how a food compares with the usual score for its type" do
     favorite = { food_type: "kibble", score: 23.9, usual: 20.0, vs_usual: 3.9, favorite: true, only_of_type: false, count: 10, first_date: "2025/03/04" }
     below = favorite.merge(score: 17.7, vs_usual: -2.3, favorite: false, count: 24)
