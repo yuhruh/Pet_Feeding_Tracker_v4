@@ -29,11 +29,12 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "the cats list without cats points to Add a cat" do
+  test "the pet list without pets says pets and points to Add a pet" do
     users(:one).owned_pets.each(&:destroy!)
     get pets_url(locale: :en)
 
-    assert_select "#pets li", text: /No cats yet/
+    assert_select "#cats-list h1", text: "My pets"
+    assert_select "#pets li", text: /No pets yet/
     assert_select "#pets li a[href=?]", new_pet_path(locale: :en)
   end
 

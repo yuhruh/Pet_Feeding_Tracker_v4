@@ -20,7 +20,7 @@ module PetsHelper
   # "cat", "dog" or "pet": what the signed-in person's own pets are called (the menu,
   # the cats list), from their species.
   def my_pets_kind
-    @my_pets_kind ||= Current.user ? Pet.kind_of(Current.user.owned_pets) : "cat"
+    @my_pets_kind ||= Current.user ? Pet.kind_of(Current.user.owned_pets) : "pet"
   end
 
   # "3.8 kg" (localized), nil without a weight.

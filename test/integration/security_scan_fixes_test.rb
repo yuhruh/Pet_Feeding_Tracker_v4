@@ -174,7 +174,7 @@ class SecurityScanFixesTest < ActionDispatch::IntegrationTest
     patch password_path(@owner.password_reset_token, **L), params: { password: "brand-new-pass", password_confirmation: "brand-new-pass" }
     assert transfer.reload.cancelled_at
     assert_not invitation.reload.pending?
-    assert_match I18n.t("passwords.update.household_reviewed"), flash[:notice]
+    assert_match I18n.t("passwords.update.household_reviewed", **Pet.words("cat")), flash[:notice]
   end
 
   # F22

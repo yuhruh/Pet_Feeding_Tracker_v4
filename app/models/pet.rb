@@ -23,18 +23,21 @@ class Pet < ApplicationRecord
   enum :species, { cat: "cat", dog: "dog" }, default: "cat", validate: true
 
   # What to call these pets on a page: "cat" or "dog" when they are all one species,
-  # "pet" when there are both, and "cat" when there are none (it began as a cat app).
+  # "pet" when there are both or none yet.
   def self.kind_of(pets)
     species = if pets.is_a?(ActiveRecord::Relation)
       pets.unscope(:order, :limit, :offset, :select).distinct.pluck(:species)
     else
       pets.map(&:species).uniq
     end
-    case species
-    in [] then "cat"
-    in [ one ] then one
-    else "pet"
-    end
+    species.one? ? species.first : "pet"
+  end
+
+  # The words for a sentence about pets of that kind (Pet.kind_of), in the current
+  # language: { pet: "dog", pets: "dogs", Pet: "Dog" }, for %{pet}, %{pets} and %{Pet}.
+  def self.words(kind)
+    one = I18n.t("pets.words.#{kind}.one")
+    { pet: one, pets: I18n.t("pets.words.#{kind}.other"), Pet: one.capitalize }
   end
 
   has_one_attached :pet_avatar

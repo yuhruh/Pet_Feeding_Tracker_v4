@@ -37,11 +37,11 @@
               form: { data: { turbo_confirm: t(".disconnect_confirm") } }, class: settings_class(:danger_link) %>
       </li>
     </ul>
-    <p class="<%= settings_class(:note) %>"><%= t(".versions_note") %></p>
+    <p class="<%= settings_class(:note) %>"><%= t(".versions_note", **Pet.words(my_pets_kind)) %></p>
   <% else %>
     <ul class="<%= settings_class(:group) %>">
       <li class="<%= settings_class(:row) %> py-3">
-        <span class="flex-1 text-sm <%= backup ? 'text-red-600 dark:text-red-400' : '' %>"><%= backup ? t(".access_removed", email: backup.google_email) : t(".description") %></span>
+        <span class="flex-1 text-sm <%= backup ? 'text-red-600 dark:text-red-400' : '' %>"><%= backup ? t(".access_removed", email: backup.google_email) : t(".description", **Pet.words(my_pets_kind)) %></span>
       </li>
       <li class="<%= settings_class(:row) %> py-3 flex-wrap">
         <% if demo_account? %>

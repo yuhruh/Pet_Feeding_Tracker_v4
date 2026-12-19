@@ -56,6 +56,6 @@ class PetsTest < ApplicationSystemTestCase
     accept_confirm { click_on "Delete #{@pet.petname} and all records…" }
 
     assert_selector ".alert-message", text: "Cat #{@pet.petname} was successfully destroyed."
-    assert_selector "h1", text: /my cats/i
+    assert_selector "h1", text: "My pets" # no pets left
   end
 end

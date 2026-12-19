@@ -14,7 +14,7 @@
             data: { controller: "auto-submit", action: "change->auto-submit#submit" } %>
     </label>
     <label class="flex flex-col text-sm gap-1">
-      <%= t(".subject") %>
+      <%= t(".subject", **Pet.words(Pet.kind_of(@day.pets))) %>
       <% subjects = [ [ t(".all"), "" ] ] +
                     @day.pets.map { |pet| [ pet_display_name(pet), "pet-#{pet.id}" ] } +
                     @spots.map { |spot| [ care_spot_name(spot), "spot-#{spot.id}" ] } %>

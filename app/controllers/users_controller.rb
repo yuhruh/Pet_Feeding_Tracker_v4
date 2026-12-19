@@ -45,7 +45,7 @@ class UsersController < ApplicationController
     # Someone else helps with these cats: offer the household to them first, unless
     # the owner chose to delete the household and its cats anyway.
     if @user.owned_household&.memberships&.exists? && params[:household] != "delete"
-      return redirect_to household_path(anchor: "transfer"), alert: t("users.destroy.transfer_first"), status: :see_other
+      return redirect_to household_path(anchor: "transfer"), alert: t("users.destroy.transfer_first", **Pet.words(Pet.kind_of(@user.owned_pets))), status: :see_other
     end
 
     @user.destroy!

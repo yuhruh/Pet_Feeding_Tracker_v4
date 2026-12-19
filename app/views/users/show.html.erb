@@ -57,7 +57,7 @@
       <% pets = user.owned_pets.order(:id).to_a %>
       <li>
         <%= link_to pets_path, class: settings_class(:row_link) do %>
-          <span class="flex-1"><%= t(".cats") %></span>
+          <span class="flex-1"><%= t("pets.index.cats.#{my_pets_kind}") %></span>
           <span class="text-sm text-right <%= settings_class(:muted) %>"><%= pets.any? ? pets.map { |pet| pet.petname.capitalize }.to_sentence : t(".no_cats") %></span>
           <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
         <% end %>
@@ -103,7 +103,7 @@
         <li class="<%= settings_class(:row) %>">
           <span class="flex-1"><%= household_name(membership.household) %> <span class="<%= settings_class(:muted) %>">· <%= t("households.roles.#{membership.role}") %></span></span>
           <%= button_to t(".leave"), leave_household_path(household_id: membership.household_id), method: :delete,
-                form: { data: { turbo_confirm: t(".leave_confirm", household: household_name(membership.household)) } },
+                form: { data: { turbo_confirm: t(".leave_confirm", household: household_name(membership.household), **household_pet_words(membership.household)) } },
                 class: settings_class(:danger_link) %>
         </li>
       <% end %>
@@ -127,7 +127,7 @@
     <% else %>
       <ul class="<%= settings_class(:group) %>">
         <li>
-          <%= link_to users_path, class: settings_class(:danger_row), data: { turbo_confirm: t(".delete_confirm"), turbo_method: :delete } do %>
+          <%= link_to users_path, class: settings_class(:danger_row), data: { turbo_confirm: t(".delete_confirm", **Pet.words(my_pets_kind)), turbo_method: :delete } do %>
             <%= profile_icon(:trash) %><span><%= t(".delete_profile_button") %></span>
           <% end %>
         </li>

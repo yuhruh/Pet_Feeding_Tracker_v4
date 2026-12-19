@@ -1,6 +1,6 @@
 <%= t(".intro", owner: @owner_name, pets: @pet_names.presence || t("household_mailer.invitation.their_cats")) %>
 
-<%= t(".what_it_means", owner: @owner_name) %>
+<%= t(".what_it_means", owner: @owner_name, **@pet_words) %>
 
 <%= t(".review") %>: <%= @offer_url %>
 

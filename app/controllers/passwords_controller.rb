@@ -69,7 +69,7 @@ class PasswordsController < ApplicationController
 
       household.ownership_transfers.pending.update_all(cancelled_at: Time.current)
       household.invitations.pending.update_all(expires_at: Time.current)
-      t(".household_reviewed") if household.memberships.exists? || household.viewer_links.active.exists?
+      t(".household_reviewed", **Pet.words(Pet.kind_of(household.pets))) if household.memberships.exists? || household.viewer_links.active.exists?
     end
     # Sign-up doesn't prove the email is yours, so someone else may have opened
     # this account and linked their own Google, LINE or GitHub to it. The reset

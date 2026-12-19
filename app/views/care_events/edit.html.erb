@@ -39,7 +39,7 @@
       <fieldset id="litter_observations" class="flex flex-col gap-3">
         <legend class="font-medium mb-1"><%= t("care_events.observations.title") %> <span class="text-sm font-normal text-gray-500"><%= t("care_events.observations.optional") %></span></legend>
         <div class="flex flex-col gap-1">
-          <%= label_tag :pet_id, t("care_events.observations.which_cat") %>
+          <%= label_tag :pet_id, t("care_events.observations.which_cat", **household_pet_words(household)) %>
           <%= select_tag :pet_id, options_for_select(household.pets.order(:petname).map { |pet| [ pet_display_name(pet), pet.id ] }, @event.pet_id),
                 include_blank: t("care_events.observations.not_sure"), class: "rounded-md border px-3 py-2 dark:text-black" %>
         </div>

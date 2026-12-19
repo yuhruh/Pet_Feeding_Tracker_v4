@@ -52,7 +52,7 @@ Your user account is the central hub for managing your pets and tracking their a
 2.  **Enter Your Details:** Provide your email address and a secure password.
 3.  **Register:** Click the "Sign Up" button to create your account.
 
-**Confirm your email:** signing up with the form sends a link to your address. Until you open it, you can add cats and record care, but you can't invite caregivers, make viewer or share links, or share vet visits, and others can't share vet visits with you. Send the link again from your profile page. Signing up with Google, LINE or GitHub, or from a caregiver invitation, needs no confirmation. Changing your email on the profile asks you to confirm the new address.
+**Confirm your email:** signing up with the form sends a link to your address. Until you open it, you can add pets and record care, but you can't invite caregivers, make viewer or share links, or share vet visits, and others can't share vet visits with you. Send the link again from your profile page. Signing up with Google, LINE or GitHub, or from a caregiver invitation, needs no confirmation. Changing your email on the profile asks you to confirm the new address.
 
 ### Signing In
 
@@ -83,13 +83,13 @@ The "Pets" section allows you to create and manage profiles for each of your pet
 
 ### Viewing and Editing Pets
 
--   **My cats:** one row per cat: photo, name, gender, breed, age and weight. Under each row are **Add record**, **Edit** and **Delete**.
--   **View:** Tap a row to open the cat's profile: its details (birthday, age, weight, gender, breed) and links to its records.
+-   **My cats** ("My dogs", "My pets"): one row per pet: photo, name, gender, breed, age and weight. Under each row are **Add record**, **Edit** and **Delete**.
+-   **View:** Tap a row to open the pet's profile: its details (birthday, age, weight, gender, breed) and links to its records.
 -   **Edit:** Tap "Edit" at the top of the profile, or under its row on the list. The form is the same as for adding; tap "Save changes", or "Cancel" to leave without saving. In the Android app, the back arrow in the top bar takes you back.
 
 ### Deleting a Pet
 
--   **Delete:** Tap the red "Delete … and all records" row at the bottom of the profile (or "Delete…" on "My cats") and confirm. The pet's records are removed with it.
+-   **Delete:** Tap the red "Delete … and all records" row at the bottom of the profile (or "Delete…" on the list) and confirm. The pet's records are removed with it.
 
 ## Dry Food Management
 
@@ -131,7 +131,7 @@ Trackers are used to log your pet's daily activities, such as feeding times, wal
 3.  **Enter Details:** Fill in the activity details, such as the type of activity, time, and any notes.
 4.  **Save:** Click "Create Tracker" to log the activity.
 
-**Wet food:** after you choose **Wet**, **Brand** offers the brands your household has fed before, and **Description** then offers that brand's saved foods. Pick one or type a new one. When both match a saved food, **Amount** is filled in from its last feeding (this cat's, or else another cat's in the household), with a note saying so; change it if today's portion is different. An amount you typed or picked from a favorite is never replaced. Changing the brand clears the description and the filled-in amount.
+**Wet food:** after you choose **Wet**, **Brand** offers the brands your household has fed before, and **Description** then offers that brand's saved foods. Pick one or type a new one. When both match a saved food, **Amount** is filled in from its last feeding (this pet's, or else another pet's in the household), with a note saying so; change it if today's portion is different. An amount you typed or picked from a favorite is never replaced. Changing the brand clears the description and the filled-in amount.
 
 ### Favorite Food
 
@@ -163,7 +163,7 @@ Every row is checked before anything is saved: dates must be valid and not befor
 
 ## Households: Caregivers and Viewers
 
-Your cats, food bags, litter boxes and water spots form your **household**. You're its **owner**: you manage everything. You can let others help:
+Your pets, food bags, litter boxes and water spots form your **household**. You're its **owner**: you manage everything. You can let others help:
 
 -   **Caregivers** (family, a pet sitter) record feeding, litter, water and medicine, and can read your trackers and charts. They need an account.
 -   **Viewers** (say, Grandma) see today's status, the timeline and the charts, read-only. They use a personal link and don't need an account.
@@ -174,7 +174,7 @@ Open the household page from the menu (**My household ▾** → **🏠 Household
 
 1.  **Enter their email** under "Invite a caregiver" and send the invitation.
 2.  **They open the link** in the email, create an account (or sign in with Google or LINE using the same email) and join. The link works once, for 7 days, and only for that email.
-3.  **They land on Today**, with buttons for your cats.
+3.  **They land on Today**, with buttons for your pets.
 
 ### Viewer Links
 
@@ -190,18 +190,18 @@ Under "Litter boxes and water spots": add, rename, choose bowl or fountain, move
 
 -   **Remove** a caregiver or viewer from the household page; they can also **Leave** from their account page.
 -   **Hand the household over** to a member under "Hand the household to someone else": once they accept, they become the owner and you stay on as a caregiver.
--   **Your own cats too:** someone who only helps can add their own cat from their account page ("Add my own cat"), which creates their own household.
+-   **Your own pets too:** someone who only helps can add their own pet from their account page ("Add my own pet"), which creates their own household.
 
 ## The Today Page
 
-**Today** shows each household you're in: a row per litter box and water spot, a card per cat, and a **timeline of the last 24 hours**. Everyone's changes appear without reloading.
+**Today** shows each household you're in: a row per litter box and water spot, a card per pet, and a **timeline of the last 24 hours**. Everyone's changes appear without reloading.
 
 ### Recording Care
 
 -   **One tap** records what you did, now: 🍽 **Fed**, ⚖️ **Weight** (enter the kg), 💊 **Meds**, 🚽 **Scooped** / ♻️ **Full change** / 🧽 **Box cleaned**, 💧 **Refilled** / 🧽 **Cleaned** / 🔄 **Filter changed**.
 -   **A notice** appears with **Undo** (10 seconds), **5 · 10 · 15 min ago** to change the time, and **Add details**. For water, tick the other jobs you did in the same notice.
 -   **"Record it again?"** appears if the same care was just recorded (by anyone): feeding and water within 30 minutes, the same litter job within 30 minutes.
--   **Feeding details** (food type, brand, amount) suggest your household's food bags and your cat's favorites. The owner can turn a feeding into a full tracker with **Add to trackers**.
+-   **Feeding details** (food type, brand, amount) suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with **Add to trackers**.
 
 ### Fixing a Record: Undo, Change, Delete
 
@@ -212,18 +212,18 @@ Under "Litter boxes and water spots": add, rename, choose bowl or fountain, move
 
 ### Litter Observations
 
-In a litter record's **Add details**: which cat (if you know), pee clumps, the number of poops, the stool, and anything unusual (blood, very large clumps, other). Diarrhea and anything unusual show in red. With a cat chosen, they also appear on that cat's trackers page for 30 days.
+In a litter record's **Add details**: which pet (if you know), pee clumps, the number of poops, the stool, and anything unusual (blood, very large clumps, other). Diarrhea and anything unusual show in red. With a pet chosen, they also appear on that pet's trackers page for 30 days.
 
 ### Care Records (Owner)
 
 -   **Open it** from the menu (**My household ▾** → **📋 Care records**) or the household page's **View and change care records** button.
--   **Pick a day** (or **Previous day**, **Next day**, **Today**), and filter by **cat or spot** and by **type**.
+-   **Pick a day** (or **Previous day**, **Next day**, **Today**), and filter by **pet or spot** and by **type**.
 -   **Every record** has **Change** and **Delete**, on any day. Afterwards you're back on the same day, with the same filters.
--   **Care by day:** each cat's trackers page (and the viewer page) has a chart of each day's 🍽 feeding taps, 🚽 litter jobs, 💧 water jobs, 💊 doses given and not given, and litter observations, each in its own soft color.
+-   **Care by day:** each pet's trackers page (and the viewer page) has a chart of each day's 🍽 feeding taps, 🚽 litter jobs, 💧 water jobs, 💊 doses given and not given, and litter observations, each in its own soft color.
 
 ### Medications
 
-1.  **The owner adds medications** per cat (cat profile → **Medications**): name, dose, up to 4 times a day (or none for "as needed"), and dates.
+1.  **The owner adds medications** per pet (pet profile → **Medications**): name, dose, up to 4 times a day (or none for "as needed"), and dates.
 2.  **💊 Meds** on Today offers today's doses not yet recorded: **Given**, or **Couldn't give** with a reason.
 3.  **Each dose shows** due, given (green), couldn't give (amber) or overdue (red, an hour after its time). Recording a dose already given asks first.
 
@@ -235,7 +235,7 @@ In a litter record's **Add details**: which cat (if you know), pee clumps, the n
 -   **When:** a job due on a day is sent at **9am** in your time zone; a shorter interval when it's due, between 9am and 9pm; a set time at that time. If it's still not done, there's one follow-up. Overdue doses are reminded once.
 -   **How:** choose on your account page, under **🔔 How you get reminders**: **App notification**, **LINE** (if you signed in with LINE) or **Email**. It's one choice for all your reminders. Until you choose, it's the Android app if you use it, else LINE, else email. Today shows which one, with a **How reminders come** link.
 -   **If it can't be sent:** when an app notification or LINE message fails (no phone signed in, notifications turned off for the app on your phone, LINE not connected, or the send failed), the reminder is emailed instead with a note saying why, and your account page shows what went wrong.
--   **Weight reminders (owners):** when a cat hasn't been weighed for 14 days (or since it was added), and again every 14 days until it is, sent between 9am and 9pm in your time zone, the way you chose. They stop if you haven't used the app for 15 days.
+-   **Weight reminders (owners):** when a pet hasn't been weighed for 14 days (or since it was added), and again every 14 days until it is, sent between 9am and 9pm in your time zone, the way you chose. They stop if you haven't used the app for 15 days.
 
 ## Care Records CSV
 
@@ -244,7 +244,7 @@ The owner can download every care record (feeding taps, weight, litter, water, m
 ## Backups
 
 -   **By email:** every day you've changed a tracker, a CSV backup of your trackers is emailed to you.
--   **Google Drive (owners):** on your profile page, under **☁️ Google Drive backup**, tap **Connect Google Drive** and choose a time (in your time zone). Every day, one CSV file per cat, named with the date, goes to the **Pet Tracker Backups** folder in your Drive; a second backup on the same day replaces that day's file. Files older than 30 days go to your Drive trash, where you can still restore them. **Back up now** makes one at once, and **Open folder** opens it in Drive. You can move or rename the folder; backups keep going there. Pet Tracker can only see the files it creates. Connect on the website: Google doesn't allow it inside the Android app. **Disconnect** stops the backups and leaves your files in Drive.
+-   **Google Drive (owners):** on your profile page, under **☁️ Google Drive backup**, tap **Connect Google Drive** and choose a time (in your time zone). Every day, one CSV file per pet, named with the date, goes to the **Pet Tracker Backups** folder in your Drive; a second backup on the same day replaces that day's file. Files older than 30 days go to your Drive trash, where you can still restore them. **Back up now** makes one at once, and **Open folder** opens it in Drive. You can move or rename the folder; backups keep going there. Pet Tracker can only see the files it creates. Connect on the website: Google doesn't allow it inside the Android app. **Disconnect** stops the backups and leaves your files in Drive.
 
 ## Android App
 
