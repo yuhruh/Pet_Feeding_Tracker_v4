@@ -1246,6 +1246,8 @@ en:
       today_heading: "Today · %{day}"
       yesterday_heading: "Yesterday · %{day}"
       day_total: "%{meals} · %{grams} g eaten"
+      day_wet: "wet %{grams} g"
+      day_dry: "dry %{grams} g"
       to_finish: "To finish"
       tiles:
         wet_today: "Wet today"

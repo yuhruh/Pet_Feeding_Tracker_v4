@@ -29,6 +29,16 @@ class TrackersHelperTest < ActionView::TestCase
     assert_equal %w[21:29 2:12 later], revisit_times(meal)
   end
 
+  test "a day heading shows wet and dry grams, only for the kinds eaten that day" do
+    assert_equal "8 meals · wet 120.5 g · dry 20.4 g", strip_tags(day_total_line(count: 8, eaten: 140.9, wet: 120.5, dry: 20.4))
+    assert_equal "2 meals · wet 30 g", strip_tags(day_total_line(count: 2, eaten: 30, wet: 30, dry: nil))
+    assert_equal "1 meal · 12 g eaten", strip_tags(day_total_line(count: 1, eaten: 12, wet: nil, dry: nil))
+
+    meals = [ Tracker.new(food_type: "Wet", total_ate_amount: 20), Tracker.new(food_type: "Kibble", total_ate_amount: 5),
+              Tracker.new(food_type: "Freeze-Dried", total_ate_amount: 3), Tracker.new(food_type: "Other", total_ate_amount: 1) ]
+    assert_equal({ count: 4, eaten: 29.0, wet: 20.0, dry: 8.0 }, day_totals_of(meals))
+  end
+
   test "the favorite list says how a food compares with the usual score for its type" do
     favorite = { food_type: "kibble", score: 23.9, usual: 20.0, vs_usual: 3.9, favorite: true, only_of_type: false, count: 10, first_date: "2025/03/04" }
     below = favorite.merge(score: 17.7, vs_usual: -2.3, favorite: false, count: 24)

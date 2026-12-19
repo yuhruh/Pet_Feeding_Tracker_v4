@@ -190,15 +190,21 @@ class TrackersController < ApplicationController
     end
 
     # Use callbacks to share common setup or constraints between actions.
-    # Each listed day's meal count and grams eaten, over every page (a day can be
-    # split between two pages) and within the search.
+    # Each listed day's meal count and grams eaten, wet and dry (kibble + freeze-dried,
+    # as on the today tiles), over every page (a day can be split between two pages)
+    # and within the search. wet/dry are nil on a day without that kind of meal.
+    # Matches TrackersHelper#day_totals_of, which counts one page's meals.
     def day_totals(dates)
       return {} if dates.empty?
 
-      scope = @all_trackers.unscope(:order).where(date: dates).group(:date)
-      counts = scope.count
-      eaten = scope.sum(:total_ate_amount)
-      counts.to_h { |date, count| [ date, { count: count, eaten: eaten[date].to_f } ] }
+      scope = @all_trackers.unscope(:order).where(date: dates)
+      counts = scope.group(:date).count
+      day_eaten = scope.group(:date).sum(:total_ate_amount)
+      eaten = scope.group(:date, :food_type).sum(:total_ate_amount)
+      counts.to_h do |date, count|
+        grams = ->(*types) { types.filter_map { |type| eaten[[ date, type ]] }.then { |found| found.sum(&:to_f) if found.any? } }
+        [ date, { count: count, eaten: day_eaten[date].to_f, wet: grams.("wet"), dry: grams.("kibble", "freeze_dried") } ]
+      end
     end
 
     def set_tracker

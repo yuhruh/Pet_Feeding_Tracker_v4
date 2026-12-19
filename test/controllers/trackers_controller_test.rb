@@ -89,6 +89,21 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
     assert_operator response.body.index("meals_to_finish"), :<, response.body.index("meals_2026-01-01")
   end
 
+  test "each day heading splits the grams eaten into wet and dry" do
+    @pet.trackers.create!(date: "2026-02-10", feed_time: "08:00", food_type: "Wet", brand: "Axia", description: "Gold can", amount: 50, total_ate_amount: 42.5, come_back_to_eat: "-", left_amount: 7.5)
+    @pet.trackers.create!(date: "2026-02-10", feed_time: "12:00", food_type: "Kibble", brand: "Orijen", description: "Six fish", amount: 10, total_ate_amount: 10, come_back_to_eat: "-", left_amount: 0)
+    @pet.trackers.create!(date: "2026-02-10", feed_time: "18:00", food_type: "Freeze-Dried", brand: "Wanmiao", description: "Duck", amount: 5, total_ate_amount: 5, come_back_to_eat: "-", left_amount: 0)
+    @pet.trackers.create!(date: "2026-02-11", feed_time: "08:00", food_type: "Wet", brand: "Ciao", description: "Tuna", amount: 30, total_ate_amount: 30, come_back_to_eat: "-", left_amount: 0)
+
+    get pet_trackers_url(@pet, range: "all", per_page: 50, locale: :en)
+    mixed = css_select("h2").find { |h2| h2.text.include?("10 Feb") }.text.squish
+    assert_includes mixed, "3 meals · wet 42.5 g · dry 15 g"
+    assert_not_includes mixed, "g eaten"
+    wet_only = css_select("h2").find { |h2| h2.text.include?("11 Feb") }.text.squish
+    assert_includes wet_only, "1 meal · wet 30 g"
+    assert_not_includes wet_only, "dry"
+  end
+
   test "export offers the filtered records beside all of them only while a filter is on" do
     @pet.trackers.create!(date: "2026-01-02", feed_time: "09:00", food_type: "Kibble", brand: "Orijen", description: "Six fish", amount: 30, total_ate_amount: 30)
 

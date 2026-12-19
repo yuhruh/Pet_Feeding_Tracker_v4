@@ -1244,6 +1244,8 @@
       today_heading: "今日 · %{day}"
       yesterday_heading: "昨日 · %{day}"
       day_total: "%{meals} · %{grams} g 食べた"
+      day_wet: "ウェット %{grams} g"
+      day_dry: "ドライ %{grams} g"
       to_finish: "未完了"
       tiles:
         wet_today: "今日のウェット"
