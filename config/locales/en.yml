@@ -664,13 +664,13 @@ en:
             ordered: true
             items:
               - "Open it: From your pet's profile, go to 'Health Checks' and add a new one."
-              - "Enter the results: The exam date, then the values from the report, sorted by body system: blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart, and infections (FeLV, FIV). The chips at the top jump to each section and show how many of its values are filled, and each box shows its unit."
-              - "Save: Tap Save report at the bottom. The results are listed by date, and you can delete several at once."
+              - "Enter the results: The exam date, then the values from the report, sorted by body system: blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart, and infections (FeLV, FIV). Each box shows its unit; leave out values your report doesn't have. The chips at the top jump to each section and show how many of its values are filled (e.g. Kidney · 2/3)."
+              - "Save: Tap Save report at the bottom. The results are listed by date, and you can delete several at once. To fix one, open it, edit it and tap Save changes."
           - title: "Reading Reports with AI"
             ordered: true
             items:
               - "Add your Gemini API key: In your account settings, paste your own Google Gemini API key (the page explains how to get one)."
-              - "Fill it from photos: On the health check form, tap Choose under 'Fill it from photos' and pick photos of the report (up to 5 images, 10 MB each)."
+              - "Fill it from photos: On the health check form, tap Choose under 'Fill it from photos' and pick photos of the report (up to 5 photos, 10 MB each, 14 MB in total)."
               - "Check the results: Gemini fills in the values it finds and says how many it filled. Filled boxes stay outlined in green until you change them. Check them against the report, then save; nothing is saved until you do."
       - id: "vet_visits"
         title: "Vet Visits"
