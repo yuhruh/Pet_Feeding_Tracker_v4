@@ -1,13 +1,22 @@
-<%# Round photo, or a colored circle with the name for a cat without one. size_class sets width and height. %>
-<% ring = "rounded-full shadow-md ring-4 ring-white dark:ring-slate-700 shrink-0 #{size_class}" %>
-<%# variable?: a file that isn't a picture (stored before photos were checked) must not break the page. %>
-<% if pet.pet_avatar.attached? && pet.pet_avatar.variable? %>
-  <%= image_tag pet.pet_avatar.variant(resize_to_limit: [ 160, 160 ]), alt: "", class: "#{ring} object-cover" %>
+<%# Round photo, or a colored circle with the name for a pet without one. size_class sets width and height.
+    badge: true adds a small 🐱/🐶 on the corner (the pet list). %>
+<% if local_assigns[:badge] %>
+  <span class="relative inline-flex shrink-0">
+    <%= render "pets/avatar", pet: pet, size_class: size_class %>
+    <span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm ring-2 ring-white dark:bg-slate-800 dark:ring-slate-800"
+          role="img" aria-label="<%= Pet.words(pet.species)[:Pet] %>" title="<%= Pet.words(pet.species)[:Pet] %>"><%= Pet::SPECIES_EMOJI[pet.species] %></span>
+  </span>
 <% else %>
-  <% colors = if pet.gender.to_s.include?("Female") then "bg-rose-100 text-rose-700"
-              elsif pet.gender.to_s.include?("Male") then "bg-sky-100 text-sky-700"
-              else "bg-amber-100 text-amber-700" end %>
-  <div class="<%= ring %> <%= colors %> flex items-center justify-center text-xs font-semibold">
-    <%= pet.petname.upcase.first(4) %>
-  </div>
+  <% ring = "rounded-full shadow-md ring-4 ring-white dark:ring-slate-700 shrink-0 #{size_class}" %>
+  <%# variable?: a file that isn't a picture (stored before photos were checked) must not break the page. %>
+  <% if pet.pet_avatar.attached? && pet.pet_avatar.variable? %>
+    <%= image_tag pet.pet_avatar.variant(resize_to_limit: [ 160, 160 ]), alt: "", class: "#{ring} object-cover" %>
+  <% else %>
+    <% colors = if pet.gender.to_s.include?("Female") then "bg-rose-100 text-rose-700"
+                elsif pet.gender.to_s.include?("Male") then "bg-sky-100 text-sky-700"
+                else "bg-amber-100 text-amber-700" end %>
+    <div class="<%= ring %> <%= colors %> flex items-center justify-center text-xs font-semibold">
+      <%= pet.petname.upcase.first(4) %>
+    </div>
+  <% end %>
 <% end %>

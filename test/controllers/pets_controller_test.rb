@@ -146,7 +146,7 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
 
     get pets_url(locale: :en)
     assert_select "#cats-list h1", text: "My pets"
-    assert_select "#cats-list p", text: /2 pets\z/
+    assert_select "#cats-list p", text: /1 cat · 1 dog\z/
     get pet_url(@pet, locale: :en)
     assert_select "#pet-profile p", text: /'s dog\z/
   end
@@ -189,5 +189,39 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
       get url, headers: NATIVE_APP
       assert_select "a[href^=?]", pet_trackers_path(@pet, locale: :en), text: /‹/, count: 0
     end
+  end
+
+  test "only cats or only dogs: one list, and each photo has its species badge" do
+    @pet.household.pets.create!(petname: "Tama", weight: 4, gender: "♀️ Female", species: "cat")
+    get pets_url(locale: :en)
+    assert_select "#pets ul", count: 1
+    assert_select "#pets h2", text: "Cats"
+    assert_select "#pets li [role=img][aria-label=Cat]", count: 2, text: "🐱"
+
+    @pet.household.pets.update_all(species: "dog")
+    get pets_url(locale: :en)
+    assert_select "#pets h2", text: "Dogs"
+    assert_select "#pets li [role=img][aria-label=Dog]", count: 2, text: "🐶"
+  end
+
+  test "cats and dogs: a group each, cats first, without photo badges" do
+    rex = @pet.household.pets.create!(petname: "Rex", weight: 24, gender: "♂️ Male", species: "dog")
+    get pets_url(locale: :en)
+
+    assert_equal [ "🐱 Cats", "🐶 Dogs" ], css_select("#pets h2").map { |h2| h2.text.squish }
+    assert_select "#pets-cat ##{ActionView::RecordIdentifier.dom_id(@pet)}"
+    assert_select "#pets-dog ##{ActionView::RecordIdentifier.dom_id(rex)}"
+    assert_select "#pets [role=img]", count: 0
+  end
+
+  test "with more than a page of pets, cats come first and dogs after, so each group stays together" do
+    household = @pet.household
+    dogs = 3.times.map { |n| household.pets.create!(petname: "Dog#{n}", weight: 9, gender: "♂️ Male", species: "dog") }
+    cats = 3.times.map { |n| household.pets.create!(petname: "Cat#{n}", weight: 4, gender: "♀️ Female", species: "cat") }
+
+    get pets_url(locale: :en)
+    assert_equal [ @pet, *cats, dogs.first ].map { |pet| ActionView::RecordIdentifier.dom_id(pet) }, css_select("#pets li").map { |li| li["id"] }
+    get pets_url(locale: :en, page: 2)
+    assert_equal dogs.drop(1).map { |pet| ActionView::RecordIdentifier.dom_id(pet) }, css_select("#pets li").map { |li| li["id"] }
   end
 end
