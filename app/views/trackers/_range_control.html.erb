@@ -22,11 +22,11 @@
           <%= hidden_list_params(form, :q, :food_type, :brand, :description, :note, :per_page) %>
           <label class="flex items-center justify-between gap-2">
             <span><%= t('trackers.index.start_date') %></span>
-            <%= form.date_field :start_date, value: params[:start_date], min: @min_date, max: @max_date, class: "rounded-lg border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600" %>
+            <%= form.date_field :start_date, value: params[:start_date], min: @min_date, max: @max_date, class: "rounded-lg border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600 dark:[color-scheme:dark]" %>
           </label>
           <label class="flex items-center justify-between gap-2">
             <span><%= t('trackers.index.end_date') %></span>
-            <%= form.date_field :end_date, value: params[:end_date], min: @min_date, max: @max_date, class: "rounded-lg border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600" %>
+            <%= form.date_field :end_date, value: params[:end_date], min: @min_date, max: @max_date, class: "rounded-lg border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600 dark:[color-scheme:dark]" %>
           </label>
           <%= form.submit t('trackers.index.apply_custom_range'), name: nil, class: "#{settings_class(:primary)} justify-center cursor-pointer" %>
         <% end %>

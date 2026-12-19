@@ -1,7 +1,8 @@
 <%# The New meal form: the meal in one card, then how hungry the cat was.
     tracker_form_controller.js shows the bag list or the wet-food choices for the food type,
     fills brand, description and amount, and asks about the bag's last leftover. %>
-<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60" %>
+<%# dark:[color-scheme:dark]: date and time boxes draw their calendar and clock icons light on the dark field. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800/60 dark:[color-scheme:dark]" %>
 <% label = "mb-1 block text-sm font-medium" %>
 <% req = tag.span(" *", class: "text-rose-500", aria: { hidden: true }) %>
 <% hint = "mt-1 text-xs #{settings_class(:muted)}" %>

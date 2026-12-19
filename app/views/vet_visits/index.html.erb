@@ -77,7 +77,7 @@
 
                 <div data-bulk-edit-target="editState" class="hidden ml-1 inline-block">
                   <% if @pet.owner == Current.user %>
-                    <%= form.date_field "vet_visits[#{first_visit.id}][visit_date]", value: visit_date, class: "rounded-md border border-gray-300 dark:border-gray-700 px-3 py-1 bg-white dark:bg-gray-800 text-gray-800 dark:text-white font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500" %>
+                    <%= form.date_field "vet_visits[#{first_visit.id}][visit_date]", value: visit_date, class: "rounded-md border border-gray-300 dark:border-gray-700 px-3 py-1 bg-white dark:bg-gray-800 dark:[color-scheme:dark] text-gray-800 dark:text-white font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500" %>
                   <% else %>
                     <span class="text-lg font-bold text-gray-800 dark:text-white"><%= visit_date %></span>
                   <% end %>
