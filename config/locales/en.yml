@@ -646,9 +646,9 @@ en:
           - title: "Reading the Prices Page"
             ordered: true
             items:
-              - "Open it: Go to your pet's profile and click 'Kibble Prices', or use the link on the Favorite List."
-              - "Compare: One card per kibble, in favorite order. Prices are ranked by price per kg, cheapest first, so bags of different sizes compare fairly."
-              - "Buy: Click a product to open the shop's page. Each price shows where it was found and when."
+              - "Open it: Go to your pet's profile and click 'Kibble Prices', or the 'Kibble prices' button on the favorite foods page. The top says when prices were last checked and when the next check is."
+              - "Compare: One card per kibble, in favorite order. Each card says how many shops sell it and the range of prices per kg, then shows the three cheapest per kg (🥇 🥈 🥉), so bags of different sizes compare fairly. 'Show all' lists the other shops."
+              - "Buy: Tap a shop to open its page. Each shop shows the product name, the bag price and size; the note under the card says where and when the prices were found."
               - "'Can't find this kibble in shops right now.' means neither BigGo nor PChome lists it at the moment. Check the brand and description spelling in your trackers."
           - title: "Refreshing and the Monthly Email"
             ordered: false
@@ -1657,16 +1657,23 @@ en:
   kibble_prices:
     index:
       title: "%{petname}'s Kibble Prices"
-      intro: "Current Taiwan prices for the kibbles %{petname} has loved lately, cheapest per kg first. Checked on the 1st of every month."
-      checked_on: "Checked on %{date}"
+      intro: "Taiwan shop prices for the kibbles %{petname} has loved lately, cheapest per kg first."
       refresh: "Refresh now"
       refresh_tomorrow: "Checked today; you can refresh again tomorrow."
-      favorite_list: "%{petname}'s Favorite List"
+      checked_next: "Checked %{date} · next on %{next}"
+      next_only: "First check on %{next}"
+      score: "score"
+      shops_count:
+        one: "1 shop"
+        other: "%{count} shops"
+      range_html: "%{min} – %{max} %{per_kg}"
+      per_kg_short: "/ kg"
+      show_all: "Show all %{count} shops"
+      show_fewer: "Show fewer"
       no_check_yet: "No prices yet. They're checked on the 1st of every month, or press \"Refresh now\"."
       pending: "Checking prices now. Reload this page in a minute."
       failed: "The last price check didn't finish. Try \"Refresh now\" tomorrow."
       no_favorites: "%{petname} has no favorite kibble from the last %{months} months to check. A kibble counts once it scores at least 1 point above %{petname}'s usual kibble score."
-      favorite_score: "Favorite score %{score}"
       no_listings: "Can't find this kibble in shops right now."
       store: "Shop"
       product: "Product"

@@ -267,9 +267,9 @@ Pet Tracker checks what your pet's favorite kibbles cost in Taiwan's online shop
 
 ### Reading the Prices Page
 
-1.  **Open it:** go to your pet's profile and click **Kibble Prices**, or use the link on the Favorite List.
-2.  **One card per kibble**, in favorite order. Prices are ranked by **price per kg**, cheapest first, so bags of different sizes compare fairly. The bag size shows as the shop writes it, with the total in kg when they differ, e.g. `3磅 (1.361 kg)`.
-3.  **Click a product** to open the shop's page. Each price shows where it was found (BigGo or PChome) and when.
+1.  **Open it:** go to your pet's profile and click **Kibble Prices**, or the **Kibble prices** button on the favorite foods page. The top says when prices were last checked and when the next check is.
+2.  **One card per kibble**, in favorite order. Each card says how many shops sell it and the range of prices **per kg**, then shows the three cheapest per kg (🥇 🥈 🥉), so bags of different sizes compare fairly. **Show all** lists the other shops. The bag size shows as the shop writes it, with the total in kg when they differ, e.g. `3磅 (1.361 kg)`.
+3.  **Tap a shop** to open its page. Each shop shows the product name, the bag price and size; the note under the card says where (BigGo or PChome) and when the prices were found.
 4.  **"Can't find this kibble in shops right now."** means neither BigGo nor PChome lists it at the moment. Check the brand and description spelling in your trackers.
 
 Prices are approximate and shops change them often, so check the shop before buying.

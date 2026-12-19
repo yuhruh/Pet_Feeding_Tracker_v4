@@ -34,15 +34,43 @@ class KibblePricesControllerTest < ActionDispatch::IntegrationTest
     get pet_kibble_prices_url(@pet)
 
     assert_response :success
-    rows = css_select("table tbody tr")
+    rows = css_select("section.kibble li")
     assert_equal 2, rows.size
-    assert_match "NT$507.0", rows.first.text
-    assert_match "3磅 (1.361 kg)", rows.first.text
-    assert_match "✔ Listed · PChome", rows.first.text
+    assert_equal "🥇", rows.first.at("[aria-label='#1']").text
+    assert_match "NT$507/ kg", rows.first.text.squish
+    assert_match "NT$690 · 3磅 (1.361 kg)", rows.first.text
+    assert_select "section.kibble", text: /2 shops\s+NT\$507 – NT\$663 \/ kg/
+    assert_match "Listed prices found via PChome and BigGo on #{I18n.l(Date.current, format: "%-d %b")}.", response.body
     assert_select "a[href='https://24h.pchome.com.tw/prod/DEBV7O'][target=_blank][rel='noopener noreferrer nofollow']"
     assert_select "a[href^='javascript']", count: 0
     assert_match "Can&#39;t find this kibble in shops right now.", response.body
     assert_no_match(/gemini|unverified|suspicious/i, css_select("section").map(&:text).join, "no traces of the Gemini backup")
+  end
+
+  test "the three cheapest get medals, the rest open under Show all" do
+    check = finished_check
+    %w[A B C].each_with_index { |shop, i| add_price(check, "Shop #{shop}", "曙光 鴨肉 #{shop}", 800 + i, "1kg", 1, 800.0 + i) }
+
+    get pet_kibble_prices_url(@pet)
+
+    section = css_select("section.kibble").first
+    assert_equal %w[🥇 🥈 🥉], section.css("ol").first.css("[aria-label^='#']").map(&:text)
+    assert_equal "Shop A", section.css("ol").first.css("li").last.at("span.font-semibold").text
+    assert_equal [ "Shop B", "Shop C" ], section.css("details ol li").map { |li| li.at("span.font-semibold").text }
+    assert_equal %w[4 5], section.css("details [aria-label^='#']").map { |mark| mark.text.strip }
+    assert_match "Show all 5 shops", section.at("details summary").text
+  end
+
+  test "the header: back to the favorite foods, when it was checked and the next check" do
+    finished_check(checked_on: Date.new(2026, 12, 13))
+
+    travel_to Date.new(2026, 12, 19) do
+      get pet_kibble_prices_url(@pet)
+    end
+
+    assert_select "a[href='#{favorite_food_pet_trackers_path(@pet)}']", text: /favorite foods/
+    assert_select "h1 + p", text: "Checked 13 Dec · next on 1 Jan"
+    assert_select "form[action='#{pet_kibble_prices_path(@pet)}'] button", text: /Refresh now/
   end
 
   test "says when there is nothing to show yet" do

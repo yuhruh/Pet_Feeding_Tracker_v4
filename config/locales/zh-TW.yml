@@ -646,9 +646,9 @@ zh-TW:
           - title: "看價格頁面"
             ordered: true
             items:
-              - "打開：到寵物的檔案頁按「飼料價格」，或用最愛清單上的連結。"
-              - "比較：每款飼料一張卡片，依最愛順序排列。價格依每公斤價格排序，最便宜的在前面，不同包裝大小也能公平比較。"
-              - "購買：按商品會打開商店頁面。每個價格會顯示在哪裡找到、什麼時候找到。"
+              - "打開：到寵物的檔案頁按「飼料價格」，或在最愛的食物頁按「飼料價格」按鈕。最上方會寫上次查詢的日期和下次查詢的日期。"
+              - "比較：每款飼料一張卡片，依最愛順序排列。卡片會寫有幾家店在賣、每公斤的價格範圍，再列出每公斤最便宜的三家（🥇 🥈 🥉），不同包裝大小也能公平比較。「看全部」會列出其他商店。"
+              - "購買：點一家店會打開它的頁面。每家店會顯示商品名稱、整包價格和大小；卡片下方寫著價格在哪裡、什麼時候找到。"
               - "「目前在商店找不到這款飼料。」表示 BigGo 和 PChome 目前都沒有販售。請檢查紀錄中品牌和描述的拼寫。"
           - title: "更新與每月 email"
             ordered: false
@@ -1655,16 +1655,23 @@ zh-TW:
   kibble_prices:
     index:
       title: "%{petname} 的飼料價格"
-      intro: "%{petname} 最近喜歡的飼料在台灣的最新價格，依每公斤價格由低到高排列。每月 1 日更新。"
-      checked_on: "%{date} 查詢"
+      intro: "%{petname} 最近喜歡的飼料在台灣商店的價格，依每公斤價格由低到高排列。"
       refresh: "立即更新"
       refresh_tomorrow: "今天已查詢，明天可以再更新。"
-      favorite_list: "%{petname} 的最愛清單"
+      checked_next: "%{date} 查詢 · 下次 %{next}"
+      next_only: "第一次查詢在 %{next}"
+      score: "分數"
+      shops_count:
+        one: "1 家店"
+        other: "%{count} 家店"
+      range_html: "%{min} – %{max} %{per_kg}"
+      per_kg_short: "/ 每公斤"
+      show_all: "看全部 %{count} 家店"
+      show_fewer: "收起"
       no_check_yet: "還沒有價格。每月 1 日會自動查詢，或按「立即更新」。"
       pending: "正在查詢價格，請一分鐘後重新整理此頁。"
       failed: "上次的價格查詢沒有完成，請明天再按「立即更新」。"
       no_favorites: "%{petname} 最近 %{months} 個月沒有可查詢的最愛飼料。飼料的分數比 %{petname} 平常的乾糧分數高 1 分以上才會列入。"
-      favorite_score: "喜好分數 %{score}"
       no_listings: "目前在商店找不到這款飼料。"
       store: "商店"
       product: "商品"

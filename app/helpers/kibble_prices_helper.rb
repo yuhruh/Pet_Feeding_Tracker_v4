@@ -12,14 +12,19 @@ module KibblePricesHelper
     "#{price.bag_size_label} (#{kg} kg)"
   end
 
-  # The product linked to the shop's page. Links come from other sites, so only
-  # http(s) ones become links, and they open without passing this page on.
-  def kibble_product_link(price, **options)
+  # The shop's page for a listing. Links come from other sites, so only http(s)
+  # ones are used; nil otherwise.
+  def kibble_shop_url(price)
     uri = URI.parse(price.url.to_s)
-    return price.product_title unless uri.is_a?(URI::HTTP) && uri.host.present?
-
-    link_to price.product_title, uri.to_s, target: "_blank", rel: "noopener noreferrer nofollow", **options
+    uri.to_s if uri.is_a?(URI::HTTP) && uri.host.present?
   rescue URI::InvalidURIError
-    price.product_title
+    nil
+  end
+
+  # The product linked to the shop's page (the monthly email), opening without
+  # passing this page on.
+  def kibble_product_link(price, **options)
+    url = kibble_shop_url(price) or return price.product_title
+    link_to price.product_title, url, target: "_blank", rel: "noopener noreferrer nofollow", **options
   end
 end
