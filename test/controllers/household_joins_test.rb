@@ -134,7 +134,7 @@ class HouseholdJoinsTest < ActionDispatch::IntegrationTest
     get today_url(**L)
 
     sections = css_select("section h2").map { |h2| h2.text.squish }
-    assert_equal I18n.t("today.show.my_cats"), sections.first
+    assert_equal I18n.t("today.show.my_cats.cat"), sections.first
     assert_match "#{@owner.username.capitalize}'s cats", sections.second
     assert_match I18n.t("today.show.you_are_a.caregiver"), sections.second
     assert_select "a[href='#{pet_trackers_path(pets(:one))}']"

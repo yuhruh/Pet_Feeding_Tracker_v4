@@ -54,7 +54,7 @@
               </div>
                 <%= link_to t('layouts.navigation.view'), users_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-blue-100 focus:text-softRed focus:outline-hidden" %>
                 <%= link_to t('layouts.navigation.edit'), edit_users_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-green-100 hover:text-green-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                <%= link_to t('layouts.navigation.cat_list'), pets_path, hidden: helper_only, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
+                <%= link_to t("layouts.navigation.cat_list.#{my_pets_kind}"), pets_path, hidden: helper_only, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
                 <% if demo_account? %>
                   <%= demo_locked_menu_item t('layouts.navigation.delete'), text_class: "text-gray-600" %>
                 <% else %>
@@ -64,10 +64,10 @@
               </div>
               <% unless helper_only %>
               <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b-2 border-gray-200">
-                <%= t('layouts.navigation.my_cats_list') %>
+                <%= t("layouts.navigation.my_cats_list.#{my_pets_kind}") %>
               </div>
               <div>
-                <%= link_to t('layouts.navigation.add_a_cat'), new_pet_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
+                <%= link_to t("layouts.navigation.add_a_cat.#{my_pets_kind}"), new_pet_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
                 <% Current.user.owned_pets.each do |pet| %>
                   <%= link_to t('layouts.navigation.view_pet_profile', petname: pet.petname.split(" ").map(&:capitalize).join(" ")), pet_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden font-semibold" %>
                   <%= link_to "🏥 Vet Visits (#{pet.petname.capitalize})", pet_vet_visits_path(pet), class: "block px-4 py-2 text-xs text-amber-700 hover:bg-amber-100 hover:text-amber-800 focus:bg-amber-100 focus:text-softRed focus:outline-hidden pl-6 italic font-medium" %>
@@ -325,7 +325,7 @@
         <%= link_to t('layouts.navigation.mobile.delete_profile'), users_path, class: "block px-4 py-2 text-sm text-gray-300 hover:bg-red-100 hover:text-softRed focus:bg-gray-100 focus:text-softRed focus:outline-hidden", 
         data: {"turbo-confirm": t('layouts.navigation.mobile.delete_confirmation'), "turbo-method": "delete"} %>
         <% end %>
-        <%= link_to t('layouts.navigation.mobile.cats_list'), pets_path, hidden: helper_only, class: "block px-4 py-2 text-sm text-gray-300 hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
+        <%= link_to t("layouts.navigation.mobile.cats_list.#{my_pets_kind}"), pets_path, hidden: helper_only, class: "block px-4 py-2 text-sm text-gray-300 hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
       </div>
       <% unless helper_only %>
       <div class="w-full py-3 text-center">
@@ -338,10 +338,10 @@
             <ellipse cx="80" cy="40" rx="10" ry="12" fill="#fff" />
           </svg>
           <div class="font-bold">
-            <%= t('layouts.navigation.mobile.my_cats') %>
+            <%= t("layouts.navigation.mobile.my_cats.#{my_pets_kind}") %>
           </div>
         </div>
-        <%= link_to t('layouts.navigation.mobile.add_a_cat'), new_pet_path, class: "block px-2 py-2 text-sm text-gray-300 hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
+        <%= link_to t("layouts.navigation.mobile.add_a_cat.#{my_pets_kind}"), new_pet_path, class: "block px-2 py-2 text-sm text-gray-300 hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
         <% Current.user.owned_pets.each do |pet| %>
           <%= link_to t('layouts.navigation.mobile.view_pet_profile', petname: pet.petname.split(" ").map(&:capitalize).join(" ")), pet_path(pet), class: "block px-2 py-2 text-sm text-gray-300 hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
           <%= link_to "🏥 Vet Visits (#{pet.petname.capitalize})", pet_vet_visits_path(pet), class: "block px-2 py-1.5 text-xs text-amber-300 hover:bg-amber-100 hover:text-amber-800 focus:bg-gray-100 focus:text-softRed focus:outline-hidden italic font-medium" %>

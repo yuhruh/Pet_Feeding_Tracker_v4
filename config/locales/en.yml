@@ -388,7 +388,10 @@ en:
       title: "Today"
       nothing_yet: "You don't have any cats here yet."
       add_a_cat: "Add a cat"
-      my_cats: "My cats"
+      my_cats:
+        cat: "My cats"
+        dog: "My dogs"
+        pet: "My pets"
       you_are_a:
         caregiver: "you're a caregiver"
         viewer: "you're a viewer"
@@ -816,7 +819,10 @@ en:
       my_profile: "My Profile"
       view: "View"
       edit: "Edit"
-      cat_list: "Cat List"
+      cat_list:
+        cat: "Cat List"
+        dog: "Dog List"
+        pet: "Pet List"
       household_menu: "My household"
       household_today: "📅 Today"
       household_settings: "🏠 Household settings"
@@ -826,8 +832,14 @@ en:
       view_pet_charts: "%{petname}'s Charts"
       delete: "Delete"
       delete_confirmation: "Are you sure to delete this user account? The user and associated trackers will all gone.."
-      my_cats_list: "My Cats List"
-      add_a_cat: "Add a cat"
+      my_cats_list:
+        cat: "My Cats List"
+        dog: "My Dogs List"
+        pet: "My Pets List"
+      add_a_cat:
+        cat: "Add a cat"
+        dog: "Add a dog"
+        pet: "Add a pet"
       view_pet_profile: "View %{petname}'s Profile"
       view_pet_trackers: "View %{petname}'s Trackers"
       pet_favorite_list: "%{petname}'s Favorite List"
@@ -855,9 +867,18 @@ en:
         edit_profile: "Edit Profile"
         delete_profile: "Delete Profile"
         delete_confirmation: "Are you sure to delete this user account? The user and associated trackers will all gone.."
-        cats_list: "Cats List"
-        my_cats: "My Cats"
-        add_a_cat: "Add a cat"
+        cats_list:
+          cat: "Cats List"
+          dog: "Dogs List"
+          pet: "Pets List"
+        my_cats:
+          cat: "My Cats"
+          dog: "My Dogs"
+          pet: "My Pets"
+        add_a_cat:
+          cat: "Add a cat"
+          dog: "Add a dog"
+          pet: "Add a pet"
         view_pet_profile: "View %{petname}'s Profile"
         dry_food_storage: "Dry Food Storage"
         add_dry_food: "Add dry food"
@@ -911,11 +932,22 @@ en:
       weight: "Weight (kg)"
       weight_hint: "Enter number ranges from 0 ~ 100."
       gender: "Gender"
-      select_gender: "Please Select Cat's Gender"
+      select_gender: "Please select a gender"
       breed: "Breed"
       male: "♂️ Male"
       female: "♀️ Female"
       not_to_answer: "🙊 Rather Not to Answer"
+      about: "About"
+      details: "Details"
+      photo: "Photo"
+      change_photo: "Change photo"
+      add_photo: "Add photo"
+      gender_tiles:
+        male: "♂️ Male"
+        female: "♀️ Female"
+        not_to_answer: "🙊 Not say"
+      cancel: "Cancel"
+      save: "Save changes"
     pet:
       name: "Name"
       birthday: "Birthday"
@@ -926,17 +958,34 @@ en:
       cat_parent: "Cat parent"
     edit:
       title: "Edit %{petname}'s profile"
-      show_profile: "Show %{petname}'s profile"
-      update_profile: "Update %{petname}'s profile"
-      back_to_cat_list: "Back to %{username}'s cat list"
+      heading: "Edit profile"
     index:
-      title: "%{username}'s Cat List"
-      heading: "My cats"
+      title:
+        cat: "%{username}'s Cat List"
+        dog: "%{username}'s Dog List"
+        pet: "%{username}'s Pet List"
+      heading:
+        cat: "My cats"
+        dog: "My dogs"
+        pet: "My pets"
       cats_count:
-        one: "1 cat"
-        other: "%{count} cats"
-      cats: "Cats"
-      add_a_cat: "Add a cat"
+        cat:
+          one: "1 cat"
+          other: "%{count} cats"
+        dog:
+          one: "1 dog"
+          other: "%{count} dogs"
+        pet:
+          one: "1 pet"
+          other: "%{count} pets"
+      cats:
+        cat: "Cats"
+        dog: "Dogs"
+        pet: "Pets"
+      add_a_cat:
+        cat: "Add a cat"
+        dog: "Add a dog"
+        pet: "Add a pet"
       add_record: "Add record"
       edit: "Edit"
       destroy: "Delete…"
@@ -946,15 +995,15 @@ en:
       edit_shared_visit: "Edit Shared Visit"
     new:
       title: "New pet"
-      header: "🐾 Add a cat 🐾"
-      add_a_cat: "Add a cat"
-      back_to_cat_list: "Back to cats' list"
+      header: "Add a pet"
+      submit: "Add pet"
     show:
       title: "%{petname}'s Profile"
-      back: "Cats"
       edit: "Edit"
       edit_profile: "Edit %{petname}'s profile"
-      whose_cat: "%{username}'s cat"
+      whose_cat:
+        cat: "%{username}'s cat"
+        dog: "%{username}'s dog"
       details: "Details"
       records: "Records"
       age: "Age"
@@ -968,11 +1017,17 @@ en:
       medications: "Medications"
       kibble_prices: "Kibble prices"
     create:
-      notice: "Cat was successfully created."
+      notice:
+        cat: "Cat was successfully created."
+        dog: "Dog was successfully created."
     update:
-      notice: "Cat %{petname} was successfully updated."
+      notice:
+        cat: "Cat %{petname} was successfully updated."
+        dog: "Dog %{petname} was successfully updated."
     destroy:
-      notice: "Cat %{name} was successfully destroyed."
+      notice:
+        cat: "Cat %{name} was successfully destroyed."
+        dog: "Dog %{name} was successfully destroyed."
   security_mailer:
     sign_in_method_added:
       subject: "A %{provider} sign-in was added to your Pet Tracker account"

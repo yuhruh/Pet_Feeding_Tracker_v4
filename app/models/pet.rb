@@ -18,9 +18,24 @@ class Pet < ApplicationRecord
   AVATAR_CONTENT_TYPES = %w[image/jpeg image/png image/gif image/webp image/heic image/heif image/avif].freeze
   AVATAR_MAX_SIZE = 10.megabytes
 
-  # Chosen on the pet form. Only the monthly kibble price check uses it, to leave
-  # out the other species' food.
+  # Chosen on the pet form. The monthly kibble price check uses it to leave out the
+  # other species' food, and the pages use it to say "cat" or "dog" (Pet.kind_of).
   enum :species, { cat: "cat", dog: "dog" }, default: "cat", validate: true
+
+  # What to call these pets on a page: "cat" or "dog" when they are all one species,
+  # "pet" when there are both, and "cat" when there are none (it began as a cat app).
+  def self.kind_of(pets)
+    species = if pets.is_a?(ActiveRecord::Relation)
+      pets.unscope(:order, :limit, :offset, :select).distinct.pluck(:species)
+    else
+      pets.map(&:species).uniq
+    end
+    case species
+    in [] then "cat"
+    in [ one ] then one
+    else "pet"
+    end
+  end
 
   has_one_attached :pet_avatar
   # A cat belongs to a household; who manages it is the household's owner.

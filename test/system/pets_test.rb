@@ -17,16 +17,19 @@ class PetsTest < ApplicationSystemTestCase
 
     fill_in "Birthday", with: @pet.birthday
     fill_in "Breed", with: @pet.breed
-    select "♂️ Male", from: "Gender"
-    fill_in "Petname", with: "New Pet Name"
+    find("label", text: "Dog").click
+    assert_text "Monthly food prices show dog food only."
+    find("label", text: "Male").click
+    fill_in "pet_petname", with: "New Pet Name"
     fill_in "pet_weight", with: @pet.weight
-    click_on "Add a cat"
+    click_on "Add pet"
 
     using_wait_time(5) do
-      assert_selector ".alert-message", text: "Cat was successfully created"
+      assert_selector ".alert-message", text: "Dog was successfully created"
     end
+    assert_text "'s dog"
     visit pets_path
-    assert_selector "h1", text: /my cats/i
+    assert_selector "h1", text: /my pets/i
   end
 
   test "should update Pet" do
@@ -36,10 +39,10 @@ class PetsTest < ApplicationSystemTestCase
 
     fill_in "Birthday", with: @pet.birthday
     fill_in "Breed", with: @pet.breed
-    select "♀️ Female", from: "Gender"
-    fill_in "Petname", with: @pet.petname
+    find("label", text: "Female").click
+    fill_in "pet_petname", with: @pet.petname
     fill_in "pet_weight", with: @pet.weight
-    click_on "Update #{@pet.petname.capitalize}'s profile"
+    click_on "Save changes"
 
     assert_selector "#pet-profile h1", text: @pet.petname
     assert_selector ".alert-message", text: "Cat #{@pet.petname.capitalize} was successfully updated"

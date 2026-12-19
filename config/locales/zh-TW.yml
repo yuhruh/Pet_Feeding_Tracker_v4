@@ -388,7 +388,10 @@ zh-TW:
       title: "今天"
       nothing_yet: "這裡還沒有貓咪。"
       add_a_cat: "新增貓咪"
-      my_cats: "我的貓咪"
+      my_cats:
+        cat: "我的貓咪"
+        dog: "我的狗狗"
+        pet: "我的寵物"
       you_are_a:
         caregiver: "你是照顧者"
         viewer: "你是觀看者"
@@ -816,7 +819,10 @@ zh-TW:
       my_profile: "我的個人資料"
       view: "顯示"
       edit: "編輯"
-      cat_list: "寵物清單"
+      cat_list:
+        cat: "貓咪清單"
+        dog: "狗狗清單"
+        pet: "寵物清單"
       household_menu: "我的家庭"
       household_today: "📅 今天"
       household_settings: "🏠 家庭設定"
@@ -826,8 +832,14 @@ zh-TW:
       view_pet_charts: "%{petname} 的圖表"
       delete: "刪除"
       delete_confirmation: "您確定要刪除此使用者帳戶嗎？使用者及其相關的飲食紀錄都會被刪除.."
-      my_cats_list: "我的寵物清單"
-      add_a_cat: "新增寵物"
+      my_cats_list:
+        cat: "我的貓咪清單"
+        dog: "我的狗狗清單"
+        pet: "我的寵物清單"
+      add_a_cat:
+        cat: "新增貓咪"
+        dog: "新增狗狗"
+        pet: "新增寵物"
       view_pet_profile: "顯示 %{petname} 的個人資料"
       view_pet_trackers: "顯示 %{petname} 的飲食紀錄"
       pet_favorite_list: "%{petname} 的最愛清單"
@@ -855,9 +867,18 @@ zh-TW:
         edit_profile: "編輯個人資料"
         delete_profile: "刪除個人資料"
         delete_confirmation: "您確定要刪除此使用者帳戶嗎？使用者及其相關的飲食紀錄都會被刪除.."
-        cats_list: "寵物清單"
-        my_cats: "我的寵物"
-        add_a_cat: "新增寵物"
+        cats_list:
+          cat: "貓咪清單"
+          dog: "狗狗清單"
+          pet: "寵物清單"
+        my_cats:
+          cat: "我的貓咪"
+          dog: "我的狗狗"
+          pet: "我的寵物"
+        add_a_cat:
+          cat: "新增貓咪"
+          dog: "新增狗狗"
+          pet: "新增寵物"
         view_pet_profile: "顯示 %{petname} 的個人資料"
         dry_food_storage: "乾糧儲存"
         add_dry_food: "新增乾糧"
@@ -911,11 +932,22 @@ zh-TW:
       weight: "體重（公斤）"
       weight_hint: "輸入 0～100 的數字範圍。"
       gender: "性別"
-      select_gender: "請選取寵物的性別"
+      select_gender: "請選取性別"
       breed: "品種"
       male: "♂️ 男"
       female: "♀️ 女"
       not_to_answer: "🙊 不方便透露"
+      about: "基本資料"
+      details: "其他資料"
+      photo: "照片"
+      change_photo: "更換照片"
+      add_photo: "新增照片"
+      gender_tiles:
+        male: "♂️ 男"
+        female: "♀️ 女"
+        not_to_answer: "🙊 不透露"
+      cancel: "取消"
+      save: "儲存變更"
     pet:
       name: "姓名"
       birthday: "生日"
@@ -926,17 +958,34 @@ zh-TW:
       cat_parent: "寵物飼主"
     edit:
       title: "編輯 %{petname} 的個人資料"
-      show_profile: "顯示 %{petname} 的個人資料"
-      update_profile: "更新 %{petname} 的個人資料"
-      back_to_cat_list: "返回 %{username} 的貓清單"
+      heading: "編輯個人資料"
     index:
-      title: "%{username} 的寵物清單"
-      heading: "我的貓咪"
+      title:
+        cat: "%{username} 的貓咪清單"
+        dog: "%{username} 的狗狗清單"
+        pet: "%{username} 的寵物清單"
+      heading:
+        cat: "我的貓咪"
+        dog: "我的狗狗"
+        pet: "我的寵物"
       cats_count:
-        one: "1 隻貓"
-        other: "%{count} 隻貓"
-      cats: "貓咪"
-      add_a_cat: "新增寵物"
+        cat:
+          one: "1 隻貓"
+          other: "%{count} 隻貓"
+        dog:
+          one: "1 隻狗"
+          other: "%{count} 隻狗"
+        pet:
+          one: "1 隻寵物"
+          other: "%{count} 隻寵物"
+      cats:
+        cat: "貓咪"
+        dog: "狗狗"
+        pet: "寵物"
+      add_a_cat:
+        cat: "新增貓咪"
+        dog: "新增狗狗"
+        pet: "新增寵物"
       add_record: "新增記錄"
       edit: "編輯"
       destroy: "刪除…"
@@ -946,15 +995,15 @@ zh-TW:
       edit_shared_visit: "編輯分享的提問"
     new:
       title: "新增寵物"
-      header: "🐾 新增寵物 🐾"
-      add_a_cat: "新增寵物"
-      back_to_cat_list: "返回寵物清單"
+      header: "新增寵物"
+      submit: "新增寵物"
     show:
       title: "%{petname} 的個人資料"
-      back: "寵物清單"
       edit: "編輯"
       edit_profile: "編輯 %{petname} 的個人資料"
-      whose_cat: "%{username} 的貓"
+      whose_cat:
+        cat: "%{username} 的貓"
+        dog: "%{username} 的狗"
       details: "基本資料"
       records: "記錄"
       age: "年齡"
@@ -968,11 +1017,17 @@ zh-TW:
       medications: "用藥"
       kibble_prices: "飼料價格"
     create:
-      notice: "寵物已成功建立。"
+      notice:
+        cat: "貓咪已成功建立。"
+        dog: "狗狗已成功建立。"
     update:
-      notice: "寵物 %{petname} 已成功更新。"
+      notice:
+        cat: "貓咪 %{petname} 已成功更新。"
+        dog: "狗狗 %{petname} 已成功更新。"
     destroy:
-      notice: "寵物 %{name} 已成功刪除。"
+      notice:
+        cat: "貓咪 %{name} 已成功刪除。"
+        dog: "狗狗 %{name} 已成功刪除。"
   security_mailer:
     sign_in_method_added:
       subject: "你的 Pet Tracker 帳號新增了 %{provider} 登入"

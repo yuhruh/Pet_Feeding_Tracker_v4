@@ -1,20 +1,17 @@
-<% content_for :title, t(".title", petname: @pet.petname.split(" ").map(&:capitalize).join(" ")) %>
+<% petname = @pet.petname_in_database.to_s.split(" ").map(&:capitalize).join(" ") %>
+<% content_for :title, t(".title", petname: petname) %>
 
-<div class="container mx-auto w-full md:w-1/2">
-  <div class="flex flex-col justify-center mb-4 dark:bg-gray-800 border-2 border-gray-300 shadow-md rounded-lg p-4 sm:p-6">
-    <h1 class="text-center font-bold text-2xl mb-4 md:text-4xl capitalize"><%= t(".title", petname: @pet.petname.split(" ").map(&:capitalize).join(" ")) %></h1>
-    <%= render "form", pet: @pet %>
-
-    <div class="flex flex-col justify-center items-center gap-4 mb-4 pt-4 md:flex-row">
-      <div class="flex justify-center">
-        <%= link_to t(".show_profile", petname: @pet.petname.split(" ").map(&:capitalize).join(" ")), @pet, class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-orange-600 bg-orange-200 border-2 border-orange-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-orange-600 hover:border-orange-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
-      </div>
-      <div class="flex justify-center">
-        <%= button_tag(t(".update_profile", petname: @pet.petname.capitalize), type: "submit", form: "pet-form", class: "btn text-center rounded-md px-3.5 py-2.5 text-green-600 bg-green-200 border-2 border-green-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-green-600 hover:border-green-600 inline-block font-medium capitalize cursor-pointer capitalize") %>
-      </div>
-      <div class="flex justify-center">
-        <%= link_to t(".back_to_cat_list", username: Current.user.username.split(' ').map(&:capitalize).join(" ")), pets_path, class: "w-full sm:w-auto text-center rounded-md px-3 py-2 text-blue-600 bg-blue-200 border-2 border-blue-200 transition duration-300 ease-in-out hover:scale-110 hover:bg-gray-100 hover:text-blue-600 hover:border-blue-600 inline-block font-medium capitalize cursor-pointer capitalize" %>
+<div class="mx-auto w-full max-w-2xl px-4 pb-10 text-slate-900 dark:text-slate-100">
+  <%# Like the meal pages' top: back to the profile (browsers only), the pet and the title. %>
+  <div class="pt-6">
+    <%= web_back_link "‹ #{petname}", pet_path(@pet), class: "text-sm #{settings_class(:muted)} hover:underline" %>
+    <div class="mt-2 flex min-w-0 items-center gap-3">
+      <%= render "pets/avatar", pet: @pet, size_class: "h-11 w-11" %>
+      <div class="min-w-0">
+        <h1 class="truncate text-2xl font-bold"><%= t(".heading") %></h1>
+        <p class="text-sm <%= settings_class(:muted) %>"><%= petname %> · <%= t("pets.form.species_#{@pet.species_in_database}") %></p>
       </div>
     </div>
   </div>
+  <%= render "form", pet: @pet, submit: t("pets.form.save"), cancel_path: pet_path(@pet) %>
 </div>

@@ -84,7 +84,7 @@ class ContentSecurityPolicyTest < ApplicationSystemTestCase
     visit new_pet_url(locale: LOCALE)
     page.execute_script("document.getElementById('pet-form').noValidate = true") # let the server validate
     find("#pet_petname").set("A") # too short: the server re-renders the form with the error box
-    find("button[type=submit][form='pet-form']").click # the button sits outside the <form> and points at it
+    find("#pet-form input[type=submit]").click
     find("#error-explanation button[aria-label='Close']").click
     assert_no_selector "#error-explanation"
 

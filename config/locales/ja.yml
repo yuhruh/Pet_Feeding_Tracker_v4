@@ -388,7 +388,10 @@
       title: "今日"
       nothing_yet: "まだ猫が登録されていません。"
       add_a_cat: "猫を追加"
-      my_cats: "わが家の猫"
+      my_cats:
+        cat: "わが家の猫"
+        dog: "わが家の犬"
+        pet: "わが家のペット"
       you_are_a:
         caregiver: "お世話メンバー"
         viewer: "閲覧のみ"
@@ -816,7 +819,10 @@
       my_profile: "マイプロフィール"
       view: "表示"
       edit: "編集"
-      cat_list: "猫リスト"
+      cat_list:
+        cat: "猫リスト"
+        dog: "犬リスト"
+        pet: "ペットリスト"
       household_menu: "わが家"
       household_today: "📅 今日"
       household_settings: "🏠 家庭の設定"
@@ -826,8 +832,14 @@
       view_pet_charts: "%{petname}のグラフ"
       delete: "削除"
       delete_confirmation: "このユーザーアカウントを削除してもよろしいですか？ユーザーと関連するトラッカーはすべて削除されます。"
-      my_cats_list: "私の猫リスト"
-      add_a_cat: "猫を追加"
+      my_cats_list:
+        cat: "私の猫リスト"
+        dog: "私の犬リスト"
+        pet: "私のペットリスト"
+      add_a_cat:
+        cat: "猫を追加"
+        dog: "犬を追加"
+        pet: "ペットを追加"
       view_pet_profile: "%{petname}のプロフィールを表示"
       view_pet_trackers: "%{petname}のトラッカーを表示"
       pet_favorite_list: "%{petname}のお気に入りリスト"
@@ -855,9 +867,18 @@
         edit_profile: "プロフィールを編集"
         delete_profile: "プロフィールを削除"
         delete_confirmation: "このユーザーアカウントを削除してもよろしいですか？ユーザーと関連するトラッカーはすべて削除されます。"
-        cats_list: "猫リスト"
-        my_cats: "私の猫"
-        add_a_cat: "猫を追加"
+        cats_list:
+          cat: "猫リスト"
+          dog: "犬リスト"
+          pet: "ペットリスト"
+        my_cats:
+          cat: "私の猫"
+          dog: "私の犬"
+          pet: "私のペット"
+        add_a_cat:
+          cat: "猫を追加"
+          dog: "犬を追加"
+          pet: "ペットを追加"
         view_pet_profile: "%{petname}のプロフィールを表示"
         dry_food_storage: "ドライフードの保管"
         add_dry_food: "ドライフードを追加"
@@ -911,11 +932,22 @@
       weight: "体重（kg）"
       weight_hint: "0〜100の範囲で数値を入力してください。"
       gender: "性別"
-      select_gender: "猫の性別を選択してください"
+      select_gender: "性別を選択してください"
       breed: "品種"
       male: "♂️ オス"
       female: "♀️ メス"
       not_to_answer: "🙊 開示するのが不便"
+      about: "基本情報"
+      details: "詳細"
+      photo: "写真"
+      change_photo: "写真を変更"
+      add_photo: "写真を追加"
+      gender_tiles:
+        male: "♂️ オス"
+        female: "♀️ メス"
+        not_to_answer: "🙊 答えない"
+      cancel: "キャンセル"
+      save: "変更を保存"
     pet:
       name: "名前"
       birthday: "誕生日"
@@ -926,17 +958,34 @@
       cat_parent: "猫の飼い主"
     edit:
       title: "%{petname}のプロフィールを編集"
-      show_profile: "%{petname}のプロフィールを表示"
-      update_profile: "%{petname}のプロフィールを更新"
-      back_to_cat_list: "%{username}の猫リストに戻る"
+      heading: "プロフィールを編集"
     index:
-      title: "%{username}の猫リスト"
-      heading: "私の猫"
+      title:
+        cat: "%{username}の猫リスト"
+        dog: "%{username}の犬リスト"
+        pet: "%{username}のペットリスト"
+      heading:
+        cat: "私の猫"
+        dog: "私の犬"
+        pet: "私のペット"
       cats_count:
-        one: "1匹"
-        other: "%{count}匹"
-      cats: "猫"
-      add_a_cat: "猫を追加"
+        cat:
+          one: "1匹"
+          other: "%{count}匹"
+        dog:
+          one: "1匹"
+          other: "%{count}匹"
+        pet:
+          one: "1匹"
+          other: "%{count}匹"
+      cats:
+        cat: "猫"
+        dog: "犬"
+        pet: "ペット"
+      add_a_cat:
+        cat: "猫を追加"
+        dog: "犬を追加"
+        pet: "ペットを追加"
       add_record: "記録を追加"
       edit: "編集"
       destroy: "削除…"
@@ -946,15 +995,15 @@
       edit_shared_visit: "共有された記録を編集"
     new:
       title: "新しいペット"
-      header: "🐾 猫を追加 🐾"
-      add_a_cat: "猫を追加"
-      back_to_cat_list: "猫のリストに戻る"
+      header: "ペットを追加"
+      submit: "ペットを追加"
     show:
       title: "%{petname}のプロフィール"
-      back: "猫リスト"
       edit: "編集"
       edit_profile: "%{petname}のプロフィールを編集"
-      whose_cat: "%{username}の猫"
+      whose_cat:
+        cat: "%{username}の猫"
+        dog: "%{username}の犬"
       details: "詳細"
       records: "記録"
       age: "年齢"
@@ -968,11 +1017,17 @@
       medications: "お薬"
       kibble_prices: "フードの価格"
     create:
-      notice: "猫は正常に作成されました。"
+      notice:
+        cat: "猫は正常に作成されました。"
+        dog: "犬は正常に作成されました。"
     update:
-      notice: "猫%{petname}は正常に更新されました。"
+      notice:
+        cat: "猫%{petname}は正常に更新されました。"
+        dog: "犬%{petname}は正常に更新されました。"
     destroy:
-      notice: "猫%{name}は正常に破棄されました。"
+      notice:
+        cat: "猫%{name}は正常に破棄されました。"
+        dog: "犬%{name}は正常に破棄されました。"
   security_mailer:
     sign_in_method_added:
       subject: "Pet Tracker アカウントに %{provider} でのログインが追加されました"

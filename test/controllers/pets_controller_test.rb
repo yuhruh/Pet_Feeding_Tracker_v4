@@ -118,4 +118,75 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert @pet.reload.dog?
   end
+
+  NATIVE_APP = { "User-Agent" => "Mozilla/5.0 (Linux; Android 14) Hotwire Native Android; Turbo Native Android" }.freeze
+
+  test "a dog is called a dog: the list, its profile, and what saving says" do
+    @pet.update!(species: "dog")
+    get pets_url(locale: :en)
+    assert_select "title", text: /Dog List/
+    assert_select "#cats-list h1", text: "My dogs"
+    assert_select "#cats-list p", text: /1 dog\z/
+    assert_select "#cats-list a[href=?]", new_pet_path(locale: :en), text: /Add a dog/
+
+    get pet_url(@pet, locale: :en)
+    assert_select "#pet-profile p", text: /'s dog\z/
+    assert_select "#pet-profile a[href=?]", pets_path(locale: :en), text: "Dogs"
+
+    patch pet_url(@pet, locale: :en), params: { pet: { breed: "Shiba" } }
+    assert_equal "Dog #{@pet.petname.capitalize} was successfully updated.", flash[:notice]
+  end
+
+  test "cats and dogs together are pets" do
+    @pet.update!(species: "dog")
+    @pet.household.pets.create!(petname: "Mochi", weight: 4, gender: "♀️ Female", species: "cat")
+    get pets_url(locale: "zh-TW")
+    assert_select "#cats-list h1", text: "我的寵物"
+
+    get pets_url(locale: :en)
+    assert_select "#cats-list h1", text: "My pets"
+    assert_select "#cats-list p", text: /2 pets\z/
+    get pet_url(@pet, locale: :en)
+    assert_select "#pet-profile p", text: /'s dog\z/
+  end
+
+  test "the form asks species and gender with tiles, and saves them" do
+    get new_pet_url(locale: :en)
+    assert_select "input[type=radio][name='pet[species]']", count: 2
+    assert_select "input[type=radio][name='pet[gender]']", count: 3
+    assert_select "input[type=submit][value='Add pet']"
+
+    assert_difference("Pet.count") do
+      post pets_url(locale: :en), params: { pet: { petname: "Rex", species: "dog", gender: "♂️ Male", weight: 24 } }
+    end
+    assert_equal "Dog was successfully created.", flash[:notice]
+    assert_equal [ "dog", "♂️ Male" ], Pet.last.values_at(:species, :gender)
+  end
+
+  test "in the Android app the pet pages have no back link of their own: the top bar has one" do
+    get pet_url(@pet, locale: :en)
+    assert_select "#pet-profile a[href=?]", pets_path(locale: :en), text: "Cats"
+    get edit_pet_url(@pet, locale: :en)
+    assert_select "a[href=?]", pet_path(@pet, locale: :en), text: /‹/
+
+    get pet_url(@pet, locale: :en), headers: NATIVE_APP
+    assert_select "#pet-profile a[href=?]", pets_path(locale: :en), count: 0
+    assert_select "#pet-profile a[href=?]", edit_pet_path(@pet, locale: :en)
+    get edit_pet_url(@pet, locale: :en), headers: NATIVE_APP
+    assert_select "a", text: /‹/, count: 0
+    get pets_url(locale: :en), headers: NATIVE_APP
+    assert_select "button", text: "Test Native Bridge", count: 0
+  end
+
+  test "in the Android app the meal pages have no back link of their own either" do
+    tracker = @pet.trackers.create!(date: Date.current, feed_time: "08:00", food_type: "wet", brand: "Ciao",
+                                    description: "tuna", amount: 60)
+    [ pet_tracker_url(@pet, tracker, locale: :en), edit_pet_tracker_url(@pet, tracker, locale: :en),
+      new_pet_tracker_url(@pet, locale: :en) ].each do |url|
+      get url
+      assert_select "a[href^=?]", pet_trackers_path(@pet, locale: :en), text: /‹/, minimum: 1
+      get url, headers: NATIVE_APP
+      assert_select "a[href^=?]", pet_trackers_path(@pet, locale: :en), text: /‹/, count: 0
+    end
+  end
 end
