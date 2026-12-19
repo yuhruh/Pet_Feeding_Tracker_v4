@@ -16,10 +16,10 @@ class HealthCheckOcrUploadTest < ActionDispatch::IntegrationTest
     hint = I18n.t("shared.ocr_auto_fill.description", max_files: GeminiOcrService::MAX_FILES,
                   max_file_size: human_size(GeminiOcrService::MAX_FILE_SIZE), max_total_size: human_size(GeminiOcrService::MAX_TOTAL_SIZE))
     assert_select "#ocr_upload_hint", text: hint
-    assert_match(/5 images.*10 MB each, 14 MB in total/, hint)
+    assert_match(/5 photos.*10 MB each, 14 MB in total/, hint)
 
     # the browser gets the same limits the server enforces
-    assert_select "[data-controller='ocr-upload']" \
+    assert_select "[data-controller~='ocr-upload']" \
                   "[data-ocr-upload-max-files-value='#{GeminiOcrService::MAX_FILES}']" \
                   "[data-ocr-upload-max-file-size-value='#{GeminiOcrService::MAX_FILE_SIZE}']" \
                   "[data-ocr-upload-max-total-size-value='#{GeminiOcrService::MAX_TOTAL_SIZE}']"

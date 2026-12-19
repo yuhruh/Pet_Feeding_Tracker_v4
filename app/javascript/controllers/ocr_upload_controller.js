@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { PHOTO_FILLED } from "controllers/health_form_controller"
 
 export default class extends Controller {
   static targets = ["fileInput", "loader", "status", "form"]
@@ -11,10 +12,6 @@ export default class extends Controller {
     tooManyMessage: String,
     fileTooLargeMessage: String,
     totalTooLargeMessage: String
-  }
-
-  connect() {
-    console.log("OCR Upload Controller connected")
   }
 
   // The same count and size limits the server enforces, checked before uploading so
@@ -34,7 +31,7 @@ export default class extends Controller {
 
     const limitError = this.limitError(files)
     if (limitError) {
-      this.setStatus(this.element.dataset.ocrUploadStatusErrorValue.replace("%{error}", limitError), "text-red-500")
+      this.setStatus(this.element.dataset.ocrUploadStatusErrorValue.replace("%{error}", limitError), "error")
       event.target.value = "" // lets the user choose again, even the same files
       return
     }
@@ -68,50 +65,60 @@ export default class extends Controller {
     .then(data => {
       if (data.error) {
         const errorMsg = this.element.dataset.ocrUploadStatusErrorValue.replace("%{error}", data.error)
-        this.setStatus(errorMsg, "text-red-500")
+        this.setStatus(errorMsg, "error")
       } else {
-        this.fillForm(data)
-        this.setStatus(this.element.dataset.ocrUploadStatusSuccessValue, "text-green-600")
+        const filled = this.fillForm(data)
+        if (filled > 0) {
+          this.setStatus(this.element.dataset.ocrUploadStatusSuccessValue.replace("%{filled}", filled), "success")
+        } else {
+          this.setStatus(this.element.dataset.ocrUploadStatusNoneValue, "error")
+        }
       }
     })
     .catch(error => {
       console.error("OCR Error:", error)
-      this.setStatus(this.element.dataset.ocrUploadStatusFailedValue, "text-red-500")
+      this.setStatus(this.element.dataset.ocrUploadStatusFailedValue, "error")
     })
     .finally(() => {
       this.hideLoader()
     })
   }
 
+  // Each value goes into its box (id health_check_<name>), which stays outlined in green
+  // until changed; the form then recounts each section. Returns how many were filled.
   fillForm(data) {
-    console.log("Filling form with data:", data)
-    // Mapping of JSON keys to input IDs
-    // The input IDs follow the pattern health_check_FIELDNAME
-    Object.keys(data).forEach(key => {
-      const value = data[key]
-      if (value === null || value === undefined) return
+    let filled = 0
+    Object.entries(data).forEach(([key, value]) => {
+      if (value === null || value === undefined || value === "") return
+      const element = document.getElementById(`health_check_${key}`)
+      if (!element || element.type === "hidden") return
 
-      let element = document.getElementById(`health_check_${key}`)
-
-      if (element) {
-        element.value = value
-        // Highlight changed field using a border/ring instead of background to avoid dark mode text issues
-        element.classList.add("ring-2", "ring-green-500", "transition-all", "duration-500")
-        setTimeout(() => element.classList.remove("ring-2", "ring-green-500"), 5000)
-      }
+      element.value = value
+      element.classList.add(...PHOTO_FILLED)
+      filled += 1
     })
+    this.dispatch("filled", { detail: { filled } })
+    return filled
   }
 
   showLoader() {
     this.loaderTarget.classList.remove("hidden")
+    this.loaderTarget.classList.add("flex")
   }
 
   hideLoader() {
     this.loaderTarget.classList.add("hidden")
+    this.loaderTarget.classList.remove("flex")
   }
 
-  setStatus(message, colorClass = "text-gray-600") {
+  // kind: "reading" (grey), "success" (a green box) or "error" (red).
+  setStatus(message, kind = "reading") {
+    const looks = {
+      reading: "mt-2 px-1 text-sm text-slate-500 dark:text-slate-400",
+      success: "mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700 dark:border-emerald-700/60 dark:bg-emerald-500/10 dark:text-emerald-300",
+      error: "mt-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-700/60 dark:bg-red-500/10 dark:text-red-300"
+    }
     this.statusTarget.textContent = message
-    this.statusTarget.className = `text-sm font-semibold mt-2 ${colorClass}`
+    this.statusTarget.className = looks[kind] || looks.reading
   }
 }

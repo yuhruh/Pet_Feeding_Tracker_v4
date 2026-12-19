@@ -1,7 +1,19 @@
-<div data-controller="ocr-upload" 
+<%# The health check form, for new and edit: the header, "Fill it from photos" (Gemini reads the
+    lab report and fills the boxes, which stay outlined in green until changed), the exam date,
+    chips that jump to each body system with how many of its values are filled, the values three
+    to a row on a phone, and Cancel / Save fixed at the bottom. locals: title, submit. %>
+<% petname = @pet.petname.capitalize %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-base dark:border-slate-600 dark:bg-slate-800/60 dark:[color-scheme:dark]" %>
+<% chip = "shrink-0 rounded-full border border-slate-300 px-3 py-1 text-sm whitespace-nowrap hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800" %>
+<% label_parts = ->(attribute) { HealthCheck.human_attribute_name(attribute).match(/\A(.+?)\s*\((.+)\)\z/)&.captures || [ HealthCheck.human_attribute_name(attribute), nil ] } %>
+<% total = HealthCheck::VALUE_FIELDS.size %>
+<div id="health_check_form" class="mx-auto w-full max-w-3xl px-4 text-slate-900 dark:text-slate-100"
+     data-controller="ocr-upload health-form"
+     data-action="ocr-upload:filled->health-form#recount input->health-form#edited"
      data-ocr-upload-pet-id-value="<%= @pet.id %>"
      data-ocr-upload-status-reading-value="<%= t('shared.ocr_auto_fill.status_reading') %>"
-     data-ocr-upload-status-success-value="<%= t('shared.ocr_auto_fill.status_success') %>"
+     data-ocr-upload-status-success-value="<%= t('shared.ocr_auto_fill.status_success', total: total, filled: "%{filled}") %>"
+     data-ocr-upload-status-none-value="<%= t('shared.ocr_auto_fill.status_none') %>"
      data-ocr-upload-status-error-value="<%= t('shared.ocr_auto_fill.status_error') %>"
      data-ocr-upload-status-failed-value="<%= t('shared.ocr_auto_fill.status_failed') %>"
      data-ocr-upload-page-singular-value="<%= t('shared.ocr_auto_fill.page_singular') %>"
@@ -13,427 +25,72 @@
      data-ocr-upload-too-many-message-value="<%= t('services.gemini_ocr.too_many_files', max: GeminiOcrService::MAX_FILES) %>"
      data-ocr-upload-file-too-large-message-value="<%= t('services.gemini_ocr.file_too_large', max: GeminiOcrService.human_size(GeminiOcrService::MAX_FILE_SIZE)) %>"
      data-ocr-upload-total-too-large-message-value="<%= t('services.gemini_ocr.total_too_large', max: GeminiOcrService.human_size(GeminiOcrService::MAX_TOTAL_SIZE)) %>">
-  <div class="container mx-auto mb-8 p-6 bg-amber-50 border-2 border-dashed border-amber-400 rounded-xl shadow-inner">
-    <div class="flex flex-col items-center justify-center space-y-4">
-      <div class="flex items-center space-x-2">
-        <%= image_tag('aji_icon_512.png', width: '40px', class: 'opacity-80') %>
-        <h3 class="text-lg font-bold text-amber-800 uppercase tracking-wide"><%= t('shared.ocr_auto_fill.title') %></h3>
+  <div class="pt-6">
+    <%= web_back_link "‹ #{t('health_checks.form.back', petname: petname)}", pet_health_checks_path(@pet, page: params[:page]), class: "text-sm #{settings_class(:muted)} hover:underline" %>
+    <div class="mt-2 flex min-w-0 items-center gap-3">
+      <%= render "pets/avatar", pet: @pet, size_class: "h-11 w-11" %>
+      <div class="min-w-0">
+        <h1 class="truncate text-2xl font-bold"><%= title %></h1>
+        <p class="text-sm <%= settings_class(:muted) %>"><%= t("health_checks.form.subline", petname: petname) %></p>
       </div>
-      <p id="ocr_upload_hint" class="text-sm text-amber-700 text-center max-w-full italic"><%= t('shared.ocr_auto_fill.description', max_files: GeminiOcrService::MAX_FILES, max_file_size: GeminiOcrService.human_size(GeminiOcrService::MAX_FILE_SIZE), max_total_size: GeminiOcrService.human_size(GeminiOcrService::MAX_TOTAL_SIZE)) %></p>
-      
-      <div class="relative group">
-        <input type="file" 
-               accept="image/*" 
-               data-action="change->ocr-upload#upload" 
-               data-ocr-upload-target="fileInput"
-               class="hidden" 
-               id="ocr_file_upload"
-               multiple>
-        <label for="ocr_file_upload" 
-               class="cursor-pointer inline-flex items-center px-6 py-3 bg-amber-600 text-white font-bold rounded-lg shadow-md hover:bg-amber-700 hover:scale-105 transition-all duration-300">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <%= t('shared.ocr_auto_fill.select_button') %>
-        </label>
-      </div>
-
-      <div data-ocr-upload-target="loader" class="hidden flex items-center space-x-2 animate-pulse">
-        <div class="w-3 h-3 bg-amber-600 rounded-full"></div>
-        <div class="w-3 h-3 bg-amber-600 rounded-full"></div>
-        <div class="w-3 h-3 bg-amber-600 rounded-full"></div>
-      </div>
-      
-      <p data-ocr-upload-target="status" class="text-sm font-semibold mt-2 text-gray-600"></p>
     </div>
   </div>
 
-  <%= form_with(model: [@pet, @health_check], id: "health-form", class: "contents") do |form| %>
+  <div class="mt-5 <%= settings_class(:card) %> flex items-center gap-3 p-4">
+    <span class="text-2xl" aria-hidden="true">📷</span>
+    <div class="min-w-0 flex-1">
+      <h2 class="text-sm font-semibold"><%= t('shared.ocr_auto_fill.title') %></h2>
+      <p id="ocr_upload_hint" class="text-xs <%= settings_class(:muted) %>"><%= t('shared.ocr_auto_fill.description', max_files: GeminiOcrService::MAX_FILES, max_file_size: GeminiOcrService.human_size(GeminiOcrService::MAX_FILE_SIZE), max_total_size: GeminiOcrService.human_size(GeminiOcrService::MAX_TOTAL_SIZE)) %></p>
+    </div>
+    <input type="file" accept="image/*" multiple class="hidden" id="ocr_file_upload" aria-describedby="ocr_upload_hint"
+           data-action="change->ocr-upload#upload" data-ocr-upload-target="fileInput">
+    <label for="ocr_file_upload" class="<%= settings_class(:button) %> shrink-0 cursor-pointer whitespace-nowrap"><%= t('shared.ocr_auto_fill.select_button') %></label>
+  </div>
+  <div data-ocr-upload-target="loader" class="mt-2 hidden items-center gap-1 px-1" aria-hidden="true">
+    <span class="h-2 w-2 animate-pulse rounded-full bg-amber-500"></span><span class="h-2 w-2 animate-pulse rounded-full bg-amber-500"></span><span class="h-2 w-2 animate-pulse rounded-full bg-amber-500"></span>
+  </div>
+  <div data-ocr-upload-target="status" role="status" aria-live="polite" class="hidden"></div>
+
+  <%= form_with(model: [ @pet, health_check ], id: "health-form") do |form| %>
     <%= form.hidden_field :page, value: params[:page] %>
-    <div class="flex flex-col justify-center mb-4 md:flex-row">
-      <%= render 'shared/errors', obj: @health_check %>
+    <%= render 'shared/errors', obj: health_check %>
+
+    <div class="mt-3 <%= settings_class(:card) %> p-4">
+      <%= form.label :exam_date, HealthCheck.human_attribute_name(:exam_date), class: "text-sm font-medium" %>
+      <%= form.date_field :exam_date, value: health_check.exam_date || set_current_date, max: set_current_date, min: @pet.birthday, class: "#{field} mt-1" %>
     </div>
 
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :exam_date, HealthCheck.human_attribute_name(:exam_date), class: "text-sm font-bold text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.date_field :exam_date, value: @health_check.exam_date || set_current_date, max: set_current_date, min: @pet.birthday, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-    <h2 class="text-center font-bold text-red-600 text-3xl capitalize md:text-lg"><%= t('.blood_test') %></h2>
-    <div class="container rounded-lg border-2 border-red-600 bg-red-100 p-4 mx-auto">
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :rbc, HealthCheck.human_attribute_name(:rbc), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :rbc, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
+    <nav class="sticky top-0 z-10 -mx-4 mt-4 flex gap-2 overflow-x-auto bg-white/95 px-4 py-2 backdrop-blur dark:bg-[#1e2433]/95" aria-label="<%= t('health_checks.form.sections') %>">
+      <% HealthCheck::FORM_SECTIONS.each do |section, fields| %>
+        <a href="#health_section_<%= section %>" class="<%= chip %>">
+          <span aria-hidden="true"><%= HealthCheck::SECTION_EMOJI[section] %></span> <%= t("health_checks.form.section_names.#{section}") %><span class="font-semibold text-emerald-600 dark:text-emerald-400" data-health-form-count="<%= section %>" data-total="<%= fields.size %>"></span>
+        </a>
+      <% end %>
+    </nav>
 
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :hct, HealthCheck.human_attribute_name(:hct), class: "text-sm font-bold text-gray-700 md:text-base" %>
+    <% HealthCheck::FORM_SECTIONS.each do |section, fields| %>
+      <section id="health_section_<%= section %>" class="scroll-mt-16" data-health-form-section="<%= section %>">
+        <h2 class="mb-2 mt-5 px-1 font-semibold"><span aria-hidden="true"><%= HealthCheck::SECTION_EMOJI[section] %></span> <%= t("health_checks.form.section_names.#{section}") %>
+          <span class="text-xs font-normal <%= settings_class(:muted) %>">· <span data-health-form-filled="<%= section %>"><%= t("health_checks.form.filled", count: fields.count { |name| health_check.public_send(name).present? }, total: fields.size) %></span></span></h2>
+        <div class="<%= settings_class(:card) %> grid grid-cols-3 gap-x-2 gap-y-3 p-4 sm:grid-cols-4 md:grid-cols-6">
+          <% fields.each do |name| %>
+            <% short, unit = label_parts.(name) %>
+            <div class="min-w-0">
+              <%= form.label name, class: "block truncate text-xs font-semibold" do %><%= short %><% if unit %> <span class="font-normal <%= settings_class(:muted) %>"><%= unit %></span><% end %><% end %>
+              <% if HealthCheck::TEXT_FIELDS.include?(name) %>
+                <%= form.text_field name, class: "#{field} mt-1", autocomplete: "off" %>
+              <% else %>
+                <%= form.number_field name, step: :any, inputmode: "decimal", class: "#{field} mt-1" %>
+              <% end %>
+            </div>
+          <% end %>
         </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :hct, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
+      </section>
+    <% end %>
 
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :hgb, HealthCheck.human_attribute_name(:hgb), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :hgb, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :mcv, HealthCheck.human_attribute_name(:mcv), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :mcv, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :mch, HealthCheck.human_attribute_name(:mch), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :mch, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :mchc, HealthCheck.human_attribute_name(:mchc), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :mchc, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :rdw, HealthCheck.human_attribute_name(:rdw), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :rdw, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :retic, HealthCheck.human_attribute_name(:retic), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :retic, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :retic_hgb, HealthCheck.human_attribute_name(:retic_hgb), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :retic_hgb, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :wbc, HealthCheck.human_attribute_name(:wbc), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :wbc, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :neu, HealthCheck.human_attribute_name(:neu), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :neu, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :lym, HealthCheck.human_attribute_name(:lym), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :lym, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :mono, HealthCheck.human_attribute_name(:mono), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :mono, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :eos, HealthCheck.human_attribute_name(:eos), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :eos, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :baso, HealthCheck.human_attribute_name(:baso), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :baso, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :plt, HealthCheck.human_attribute_name(:plt), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :plt, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :mpv, HealthCheck.human_attribute_name(:mpv), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :mpv, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :pct, HealthCheck.human_attribute_name(:pct), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :pct, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :glu, HealthCheck.human_attribute_name(:glu), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :glu, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    
-    <h2 class="text-center font-bold text-sky-600 text-3xl capitalize md:text-lg"><%= t('.kidney') %></h2>
-    <div class="container rounded-lg border-2 border-sky-600 bg-sky-100 p-4 mx-auto">
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :crea, HealthCheck.human_attribute_name(:crea), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :crea, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :bun, HealthCheck.human_attribute_name(:bun), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :bun, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <%= form.label :phos, HealthCheck.human_attribute_name(:phos), class: "text-sm font-bold text-gray-700 md:text-base" %>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.number_field :phos, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-        </div>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :tp, HealthCheck.human_attribute_name(:tp), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :tp, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :alb, HealthCheck.human_attribute_name(:alb), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :alb, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :glob, HealthCheck.human_attribute_name(:glob), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :glob, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :alt, HealthCheck.human_attribute_name(:alt), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :alt, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :alkp, HealthCheck.human_attribute_name(:alkp), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :alkp, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :na, HealthCheck.human_attribute_name(:na), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :na, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :k, HealthCheck.human_attribute_name(:k), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :k, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :cl, HealthCheck.human_attribute_name(:cl), class: "text-sm font-bold text-gray-700 dark:text-gray-100 capitalize md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :cl, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :ca, HealthCheck.human_attribute_name(:ca), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :ca, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :chol, HealthCheck.human_attribute_name(:chol), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :chol, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :ggt, HealthCheck.human_attribute_name(:ggt), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :ggt, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :tbil, HealthCheck.human_attribute_name(:tbil), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :tbil, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :amyl, HealthCheck.human_attribute_name(:amyl), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :amyl, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :fpl2, HealthCheck.human_attribute_name(:fpl2), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :fpl2, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :lipa, HealthCheck.human_attribute_name(:lipa), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :lipa, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :osm_cal, HealthCheck.human_attribute_name(:osm_cal), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.number_field :osm_cal, step: :any, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :fbnp, HealthCheck.human_attribute_name(:fbnp), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.text_field :fbnp, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :felv, HealthCheck.human_attribute_name(:felv), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.text_field :felv, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
-    </div>
-    <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-      <div class="flex justify-center md:justify-end md:w-1/3">
-        <%= form.label :fiv, HealthCheck.human_attribute_name(:fiv), class: "text-sm font-bold text-gray-700 dark:text-gray-100 md:text-base" %>
-      </div>
-      <div class="flex flex-col items-center md:items-start md:w-5/6">
-        <%= form.text_field :fiv, class: "input-field mt-2 outline-none bg-white text-gray-900" %>
-      </div>
+    <div class="sticky bottom-0 z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-700 dark:bg-[#1e2433]/95">
+      <%= link_to t("health_checks.form.cancel"), pet_health_checks_path(@pet, page: params[:page]), class: settings_class(:button) %>
+      <%= form.submit submit, class: "#{settings_class(:primary)} cursor-pointer" %>
     </div>
   <% end %>
 </div>
