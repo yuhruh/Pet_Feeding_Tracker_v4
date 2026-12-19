@@ -76,19 +76,20 @@ The "Pets" section allows you to create and manage profiles for each of your pet
 
 ### Adding a Pet
 
-1.  **Go to Pets:** Navigate to the "Pets" section from the main menu.
-2.  **New Pet:** Click the "New Pet" button.
+1.  **Go to your cats:** In the menu, open "My Account & Pets" → "Cat List".
+2.  **New Pet:** Click "Add a cat" at the top of "My cats".
 3.  **Enter Pet Details:** Fill in your pet's name, species (Cat or Dog), and other relevant information.
-4.  **Save:** Click "Create Pet" to save the profile.
+4.  **Save:** Click "Add a cat" to save the profile.
 
 ### Viewing and Editing Pets
 
--   **View:** Click on a pet's name to see their detailed profile.
--   **Edit:** From the pet's profile page, click "Edit" to update their information.
+-   **My cats:** one row per cat: photo, name, gender, breed, age and weight. Under each row are **Add record**, **Edit** and **Delete**.
+-   **View:** Tap a row to open the cat's profile: its details (birthday, age, weight, gender, breed) and links to its records.
+-   **Edit:** Tap "Edit" at the top of the profile, or under the cat's row on "My cats".
 
 ### Deleting a Pet
 
--   **Delete:** From the pet's profile page, click "Delete" to remove their profile.
+-   **Delete:** Tap the red "Delete … and all records" row at the bottom of the profile (or "Delete…" on "My cats") and confirm. The pet's records are removed with it.
 
 ## Dry Food Management
 
@@ -116,11 +117,11 @@ Trackers are used to log your pet's daily activities, such as feeding times, wal
 ### The Trackers Page
 
 -   **At the top:** the wet and the dry food your pet ate today (grams eaten of grams served; dry is split into kibble and freeze-dried), the average meal score of the last 7 days compared with the week before, and the latest weight.
--   **Chart:** choose the range with 7d · 30d · 120d · 180d · YTD · All · Custom. "Care by day" opens under the chart.
--   **Meals by day:** each day shows its number of meals and grams eaten. Meals still waiting for their revisit times or leftover come first under **To finish**, with a label saying what's missing (revisit times, leftover, or hungry / love). **New food** marks the first time a food was given.
+-   **Chart:** wet food (teal) and dry food (amber) eaten each day, each with a dashed 7-day average, and weight. Choose the range with 7d · 30d · 120d · 180d · YTD · All · Custom. "Care by day" opens under the chart.
+-   **Meals by day:** each day shows its number of meals and the wet and dry grams eaten (dry is kibble and freeze-dried). Page links sit above and below the list. Meals still waiting for their revisit times or leftover come first under **To finish**, with a label saying what's missing (revisit times, leftover, or hungry / love). **New food** marks the first time a food was given.
 -   **Search:** one box searches the brand, food and note together; tap **Wet**, **Kibble** or **Freeze-Dried** to see one type. **More filters** searches the brand, description or note on their own.
 -   **Edit or delete:** tap a meal to edit it, or use its 🗑. Tick several meals and click "Delete Selected" to delete them at once.
--   **Editing a meal:** the meal is at the top ("Edit details" changes its date, time, food or amount). Below it, add each time your pet came back to the bowl (or tap "Didn't come back"), enter what was left in the bowl (the bar shows how much was eaten), and tap how hungry it was and whether it loved the food. Weight and a note are optional.
+-   **Editing a meal:** the meal is at the top ("Edit details" changes its date, time, food or amount). Below it, add each time your pet came back to the bowl (or tap "Didn't come back"); the times stay in the order they happened, so a visit after midnight comes last. Then enter what was left in the bowl (the bar shows how much was eaten), and tap how hungry it was and whether it loved the food. Weight and a note are optional.
 -   **More:** Import CSV, Export to CSV (all records, or only the ones your search found), Download Chart, and Share link settings.
 
 ### Creating a Tracker

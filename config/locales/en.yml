@@ -441,13 +441,13 @@ en:
     pet_management_title: "Pet Management"
     pet_management_description: "The 'Pets' section allows you to create and manage profiles for each of your pets."
     adding_pet_title: "Adding a Pet"
-    adding_pet_step_1: "Go to Pets: Navigate to the 'User's Cats' section from the main menu."
-    adding_pet_step_2: "New Pet: Click the 'Add A Cat' button."
+    adding_pet_step_1: "Go to your cats: In the menu, open 'My Account & Pets' → 'Cat List'."
+    adding_pet_step_2: "New Pet: Click 'Add a cat' at the top of 'My cats'."
     adding_pet_step_3: "Enter Pet Details: Fill in your pet's name, species, and other relevant information."
-    adding_pet_step_4: "Save: Click 'Add A Cat' to save the profile."
+    adding_pet_step_4: "Save: Click 'Add a cat' to save the profile."
     viewing_editing_pets_title: "Viewing and Editing Pets"
-    viewing_editing_pets_description: "Navigate to the 'User's Cats' section from the main menu. The dropdown menu will show all the pets' name. Click on a pet's name to see their detailed profile."
-    viewing_editing_pets_step_1: "Edit: From the pet's profile page, click 'Edit pet's name Porfile' to update their information."
+    viewing_editing_pets_description: "'My cats' shows one row per cat: photo, name, gender, breed, age and weight. Tap a row to open the cat's profile, with its details (birthday, age, weight, gender, breed) and links to its records. Under each row are Add record, Edit and Delete."
+    viewing_editing_pets_step_1: "Edit: Tap 'Edit' at the top of the cat's profile, or under its row on 'My cats'."
     dry_food_storage_title: "Dry Food Storage"
     dry_food_storage_description: "The 'Dry Food Storage' feature helps you keep track of your pet's dry food inventory."
     adding_dry_food_title: "Adding Dry Food"
@@ -507,7 +507,7 @@ en:
     csv_example_title: "💡 CSV Example Row"
     csv_example_description: "You can use this format for your file to import:"
     import_format_note: "The file must be semicolon-separated (;), in the same format as the CSV you download from the Trackers page, so the easiest start is to export first and edit that file. Every row is checked before anything is saved: dates must be valid and not before your pet's birthday, and amounts and weight must be numbers. If any row has a problem, nothing is imported and you'll see which rows to fix."
-    viewing_editing_pets_step_2: "Delete: From the pet's profile page, click the delete button and confirm. The pet's records are removed with it."
+    viewing_editing_pets_step_2: "Delete: Tap the red 'Delete … and all records' row at the bottom of the profile (or 'Delete…' on 'My cats') and confirm. The pet's records are removed with it."
     managing_inventory_step_3: "Restock: When you open a new bag, click 'Restock' and enter its amount, and how much is still left in the old bag (the app fills in its estimate). The food left starts again from the new bag plus what was kept, and the first feeding after it still only tops up what is in the bowl."
     managing_inventory_step_4: "Run-out date: Each kibble tracker draws the bag down, so the app shows how much is left and predicts when it will run out."
     contents_title: "Contents"
@@ -520,10 +520,10 @@ en:
             ordered: false
             items:
               - "At the top: the wet and the dry food your pet ate today (grams eaten of grams served; dry is split into kibble and freeze-dried), the average meal score of the last 7 days compared with the week before, and the latest weight."
-              - "Meals are grouped by day, with each day's number of meals and grams eaten. Meals still waiting for their revisit times or leftover come first under 'To finish', with a label saying what's missing; 'New food' marks the first time a food was given."
+              - "Meals are grouped by day, with each day's number of meals and the wet and dry grams eaten (dry is kibble and freeze-dried). Page links sit above and below the list. Meals still waiting for their revisit times or leftover come first under 'To finish', with a label saying what's missing; 'New food' marks the first time a food was given."
               - "Search one box for a brand, food or note, or tap Wet, Kibble or Freeze-Dried. 'More filters' searches the brand, description or note on their own."
               - "Tap a meal to edit it. '+ New meal' adds one; 'More' holds Import CSV, Export to CSV, Download Chart and Share link settings."
-              - "Editing a meal: the meal is at the top ('Edit details' changes its date, time, food or amount). Below it, add each time your pet came back to the bowl (or tap 'Didn't come back'), enter what was left in the bowl (the bar shows how much was eaten), and tap how hungry it was and whether it loved the food. Weight and a note are optional."
+              - "Editing a meal: the meal is at the top ('Edit details' changes its date, time, food or amount). Below it, add each time your pet came back to the bowl (or tap 'Didn't come back'); the times stay in the order they happened, so a visit after midnight comes last. Enter what was left in the bowl (the bar shows how much was eaten), and tap how hungry it was and whether it loved the food. Weight and a note are optional."
           - title: "Favorite Food"
             ordered: true
             items:
@@ -534,7 +534,7 @@ en:
           - title: "Charts"
             ordered: false
             items:
-              - "The trackers page charts dry and wet food eaten each day, and weight, for the date range you choose."
+              - "The trackers page charts wet (teal) and dry (amber) food eaten each day, each with a dashed 7-day average, and weight, for the date range you choose."
               - "Weights from trackers and from ⚖️ Weight on the Today page are shown together."
               - "Below it, 'Care by day' shows each day's 🍽 feeding taps, 🚽 litter jobs, 💧 water jobs, 💊 doses given and not given, and litter observations, each in its own soft color."
               - "Write hotel, boarding or 旅館 in a tracker's note and those meals are charted separately, so a boarding stay doesn't blur the trend at home."
