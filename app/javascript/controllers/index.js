@@ -76,6 +76,9 @@ application.register("menu", MenuController)
 import OcrUploadController from "controllers/ocr_upload_controller"
 application.register("ocr-upload", OcrUploadController)
 
+import PasswordChecklistController from "controllers/password_checklist_controller"
+application.register("password-checklist", PasswordChecklistController)
+
 import PasswordFieldController from "controllers/password_field_controller"
 application.register("password-field", PasswordFieldController)
 

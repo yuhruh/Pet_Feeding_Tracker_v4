@@ -1,4 +1,7 @@
 class RegistrationsController < ApplicationController
+  # The fields the sign-up form shows errors under.
+  FORM_FIELDS = %i[username email_address email_address_confirmation password password_confirmation].freeze
+
   include HouseholdArrival
   allow_unauthenticated_access only: %i[new create]
   rate_limit to: 10, within: 1.hour, only: :create, with: -> { redirect_to new_registrations_url, alert: t("registrations.create.alert_rate_limit") }
@@ -47,7 +50,9 @@ class RegistrationsController < ApplicationController
       redirect_to landing_path_for(@user), arrival || { notice: [ t(".notice", username: @user.username.capitalize), t("email_confirmations.sent_at_sign_up", email: @user.email_address) ].join(" ") }
     else
       @linking_provider = pending_provider_identity&.dig("provider")
-      flash[:alert] = @user.errors.full_messages.join(", ")
+      # The form shows each field's errors under its group; only the rest go in the box at the top.
+      others = @user.errors.reject { FORM_FIELDS.include?(it.attribute) }
+      flash.now[:alert] = others.map(&:full_message).join(", ") if others.any?
       render :new, status: :unprocessable_entity
     end
   end

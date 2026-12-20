@@ -25,4 +25,18 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
   end
+
+  test "a failed sign-up shows each error under its own group, once, and not on the next page" do
+    post registrations_url, params: { user: { username: "rin", email_address: "rin@example.com", email_address_confirmation: "rim@example.com",
+                                              password: "password", password_confirmation: "password", timezone: "UTC" } }
+    assert_response :unprocessable_entity
+    message = User.new(email_address: "rin@example.com", email_address_confirmation: "rim@example.com").tap(&:validate)
+                  .errors.full_messages_for(:email_address_confirmation).first
+    assert_select "#sign_up p.text-red-600", text: message, count: 1
+    assert_select ".alert-message", count: 0
+    assert_equal "rin", css_select("#user_username").first["value"], "what was typed stays"
+
+    get new_registrations_url
+    assert_select ".alert-message", count: 0
+  end
 end

@@ -1,119 +1,102 @@
-<div class="container mx-auto mb-4 mt-2">
-  <div class="flex flex-col justify-center bg-gray-100 dark:bg-gray-800 border-2 border-gray-300 shadow-md rounded-lg p-4 sm:p-6">
-    <div class="mx-auto mb-6">
-      <h1 class="text-center font-semibold text-xl capitalize md:text-2xl lg:text-4xl"><%= t(".title") %></h1>
-    </div>
-    <% if @linking_provider %>
-      <%# Says plainly which sign-in this new account gets, so nobody signs up with someone else's left behind. %>
-      <p id="linking_provider" class="mx-auto mb-4 max-w-prose text-center text-sm"><%= t(".linking_provider", provider: ConnectedService.provider_name(@linking_provider)) %></p>
-    <% end %>
+<% content_for :title, t(".title") %>
+<%# Sign up: the sign-in page's look, in three small groups (you, email, password), a checklist that
+    ticks while the password is typed, then Google, LINE and GitHub. %>
+<% heading = "mb-2 px-1 text-xs font-semibold uppercase tracking-wide #{settings_class(:muted)}" %>
+<% row = "flex items-center gap-3 px-4 py-3 focus-within:ring-2 focus-within:ring-inset focus-within:ring-softBlue" %>
+<% label = "w-20 shrink-0 text-sm font-medium" %>
+<% input = "min-w-0 flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-500" %>
+<% link = "font-semibold text-softBlue underline hover:no-underline dark:text-sky-300" %>
+<% errors = ->(*fields) { fields.flat_map { @user.errors.full_messages_for(it) } } %>
+<% group = ->(*fields) { errors.(*fields).any? ? settings_class(:group).sub("border-slate-200 dark:border-slate-700", "border-red-500 dark:border-red-400") : settings_class(:group) } %>
+<% error_lines = ->(*fields) { safe_join(errors.(*fields).map { tag.p(it, class: "mt-1 px-1 text-sm text-red-600 dark:text-red-400") }) } %>
 
-    <%= form_with url: registrations_url, model: @user, class: "contents" do |form| %>
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 capitalize required"><%= t(".username") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.text_field :username, required: true, autofocus: true, placeholder: t(".username_placeholder"), class: "shadow-md rounded-md border border-gray-400 focus:outline-softBlue px-3 py-2 w-1/2 dark:text-slate-800" %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 capitalize required"><%= t(".email") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.email_field :email_address, required: true, placeholder: t(".email_placeholder"), maxlength: 254, class: "shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:email_address].any?} dark:text-slate-800" %>
-          <% form.object.errors.full_messages_for(:email_address).each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1">
-              <%= message %>
-            </p> 
-          <% end %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center gap-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 capitalize required"><%= t(".email_confirmation") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.email_field :email_address_confirmation, required: true, autocomplete: "email", placeholder: t(".email_confirmation_placeholder"), maxlength: 72, class: "shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:email_address_confirmation].any?} dark:text-slate-800" %>
-          <% form.object.errors.full_messages_for(:email_address_confirmation).each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1">
-              <%= message %>
-            </p>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 capitalize required"><%= t(".password") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.password_field :password, required: true, minlength: User::MINIMUM_PASSWORD_LENGTH, aria: { describedby: "password_hint" }, placeholder: t(".password_placeholder"), class: "shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:password].any?} dark:text-slate-800" %>
-          <span id="password_hint" class="mt-2 text-sm italic"><%= t(".password_hint", count: User::MINIMUM_PASSWORD_LENGTH) %></span>
-          <% form.object.errors.full_messages_for(:password).each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1">
-              <%= message %>
-            </p>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-        <div class="flex justify-center md:justify-end md:w-1/3">
-          <label for="" class="text-base font-medium text-gray-700 dark:text-gray-100 capitalize required"><%= t(".password_confirmation") %></label>
-        </div>
-        <div class="flex flex-col items-center md:items-start md:w-5/6">
-          <%= form.password_field :password_confirmation, required: true, autocomplete: "current-password", placeholder: t(".password_confirmation_placeholder"), class: "shadow-md rounded-md border border-gray-400 focus:outline-blue-400 px-3 py-2 w-1/2 #{'border-red-500' if form.object.errors[:password_confirmation].any?} dark:text-slate-800" %>
-          <% form.object.errors.full_messages_for(:password_confirmation).each do |message| %>
-            <p class="text-red-500 text-sm italic mt-1">
-              <%= message %>
-            </p>
-          <% end %>
-        </div>
-      </div>
-
-      <%= render "shared/time_zone_select", {form: form} %>
-
-      <div class="flex justify-center mb-4">
-        <%= form.submit t(".submit_button"), class: "text-center rounded-md px-3.5 py-2.5 text-white bg-softBlue hover:bg-white hover:text-softBlue hover:border-2 hover:border-softBlue inline-block font-medium cursor-pointer" %>
-      </div>
-
-      <div class="flex flex-col justify-center items-center space-x-4 mb-4 md:flex-row">
-        <div class="text-base items-center text-gray-500 md:mt-0">
-          <p class="text-xl text-gray-700 dark:text-gray-100"><%= t(".already_have_account") %></p>
-        </div>
-
-        <div class="text-xl font-bold items-center text-softBlue md:mt-0 md:text-2xl">
-          <%= link_to t(".sign_in_link"), new_session_path, class: "hover:underline" %>
-        </div>
-      </div>
-    <% end %>
-
-    <div class="relative flex py-5 items-center">
-        <div class="flex-grow border-t border-gray-400"></div>
-        <span class="flex-shrink text-sm mx-4 text-gray-400 md:text-base"><%= t(".or_sign_up_with") %></span>
-        <div class="flex-grow border-t border-gray-400"></div>
-    </div>
-    <div class="mt-3 mb-4 flex justify-center items-center gap-6">
-      <%= provider_sign_in_button "google_oauth2", button_class: "btn flex items-center justify-center py-2 rounded-md text-sm cursor-pointer" do %>
-        <%= image_tag "icons8-google-40.png", style: "width: 20px; height:. 20px;" %>
-        <span class="ml-2 text-softBlue font-semibold underline decoration-2 decoration-softBlue"><%= t(".google_button") %></span>
-      <% end %>
-
-      <%= provider_sign_in_button "line", button_class: "btn flex items-center justify-center py-2 rounded-md text-sm cursor-pointer" do %>
-        <%= image_tag "icons8-line-48.png", style: "width: 25px; height: 25px;" %>
-        <span class="ml-2 text-softBlue font-semibold underline decoration-2 decoration-softBlue"><%= t(".line_button") %></span>
-      <% end %>
-
-      <%= provider_sign_in_button "github", button_class: "btn flex items-center justify-center py-2 rounded-md text-sm cursor-pointer" do %>
-        <%= svg "github" %>
-        <span class="ml-2 text-softBlue font-semibold underline decoration-2 decoration-softBlue"><%= t(".github_button") %></span>
-      <% end %>
-    </div>
-    <span id="HelpBlock" class="text-center text-gray-500"><%= t(".help_text_html", google_icon: image_tag("icons8-google-40.png", style: "width: 20px; height: 20px;", class: "inline-block align-middle"), chrome_icon: svg("chrome"), edge_icon: content_tag(:span, svg("edge"), class: "w-6 h-6 inline-block align-middle"), firefox_icon: content_tag(:span, svg("firefox"), class: "w-6 h-6 inline-block align-middle")) %></span>
+<div id="sign_up" class="mx-auto w-full max-w-sm px-4 pb-10 pt-4 text-slate-900 dark:text-slate-100">
+  <div class="mb-6 text-center">
+    <%= image_tag "aji_logo_transparent.png", alt: "", class: "mx-auto h-16 w-16" %>
+    <h1 class="mt-2 text-2xl font-bold"><%= t(".title") %></h1>
+    <p class="text-sm <%= settings_class(:muted) %>"><%= t(".subtitle") %></p>
   </div>
+  <% if @linking_provider %>
+    <%# Says plainly which sign-in this new account gets, so nobody signs up with someone else's left behind. %>
+    <p id="linking_provider" class="mb-5 rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-900 dark:bg-sky-500/10 dark:text-sky-100"><%= t(".linking_provider", provider: ConnectedService.provider_name(@linking_provider)) %></p>
+  <% end %>
+
+  <%= form_with url: registrations_url, model: @user, class: "contents" do |form| %>
+    <p class="<%= heading %>"><%= t(".you") %></p>
+    <div class="<%= group.(:username) %>">
+      <div class="<%= row %>">
+        <%= form.label :username, t(".username"), class: label %>
+        <%= form.text_field :username, required: true, autofocus: true, autocomplete: "nickname", placeholder: t(".username_placeholder"), class: input %>
+      </div>
+    </div>
+    <%= error_lines.(:username) %>
+
+    <p class="<%= heading %> mt-6"><%= t(".email_heading") %></p>
+    <div class="<%= group.(:email_address, :email_address_confirmation) %>">
+      <div class="<%= row %>">
+        <%= form.label :email_address, t(".email"), class: label %>
+        <%= form.email_field :email_address, required: true, autocomplete: "email", maxlength: 254, placeholder: t(".email_placeholder"), class: input %>
+      </div>
+      <div class="<%= row %>">
+        <%= form.label :email_address_confirmation, t(".email_confirmation"), class: label %>
+        <%= form.email_field :email_address_confirmation, required: true, autocomplete: "email", maxlength: 254, placeholder: t(".email_confirmation_placeholder"), class: input %>
+      </div>
+    </div>
+    <%= error_lines.(:email_address, :email_address_confirmation) %>
+    <p class="mt-2 px-1 text-xs <%= settings_class(:muted) %>"><%= t(".email_note") %></p>
+
+    <div data-controller="password-checklist password-field" data-password-checklist-minimum-value="<%= User::MINIMUM_PASSWORD_LENGTH %>"
+         data-password-field-show-label-value="<%= t("sessions.new.show_password") %>"
+         data-password-field-hide-label-value="<%= t("sessions.new.hide_password") %>">
+      <p class="<%= heading %> mt-6"><%= t(".password_heading") %></p>
+      <div class="<%= group.(:password, :password_confirmation) %>">
+        <div class="<%= row %>">
+          <%= form.label :password, t(".password"), class: label %>
+          <%= form.password_field :password, required: true, minlength: User::MINIMUM_PASSWORD_LENGTH, maxlength: 72, autocomplete: "new-password",
+                placeholder: t(".password_placeholder"), aria: { describedby: "password_hint" },
+                data: { password_checklist_target: "password", password_field_target: "input", action: "input->password-checklist#update" }, class: input %>
+          <button type="button" aria-controls="user_password" aria-pressed="false" data-password-field-target="toggle" data-action="password-field#toggle"
+                  class="shrink-0 cursor-pointer text-sm font-medium text-softBlue dark:text-sky-300"><%= t("sessions.new.show_password") %></button>
+        </div>
+        <div class="<%= row %>">
+          <%= form.label :password_confirmation, t(".password_confirmation"), class: label %>
+          <%= form.password_field :password_confirmation, required: true, maxlength: 72, autocomplete: "new-password", placeholder: t(".password_confirmation_placeholder"),
+                data: { password_checklist_target: "confirmation", action: "input->password-checklist#update" }, class: input %>
+        </div>
+      </div>
+      <% check = "group flex items-center gap-1.5 text-slate-500 dark:text-slate-400 data-[met=true]:text-emerald-700 dark:data-[met=true]:text-emerald-300" %>
+      <ul id="password_checklist" class="mt-2 space-y-0.5 px-1 text-xs">
+        <li class="<%= check %>" data-password-checklist-target="length" data-met="false">
+          <span class="w-3 group-data-[met=true]:hidden" aria-hidden="true">○</span><span class="hidden w-3 group-data-[met=true]:inline" aria-hidden="true">✓</span>
+          <span id="password_hint"><%= t(".password_hint", count: User::MINIMUM_PASSWORD_LENGTH) %></span>
+        </li>
+        <li class="<%= check %>" data-password-checklist-target="match" data-met="false">
+          <span class="w-3 group-data-[met=true]:hidden" aria-hidden="true">○</span><span class="hidden w-3 group-data-[met=true]:inline" aria-hidden="true">✓</span>
+          <span><%= t(".passwords_match") %></span>
+        </li>
+      </ul>
+      <%= error_lines.(:password, :password_confirmation) %>
+    </div>
+
+    <%= render "shared/time_zone_select", { form: form } %>
+
+    <%= form.submit t(".submit_button"), class: "mt-5 w-full cursor-pointer rounded-xl bg-softBlue px-4 py-3 text-base font-semibold text-white shadow-sm hover:opacity-90" %>
+  <% end %>
+
+  <p class="<%= heading %> mt-7"><%= t(".or_sign_up_with") %></p>
+  <div id="sign_up_providers" class="<%= settings_class(:group) %>">
+    <% [ [ "google_oauth2", image_tag("icons8-google-40.png", alt: "", class: "h-5 w-5"), ".google_button" ],
+         [ "line", image_tag("icons8-line-48.png", alt: "", class: "h-5 w-5"), ".line_button" ],
+         [ "github", tag.span(svg("github"), class: "grid h-5 w-5 place-items-center [&>svg]:h-5 [&>svg]:w-5"), ".github_button" ] ].each do |provider, icon, name| %>
+      <%= provider_sign_in_button provider, button_class: "#{settings_class(:row_link)} w-full cursor-pointer px-4 py-3 text-left" do %>
+        <%= icon %><span class="flex-1 font-medium"><%= t(name) %></span><span class="<%= settings_class(:muted) %>" aria-hidden="true">›</span>
+      <% end %>
+    <% end %>
+  </div>
+  <p id="HelpBlock" class="mt-2 px-1 text-xs <%= settings_class(:muted) %>"><%= t("sessions.new.help_text") %></p>
+
+  <p class="mt-6 text-center text-sm <%= settings_class(:muted) %>">
+    <%= t(".already_have_account") %> <%= link_to t(".sign_in_link"), new_session_path, class: link %>
+  </p>
   <%= render "shared/legal_links" %>
 </div>
