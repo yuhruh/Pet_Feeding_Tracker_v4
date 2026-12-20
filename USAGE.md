@@ -201,8 +201,8 @@ Open **My household** from the menu (**My household ▾** → **🏠 Household s
 ### Members, Leaving and Handing Over
 
 -   **Remove** a caregiver or viewer under People; they can also **Leave** from their account page.
--   **Hand the household over** under Ownership: choose a member in "Hand it to" and tap **Offer household**. Once they accept, they become the owner and you stay on as a caregiver; until then you can cancel the offer.
--   **Delete it all:** also under Ownership, you can delete your account together with the household, its pets and their records. Your members lose access.
+-   **Hand the household over** under Ownership. With no members yet, it's one row, **🤝 Hand the household over**: tap it for a page that explains the three steps (invite a caregiver, offer them the household, they accept) and lets you send the invitation right there. Once someone has joined, choose them in "Hand it to" and tap **Offer household**. Once they accept, they become the owner and you stay on as a caregiver; until then you can cancel the offer.
+-   **Delete it all:** also under Ownership, once you have members, you can delete your account together with the household, its pets and their records. Your members lose access.
 -   **Your own pets too:** someone who only helps can add their own pet from their account page ("Add my own pet"), which creates their own household.
 
 ## The Today Page

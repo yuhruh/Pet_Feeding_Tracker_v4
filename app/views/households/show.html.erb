@@ -48,8 +48,8 @@
         <ul class="divide-y divide-slate-100 text-sm dark:divide-slate-700/70">
           <% @invitations.each do |invitation| %>
             <li class="flex items-center justify-between gap-2 py-2">
-              <span class="min-w-0 break-all"><%= invitation.email %> <span class="<%= settings_class(:muted) %>">· <%= t(".expires", date: l(invitation.expires_at.to_date, format: :long)) %></span></span>
-              <%= button_to t(".cancel"), household_invitation_path(invitation), method: :delete, class: settings_class(:danger_link) %>
+              <span class="min-w-0 [overflow-wrap:anywhere]"><%= invitation.email %> <span class="<%= settings_class(:muted) %>">· <%= t(".expires", date: l(invitation.expires_at.to_date, format: :long)) %></span></span>
+              <%= button_to t(".cancel"), household_invitation_path(invitation), method: :delete, form_class: "shrink-0", class: settings_class(:danger_link) %>
             </li>
           <% end %>
         </ul>
@@ -163,37 +163,47 @@
     </li>
   </ul>
 
-  <%# Handing the household to a member %>
+  <%# Handing the household to a member: one row to its own page until someone has joined %>
   <h2 class="<%= settings_class(:heading) %>"><%= t(".ownership") %></h2>
-  <section id="transfer" class="<%= settings_class(:group) %>">
-    <div class="px-5 py-3.5">
-      <h3 class="font-medium"><span aria-hidden="true">🤝</span> <%= t(".transfer") %></h3>
-      <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".transfer_explanation", **words) %></p>
-      <% if @pending_transfer %>
-        <div class="flex items-center justify-between gap-2 text-sm">
-          <span><%= t(".transfer_waiting", name: @pending_transfer.to_user.username, date: l(@pending_transfer.expires_at.to_date, format: :long)) %></span>
-          <%= button_to t(".cancel"), household_ownership_transfer_path(@pending_transfer), method: :delete, class: settings_class(:danger_link) %>
-        </div>
-      <% elsif @members.any? %>
-        <%= form_with url: household_ownership_transfers_path, method: :post, class: "flex gap-2", data: { turbo_confirm: t(".transfer_confirm") } do |form| %>
-          <%= form.select :to_user_id, @members.map { |membership| [ membership.user.username, membership.user_id ] }, {},
-                "aria-label": t(".transfer_to"), class: "#{field} min-w-0 flex-1 !py-1.5" %>
-          <% if demo_account? %>
-            <%= demo_locked_button t(".transfer_button") %>
-          <% else %>
-            <%= form.submit t(".transfer_button"), class: "#{settings_class(:button)} !py-1.5" %>
+  <% if @members.none? && !@pending_transfer %>
+    <ul id="transfer" class="<%= settings_class(:group) %>">
+      <li>
+        <%= link_to new_household_ownership_transfer_path, class: settings_class(:row_link) do %>
+          <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">🤝</span>
+          <span class="min-w-0 flex-1"><span class="block font-medium"><%= t(".hand_over") %></span><span class="block text-xs <%= settings_class(:muted) %>"><%= t(".hand_over_hint") %></span></span>
+          <span class="text-slate-400" aria-hidden="true">›</span>
+        <% end %>
+      </li>
+    </ul>
+  <% else %>
+    <section id="transfer" class="<%= settings_class(:group) %>">
+      <div class="px-5 py-3.5">
+        <h3 class="font-medium"><span aria-hidden="true">🤝</span> <%= t(".transfer") %></h3>
+        <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".transfer_explanation", **words) %></p>
+        <% if @pending_transfer %>
+          <div class="flex items-center justify-between gap-2 text-sm">
+            <span><%= t(".transfer_waiting", name: @pending_transfer.to_user.username, date: l(@pending_transfer.expires_at.to_date, format: :long)) %></span>
+            <%= button_to t(".cancel"), household_ownership_transfer_path(@pending_transfer), method: :delete, class: settings_class(:danger_link) %>
+          </div>
+        <% elsif @members.any? %>
+          <%= form_with url: household_ownership_transfers_path, method: :post, class: "flex gap-2", data: { turbo_confirm: t(".transfer_confirm") } do |form| %>
+            <%= form.select :to_user_id, @members.map { |membership| [ membership.user.username, membership.user_id ] }, {},
+                  "aria-label": t(".transfer_to"), class: "#{field} min-w-0 flex-1 !py-1.5" %>
+            <% if demo_account? %>
+              <%= demo_locked_button t(".transfer_button") %>
+            <% else %>
+              <%= form.submit t(".transfer_button"), class: "#{settings_class(:button)} !py-1.5" %>
+            <% end %>
           <% end %>
         <% end %>
-      <% else %>
-        <p class="text-sm"><%= t(".transfer_needs_member") %></p>
-      <% end %>
-    </div>
-    <% if @members.any? %>
-      <div class="px-5 py-3.5">
-        <p class="mb-1 text-xs <%= settings_class(:muted) %>"><%= t(".delete_anyway_explanation", **words) %></p>
-        <%= button_to t(".delete_anyway", **words), users_path, method: :delete, params: { household: "delete" },
-              form: { data: { turbo_confirm: t(".delete_anyway_confirm", **words) } }, class: settings_class(:danger_link) %>
       </div>
-    <% end %>
-  </section>
+      <% if @members.any? %>
+        <div class="px-5 py-3.5">
+          <p class="mb-1 text-xs <%= settings_class(:muted) %>"><%= t(".delete_anyway_explanation", **words) %></p>
+          <%= button_to t(".delete_anyway", **words), users_path, method: :delete, params: { household: "delete" },
+                form: { data: { turbo_confirm: t(".delete_anyway_confirm", **words) } }, class: settings_class(:danger_link) %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
 </div>

@@ -1,0 +1,47 @@
+<% content_for :title, t(".title") %>
+<% words = household_pet_words(@household) %>
+<div id="hand_over" class="mx-auto w-full max-w-lg px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
+  <%= web_back_link "‹ #{t('.back')}", household_path(anchor: "transfer"), class: "text-sm #{settings_class(:muted)} hover:underline" %>
+  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true">🤝</span> <%= t(".title") %></h1>
+  <p class="text-sm <%= settings_class(:muted) %>"><%= t(".subline", **words) %></p>
+
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".how_it_works") %></h2>
+  <ol id="hand_over_steps" class="<%= settings_class(:group) %>">
+    <% %w[invite offer accept].each_with_index do |step, index| %>
+      <li class="<%= settings_class(:row) %>" <%= "aria-current=step" if index.zero? %>>
+        <span class="w-6 shrink-0 text-center font-semibold <%= index.zero? ? "text-sky-700 dark:text-sky-400" : settings_class(:muted) %>"><%= index + 1 %></span>
+        <span class="flex-1 text-sm <%= settings_class(:muted) unless index.zero? %>"><%= t(".steps.#{step}", **words) %></span>
+      </li>
+    <% end %>
+  </ol>
+
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".step_one") %></h2>
+  <section id="invite" class="<%= settings_class(:group) %>">
+    <div class="px-5 py-3.5">
+      <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".no_one_yet") %></p>
+      <%= form_with url: household_invitations_path, method: :post, class: "flex gap-2" do |form| %>
+        <%= hidden_field_tag :from, "hand_over" %>
+        <%= form.email_field :email, required: true, placeholder: t("households.show.email_placeholder"), autocomplete: "off", disabled: demo_account?,
+              "aria-label": t("households.show.email_label"), class: "#{settings_class(:field)} min-w-0 flex-1 !py-1.5" %>
+        <% if demo_account? %>
+          <%= demo_locked_button t("households.show.send_invitation") %>
+        <% else %>
+          <%= form.submit t("households.show.send_invitation"), class: "#{settings_class(:primary)} cursor-pointer" %>
+        <% end %>
+      <% end %>
+      <% if @invitations.any? %>
+        <h3 class="mt-3 text-xs font-medium <%= settings_class(:muted) %>"><%= t("households.show.pending_invitations") %></h3>
+        <ul id="pending_invitations" class="divide-y divide-slate-100 text-sm dark:divide-slate-700/70">
+          <% @invitations.each do |invitation| %>
+            <li class="flex items-center justify-between gap-2 py-2">
+              <span class="min-w-0 [overflow-wrap:anywhere]"><%= invitation.email %> <span class="<%= settings_class(:muted) %>">· <%= t("households.show.expires", date: l(invitation.expires_at.to_date, format: :long)) %></span></span>
+              <%= button_to t("households.show.cancel"), household_invitation_path(invitation), method: :delete, params: { from: "hand_over" }, form_class: "shrink-0", class: settings_class(:danger_link) %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </section>
+
+  <p class="<%= settings_class(:note) %>"><%= t(".delete_instead_html", account: link_to(t(".account_page"), users_path, class: "underline")) %></p>
+</div>

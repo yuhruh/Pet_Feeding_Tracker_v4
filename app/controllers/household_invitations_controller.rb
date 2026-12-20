@@ -23,14 +23,21 @@ class HouseholdInvitationsController < ApplicationController
 
     if invitation.save
       HouseholdMailer.with(invitation: invitation, token: invitation.token, locale: I18n.locale.to_s).invitation.deliver_later
-      redirect_to household_path, notice: t(".notice", email: invitation.email)
+      redirect_to back_path, notice: t(".notice", email: invitation.email)
     else
-      redirect_to household_path, alert: invitation.errors.map(&:message).to_sentence
+      redirect_to back_path, alert: invitation.errors.map(&:message).to_sentence
     end
   end
 
   def destroy
     @household.invitations.pending.find(params[:id]).update!(expires_at: Time.current)
-    redirect_to household_path, notice: t(".notice"), status: :see_other
+    redirect_to back_path, notice: t(".notice"), status: :see_other
+  end
+
+  private
+
+  # Invitations sent or cancelled on the hand-over page go back there.
+  def back_path
+    params[:from] == "hand_over" ? new_household_ownership_transfer_path : household_path
   end
 end

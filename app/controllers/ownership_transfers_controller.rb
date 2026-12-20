@@ -1,7 +1,16 @@
 # The owner offers their household to one of its members, or withdraws the offer.
+# With no members yet, the hand-over page explains the steps and starts with an invitation.
 class OwnershipTransfersController < ApplicationController
   include OwnedHousehold
   protect_demo_account only: :create
+
+  def new
+    if @household.memberships.exists? || @household.ownership_transfers.pending.exists?
+      return redirect_to household_path(anchor: "transfer")
+    end
+
+    @invitations = @household.invitations.pending.order(:created_at)
+  end
 
   def create
     member = @household.members.find_by(id: params[:to_user_id])

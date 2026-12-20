@@ -337,6 +337,19 @@ en:
       notice: "Offer sent to %{name}."
     destroy:
       notice: "Offer withdrawn."
+    new:
+      title: "Hand the household over"
+      back: "My household"
+      subline: "Your %{pets}, food bags and records go to a member you choose."
+      how_it_works: "How it works"
+      steps:
+        invite: "Invite a caregiver. They join with their own account."
+        offer: "Come back here and offer the household to them."
+        accept: "Once they accept (within 7 days), they become the owner. You stay on as a caregiver and can leave afterwards."
+      step_one: "Step 1 · Invite a caregiver"
+      no_one_yet: "No one has joined yet."
+      delete_instead_html: "Or, without handing it over, you can delete your account with the household from your %{account}."
+      account_page: "account page"
   ownership_transfer_offers:
     not_found: "That offer isn't for you, or no longer exists."
     show:
@@ -614,8 +627,9 @@ en:
             ordered: false
             items:
               - "Remove a caregiver or viewer under People; they can also 'Leave' from their account page."
-              - "Under Ownership, choose a member in 'Hand it to' and tap 'Offer household': once they accept, they become the owner and you stay on as a caregiver. Until then you can cancel the offer."
-              - "Also under Ownership, you can delete your account together with the household, its pets and their records. Your members lose access."
+              - "With no members yet, Ownership shows one row, 'Hand the household over'. Tap it for a page that explains the three steps and lets you invite a caregiver right there."
+              - "Once someone has joined, choose them under Ownership in 'Hand it to' and tap 'Offer household': once they accept, they become the owner and you stay on as a caregiver. Until then you can cancel the offer."
+              - "Also under Ownership, once you have members, you can delete your account together with the household, its pets and their records. Your members lose access."
               - "Someone who only helps can still add their own pet from their account page ('Add my own pet'), which creates their own household."
       - id: "today"
         title: "The Today Page"
@@ -1672,7 +1686,8 @@ en:
       transfer_waiting: "Waiting for %{name} to accept (until %{date})."
       transfer_confirm: "Offer your household to this member? They become the owner if they accept."
       transfer_button: "Offer household"
-      transfer_needs_member: "Invite a caregiver first; the household can only go to one of its members."
+      hand_over: "Hand the household over"
+      hand_over_hint: "Needs a member first · Invite a caregiver"
       delete_anyway_explanation: "Or delete your account together with your household, its %{pets} and their records. Your members lose access."
       delete_anyway: "Delete my account, household and %{pets}"
       delete_anyway_confirm: "Delete your account, your household, its %{pets} and all their records? This can't be undone."

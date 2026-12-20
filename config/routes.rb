@@ -37,7 +37,7 @@ Rails.application.routes.draw do
       resources :invitations, only: %i[create destroy], controller: "household_invitations"
       resources :viewer_links, only: %i[create destroy]
       resources :members, only: :destroy, controller: "household_members"
-      resources :ownership_transfers, only: %i[create destroy]
+      resources :ownership_transfers, only: %i[new create destroy]
       resources :care_spots, only: %i[new create edit update destroy] do
         patch :move, on: :member
       end
