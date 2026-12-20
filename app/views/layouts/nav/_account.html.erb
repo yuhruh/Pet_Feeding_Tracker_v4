@@ -24,6 +24,7 @@
       <% end %>
       <div class="<%= NavigationHelper::NAV_DIVIDER %>"></div>
       <%= link_to doc_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">📖</span><%= t("#{b}.guide") %><% end %>
+      <%= link_to about_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">🐱</span><%= t("#{b}.about_app") %><% end %>
       <p class="<%= NavigationHelper::NAV_HEADING %>"><%= t("#{b}.language") %></p>
       <%= render "layouts/nav/languages" %>
       <div class="<%= NavigationHelper::NAV_DIVIDER %>"></div>

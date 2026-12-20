@@ -809,11 +809,27 @@ en:
               - "Launch it from your home screen like a native app."
   about_page:
     title: "The Story Behind Aji Tracker"
+    photo_alt: "Aji, a ginger and white cat, lying on his back"
+    name: "Aji"
+    subline: "The cat behind Aji Tracker"
+    facts:
+      coat: "Ginger and white"
+      loves: "Loves chicken"
+      not_so_much: "Not tuna or salmon"
+      walks_away: "Walks away from a meal he dislikes"
+    story: "The story"
+    step_picky: "A picky eater"
+    step_sheet: "A spreadsheet"
+    step_app: "Aji Tracker"
+    learn_more: "Learn more about cat eating habits"
+    try_title: "Ready to give it a try?"
+    try_text: "Sign up and see for yourself."
+    your_turn_title: "Your turn"
+    your_turn_text: "Log a meal and see what your cat loves."
+    go_today: "Go to Today"
     paragraph_1: "This app was inspired by my first cat, Aji, a ginger and white furball with a surprisingly particular taste. Unlike most ginger cats, Aji has his own unique preferences, and it took a lot of trial and error to discover that he loves chicken far more than tuna or salmon."
     paragraph_2: "At first, I used a simple Excel sheet to track Aji's meals, hoping to find a pattern. I quickly noticed that if I gave him something he didn't like, he would skip the meal entirely and walk away."
     paragraph_3: "But using Excel for daily manual entry was tedious, and visualizing trends was a challenge. That's why I created Aji Tracker: to easily visualize eating trends over time and organize Aji's favorite foods, ensuring he stays well-fed and happy every day."
-    paragraph_4: "✨ Ready to give it a try? Sign up and see for yourself."
-    paragraph_5: "If you're interested in learning more about cat eating habits, I highly recommend consulting a professional. I personally found great insights from"
     pet_buddy_link: "Pet Buddy Cat Behavior, LLC"
   dry_foods:
     dry_food:
@@ -923,6 +939,7 @@ en:
         features: "Features"
         about: "About"
         guide: "Guide"
+        about_app: "About Aji Tracker"
         account_menu: "Account menu"
         my_account: "My account"
         my_pets:

@@ -68,6 +68,9 @@
     <%= link_to doc_path, class: row do %>
       <span class="w-6 text-center" aria-hidden="true">📖</span><span class="flex-1"><%= t("#{b}.guide") %></span><%= chev %>
     <% end %>
+    <%= link_to about_path, class: row do %>
+      <span class="w-6 text-center" aria-hidden="true">🐱</span><span class="flex-1"><%= t("#{b}.about_app") %></span><%= chev %>
+    <% end %>
   </div>
   <p class="<%= settings_class(:heading) %> px-1"><%= t("#{b}.language") %></p>
   <div class="<%= settings_class(:card) %> py-1"><%= render "layouts/nav/languages" %></div>
