@@ -1,40 +1,34 @@
 import { Controller } from "@hotwired/stimulus"
 
+// The vet visit form's "Shared with" list: Add turns the typed address into a row
+// (with a hidden field), Remove takes a row away. An address typed but not added
+// is still saved, since the box itself is a member_emails[] field.
 export default class extends Controller {
-  static targets = [ "container" ]
+  static targets = ["list", "input", "template"]
 
   add(event) {
     event.preventDefault()
-    
-    // Create a new wrapper div
-    const wrapper = document.createElement("div")
-    wrapper.className = "flex items-center space-x-2 mb-2 email-input-wrapper"
-    
-    // Create the input field
-    const input = document.createElement("input")
-    input.type = "email"
-    input.name = "vet_visit[member_emails][]"
-    input.placeholder = "member@example.com"
-    input.className = "w-full border-2 border-gray-300 rounded-lg p-2 focus:ring-amber-500 focus:border-amber-500 dark:bg-gray-800"
-    
-    // Create the remove button
-    const removeBtn = document.createElement("button")
-    removeBtn.type = "button"
-    removeBtn.className = "px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold"
-    removeBtn.innerText = "✕"
-    removeBtn.dataset.action = "click->dynamic-emails#remove"
-    
-    wrapper.appendChild(input)
-    wrapper.appendChild(removeBtn)
-    
-    this.containerTarget.appendChild(wrapper)
+    const email = this.inputTarget.value.trim()
+    if (email === "") return
+    if (!this.inputTarget.checkValidity()) {
+      this.inputTarget.reportValidity()
+      return
+    }
+
+    const listed = [...this.listTarget.querySelectorAll("input[type=hidden]")].map(field => field.value.toLowerCase())
+    if (!listed.includes(email.toLowerCase())) {
+      const row = this.templateTarget.content.firstElementChild.cloneNode(true)
+      row.querySelector("[data-email]").textContent = email
+      row.querySelector("[data-initial]").textContent = email[0].toUpperCase()
+      row.querySelector("input[type=hidden]").value = email
+      this.listTarget.appendChild(row)
+    }
+    this.inputTarget.value = ""
+    this.inputTarget.focus()
   }
 
   remove(event) {
     event.preventDefault()
-    const wrapper = event.target.closest(".email-input-wrapper")
-    if (wrapper) {
-      wrapper.remove()
-    }
+    event.target.closest("li")?.remove()
   }
 }

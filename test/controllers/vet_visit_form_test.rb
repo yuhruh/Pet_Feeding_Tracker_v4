@@ -1,0 +1,63 @@
+require "test_helper"
+
+# The vet visit form (Prepare a visit, Edit): Questions, Purpose tiles, Vet and time, Shared with.
+class VetVisitFormTest < ActionDispatch::IntegrationTest
+  L = { locale: I18n.default_locale }.freeze
+
+  setup do
+    @owner = users(:one)
+    @member = users(:two)
+    @pet = pets(:one)
+    @visit = @pet.vet_visits.create!(visit_date: Date.new(2026, 7, 9), question: "How do I brush her teeth?", purpose: "vaccination",
+                                     vet_name: "Dr. Chiu", consultation_time: 47, waiting_time: 15)
+    @visit.members << @member
+  end
+
+  test "Prepare a visit shows the cards in order, with purpose tiles and an empty sharing list" do
+    log_in_as(@owner)
+    get new_pet_vet_visit_url(@pet, **L)
+
+    assert_response :success
+    assert_select "h1", text: /Prepare a visit/
+    assert_select "a[href='#{pet_vet_visits_path(@pet, **L)}']", text: /vet visits/
+    ids = css_select("#vet-visit-form section").map { |section| section["id"] }
+    assert_equal %w[vet_visit_questions vet_visit_purpose vet_visit_details vet_visit_sharing], ids
+    assert_select "#vet_visit_purpose input[type=radio][name='vet_visit[purpose]']", count: VetVisit.purposes.size
+    assert_select "#vet_visit_purpose input[type=radio][checked]", count: 0
+    assert_select "#vet_visit_sharing ul li", count: 0
+    assert_select "#vet_visit_sharing template li"
+    assert_select "input[type=email][name='vet_visit[member_emails][]']"
+    assert_select "input[type=submit][value='Save visit']"
+  end
+
+  test "Edit shows the saved purpose, times and the people it's shared with" do
+    log_in_as(@owner)
+    get edit_pet_vet_visit_url(@pet, @visit, **L)
+
+    assert_select "#vet_visit_purpose_vaccination[checked]"
+    assert_select "#vet_visit_consultation_time[value='47']"
+    assert_select "#vet_visit_sharing ul li", text: /#{Regexp.escape(@member.email_address)}/
+    assert_select "#vet_visit_sharing ul input[type=hidden][value='#{@member.email_address}']"
+    assert_select "input[type=submit][value='Save changes']"
+  end
+
+  test "a member sees the question read-only and only the answer box" do
+    log_in_as(@member)
+    get edit_pet_vet_visit_url(@pet, @visit, **L)
+
+    assert_response :success
+    assert_select "#vet_visit_questions", text: /How do I brush her teeth\?/
+    assert_select "textarea[name='vet_visit[question]']", count: 0
+    assert_select "textarea[name='vet_visit[answer]']"
+    assert_select "#vet_visit_purpose, #vet_visit_details, #vet_visit_sharing", count: 0
+  end
+
+  test "an address typed but not added still shares the visit, and a blank purpose clears it" do
+    log_in_as(@owner)
+    patch pet_vet_visit_url(@pet, @visit, **L), params: { vet_visit: { question: @visit.question, purpose: "", member_emails: [ @member.email_address, "" ] } }
+
+    assert_redirected_to pet_vet_visits_url(@pet, **L)
+    assert_nil @visit.reload.purpose
+    assert_equal [ @member ], @visit.members.to_a
+  end
+end

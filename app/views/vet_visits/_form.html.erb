@@ -1,9 +1,20 @@
+<%# The vet visit form (Prepare a visit, Edit), laid out like Add a pet: Questions first, then
+    Purpose (tap tiles), Vet and time, and Shared with. A member a visit is shared with
+    only sees the question and writes the answer.
+    Locals: vet_visit, submit (the button's words). %>
 <% owner = @pet.owner == Current.user %>
-<%= form_with(model: [@pet, vet_visit], id: "vet-visit-form", class: "space-y-6") do |form| %>
+<%# dark:[color-scheme:dark]: the date box draws its calendar icon light on the dark field. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base placeholder:text-slate-400 dark:border-slate-600 dark:bg-slate-800/60 dark:placeholder:text-slate-500 dark:[color-scheme:dark]" %>
+<% label = "mb-1 block text-sm font-medium" %>
+<% muted = settings_class(:muted) %>
+<% hint = "mt-1 text-xs #{muted}" %>
+<% req = tag.span(" *", class: "text-rose-500", aria: { hidden: true }) %>
+
+<%= form_with(model: [ @pet, vet_visit ], id: "vet-visit-form", class: "mt-5 block") do |form| %>
   <% if vet_visit.errors.any? %>
-    <div id="error_explanation" class="bg-red-50 border-l-4 border-red-500 p-4 mb-4 text-red-700 rounded-lg">
-      <h2 class="font-bold mb-2"><%= t('.errors_header', count: vet_visit.errors.count) %></h2>
-      <ul class="list-disc pl-5">
+    <div id="error_explanation" role="alert" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+      <p class="font-semibold"><%= t('vet_visits.form.errors_header', count: vet_visit.errors.count) %></p>
+      <ul class="mt-1 list-disc pl-5">
         <% vet_visit.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,86 +22,79 @@
     </div>
   <% end %>
 
-  <div class="space-y-4">
+  <h2 class="<%= settings_class(:heading) %>"><%= t('vet_visits.form.questions') %></h2>
+  <section id="vet_visit_questions" class="<%= settings_class(:card) %> space-y-4 p-4">
     <% if owner %>
-      <!-- Visit Date -->
       <div>
-        <%= form.label :visit_date, t('.visit_date'), class: "block font-bold text-gray-700 dark:text-gray-200 mb-1" %>
-        <%= form.date_field :visit_date, class: "w-full border-2 border-gray-300 rounded-lg p-2.5 focus:ring-amber-500 focus:border-amber-500 dark:text-black" %>
+        <%= form.label :visit_date, class: label do %><%= t('vet_visits.form.visit_date') %><%= req %><% end %>
+        <%= form.date_field :visit_date, required: true, class: field %>
       </div>
-
-      <!-- Vet's Name -->
       <div>
-        <%= form.label :vet_name, t('.vet_name', default: "Vet's Name"), class: "block font-bold text-gray-700 dark:text-gray-200 mb-1" %>
-        <%= form.text_field :vet_name, placeholder: t('.vet_name_placeholder', default: "Dr. Smith"), class: "w-full border-2 border-gray-300 rounded-lg p-2.5 focus:ring-amber-500 focus:border-amber-500 dark:text-black" %>
-      </div>
-
-      <!-- Purpose -->
-      <div>
-        <%= form.label :purpose, t('.purpose', default: "Purpose of Visit"), class: "block font-bold text-gray-700 dark:text-gray-200 mb-1" %>
-        <%= form.select :purpose, VetVisit.purposes.keys.map { |p| [t("vet_visits.purpose_options.#{p}"), p.to_s] }, { include_blank: t('.purpose_placeholder', default: "Select a purpose") }, class: "w-full border-2 border-gray-300 rounded-lg p-2.5 focus:ring-amber-500 focus:border-amber-500 dark:text-black" %>
-      </div>
-
-      <!-- Consultation Time -->
-      <div>
-        <%= form.label :consultation_time, t('.consultation_time', default: "Consultation Time (minutes)"), class: "block font-bold text-gray-700 dark:text-gray-200 mb-1" %>
-        <%= form.number_field :consultation_time, min: 1, placeholder: t('.consultation_time_placeholder', default: "e.g., 30"), class: "w-full border-2 border-gray-300 rounded-lg p-2.5 focus:ring-amber-500 focus:border-amber-500 dark:text-black" %>
-      </div>
-
-      <!-- Waiting Time -->
-      <div>
-        <%= form.label :waiting_time, t('.waiting_time', default: "Waiting Time (minutes)"), class: "block font-bold text-gray-700 dark:text-gray-200 mb-1" %>
-        <%= form.number_field :waiting_time, min: 0, placeholder: t('.waiting_time_placeholder', default: "e.g., 15"), class: "w-full border-2 border-gray-300 rounded-lg p-2.5 focus:ring-amber-500 focus:border-amber-500 dark:text-black" %>
-        <p class="text-xs text-gray-500 mt-1"><%= t('.waiting_time_hint', default: "How long you waited before being seen. This is part of the total consultation time above, not extra time.") %></p>
-      </div>
-
-      <!-- Question -->
-      <div>
-        <%= form.label :question, t('.question'), class: "block font-bold text-gray-700 dark:text-gray-200 mb-1" %>
-        <%= form.text_area :question, rows: 4, placeholder: t('.question_placeholder'), class: "w-full border-2 border-gray-300 rounded-lg p-2.5 focus:ring-amber-500 focus:border-amber-500 dark:text-black" %>
+        <%= form.label :question, class: label do %><%= t('vet_visits.form.question') %><%= req %><% end %>
+        <%= form.text_area :question, rows: 4, required: true, placeholder: t('vet_visits.form.question_placeholder'), class: field %>
       </div>
     <% else %>
-      <!-- Question (read-only for members, who may only answer) -->
       <div>
-        <p class="block font-bold text-gray-700 dark:text-gray-200 mb-1"><%= t('.question') %></p>
-        <p class="w-full border-2 border-gray-200 rounded-lg p-2.5 bg-gray-50 text-gray-800 whitespace-pre-line"><%= vet_visit.question %></p>
+        <p class="<%= label %>"><%= t('vet_visits.form.question') %></p>
+        <p class="whitespace-pre-line rounded-lg bg-slate-100 px-3 py-2 text-base dark:bg-slate-900/40"><%= vet_visit.question %></p>
       </div>
     <% end %>
-
-    <!-- Answer -->
     <div>
-      <%= form.label :answer, t('.answer'), class: "block font-bold text-gray-700 dark:text-gray-200 mb-1" %>
-      <%= form.text_area :answer, rows: 4, placeholder: t('.answer_placeholder'), class: "w-full border-2 border-gray-300 rounded-lg p-2.5 focus:ring-amber-500 focus:border-amber-500 dark:text-black" %>
+      <%= form.label :answer, t('vet_visits.form.answer'), class: label %>
+      <%= form.text_area :answer, rows: 3, placeholder: t('vet_visits.form.answer_placeholder'), class: field %>
     </div>
+  </section>
 
-    <!-- Members Sharing (Only for Owner) -->
-    <% if owner %>
-      <div class="border-t border-gray-200 pt-6" data-controller="dynamic-emails">
-        <h3 class="font-bold text-lg text-amber-700 dark:text-amber-500 mb-2"><%= t('.share_with_members') %></h3>
-        <p class="text-sm text-gray-500 mb-4"><%= t('.share_instructions') %></p>
+  <% if owner %>
+    <h2 id="purpose_label" class="<%= settings_class(:heading) %>"><%= t('vet_visits.form.purpose') %></h2>
+    <section id="vet_visit_purpose" class="<%= settings_class(:card) %> p-4" data-controller="clearable-choice">
+      <%# Sent when no tile is chosen (tapping the chosen tile again clears it). %>
+      <%= form.hidden_field :purpose, value: "", id: nil %>
+      <%= render "trackers/choice_tiles", form: form, attribute: :purpose, label_id: "purpose_label", checked: vet_visit.purpose, cols: 4,
+            data: { action: "click->clearable-choice#toggle" },
+            choices: VetVisit.purposes.keys.map { |purpose| [ purpose, t("vet_visits.form.purpose_tiles.#{purpose}") ] } %>
+    </section>
 
-        <div data-dynamic-emails-target="container" class="space-y-2 mb-4">
-          <!-- Existing Members -->
-          <% vet_visit.members.each do |member| %>
-            <div class="flex items-center space-x-2 email-input-wrapper mb-2">
-              <input type="email" name="vet_visit[member_emails][]" value="<%= member.email_address %>" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:ring-amber-500 focus:border-amber-500 dark:text-black" readonly>
-              <button type="button" data-action="click->dynamic-emails#remove" class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold">✕</button>
-            </div>
-          <% end %>
-
-          <!-- Show one blank input by default if no members -->
-          <% if vet_visit.members.empty? %>
-            <div class="flex items-center space-x-2 email-input-wrapper mb-2">
-              <input type="email" name="vet_visit[member_emails][]" placeholder="member@example.com" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:ring-amber-500 focus:border-amber-500 dark:text-black">
-              <button type="button" data-action="click->dynamic-emails#remove" class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold">✕</button>
+    <h2 class="<%= settings_class(:heading) %>"><%= t('vet_visits.form.vet_and_time') %></h2>
+    <section id="vet_visit_details" class="<%= settings_class(:card) %> space-y-4 p-4">
+      <div>
+        <%= form.label :vet_name, t('vet_visits.form.vet_name'), class: label %>
+        <%= form.text_field :vet_name, placeholder: t('vet_visits.form.vet_name_placeholder'), class: field %>
+      </div>
+      <div>
+        <div class="grid grid-cols-2 gap-3">
+          <% [ [ :consultation_time, 1 ], [ :waiting_time, 0 ] ].each do |attribute, min| %>
+            <div>
+              <%= form.label attribute, t("vet_visits.form.#{attribute}"), class: label %>
+              <div class="relative">
+                <%= form.number_field attribute, min: min, inputmode: "numeric", placeholder: t("vet_visits.form.#{attribute}_placeholder"),
+                      class: "#{field} pr-12", "aria-describedby": "vet_visit_time_hint" %>
+                <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm <%= muted %>" aria-hidden="true"><%= t('vet_visits.form.minutes') %></span>
+              </div>
             </div>
           <% end %>
         </div>
-
-        <button type="button" data-action="click->dynamic-emails#add" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg transition duration-300 shadow">
-          + <%= t('.add_member_btn') %>
-        </button>
+        <p id="vet_visit_time_hint" class="<%= hint %>"><%= t('vet_visits.form.waiting_time_hint') %></p>
       </div>
-    <% end %>
+    </section>
+    <p class="<%= settings_class(:note) %>"><%= t('vet_visits.form.same_date_note') %></p>
+
+    <h2 class="<%= settings_class(:heading) %>"><%= t('vet_visits.form.share_with_members') %></h2>
+    <section id="vet_visit_sharing" class="<%= settings_class(:card) %> overflow-hidden" data-controller="dynamic-emails">
+      <ul data-dynamic-emails-target="list" class="divide-y divide-slate-200 border-b border-slate-200 empty:hidden dark:divide-slate-700 dark:border-slate-700"><% vet_visit.members.each do |member| %><%= render "vet_visits/member_row", email: member.email_address %><% end %></ul>
+      <template data-dynamic-emails-target="template"><%= render "vet_visits/member_row", email: nil %></template>
+      <div class="flex gap-2 px-5 py-3">
+        <%= email_field_tag "vet_visit[member_emails][]", nil, id: "vet_visit_new_member_email", autocomplete: "off",
+              placeholder: t('vet_visits.form.their_email'), "aria-label": t('vet_visits.form.their_email'),
+              class: "#{field} !py-1.5 text-sm", data: { dynamic_emails_target: "input", action: "keydown.enter->dynamic-emails#add" } %>
+        <button type="button" data-action="dynamic-emails#add" class="<%= settings_class(:button) %>"><%= t('vet_visits.form.add_member_btn') %></button>
+      </div>
+    </section>
+    <p class="<%= settings_class(:note) %>"><%= t('vet_visits.form.share_instructions') %></p>
+  <% end %>
+
+  <div class="mt-6 flex items-center justify-end gap-2">
+    <%= link_to t('vet_visits.form.cancel'), pet_vet_visits_path(@pet), class: "#{settings_class(:button)} px-4 py-2" %>
+    <%= form.submit submit, class: "#{settings_class(:primary)} px-4 py-2 cursor-pointer" %>
   </div>
 <% end %>

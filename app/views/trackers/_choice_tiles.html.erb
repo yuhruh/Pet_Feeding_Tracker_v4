@@ -1,7 +1,8 @@
 <%# Tap tiles for one answer (radio buttons): emoji on top, words below.
     choices: [[value, label], ...] where the label starts with its emoji.
-    Optional: cols (2 or 3, default 3), data (on each radio button). %>
-<div class="grid <%= local_assigns[:cols] == 2 ? "grid-cols-2" : "grid-cols-3" %> gap-2" role="radiogroup" aria-labelledby="<%= label_id %>">
+    Optional: cols (2, 3 or 4, default 3), data (on each radio button). %>
+<% cols = { 2 => "grid-cols-2", 4 => "grid-cols-4" }.fetch(local_assigns[:cols], "grid-cols-3") %>
+<div class="grid <%= cols %> gap-2" role="radiogroup" aria-labelledby="<%= label_id %>">
   <% choices.each do |value, label| %>
     <% emoji, words = label.split(" ", 2) %>
     <label class="block cursor-pointer">

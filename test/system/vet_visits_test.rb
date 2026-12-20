@@ -10,13 +10,13 @@ class VetVisitsTest < ApplicationSystemTestCase
     sign_in_as @user
     visit new_pet_vet_visit_url(locale: I18n.default_locale, pet_id: @pet.id)
 
-    fill_in "When to see the vet", with: Date.today
-    fill_in "Consultation Time (minutes)", with: 30
-    fill_in "Waiting Time (minutes)", with: 10
-    select "Vaccination", from: "Purpose of Visit"
-    fill_in "Questions prepared to ask the vet", with: "Is this cat eating enough?"
+    fill_in "When", with: Date.today
+    fill_in "Time with the vet", with: 30
+    fill_in "Of that, waiting", with: 10
+    find("label", text: "Vaccination").click
+    fill_in "Questions to ask", with: "Is this cat eating enough?"
 
-    click_on "Save Prepared Questions"
+    click_on "Save visit"
 
     assert_text "Vaccination"
     assert_text "30 min"
@@ -38,12 +38,39 @@ class VetVisitsTest < ApplicationSystemTestCase
     sign_in_as @user
     visit new_pet_vet_visit_url(locale: I18n.default_locale, pet_id: @pet.id)
 
-    fill_in "Consultation Time (minutes)", with: 10
-    fill_in "Waiting Time (minutes)", with: 30
-    fill_in "Questions prepared to ask the vet", with: "Is this cat eating enough?"
+    fill_in "When", with: Date.today
+    fill_in "Time with the vet", with: 10
+    fill_in "Of that, waiting", with: 30
+    fill_in "Questions to ask", with: "Is this cat eating enough?"
 
-    click_on "Save Prepared Questions"
+    click_on "Save visit"
 
     assert_text "must be less than or equal to the consultation time"
+  end
+
+  test "sharing rows: Add makes a row, Remove takes it away, and tapping the chosen purpose clears it" do
+    other = users(:two)
+    visit_record = @pet.vet_visits.create!(visit_date: Date.today, question: "Teeth?", purpose: "dental_cleaning")
+    sign_in_as @user
+    visit edit_pet_vet_visit_url(locale: I18n.default_locale, pet_id: @pet.id, id: visit_record.id)
+
+    within "#vet_visit_sharing" do
+      fill_in "Their email", with: other.email_address
+      click_on "Add"
+      assert_selector "li", text: other.email_address
+      assert_field "Their email", with: ""
+      fill_in "Their email", with: "someone@example.com"
+      click_on "Add"
+      within("li", text: "someone@example.com") { click_on "Remove" }
+      assert_no_selector "li", text: "someone@example.com"
+    end
+
+    find("label", text: "Dental").click # chosen already: clears it
+    click_on "Save changes"
+
+    assert_text "Teeth?"
+    visit_record.reload
+    assert_equal [ other ], visit_record.members.to_a
+    assert_nil visit_record.purpose
   end
 end

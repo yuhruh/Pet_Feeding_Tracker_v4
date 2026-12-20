@@ -37,6 +37,9 @@ application.register("dismiss", DismissController)
 import DynamicEmailsController from "controllers/dynamic_emails_controller"
 application.register("dynamic-emails", DynamicEmailsController)
 
+import ClearableChoiceController from "controllers/clearable_choice_controller"
+application.register("clearable-choice", ClearableChoiceController)
+
 import EchartController from "controllers/echart_controller"
 application.register("echart", EchartController)
 

@@ -1,0 +1,8 @@
+<%# One person in the vet visit form's "Shared with" list. email is nil in the
+    <template> that dynamic-emails#add copies. %>
+<li class="flex items-center gap-3 px-5 py-3">
+  <span data-initial class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sky-100 text-sm font-semibold text-sky-800 dark:bg-sky-500/20 dark:text-sky-200" aria-hidden="true"><%= email.to_s.first&.upcase %></span>
+  <span data-email class="min-w-0 flex-1 text-sm [overflow-wrap:anywhere]"><%= email %></span>
+  <%= hidden_field_tag "vet_visit[member_emails][]", email, id: nil %>
+  <button type="button" data-action="dynamic-emails#remove" class="<%= settings_class(:danger_link) %>"><%= t('vet_visits.form.remove') %></button>
+</li>

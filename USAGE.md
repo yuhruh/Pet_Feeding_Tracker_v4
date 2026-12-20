@@ -313,8 +313,8 @@ Keep your pet's checkups and blood test results in one place and see how they ch
 Prepare questions before a vet visit and record the vet's answers afterwards. Open it from your pet's profile.
 
 -   **Each visit is a card,** newest first: the vet, the purpose and how long it took (and how long you waited, which is part of that time) at the top, then each question with the vet's answer, or **No answer yet**.
--   **Prepare a visit (owner):** the visit date, your questions, and if you like the vet's name, the purpose (vaccination, checkup, dental cleaning, surgery, grooming, emergency, follow-up or other) and the times.
--   **Share it:** add other members by email so they can see those questions and help answer them. The owner sees who each question is shared with.
+-   **Prepare a visit (owner):** the date and your questions come first. Then, if you like, tap a purpose (vaccination, checkup, dental cleaning, surgery, grooming, emergency, follow-up or other; tap it again to clear it), and add the vet's name and the times. The purpose, vet and times are shared by every question on the same date.
+-   **Share it:** under **Shared with**, type someone's email and tap **Add**; **Remove** takes them off. They can see those questions and help answer them. Only people with an account can be added.
 -   **Edit all:** turns every question and answer into a text box, to fill in all the answers at once; **Save all changes** at the bottom saves them together. Members can change only the answers.
 -   **Edit** on a question opens its full form; the owner can also **Delete** it.
 
