@@ -25,6 +25,7 @@ This guide provides detailed instructions on how to use the key features of Pet 
   - [Inviting a Caregiver](#inviting-a-caregiver)
   - [Viewer Links](#viewer-links)
   - [Litter Boxes and Water Spots](#litter-boxes-and-water-spots)
+  - [Records](#records)
   - [Members, Leaving and Handing Over](#members-leaving-and-handing-over)
 - [The Today Page](#the-today-page)
   - [Recording Care](#recording-care)
@@ -171,28 +172,37 @@ Your pets, food bags, litter boxes and water spots form your **household**. You'
 -   **Caregivers** (family, a pet sitter) record feeding, litter, water and medicine, and can read your trackers and charts. They need an account.
 -   **Viewers** (say, Grandma) see today's status, the timeline and the charts, read-only. They use a personal link and don't need an account.
 
-Open the household page from the menu (**My household ▾** → **🏠 Household settings**) or your account page. The owner's **My household ▾** menu also holds **📅 Today** and **📋 Care records**; caregivers and viewers see a plain **Today** link.
+Open **My household** from the menu (**My household ▾** → **🏠 Household settings**) or your account page. It has four parts: **People**, **Litter boxes and water spots**, **Records** and **Ownership**. The owner's **My household ▾** menu also holds **📅 Today** and **📋 Care records**; caregivers and viewers see a plain **Today** link.
 
 ### Inviting a Caregiver
 
-1.  **Enter their email** under "Invite a caregiver" and send the invitation.
+1.  **Enter their email** under People → "Invite a caregiver" and tap **Send invitation**. Until they join, they're listed under "Waiting to join", with **Cancel**.
 2.  **They open the link** in the email, create an account (or sign in with Google or LINE using the same email) and join. The link works once, for 7 days, and only for that email.
-3.  **They land on Today**, with buttons for your pets.
+3.  **They land on Today**, with buttons for your pets, and appear under "Caregivers and viewers".
 
 ### Viewer Links
 
-1.  **Create a link** under "Viewer links", with a name (e.g. "Grandma") and, if you like, an expiry.
-2.  **Copy it** and send it by LINE or email. Each viewer gets their own link.
-3.  **Turn it off** at any time; it stops working at once. A viewer who signs up or signs in from the page gets your household in their account.
+1.  **Create a link** under People → "Viewer links": type who it's for (e.g. "Grandma"), choose when it **expires** (Never, or in 7, 30 or 90 days) and tap **Create link**.
+2.  **Copy it now** and send it by LINE or email; it's shown only once. Each viewer gets their own link.
+3.  **Turn it off** at any time; it stops working at once. Each link shows whether it's active and when it was last opened. A viewer who signs up or signs in from the page gets your household in their account.
 
 ### Litter Boxes and Water Spots
 
-Under "Litter boxes and water spots", each one is listed with its **reminders** (e.g. 💧 Every 2 days; greyed ones are off). Add one with **＋ Add a litter box or water spot**. Tap a spot to open its own page: rename it, choose bowl or fountain, set a reminder per job (see [Reminders](#reminders)): Off, every few hours or days, or at set times; move it up or down on Today, or remove it. Tap **Save** at the bottom.
+-   **The list:** each litter box and water spot is a row with its **reminders** (e.g. 💧 Every 2 days; greyed ones are off). Tap a row to open its own page.
+-   **Add one** with **＋ Add a litter box or water spot**: choose litter box, water bowl or water fountain, give it a name if you like (left empty, it uses its kind) and tap **Add**. Then set its reminders on its page.
+-   **Its page:** rename it, switch a water spot between bowl and fountain (a fountain also has 🔄 Filter changed), and set a reminder per job (see [Reminders](#reminders)): Off, every few hours or days, or at set times. Tap **Save** at the bottom, or **Cancel**.
+-   **Order and removing:** "Order on the Today page" shows its place (e.g. 2 of 3), with **Move up** and **Move down**. **Remove** takes it off Today; its past records stay.
+
+### Records
+
+-   **View and change care records** opens the [Care Records](#care-records-owner) page.
+-   **Download care records (CSV)** saves every record, in your household's time zone (see [Care Records CSV](#care-records-csv)).
 
 ### Members, Leaving and Handing Over
 
--   **Remove** a caregiver or viewer from the household page; they can also **Leave** from their account page.
--   **Hand the household over** to a member under "Hand the household to someone else": once they accept, they become the owner and you stay on as a caregiver.
+-   **Remove** a caregiver or viewer under People; they can also **Leave** from their account page.
+-   **Hand the household over** under Ownership: choose a member in "Hand it to" and tap **Offer household**. Once they accept, they become the owner and you stay on as a caregiver; until then you can cancel the offer.
+-   **Delete it all:** also under Ownership, you can delete your account together with the household, its pets and their records. Your members lose access.
 -   **Your own pets too:** someone who only helps can add their own pet from their account page ("Add my own pet"), which creates their own household.
 
 ## The Today Page
@@ -219,7 +229,7 @@ In a litter record's **Add details**: which pet (if you know), pee clumps, the n
 
 ### Care Records (Owner)
 
--   **Open it** from the menu (**My household ▾** → **📋 Care records**) or the household page's **View and change care records** button.
+-   **Open it** from the menu (**My household ▾** → **📋 Care records**) or the household page's **View and change care records** row.
 -   **Pick a day** (or **Previous day**, **Next day**, **Today**), and filter by **pet or spot** and by **type**.
 -   **Every record** has **Change** and **Delete**, on any day. Afterwards you're back on the same day, with the same filters.
 -   **Care by day:** each pet's trackers page (and the viewer page) has a chart of each day's 🍽 feeding taps, 🚽 litter jobs, 💧 water jobs, 💊 doses given and not given, and litter observations, each in its own soft color.
@@ -242,7 +252,7 @@ In a litter record's **Add details**: which pet (if you know), pee clumps, the n
 
 ## Care Records CSV
 
-The owner can download every care record (feeding taps, weight, litter, water, medicine) from the household page: **Download care records (CSV)**, in your household's time zone.
+The owner can download every care record (feeding taps, weight, litter, water, medicine) from the household page, under Records: **Download care records (CSV)**, in your household's time zone.
 
 ## Backups
 
