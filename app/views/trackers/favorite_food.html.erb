@@ -13,7 +13,7 @@
 <% type_name = ->(type) { t("trackers.food_types.#{type}", default: type.to_s.humanize) } %>
 <% heading = lambda do |type, foods_count, usual| %>
   <div class="mb-2 mt-6 flex items-baseline justify-between gap-3 px-1">
-    <h2 class="text-sm font-semibold"><span aria-hidden="true"><%= TrackersHelper::FAVORITE_TYPE_EMOJI[type] %></span> <%= type_name.(type) %>
+    <h2 class="text-sm font-semibold"><span aria-hidden="true"><%= emoji_icon(TrackersHelper::FAVORITE_TYPE_EMOJI[type]) %></span> <%= type_name.(type) %>
       <span class="font-normal <%= settings_class(:muted) %>">· <%= t("trackers.favorite_food.list.foods_count", count: foods_count) %></span></h2>
     <span class="whitespace-nowrap text-xs <%= settings_class(:muted) %>"><%= t("trackers.favorite_food.list.usual") %>
       <b class="text-slate-700 dark:text-slate-200"><%= format("%.1f", usual) %></b>

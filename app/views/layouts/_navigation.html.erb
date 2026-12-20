@@ -24,7 +24,7 @@
           <div class="py-1">
             <% Guide.topics.each do |topic| %>
               <%= link_to doc_topic_path(topic: topic.id), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-sky-100 hover:text-sky-600 focus:bg-sky-100 focus:text-softRed focus:outline-hidden" do %>
-                <span aria-hidden="true"><%= topic.emoji %></span> <%= topic.title %>
+                <span aria-hidden="true"><%= emoji_icon(topic.emoji) %></span> <%= topic.title %>
               <% end %>
             <% end %>
           </div>

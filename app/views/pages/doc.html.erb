@@ -21,7 +21,7 @@
           <% @topics.select { |topic| ids.include?(topic.id) }.each do |topic| %>
             <li data-guide-target="topic" data-topic="<%= topic.id %>" data-search="<%= topic.search_text %>">
               <%= link_to doc_topic_path(topic: topic.id), class: settings_class(:row_link) do %>
-                <span class="text-xl" aria-hidden="true"><%= topic.emoji %></span>
+                <span class="w-8 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon(topic.emoji) %></span>
                 <span class="min-w-0 flex-1">
                   <span class="block font-medium"><%= topic.title %></span>
                   <span class="block truncate text-xs <%= settings_class(:muted) %>"><%= topic.description %></span>

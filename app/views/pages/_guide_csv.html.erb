@@ -17,7 +17,7 @@
     <% end %>
   </ul>
 
-  <h3 class="mb-1 mt-4 text-sm font-semibold"><%= t("doc_page.hungry_options_title") %></h3>
+  <h3 class="mb-1 mt-4 text-sm font-semibold"><%= emoji_icon("🥣") %> <%= t("doc_page.hungry_options_title") %></h3>
   <p class="text-sm <%= settings_class(:muted) %>"><%= t("doc_page.hungry_options_description") %></p>
   <ul class="mt-1 space-y-1 text-sm">
     <% 1.upto(3) do |i| %><li><code><%= t("doc_page.hungry_option_#{i}") %></code></li><% end %>

@@ -12,7 +12,7 @@
           <label class="cursor-pointer">
             <%= form.radio_button :food_type, type, class: "peer sr-only", required: true %>
             <span class="block rounded-xl border border-slate-300 px-3 py-2.5 text-center peer-checked:border-2 peer-checked:border-slate-900 peer-checked:font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-sky-500 dark:border-slate-600 dark:peer-checked:border-white">
-              <span aria-hidden="true"><%= DryFoodsHelper::TYPE_EMOJI[type] %></span> <%= t(".#{type}") %>
+              <span aria-hidden="true"><%= emoji_icon(DryFoodsHelper::TYPE_EMOJI[type]) %></span> <%= t(".#{type}") %>
             </span>
           </label>
         <% end %>

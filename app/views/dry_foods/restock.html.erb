@@ -7,7 +7,7 @@
 <div class="mx-auto w-full max-w-lg px-4 pt-6 text-slate-900 dark:text-slate-100">
   <%= web_back_link "‹ #{t('dry_foods.new.back')}", dry_foods_path, class: "text-sm #{settings_class(:muted)} hover:underline" %>
   <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true">↻</span> <%= t('.header') %></h1>
-  <p class="mb-5 text-sm <%= settings_class(:muted) %>"><span aria-hidden="true"><%= DryFoodsHelper::TYPE_EMOJI[@dry_food.food_type] %></span> <%= @dry_food.brand %> · <%= @dry_food.description %></p>
+  <p class="mb-5 text-sm <%= settings_class(:muted) %>"><span aria-hidden="true"><%= emoji_icon(DryFoodsHelper::TYPE_EMOJI[@dry_food.food_type]) %></span> <%= @dry_food.brand %> · <%= @dry_food.description %></p>
 
   <%= form_with(model: @dry_food, url: restock_dry_food_path(@dry_food), method: :patch, id: "restock-form", data: { controller: "restock-form" }) do |form| %>
     <%= render 'shared/errors', obj: @dry_food %>

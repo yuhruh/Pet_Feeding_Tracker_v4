@@ -518,7 +518,7 @@ zh-TW:
     table_hungry_name: "飢餓程度"
     table_hungry_description: "寵物的食慾狀況"
     table_hungry_example: "見下文"
-    hungry_options_title: "🥣 “飢餓”列選項"
+    hungry_options_title: "“飢餓”列選項"
     hungry_options_description: "請選擇以下飢餓程度（包括符號）："
     hungry_option_1: "💖 是，很餓，馬上吃"
     hungry_option_2: "❌ 不太餓，沒興趣"

@@ -6,7 +6,7 @@
 <div id="dry_food_storage" class="mx-auto w-full max-w-5xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
   <div class="flex items-start justify-between gap-3">
     <div class="min-w-0">
-      <h1 class="text-2xl font-bold md:text-3xl"><span aria-hidden="true">🥣</span> <%= t('.header') %></h1>
+      <h1 class="text-2xl font-bold md:text-3xl"><span aria-hidden="true"><%= emoji_icon("🥣") %></span> <%= t('.header') %></h1>
       <p class="text-sm <%= settings_class(:muted) %>">
         <%= t('.bags_count', count: @dry_foods.size) %><% if low.positive? %> · <span class="text-red-600 dark:text-red-400"><%= t('.running_low', count: low) %></span><% end %>
       </p>
@@ -21,7 +21,7 @@
       <article id="<%= dom_id(food) %>" class="<%= settings_class(:card) %> min-w-0 p-4 <%= '!border-red-300 dark:!border-red-500/50' if run[:level] == :red %>" data-level="<%= run[:level] %>">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
-            <h2 class="truncate font-semibold"><span aria-hidden="true"><%= DryFoodsHelper::TYPE_EMOJI[food.food_type] %></span> <%= food.brand %> · <%= food.description %></h2>
+            <h2 class="truncate font-semibold"><span aria-hidden="true"><%= emoji_icon(DryFoodsHelper::TYPE_EMOJI[food.food_type]) %></span> <%= food.brand %> · <%= food.description %></h2>
             <p class="text-xs <%= settings_class(:muted) %>"><%= t('.bag_line', type: (t("dry_foods.form.#{food.food_type}") if food.food_type), amount: bag_grams(food.amount)) %></p>
           </div>
           <%= link_to restock_dry_food_path(food), class: settings_class(:button) do %><span aria-hidden="true">↻</span> <%= t('.restock') %><% end %>
@@ -63,7 +63,7 @@
 
   <% if @dry_foods.empty? %>
     <div class="mt-5 <%= settings_class(:card) %> p-6 text-center">
-      <p class="text-3xl" aria-hidden="true">🥣</p>
+      <p class="text-3xl" aria-hidden="true"><%= emoji_icon("🥣", size: "h-12") %></p>
       <p class="mt-2 font-medium"><%= t('.no_dry_food') %></p>
       <p class="mt-1 text-sm <%= settings_class(:muted) %>"><%= t('.no_dry_food_hint') %></p>
       <%= link_to new_dry_food_path, class: "#{settings_class(:primary)} mt-4" do %><span aria-hidden="true">＋</span> <%= t('.add') %><% end %>

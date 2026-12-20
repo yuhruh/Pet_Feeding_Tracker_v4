@@ -518,7 +518,7 @@
     table_hungry_name: "空腹"
     table_hungry_description: "ペットの食欲の状態"
     table_hungry_example: "下記参照"
-    hungry_options_title: "🥣 「空腹」列のオプション"
+    hungry_options_title: "「空腹」列のオプション"
     hungry_options_description: "空腹列には、次の正確なフレーズ（記号を含む）のいずれかを使用してください。"
     hungry_option_1: "💖 はい、すぐに食べます"
     hungry_option_2: "❌ いいえ、興味ありません"
