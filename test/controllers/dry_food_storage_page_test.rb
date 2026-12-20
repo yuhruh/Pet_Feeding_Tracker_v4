@@ -30,7 +30,8 @@ class DryFoodStoragePageTest < ActionDispatch::IntegrationTest
     assert_select "#dry_food_storage p", text: /5 bags · 2 running low/
 
     assert_select "#dry_food_#{soon.id}[data-level=red]" do
-      assert_select "h2", text: "🧊 Soon · Duck"
+      assert_select "h2", text: /Soon · Duck/
+      assert_select "h2 img[src*=freeze_dried_icon]"
       assert_select "p", text: "Freeze-dried · bag 80 g"
       assert_select "b", text: "29 g"
       assert_select "[role=img][aria-label='36% left'] .bg-red-500"
