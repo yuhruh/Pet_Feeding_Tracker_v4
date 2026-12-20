@@ -12,8 +12,9 @@ class PetsTest < ApplicationSystemTestCase
 
   test "should create pet" do
     sign_in_as @user
-    find("div[data-target='btn-1']").click
-    click_on "Add a cat"
+    find(".btn[data-target='nav-account']").click
+    within("#nav-account") { click_on "My cats" }
+    click_on "Add a cat", match: :first
 
     fill_in "Birthday", with: @pet.birthday
     fill_in "Breed", with: @pet.breed

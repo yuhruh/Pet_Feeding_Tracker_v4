@@ -45,7 +45,8 @@ class MedicationsTest < ApplicationSystemTestCase
     assert_text "Clavamox added."
     assert_equal [ @now_slot, @other_slot ].sort, @pet.medications.sole.times
 
-    click_on "Sign out", match: :first
+    find(".btn[data-target='nav-account']").click
+    within("#nav-account") { click_on "Sign out" }
     sign_in(@mom, lands_on: "Today")
     meds_panel.find("summary").click
     within(meds_panel) do

@@ -1,0 +1,22 @@
+<%# The sections in the top bar, from the nav breakpoint (1150px); below it the ☰ menu has them. %>
+<% b = "layouts.navigation.bar" %>
+<div class="hidden nav:flex flex-1 items-center gap-1 ml-4 xl:ml-6">
+  <% if authenticated? %>
+    <%= link_to t("#{b}.today"), today_path, class: nav_link_class(:today), aria: { current: nav_current(:today) } %>
+    <%= render "layouts/nav/section", section: :trackers, label: t("#{b}.trackers"), heading: t("#{b}.trackers_for"),
+          path: ->(pet) { pet_trackers_path(pet) }, add_path: ->(pet) { new_pet_tracker_path(pet) },
+          add_label: ->(name) { t("#{b}.add_meal", petname: name) } %>
+    <% unless Current.user.helper_only? %>
+      <%= link_to t("#{b}.food"), dry_foods_path, class: nav_link_class(:food), aria: { current: nav_current(:food) } %>
+      <%= render "layouts/nav/section", section: :health, label: t("#{b}.health"), heading: t("#{b}.health_for"),
+            path: ->(pet) { pet_health_checks_path(pet) }, add_path: ->(pet) { new_pet_health_check_path(pet) },
+            add_label: ->(name) { t("#{b}.add_report", petname: name) } %>
+    <% end %>
+    <%= render "layouts/nav/section", section: :vet_visits, label: t("#{b}.vet_visits"), heading: t("#{b}.vet_visits_for"),
+          path: ->(pet) { pet_vet_visits_path(pet) }, add_path: nil, add_label: nil %>
+  <% else %>
+    <%= link_to t("#{b}.features"), home_path(anchor: "features"), class: "#{NavigationHelper::NAV_LINK} #{NavigationHelper::NAV_IDLE}" %>
+    <%= link_to t("#{b}.about"), about_path, class: "#{NavigationHelper::NAV_LINK} #{NavigationHelper::NAV_IDLE}" %>
+    <%= link_to t("#{b}.guide"), doc_path, class: "#{NavigationHelper::NAV_LINK} #{NavigationHelper::NAV_IDLE}" %>
+  <% end %>
+</div>

@@ -514,7 +514,7 @@ zh-TW:
     pet_management_title: "寵物管理"
     pet_management_description: "「寵物」區段可讓您為每隻寵物建立和管理個人資料。"
     adding_pet_title: "新增寵物"
-    adding_pet_step_1: "前往寵物：在選單中打開「我的帳戶和寵物」→「貓咪清單」（只有狗狗時是「狗狗清單」，兩種都有時是「寵物清單」）。"
+    adding_pet_step_1: "前往寵物：打開帳戶選單（右上角你的名字縮寫），選「我的貓咪」（「我的狗狗」或「我的寵物」也一樣）。手機上在 ☰ 選單的「我的個人資料」裡。"
     adding_pet_step_2: "新增寵物：按一下「我的貓咪」上方的「新增貓咪」（狗狗或寵物也一樣）。"
     adding_pet_step_3: "輸入寵物詳細資料：「基本資料」卡片有照片（點「新增照片」，儲存前就會顯示）、名稱、貓或狗，以及性別；「其他資料」卡片有生日、體重和品種。名稱、物種、性別和體重為必填（*）。"
     adding_pet_step_4: "儲存：點「新增寵物」。之後各頁面會依物種稱它為貓咪或狗狗，兩種都有時稱為寵物。"
@@ -524,7 +524,7 @@ zh-TW:
     dry_food_storage_title: "乾糧儲存"
     dry_food_storage_description: "「乾糧儲存」功能可協助您追蹤寵物的乾糧庫存。"
     adding_dry_food_title: "新增乾糧"
-    adding_dry_food_step_1: "前往乾糧：在選單打開「乾糧儲存」。"
+    adding_dry_food_step_1: "前往乾糧：點上方列的「乾糧」（手機上是 ☰ 選單的「乾糧儲存」）。"
     adding_dry_food_step_2: "新的一包：點上方的「＋ 新增一包」。"
     adding_dry_food_step_3: "填寫這一包：選乾飼料或凍乾，再填品牌、照商品名稱填的品名（含口味）和容量（公克）。常見容量（300 g、1 kg、1.5 kg、2 kg、3 lb）可以一鍵填入。"
     adding_dry_food_step_4: "儲存：點「新增」。四項都要填。"
@@ -599,7 +599,7 @@ zh-TW:
           - title: "最愛食物"
             ordered: true
             items:
-              - "打開清單：在選單中打開「紀錄表」→「寵物名 的最愛清單」。"
+              - "打開清單：在寵物的飲食紀錄頁，點上方的「🏆 最愛」。"
               - "看分數：每一餐依寵物有多餓、有多喜歡、吃掉碗裡多少，以及回來吃幾次（最多算 5 次），得到滿分 50 的分數。食物分數是它各餐的平均，越近的餐份量越重；只吃過一兩次的食物，在更多紀錄出現前會接近寵物平常的分數。比同類食物平常分數高 1 分以上的就算最愛：新增餐點時會建議最近 30 天吃過的最愛濕食，最愛的飼料也會查價格。備註寫著旅館或寄宿的餐不列入。"
               - "看懂這一頁：食物依種類分組（濕食、乾飼料、凍乾），每組標題寫著寵物這類食物的平常分數。每類前 5 名站上頒獎台（🥇 🥈 🥉 4 5），接著是後面三名和「看全部」。長條是食物的分數（滿分 50），│ 記號是平常分數；▲ 或 ▼ 表示比平常高或低多少。點一個食物可以看它最好的 5 天（每一天都能打開那一餐）和「看這個食物的餐點」。點濕食、乾飼料或凍乾可以分頁看單一種類，也可以搜尋品牌或食物。"
               - "看價格：用上方的「飼料價格」按鈕，看寵物最愛的飼料在哪裡買最便宜。"
@@ -613,14 +613,14 @@ zh-TW:
               - "可以從「更多」把圖表下載成圖片，或分享出去。"
       - id: "households"
         title: "家庭：照顧者與觀看者"
-        description: "您的寵物、飼料、貓砂盆和喝水地點組成您的家庭。您是擁有者，可以管理一切；家人和保母也可以幫忙。從選單（我的家庭 ▾ → 🏠 家庭設定）或帳號頁面打開「我的家」。頁面分成四部分：成員、貓砂盆與喝水地點、紀錄和擁有權。"
+        description: "您的寵物、飼料、貓砂盆和喝水地點組成您的家庭。您是擁有者，可以管理一切；家人和保母也可以幫忙。從帳戶選單（右上角你的名字縮寫 → 🏠 家庭設定）或帳號頁面打開「我的家」。頁面分成四部分：成員、貓砂盆與喝水地點、紀錄和擁有權。"
         groups:
           - title: "誰可以做什麼"
             ordered: false
             items:
               - "照顧者（家人、保母）可以記錄餵食、貓砂、喝水和用藥，也能看您的紀錄表和圖表。他們需要帳號。"
               - "觀看者（例如阿嬤）只能看今天的狀態、時間軸和圖表。他們使用個人連結，不需要帳號。"
-              - "擁有者的選單有「我的家庭 ▾」，裡面是 📅 今天、🏠 家庭設定和 📋 照顧紀錄。照顧者和觀看者看到的是「今天」連結。"
+              - "每個人上方列的第一個連結都是「今天」。擁有者的帳戶選單（右上角你的名字縮寫）還有 🏠 家庭設定和 📋 照顧紀錄；手機上在 ☰ 選單的「我的家庭」裡。"
           - title: "邀請照顧者"
             ordered: true
             items:
@@ -680,7 +680,7 @@ zh-TW:
           - title: "照顧紀錄（擁有者）"
             ordered: false
             items:
-              - "從選單（我的家庭 ▾ → 📋 照顧紀錄）或家庭頁面的「查看與修改照顧紀錄」按鈕打開。"
+              - "從帳戶選單（右上角你的名字縮寫 → 📋 照顧紀錄）或家庭頁面的「查看與修改照顧紀錄」按鈕打開。"
               - "選一天（或前一天、後一天、今天），並依寵物或地點、以及類型篩選。"
               - "點任何一天的任何一筆紀錄，就可以修改或刪除。完成後會回到同一天、同樣的篩選。"
               - "想保留全部紀錄，可以在家庭頁面「下載照顧紀錄（CSV）」。"
@@ -906,19 +906,6 @@ zh-TW:
       get_started: "開始使用"
       copyright: "© 2025 AjiTracker"
     navigation:
-      features: "功能"
-      about: "關於"
-      docs: "文件"
-      dry_food_storage: "乾糧儲存"
-      trackers: "飲食紀錄"
-      my_account_and_pets: "我的帳戶和寵物"
-      my_profile: "我的個人資料"
-      view: "顯示"
-      edit: "編輯"
-      cat_list:
-        cat: "貓咪清單"
-        dog: "狗狗清單"
-        pet: "寵物清單"
       household_menu: "我的家庭"
       household_today: "📅 今天"
       household_settings: "🏠 家庭設定"
@@ -926,33 +913,12 @@ zh-TW:
       today: "今天"
       read_only: "（唯讀）"
       view_pet_charts: "%{petname} 的圖表"
-      delete: "刪除"
-      delete_confirmation: "您確定要刪除此使用者帳戶嗎？使用者及其相關的飲食紀錄都會被刪除.."
-      my_cats_list:
-        cat: "我的貓咪清單"
-        dog: "我的狗狗清單"
-        pet: "我的寵物清單"
-      add_a_cat:
-        cat: "新增貓咪"
-        dog: "新增狗狗"
-        pet: "新增寵物"
-      view_pet_profile: "顯示 %{petname} 的個人資料"
-      view_pet_trackers: "顯示 %{petname} 的飲食紀錄"
-      pet_favorite_list: "%{petname} 的最愛清單"
-      add_dry_food: "新增乾糧"
-      storage_list: "乾糧儲存清單"
       health_checkup: "健康檢查"
       add_new_tracker: "新增飲食紀錄"
       add_report: "新增報告"
       view_annual_reports: "查看年度報告"
-      sign_out: "登出"
       get_started: "開始使用"
       sign_in: "登入"
-      languages: "語言"
-      view_profile: "顯示個人資料"
-      edit_profile: "編輯個人資料"
-      delete_profile: "刪除個人資料"
-      my_cats: "我的寵物"
       mobile:
         features: "功能"
         about: "關於"
@@ -985,6 +951,30 @@ zh-TW:
         sign_out: "登出"
         sign_in: "登入"
         languages: "語言"
+      bar:
+        today: "今天"
+        trackers: "飲食紀錄"
+        food: "乾糧"
+        health: "健康檢查"
+        vet_visits: "看診紀錄"
+        features: "功能"
+        about: "關於"
+        guide: "使用說明"
+        account_menu: "帳戶選單"
+        my_account: "我的帳戶"
+        my_pets:
+          cat: "我的貓咪"
+          dog: "我的狗狗"
+          pet: "我的寵物"
+        language: "語言"
+        sign_out: "登出"
+        trackers_for: "誰的飲食紀錄"
+        health_for: "誰的健康檢查"
+        vet_visits_for: "誰的看診紀錄"
+        view_only: "僅檢視"
+        shared: "共享"
+        add_meal: "為 %{petname} 新增一餐"
+        add_report: "為 %{petname} 新增健康檢查"
   passwords:
     edit:
       title: "更新您的密碼"
@@ -1412,6 +1402,7 @@ zh-TW:
       no_trackers_found: "找不到%{petname}的紀錄。"
       # Trackers page redesign (day timeline + summary tiles)
       more: "更多"
+      favorites: "最愛"
       close: "關閉"
       new_meal: "新增餐點"
       meals_count:

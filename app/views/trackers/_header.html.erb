@@ -1,4 +1,4 @@
-<%# The cat, the page title, a "More" menu (import, export, download the chart, share) and
+<%# The cat, the page title, a link to its favorite foods, a "More" menu (import, export, download the chart, share) and
     the "New meal" button. Import and share settings open as panels under the header. %>
 <% menu_item = "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer" %>
 <% panel = "mt-4 #{settings_class(:card)} p-4 text-sm" %>
@@ -23,6 +23,11 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <% if household_policy.can?(:view_trackers) %>
+        <%= link_to favorite_food_pet_trackers_path(@pet), id: "favorite_foods_link", class: "#{settings_class(:button)} py-1.5 whitespace-nowrap" do %>
+          <span aria-hidden="true">🏆</span> <%= t('trackers.index.favorites') %>
+        <% end %>
+      <% end %>
       <details class="relative" data-menu-target="menu" data-action="toggle->menu#place">
         <summary class="list-none [&::-webkit-details-marker]:hidden <%= settings_class(:button) %> py-1.5">
           <%= t('trackers.index.more') %> <span aria-hidden="true">▾</span>

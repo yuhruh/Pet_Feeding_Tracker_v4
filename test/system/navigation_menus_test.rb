@@ -20,11 +20,11 @@ class NavigationMenusTest < ApplicationSystemTestCase
     assert_no_selector "#email_address", wait: 10
   end
 
-  def trackers_menu_toggles
-    find(".btn[data-target='btn-2']").click
-    assert_selector "#btn-2", visible: true
-    find(".btn[data-target='btn-2']").click
-    assert_selector "#btn-2", visible: :hidden
+  def account_menu_toggles
+    find(".btn[data-target='nav-account']").click
+    assert_selector "#nav-account", visible: true
+    find(".btn[data-target='nav-account']").click
+    assert_selector "#nav-account", visible: :hidden
   end
 
   # Waits for a change the page doesn't show.
@@ -45,24 +45,42 @@ class NavigationMenusTest < ApplicationSystemTestCase
     assert_selector "#care_notice"
   end
 
-  test "the My household menu opens and leads to the care records" do
+  test "the account menu opens and leads to the care records" do
     sign_in(@owner)
     visit today_url(locale: LOCALE)
-    find(".btn[data-target='btn-household']").click
-    assert_selector "#btn-household", visible: true
-    within("#btn-household") { click_on "📋 Care records" }
+    find(".btn[data-target='nav-account']").click
+    assert_selector "#nav-account", visible: true
+    within("#nav-account") { click_on "Care records" }
     assert_selector "h1", text: "Care records"
+  end
+
+  test "with two cats, the Health menu asks which cat" do
+    momo = households(:one).pets.create!(petname: "Momo")
+    sign_in(@owner)
+    visit today_url(locale: LOCALE)
+    find(".btn[data-target='nav-health']").click
+    within("#nav-health") { find("a[href='#{pet_health_checks_path(momo, locale: LOCALE)}']").click }
+    assert_selector "h1", text: "Momo's health checks"
+    assert_selector ".btn[data-target='nav-health'][aria-current=page]"
+  end
+
+  test "signing out from the account menu" do
+    sign_in(@owner)
+    visit today_url(locale: LOCALE)
+    find(".btn[data-target='nav-account']").click
+    within("#nav-account") { click_on "Sign out" }
+    assert_selector "#email_address"
   end
 
   test "the Trackers menu opens and closes after taps on Today" do
     sign_in(@owner)
     visit today_url(locale: LOCALE)
-    trackers_menu_toggles
+    account_menu_toggles
 
     tap "🍽 Fed", on: [ @pet, :care ]
-    trackers_menu_toggles
+    account_menu_toggles
     tap "🚽 Scooped", on: @box
-    trackers_menu_toggles
+    account_menu_toggles
   end
 
   test "the dark mode switch flips once per click after a tap on Today" do
@@ -78,10 +96,10 @@ class NavigationMenusTest < ApplicationSystemTestCase
   test "a click outside closes an open menu" do
     sign_in(@owner)
     visit today_url(locale: LOCALE)
-    find(".btn[data-target='btn-2']").click
-    assert_selector "#btn-2", visible: true
+    find(".btn[data-target='nav-account']").click
+    assert_selector "#nav-account", visible: true
     page.driver.browser.action.move_to_location(10, 1000).click.perform # well below the menus
-    assert_selector "#btn-2", visible: :hidden
+    assert_selector "#nav-account", visible: :hidden
   end
 
   test "on a phone, the menu button opens and closes the menu after a tap on Today" do
@@ -110,7 +128,7 @@ class NavigationMenusTest < ApplicationSystemTestCase
       page.driver.browser.manage.window.resize_to(width + (width - inner), 900) if inner != width
       visit today_url(locale: LOCALE)
       assert_equal width, page.evaluate_script("window.innerWidth")
-      assert_selector ".btn[data-target='btn-2']", visible: full_bar ? true : :hidden
+      assert_selector ".btn[data-target='nav-account']", visible: full_bar ? true : :hidden
       assert_selector "#menu-btn", visible: full_bar ? :hidden : true
     end
   ensure
@@ -190,11 +208,11 @@ class NavigationMenusTest < ApplicationSystemTestCase
   test "an open menu stays open when someone else's tap refreshes Today" do
     sign_in(@owner)
     visit today_url(locale: LOCALE)
-    find(".btn[data-target='btn-2']").click
-    assert_selector "#btn-2", visible: true
+    find(".btn[data-target='nav-account']").click
+    assert_selector "#nav-account", visible: true
 
     page.execute_script("document.documentElement.dataset.refreshed = '0'; document.addEventListener('turbo:morph', () => document.documentElement.dataset.refreshed = '1', { once: true }); Turbo.session.refresh(location.href)")
     assert_selector "html[data-refreshed='1']"
-    assert_selector "#btn-2", visible: true
+    assert_selector "#nav-account", visible: true
   end
 end

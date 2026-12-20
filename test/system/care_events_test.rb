@@ -76,7 +76,8 @@ class CareEventsTest < ApplicationSystemTestCase
     assert CareEvent.litter.order(:id).last.undone?
 
     # The owner adds Mom's feeding to trackers
-    click_on "Sign out", match: :first
+    find(".btn[data-target='nav-account']").click
+    within("#nav-account") { click_on "Sign out" }
     sign_in(@owner, lands_on: /my cats/i)
     visit today_url(locale: LOCALE)
     find("##{ActionView::RecordIdentifier.dom_id(fed)} a").click # the record opens its page

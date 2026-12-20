@@ -514,7 +514,7 @@ en:
     pet_management_title: "Pet Management"
     pet_management_description: "The 'Pets' section allows you to create and manage profiles for each of your pets."
     adding_pet_title: "Adding a Pet"
-    adding_pet_step_1: "Go to your pets: In the menu, open 'My Account & Pets' → 'Cat List' ('Dog List' if you only have dogs, 'Pet List' if you have both)."
+    adding_pet_step_1: "Go to your pets: Open the account menu (your initial, top right) and choose 'My cats' ('My dogs' or 'My pets' the same way). On a phone, it's under My Profile in the ☰ menu."
     adding_pet_step_2: "New Pet: Click 'Add a cat' at the top of 'My cats' ('Add a dog' or 'Add a pet' in the same way)."
     adding_pet_step_3: "Enter Pet Details: The About card has a photo (tap 'Add photo'; it shows before you save), the name, Cat or Dog, and the gender. The Details card has the birthday, the weight and the breed. Name, species, gender and weight are required (*)."
     adding_pet_step_4: "Save: Tap 'Add pet'. From then on the pages call it a cat or a dog, and say 'pets' when you have both."
@@ -524,7 +524,7 @@ en:
     dry_food_storage_title: "Dry Food Storage"
     dry_food_storage_description: "The 'Dry Food Storage' feature helps you keep track of your pet's dry food inventory."
     adding_dry_food_title: "Adding Dry Food"
-    adding_dry_food_step_1: "Go to Dry Foods: In the menu, open 'Dry Food Storage'."
+    adding_dry_food_step_1: "Go to Dry Foods: Tap 'Dry food' in the top bar (on a phone, 'Dry Food Storage' in the ☰ menu)."
     adding_dry_food_step_2: "New bag: Tap '+ Add bag' at the top."
     adding_dry_food_step_3: "Enter the bag: Choose Kibble or Freeze-dried, then the brand, the food as it's sold (with the flavor) and the bag size in grams. The quick sizes (300 g, 1 kg, 1.5 kg, 2 kg, 3 lb) fill it in."
     adding_dry_food_step_4: "Save: Tap 'Add bag'. All four are needed."
@@ -599,7 +599,7 @@ en:
           - title: "Favorite Food"
             ordered: true
             items:
-              - "Open the list: In the menu, open 'Trackers' → 'Petname's Favorite List'."
+              - "Open the list: On your pet's trackers page, tap '🏆 Favorites' at the top."
               - "Read the score: Each meal gets a score out of 50 from how hungry your pet was, how much it loved the food, how much of the bowl it ate and how often it came back to eat (counted up to 5 times). A food's score averages its meals, with recent meals counting more; a food fed only once or twice stays close to your pet's usual score until more meals back it up. Foods at least 1 point above the usual for their type count as favorites: the new meal form suggests favorite wet foods fed in the last 30 days, and favorite kibbles get their prices checked. Meals with a hotel or boarding note are left out."
               - "Read the page: foods are grouped by type (Wet, Kibble, Freeze-Dried), and each heading gives your pet's usual score for that type. The top 5 of each type stand on a podium (🥇 🥈 🥉 4 5), then come the next three and 'See all'. The bar is the food's score out of 50 and the │ mark is the usual score; ▲ or ▼ says how far above or below usual it is. Tap a food to see its five best days (each opens that meal) and 'See its meals'. Tap Wet, Kibble or Freeze-Dried to see one type page by page, or search for a brand or food."
               - "See prices: Use the 'Kibble prices' button at the top to see where your pet's favorite kibbles are cheapest."
@@ -613,14 +613,14 @@ en:
               - "From 'More', download the chart as an image, or share it."
       - id: "households"
         title: "Households: Caregivers and Viewers"
-        description: "Your pets, food bags, litter boxes and water spots form your household. You're its owner and manage everything; family and pet sitters can help. Open My household from the menu (My household ▾ → 🏠 Household settings) or your account page. It has four parts: People, Litter boxes and water spots, Records and Ownership."
+        description: "Your pets, food bags, litter boxes and water spots form your household. You're its owner and manage everything; family and pet sitters can help. Open My household from the account menu (your initial, top right → 🏠 Household settings) or your account page. It has four parts: People, Litter boxes and water spots, Records and Ownership."
         groups:
           - title: "Who can do what"
             ordered: false
             items:
               - "Caregivers (family, a pet sitter) record feeding, litter, water and medicine, and can read your trackers and charts. They need an account."
               - "Viewers (say, Grandma) see today's status, the timeline and the charts, read-only. They use a personal link and don't need an account."
-              - "In the owner's menu, My household ▾ holds 📅 Today, 🏠 Household settings and 📋 Care records. Caregivers and viewers see a plain Today link."
+              - "Today is the first link in the top bar for everyone. The owner's account menu (your initial, top right) also holds 🏠 Household settings and 📋 Care records; on a phone they're under My household in the ☰ menu."
           - title: "Inviting a Caregiver"
             ordered: true
             items:
@@ -680,7 +680,7 @@ en:
           - title: "Care Records (owner)"
             ordered: false
             items:
-              - "Open it from the menu (My household ▾ → 📋 Care records) or the household page's 'View and change care records' button."
+              - "Open it from the account menu (your initial, top right → 📋 Care records) or the household page's 'View and change care records' button."
               - "Pick a day (or Previous day, Next day, Today), and filter by pet or spot and by type."
               - "Tap any record, on any day, to change or delete it. Afterwards you're back on the same day, with the same filters."
               - "To keep a copy of everything, use 'Download care records (CSV)' on the household page."
@@ -906,19 +906,6 @@ en:
       get_started: "Get Started"
       copyright: "© 2025 AjiTracker"
     navigation:
-      features: "Features"
-      about: "About"
-      docs: "Docs"
-      dry_food_storage: "Dry Food Storage"
-      trackers: "Trackers"
-      my_account_and_pets: "My Account & Pets"
-      my_profile: "My Profile"
-      view: "View"
-      edit: "Edit"
-      cat_list:
-        cat: "Cat List"
-        dog: "Dog List"
-        pet: "Pet List"
       household_menu: "My household"
       household_today: "📅 Today"
       household_settings: "🏠 Household settings"
@@ -926,33 +913,12 @@ en:
       today: "Today"
       read_only: "(read-only)"
       view_pet_charts: "%{petname}'s Charts"
-      delete: "Delete"
-      delete_confirmation: "Are you sure to delete this user account? The user and associated trackers will all gone.."
-      my_cats_list:
-        cat: "My Cats List"
-        dog: "My Dogs List"
-        pet: "My Pets List"
-      add_a_cat:
-        cat: "Add a cat"
-        dog: "Add a dog"
-        pet: "Add a pet"
-      view_pet_profile: "View %{petname}'s Profile"
-      view_pet_trackers: "View %{petname}'s Trackers"
-      pet_favorite_list: "%{petname}'s Favorite List"
-      add_dry_food: "Add dry food"
-      storage_list: "Storage List"
       health_checkup: "Health Checkup"
       add_new_tracker: "Add new tracker"
       add_report: "Add report"
       view_annual_reports: "View Annual Reports"
-      sign_out: "Sign out"
       get_started: "Get Started"
       sign_in: "Sign In"
-      languages: "Languages"
-      view_profile: "View Profile"
-      edit_profile: "Edit Profile"
-      delete_profile: "Delete Profile"
-      my_cats: "My Cats"
       mobile:
         features: "Features"
         about: "About"
@@ -985,6 +951,30 @@ en:
         sign_out: "Sign Out"
         sign_in: "Sign In"
         languages: "Languages"
+      bar:
+        today: "Today"
+        trackers: "Trackers"
+        food: "Dry food"
+        health: "Health"
+        vet_visits: "Vet visits"
+        features: "Features"
+        about: "About"
+        guide: "Guide"
+        account_menu: "Account menu"
+        my_account: "My account"
+        my_pets:
+          cat: "My cats"
+          dog: "My dogs"
+          pet: "My pets"
+        language: "Language"
+        sign_out: "Sign out"
+        trackers_for: "Trackers for"
+        health_for: "Health checks for"
+        vet_visits_for: "Vet visits for"
+        view_only: "view only"
+        shared: "shared"
+        add_meal: "Add a meal for %{petname}"
+        add_report: "Add a health check for %{petname}"
   passwords:
     edit:
       title: "Update your password"
@@ -1414,6 +1404,7 @@ en:
       no_trackers_found: "No %{petname}'s trackers found."
       # Trackers page redesign (day timeline + summary tiles)
       more: "More"
+      favorites: "Favorites"
       close: "Close"
       new_meal: "New meal"
       meals_count:

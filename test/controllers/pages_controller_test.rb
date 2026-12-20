@@ -15,7 +15,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "the guide's hub lists every topic in its group, each linked to its page and from the Docs menu, in every language" do
+  test "the guide's hub lists every topic in its group, each linked to its page, in every language" do
     I18n.available_locales.each do |locale|
       get doc_url(locale: locale)
       I18n.with_locale(locale) do
@@ -25,7 +25,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
         end
         Guide.topics.each do |topic|
           assert_select "#guide li[data-topic=#{topic.id}] a[href=?]", doc_topic_path(topic: topic.id, locale: locale), text: /#{Regexp.escape(topic.title)}/
-          assert_select "#btn-doc a[href=?]", doc_topic_path(topic: topic.id, locale: locale), text: /#{Regexp.escape(topic.title)}/
         end
       end
       assert_select "#guide li[data-topic]", Guide::IDS.size

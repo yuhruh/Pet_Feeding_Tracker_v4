@@ -1,211 +1,16 @@
-<nav class="w-full relative mx-auto px-6 py-4">
+<nav class="w-full relative mx-auto px-6 py-4 nav:py-3 nav:border-b border-slate-200 dark:border-slate-700">
   <%# Someone who only helps with other people's cats gets the smaller menu: Today, trackers and charts, account. %>
   <% if authenticated? %>
     <% helper_only = Current.user.helper_only? %>
     <% other_memberships = Current.user.household_memberships.includes(household: [ :owner, :pets ]).order(:id) %>
   <% end %>
-  <div class="flex items-center justify-between nav:space-x-1 xl:space-x-4 my-6">
-    <div class="z-30 shrink-0">
-      <%= image_tag('aji_icon_512.png', class: "w-12 xl:w-20") %>
-    </div>
-
-    <div class="hidden nav:flex items-center uppercase text-grayishBlue nav:text-xs xl:text-sm nav:space-x-3 xl:space-x-4 nav:justify-center flex-1 px-1">
-      <%= link_to t('layouts.navigation.features'), home_path(anchor: "features"), class: "tracking-wide hover:text-softRed nav:mr-2 xl:mr-2" %>
-      <%= link_to t('layouts.navigation.about'), about_path, class: "tracking-wide hover:text-softRed nav:mr-2 xl:mr-2" %>
-      <div class="relative">
-        <div class="flex items-center w-max bg-white nav:px-1 xl:px-2 py-2 
-            text-grayishBlue tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed dark:bg-darkBlue cursor-pointer" data-target="btn-doc">
-          <%= link_to t('layouts.navigation.docs'), doc_path, class: "tracking-wide hover:text-softRed" %>
-          <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-1 size-5 text-gray-400 btn" data-target="btn-doc">
-            <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-          </svg>
-        </div>
-        <div id="btn-doc" class="absolute hidden w-max max-h-[70vh] overflow-y-auto top-full mt-2 py-2 bg-white text-grayishBlue border border-gray-200 rounded-md shadow-lg z-10 transition-all duration-300 ease-in-out menu" data-target="menu-doc">
-          <div class="py-1">
-            <% Guide.topics.each do |topic| %>
-              <%= link_to doc_topic_path(topic: topic.id), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-sky-100 hover:text-sky-600 focus:bg-sky-100 focus:text-softRed focus:outline-hidden" do %>
-                <span aria-hidden="true"><%= emoji_icon(topic.emoji) %></span> <%= topic.title %>
-              <% end %>
-            <% end %>
-          </div>
-        </div>
-      </div>
-      <% if authenticated? %>
-        <div class="relative">
-          <div class="flex items-center  w-max bg-white nav:px-1 xl:px-2 py-2 
-          text-grayishBlue tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed dark:bg-darkBlue cursor-pointer btn" data-target="btn-1">
-            <%= t('layouts.navigation.my_account_and_pets') %>
-            <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-1 size-5 text-gray-400">
-              <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-            </svg>
-          </div>
-          <div id="btn-1" class="absolute hidden w-max top-full mt-2 py-2 bg-white text-grayishBlue border border-gray-200 rounded-md shadow-lg z-10 transition-all duration-300 ease-in-out menu" data-target="menu-1">
-            <div class="py-1">
-              <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b-2 border-gray-200">
-                <%= t('layouts.navigation.my_profile') %>
-              </div>
-                <%= link_to t('layouts.navigation.view'), users_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-blue-100 focus:text-softRed focus:outline-hidden" %>
-                <%= link_to t('layouts.navigation.edit'), edit_users_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-green-100 hover:text-green-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                <%= link_to t("layouts.navigation.cat_list.#{my_pets_kind}"), pets_path, hidden: helper_only, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                <% if demo_account? %>
-                  <%= demo_locked_menu_item t('layouts.navigation.delete'), text_class: "text-gray-600" %>
-                <% else %>
-                <%= link_to t('layouts.navigation.delete'), users_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-red-100 hover:text-softRed focus:bg-gray-100 focus:text-softRed focus:outline-hidden", 
-                data: {"turbo-confirm": t('layouts.navigation.delete_confirmation'), "turbo-method": "delete"} %>
-                <% end %>
-              </div>
-              <% unless helper_only %>
-              <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b-2 border-gray-200">
-                <%= t("layouts.navigation.my_cats_list.#{my_pets_kind}") %>
-              </div>
-              <div>
-                <%= link_to t("layouts.navigation.add_a_cat.#{my_pets_kind}"), new_pet_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                <% Current.user.owned_pets.each do |pet| %>
-                  <%= link_to t('layouts.navigation.view_pet_profile', petname: pet.petname.split(" ").map(&:capitalize).join(" ")), pet_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden font-semibold" %>
-                  <%= link_to "🏥 Vet Visits (#{pet.petname.capitalize})", pet_vet_visits_path(pet), class: "block px-4 py-2 text-xs text-amber-700 hover:bg-amber-100 hover:text-amber-800 focus:bg-amber-100 focus:text-softRed focus:outline-hidden pl-6 italic font-medium" %>
-                <% end %>
-              </div>
-              <% end %>
-
-              <%# Shared Vet Visits for co-owners/members %>
-              <% shared_pets = Pet.joins(vet_visits: :vet_visit_members).where(vet_visit_members: { user_id: Current.user.id }).distinct %>
-              <% if shared_pets.any? %>
-                <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-t-2 border-b-2 border-gray-200 mt-2">
-                  <%= t('layouts.navigation.shared_vet_visits', default: "Shared Vet Visits") %>
-                </div>
-                <div>
-                  <% shared_pets.each do |pet| %>
-                    <%= link_to "📋 " + pet.petname.capitalize + " (Shared)", pet_vet_visits_path(pet), class: "block px-4 py-2 text-xs text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden pl-6" %>
-                  <% end %>
-                </div>
-              <% end %>
-            </div>
-          </div>
-
-        <%# Owners: Today, the household page and care records under "My household". Others: just Today. %>
-        <% if Current.user.owned_household %>
-        <div class="relative">
-          <div class="flex items-center w-max bg-white nav:px-1 xl:px-2 py-2
-          text-grayishBlue tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed dark:bg-darkBlue cursor-pointer btn" data-target="btn-household">
-            <%= t('layouts.navigation.household_menu') %>
-            <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-1 size-5 text-gray-400">
-              <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-            </svg>
-          </div>
-          <div id="btn-household" class="absolute hidden w-max top-full mt-2 py-2 bg-white text-grayishBlue border border-gray-200 rounded-md shadow-lg z-10 transition-all duration-300 ease-in-out menu">
-            <div class="py-1">
-              <%= link_to t('layouts.navigation.household_today'), today_path, class: "block px-4 py-2 text-sm text-grayishBlue focus:bg-gray-100 focus:text-softRed focus:outline-hidden hover:bg-sky-100 hover:text-sky-600" %>
-              <%= link_to t('layouts.navigation.household_settings'), household_path, class: "block px-4 py-2 text-sm text-grayishBlue focus:bg-gray-100 focus:text-softRed focus:outline-hidden hover:bg-teal-100 hover:text-teal-600" %>
-              <%= link_to t('layouts.navigation.household_care_records'), household_care_records_path, class: "block px-4 py-2 text-sm text-grayishBlue focus:bg-gray-100 focus:text-softRed focus:outline-hidden hover:bg-amber-100 hover:text-amber-700" %>
-            </div>
-          </div>
-        </div>
-        <% else %>
-        <%= link_to t('layouts.navigation.today'), today_path, class: "w-max nav:px-1 xl:px-2 py-2 tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed" %>
-        <% end %>
-
-        <div class="relative">
-          <div class="flex items-center w-max bg-white nav:px-1 xl:px-2 py-2 
-          text-grayishBlue tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed dark:bg-darkBlue cursor-pointer btn" data-target="btn-2">
-            <%= t('layouts.navigation.trackers') %> 
-            <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-1 size-5 text-gray-400">
-              <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-            </svg>
-          </div>
-          <div id="btn-2" class="absolute hidden w-max top-full mt-2 py-2 bg-white text-grayishBlue border border-gray-200 rounded-md shadow-lg z-10 transition-all duration-300 ease-in-out menu" data-target="menu-2">
-            <div class="py-1">
-              <% Current.user.owned_pets.each do |pet| %>
-                <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b-2 border-gray-200">
-                  <%= pet.petname %>
-                </div>
-                <div>
-                  <%= link_to t('layouts.navigation.add_new_tracker'), new_pet_tracker_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                  <%= link_to t('layouts.navigation.view_pet_trackers', petname: pet.petname.split(" ").map(&:capitalize).join(" ")), pet_trackers_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                  <%= link_to t('layouts.navigation.pet_favorite_list', petname: pet.petname.split(" ").map(&:capitalize).join(" ")), favorite_food_pet_trackers_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-rose-100 hover:text-rose-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                </div>
-              <% end %>
-              <% other_memberships.each do |membership| %>
-                <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b-2 border-gray-200 bg-slate-50">
-                  <%= household_name(membership.household) %> <span class="font-normal normal-case text-gray-500"><%= t('layouts.navigation.read_only') %></span>
-                </div>
-                <% membership.household.pets.sort_by(&:petname).each do |pet| %>
-                  <% petname = pet.petname.split(" ").map(&:capitalize).join(" ") %>
-                  <% if membership.viewer? %>
-                    <%= link_to t('layouts.navigation.view_pet_charts', petname: petname), pet_trackers_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                  <% else %>
-                    <%= link_to t('layouts.navigation.view_pet_trackers', petname: petname), pet_trackers_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                    <%= link_to t('layouts.navigation.pet_favorite_list', petname: petname), favorite_food_pet_trackers_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-rose-100 hover:text-rose-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                  <% end %>
-                <% end %>
-              <% end %>
-            </div>
-          </div>
-        </div>
-        <% unless helper_only %>
-        <div class="relative">
-          <div class="flex items-center  w-max bg-white nav:px-1 xl:px-2 py-2 
-            text-grayishBlue tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed dark:bg-darkBlue cursor-pointer btn" data-target="btn-3">
-              <%= t('layouts.navigation.dry_food_storage') %> 
-            <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-4 size-5 text-gray-400">
-              <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-            </svg>
-          </div>
-          <div id="btn-3" class="absolute hidden w-max top-full mt-2 py-2 bg-white text-grayishBlue border border-gray-200 rounded-md shadow-lg z-10 transition-all duration-300 ease-in-out menu" data-target="menu-3">
-            <div class="py-1">
-              <%= link_to t('layouts.navigation.add_dry_food'), new_dry_food_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-cyan-100 hover:text-cyan-600 focus:bg-cyan-100 focus:text-softRed focus:outline-hidden" %>
-              <%= link_to t('layouts.navigation.storage_list'), dry_foods_path, class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-cyan-100 hover:text-cyan-600 focus:bg-cyan-100 focus:text-softRed focus:outline-hidden" %>
-            </div>
-          </div>
-        </div>
-        <div class="relative">
-          <div class="flex items-center  w-max bg-white nav:px-1 xl:px-2 py-2 
-            text-grayishBlue tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed dark:bg-darkBlue cursor-pointer btn" data-target="btn-4">
-              <%= t('layouts.navigation.health_checkup') %>
-            <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-4 size-5 text-gray-400">
-              <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-            </svg>
-          </div>
-          <div id="btn-4" class="absolute hidden w-max top-full mt-2 py-2 bg-white text-grayishBlue border border-gray-200 rounded-md shadow-lg z-10 transition-all duration-300 ease-in-out menu" data-target="menu-4">
-            <div class="py-1">
-              <% Current.user.owned_pets.each do |pet| %>
-                <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b-2 border-gray-200">
-                  <%= pet.petname %>
-                </div>
-                <div>
-                  <%= link_to t('layouts.navigation.add_report'), new_pet_health_check_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-orange-100 hover:text-orange-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                  <%= link_to t('layouts.navigation.view_annual_reports'), pet_health_checks_path(pet), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-blue-100 hover:text-blue-600 focus:bg-gray-100 focus:text-softRed focus:outline-hidden" %>
-                </div>
-              <% end %>
-            </div>
-          </div>
-        </div>
-        <% end %>
-        <%= button_to t('layouts.navigation.sign_out'), session_path, class: "nav:px-2 xl:px-4 whitespace-nowrap py-2 text-white uppercase bg-softRed border-2 border-softRed rounded-lg shadow-md hover:text-softRed hover:bg-white", method: :delete %>
-      <% else %>
-        <%= link_to t('layouts.navigation.get_started'), new_registrations_path, class: "nav:px-2 xl:px-4 whitespace-nowrap py-2 text-white bg-grayishBlue border-2 border-grayishBlue rounded-lg shadow-md tracking-wide hover:text-grayishBlue hover:bg-white" %>
-        <%= link_to t('layouts.navigation.sign_in'), new_session_path, class: "nav:px-2 xl:px-4 whitespace-nowrap py-2 text-white bg-softRed border-2 border-softRed rounded-lg shadow-md hover:text-softRed hover:bg-white" %>
-      <% end %>
-      <div class="hidden nav:flex items-center nav:space-x-1 xl:space-x-2 my-6 uppercase text-grayishBlue nav:ml-1 xl:ml-4">
-        <%= image_tag('languages.png', width: '25px') %>
-        <div class="relative">
-          <div class="flex items-center w-max bg-white py-2 text-grayishBlue tracking-wide inset-ring-1 inset-ring-gray-300 hover:text-softRed dark:bg-darkBlue cursor-pointer btn" data-target="btn-5">
-              <%= t('layouts.navigation.languages') %>
-              <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-4 size-5 text-gray-400">
-                <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-              </svg> 
-          </div>
-          <div id="btn-5" class="absolute hidden w-max top-full mt-2 py-2 bg-white text-grayishBlue uppercase border border-gray-200 rounded-md shadow-lg z-10 transition-all duration-300 ease-in-out menu" data-target="menu-5">
-            <div class="py-1">
-              <% I18n.available_locales.each do |locale| %>
-                <%= link_to locale_to_word_flag(locale), url_for(locale: locale), class: "block px-4 py-2 text-sm text-grayishBlue hover:bg-cyan-100 hover:text-cyan-600 focus:bg-cyan-100 focus:text-softRed focus:outline-hidden" %>
-              <% end %>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 shrink-0 ml-1 xl:ml-4">
+  <div class="flex items-center justify-between gap-2 my-6 nav:my-0 nav:mx-auto nav:max-w-7xl">
+    <%= link_to (authenticated? ? today_path : home_path), class: "z-30 shrink-0 flex items-center gap-2", aria: { label: "Aji Tracker" } do %>
+      <%= image_tag("aji_icon_512.png", alt: "", class: "w-12 nav:w-10") %>
+      <span class="hidden xl:inline font-bold text-slate-900 dark:text-white">Aji Tracker</span>
+    <% end %>
+    <%= render "layouts/nav/bar" %>
+    <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 shrink-0 nav:ml-1">
       <svg
         id="theme-toggle-dark-icon"
         class="w-5 h-5 hidden"
@@ -231,6 +36,7 @@
         ></path>
       </svg>
     </button>
+    <%= render "layouts/nav/account" %>
 
     <button id="menu-btn" type="button" class="z-[70] block item-end nav:hidden focus:outline-none hamburger">
       <span class="hamburger-top"></span>

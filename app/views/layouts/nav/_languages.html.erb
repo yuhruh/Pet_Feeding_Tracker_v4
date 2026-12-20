@@ -1,0 +1,8 @@
+<%# The three languages as small pills; the current one is filled. %>
+<div class="flex flex-wrap gap-1.5 px-4 pb-2 pt-1">
+  <% I18n.available_locales.each do |locale| %>
+    <% current = locale == I18n.locale %>
+    <%= link_to locale_to_word_flag(locale), url_for(locale: locale), aria: { current: current ? "true" : nil },
+          class: "rounded-full border px-2.5 py-1 text-xs #{current ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900' : 'border-slate-300 hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-700'}" %>
+  <% end %>
+</div>

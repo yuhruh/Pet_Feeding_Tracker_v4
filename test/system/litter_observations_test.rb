@@ -49,7 +49,8 @@ class LitterObservationsTest < ApplicationSystemTestCase
       assert_selector ".text-red-600", text: "stool diarrhea · blood"
     end
 
-    click_on "Sign out", match: :first
+    find(".btn[data-target='nav-account']").click
+    within("#nav-account") { click_on "Sign out" }
     sign_in(@owner, lands_on: /my cats/i)
     visit pet_trackers_url(pet_id: @pet, locale: LOCALE)
     within("#litter_observations") do

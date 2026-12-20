@@ -1,0 +1,50 @@
+<%# Right side of the top bar, from the nav breakpoint: the account menu, or sign in for visitors. %>
+<% b = "layouts.navigation.bar" %>
+<% if authenticated? %>
+  <div class="relative hidden nav:block">
+    <button type="button" class="btn grid h-9 w-9 place-items-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800 hover:ring-2 hover:ring-amber-300 dark:bg-amber-500/20 dark:text-amber-200 cursor-pointer"
+            data-target="nav-account" aria-haspopup="true" aria-label="<%= t("#{b}.account_menu") %>" title="<%= t("#{b}.account_menu") %>">
+      <%= nav_user_initial %>
+    </button>
+    <div id="nav-account" class="<%= NavigationHelper::NAV_MENU %> right-0 w-80">
+      <div class="px-4 py-3">
+        <p class="truncate text-sm font-semibold"><%= Current.user.username %></p>
+        <p class="truncate text-xs text-slate-500 dark:text-slate-400"><%= Current.user.email_address %></p>
+      </div>
+      <div class="<%= NavigationHelper::NAV_DIVIDER %>"></div>
+      <%= link_to users_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">👤</span><%= t("#{b}.my_account") %><% end %>
+      <% unless Current.user.helper_only? %>
+        <%= link_to pets_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">🐾</span><%= t("#{b}.my_pets.#{my_pets_kind}") %><% end %>
+      <% end %>
+      <% if Current.user.owned_household %>
+        <% [ [ "layouts.navigation.household_settings", household_path ], [ "layouts.navigation.household_care_records", household_care_records_path ] ].each do |key, path| %>
+          <% icon, label = t(key).split(" ", 2) %>
+          <%= link_to path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true"><%= icon %></span><%= label %><% end %>
+        <% end %>
+      <% end %>
+      <div class="<%= NavigationHelper::NAV_DIVIDER %>"></div>
+      <%= link_to doc_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">📖</span><%= t("#{b}.guide") %><% end %>
+      <p class="<%= NavigationHelper::NAV_HEADING %>"><%= t("#{b}.language") %></p>
+      <%= render "layouts/nav/languages" %>
+      <div class="<%= NavigationHelper::NAV_DIVIDER %>"></div>
+      <%= button_to t("#{b}.sign_out"), session_path, method: :delete, form_class: "w-full",
+            class: "#{NavigationHelper::NAV_ITEM} text-red-600 dark:text-red-400 cursor-pointer" %>
+    </div>
+  </div>
+<% else %>
+  <div class="hidden nav:flex items-center gap-2">
+    <div class="relative">
+      <button type="button" class="btn <%= NavigationHelper::NAV_LINK %> <%= NavigationHelper::NAV_IDLE %>" data-target="nav-language"
+              aria-haspopup="true" aria-label="<%= t("#{b}.language") %>">
+        🌐 <%= I18n.locale.to_s.split("-").first.upcase %><span aria-hidden="true" class="text-xs opacity-60">▾</span>
+      </button>
+      <div id="nav-language" class="<%= NavigationHelper::NAV_MENU %> right-0 w-56">
+        <% I18n.available_locales.each do |locale| %>
+          <%= link_to locale_to_word_flag(locale), url_for(locale: locale), class: NavigationHelper::NAV_ITEM %>
+        <% end %>
+      </div>
+    </div>
+    <%= link_to t("layouts.navigation.get_started"), new_registrations_path, class: settings_class(:button) + " whitespace-nowrap" %>
+    <%= link_to t("layouts.navigation.sign_in"), new_session_path, class: settings_class(:primary) + " whitespace-nowrap" %>
+  </div>
+<% end %>

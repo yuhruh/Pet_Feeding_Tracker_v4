@@ -82,7 +82,7 @@ The "Pets" section allows you to create and manage profiles for each of your pet
 
 ### Adding a Pet
 
-1.  **Go to your pets:** In the menu, open "My Account & Pets" → "Cat List" ("Dog List" if you only have dogs, "Pet List" if you have both).
+1.  **Go to your pets:** Open the account menu (your initial, top right) and choose "My cats" ("My dogs" or "My pets" the same way). On a phone, it's under My Profile in the ☰ menu.
 2.  **New Pet:** Click "Add a cat" at the top of "My cats" ("Add a dog" or "Add a pet" in the same way).
 3.  **Enter Pet Details:** The **About** card has a photo (tap "Add photo"; it shows before you save), the name, **Cat** or **Dog**, and the gender. The **Details** card has the birthday, the weight and the breed. Name, species, gender and weight are required (*).
 4.  **Save:** Tap "Add pet". From then on the pages call it a cat or a dog, and say "pets" when you have both.
@@ -103,7 +103,7 @@ The "Dry Food Management" feature helps you keep track of your pet's dry food in
 
 ### Adding Dry Food
 
-1.  **Go to Dry Foods:** in the menu, open **Dry Food Storage**.
+1.  **Go to Dry Foods:** tap **Dry food** in the top bar (on a phone, **Dry Food Storage** in the ☰ menu).
 2.  **New bag:** tap **＋ Add bag** at the top.
 3.  **Enter the bag:** choose **Kibble** or **Freeze-dried**, then the brand, the food as it's sold (with the flavor) and the bag size in grams. The quick sizes (300 g, 1 kg, 1.5 kg, 2 kg, 3 lb) fill it in.
 4.  **Save:** tap **Add bag**. All four are needed.
@@ -146,7 +146,7 @@ The "Favorite Food" list ranks every food your pet has eaten by how much it love
 -   **Favorites:** a food at least 1 point above your pet's usual score for that type of food (kibble is compared with kibble, wet food with wet food), or your pet's only food of that type. Favorite wet foods fed in the last 30 days are suggested on the new meal form, and favorite kibbles get their prices checked (see [Kibble Prices](#kibble-prices)). The page shows each food's score, how far it is above or below the usual, and its number of meals; tap a food for its five best days.
 -   Meals with a hotel or boarding note (hotel, boarding, resort, 旅館, 貓旅) are left out.
 
-1.  **Open the list:** In the menu, open "Trackers" → "*Pet*'s Favorite List".
+1.  **Open the list:** on your pet's trackers page, tap **🏆 Favorites** at the top.
 2.  **Read the page:** foods are grouped by type (Wet, Kibble, Freeze-Dried), and each heading gives your pet's usual score for that type. The top 5 of each type stand on a podium (🥇 🥈 🥉 4 5), then come the next three and "See all". The bar is the food's score out of 50 and the │ mark is the usual score; ▲ or ▼ says how far above or below usual it is.
 3.  **Open a food:** tap it to see its five best days (each opens that meal) and "See its meals".
 4.  **Narrow the list:** tap Wet, Kibble or Freeze-Dried to see one type page by page, or search for a brand or food.
@@ -174,7 +174,7 @@ Your pets, food bags, litter boxes and water spots form your **household**. You'
 -   **Caregivers** (family, a pet sitter) record feeding, litter, water and medicine, and can read your trackers and charts. They need an account.
 -   **Viewers** (say, Grandma) see today's status, the timeline and the charts, read-only. They use a personal link and don't need an account.
 
-Open **My household** from the menu (**My household ▾** → **🏠 Household settings**) or your account page. It has four parts: **People**, **Litter boxes and water spots**, **Records** and **Ownership**. The owner's **My household ▾** menu also holds **📅 Today** and **📋 Care records**; caregivers and viewers see a plain **Today** link.
+Open **My household** from the account menu (your initial, top right → **🏠 Household settings**) or your account page. It has four parts: **People**, **Litter boxes and water spots**, **Records** and **Ownership**. **Today** is the first link in the top bar for everyone; the owner's account menu also holds **📋 Care records**. On a phone, these are under **My household** in the ☰ menu.
 
 ### Inviting a Caregiver
 
@@ -232,7 +232,7 @@ In a litter record's **Add details**: which pet (if you know), pee clumps, the n
 
 ### Care Records (Owner)
 
--   **Open it** from the menu (**My household ▾** → **📋 Care records**) or the household page's **View and change care records** row.
+-   **Open it** from the account menu (your initial, top right → **📋 Care records**) or the household page's **View and change care records** row.
 -   **Pick a day** (or **Previous day**, **Next day**, **Today**), and filter by **pet or spot** and by **type**.
 -   **Tap any record**, on any day, to change or delete it. Afterwards you're back on the same day, with the same filters.
 -   **Care by day:** each pet's trackers page (and the viewer page) has a chart of each day's 🍽 feeding taps, 🚽 litter jobs, 💧 water jobs, 💊 doses given and not given, and litter observations, each in its own soft color.
