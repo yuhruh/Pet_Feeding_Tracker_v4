@@ -52,16 +52,6 @@ const showTab = (target) => {
   }
 };
 
-const showReport = (organ) => {
-  document.querySelectorAll('.report').forEach(report => report.classList.add('hidden'));
-  const targetName = organ.dataset.target || organ.textContent.trim().toLowerCase();
-  const organTarget = document.getElementById(targetName);
-  if (organTarget) {
-    organTarget.classList.remove('hidden');
-    organTarget.classList.add('flex');
-  }
-};
-
 const handleClick = (event) => {
   const dropdownMenus = document.querySelectorAll('.menu');
   const hamburgerBtn = document.getElementById('menu-btn');
@@ -100,9 +90,6 @@ const handleClick = (event) => {
 
   const tab = event.target.closest('.tab');
   if (tab) showTab(event.target.closest('[data-target]') || tab);
-
-  const organ = event.target.closest('.organ');
-  if (organ) showReport(organ);
 
   // A click outside every menu closes them.
   const isClickInsideDropdownMenu = Array.from(dropdownMenus).some(menu => menu.contains(event.target));
@@ -143,9 +130,6 @@ document.addEventListener('turbo:before-cache', () => {
 
 // Runs on every turbo:load, so it only sets things up; clicks are handled above.
 const initializeNavigation = () => {
-  // Health checks: every report starts hidden until an organ is clicked.
-  document.querySelectorAll('.report').forEach(report => report.classList.add('hidden'));
-
   // --- Dark/Light Mode ---
   const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
   const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');

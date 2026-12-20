@@ -744,7 +744,14 @@
             items:
               - "開く：ペットのプロフィールから「健康診断」に進み、新しく追加します。"
               - "結果を入力：検査日を入れてから、報告書の数値を体の部位ごとに入力します：血球、腎臓、肝臓、タンパク質、電解質、血糖と脂質、膵臓、心臓、感染症（FeLV、FIV）。上のチップで各項目へ移動でき、入力済みの数も表示されます。各欄には単位が付いています。報告書にない数値は空欄のままで構いません。"
-              - "保存：下の「報告書を保存」をタップします。結果は日付順に並び、まとめて削除することもできます。直すときは、その記録を開いて編集し「変更を保存」をタップします。"
+              - "保存：下の「報告書を保存」をタップします。あとで直すときは、その結果を開いて「編集」、そして「変更を保存」をタップします。「削除」も同じページにあります。"
+          - title: "結果を読む"
+            ordered: false
+            items:
+              - "臓器を選ぶ：絵の臓器か、チップ（すべて、肝臓、腎臓、膵臓、胃、心臓、血液、その他）をタップします。"
+              - "最新：最新の結果のその臓器の値と、前回の結果からの変化。「すべて」では基準範囲外の値だけを表示します。"
+              - "すべての結果：左に項目、上に検査日が並ぶ表で、新しい順です。横にスワイプすると前の結果が見られ、日付をタップするとその結果を開きます。"
+              - "赤と ↑ は基準範囲より高く、青と ↓ は低いことを表します。"
           - title: "AI で報告書を読み取る"
             ordered: true
             items:
@@ -2140,26 +2147,46 @@
     required: "このページにアクセスするにはログインしてください"
   health_checks:
     index:
-      title: "%{petname}の健康レポート"
-      header: "年次健康診断レポート"
-      add_new: "新しいレポートを追加"
-      go_back_home: "ホームに戻る"
-      organs:
+      title: "%{petname}の健康診断"
+      heading: "%{petname}の健康診断"
+      back: "%{petname}のプロフィール"
+      subline: "絵の臓器か、下のチップをタップします。"
+      add_new: "健康診断を追加"
+      empty: "%{petname}の健康診断はまだありません。追加して、検査結果の写真から入力することもできます。"
+      picture_alt: "猫の臓器の位置を示す絵"
+      organs_label: "臓器"
+      chips:
+        all: "すべて"
         liver: "肝臓"
         kidney: "腎臓"
-        pancreas: "膵臓/膵島"
+        pancreas: "膵臓"
         stomach: "胃"
         heart: "心臓"
         blood: "血液"
-        all: "すべて"
         other: "その他"
-      legend:
-        red: "赤色は基準値より高い/異常を意味します"
-        blue: "青色は基準値より低いことを意味します"
-      reference_range: "基準範囲"
-      no_report: "%{petname}の %{organ} の健康診断レポートは見つかりませんでした"
+      latest: "最新 · %{date}"
+      latest_none: "最新の結果にこの臓器の値はありません。"
+      in_range:
+        other: "%{count} 項目すべて基準範囲内"
+      out_of_range:
+        other: "%{total} 項目中 %{count} 項目が基準範囲外"
+      change_note: "▲▼ 前回の結果との差"
+      first_time: "初回"
+      change_html: "%{arrow} %{diff}（前回 %{previous}）"
+      open_report: "結果を開く"
       edit: "編集"
-      delete: "削除"
+      every_report: "すべての結果"
+      value_range: "項目 · 基準範囲"
+      never_tested: "この臓器の値はまだどの結果にもありません。"
+      status:
+        high: "（高い）"
+        low: "（低い）"
+      legend:
+        high_word: "赤"
+        high: "基準範囲より高い"
+        low_word: "青"
+        low: "基準範囲より低い"
+      table_note: "表は横にスワイプすると前の結果が見られます。日付をタップするとその結果を開きます。未検査の項目は表示しません。"
     new:
       title: "新規 %{petname}の健康診断"
       add_button: "報告書を保存"
@@ -2185,33 +2212,13 @@
       filled: "%{count}/%{total} 入力済み"
       cancel: "キャンセル"
     show:
-      title: "健康診断を表示中"
-      back: "健康診断一覧に戻る"
-      edit: "この健康診断を編集"
-      destroy: "この健康診断を削除"
-      confirm: "本当によろしいですか？"
-      confirm_delete: "この健康診断を削除してもよろしいですか？"
-    blood:
-      header: "血液健康レポート"
-      back_link: "レポート一覧に戻る"
-    heart:
-      header: "心臓レポート"
-      back_link: "レポート一覧に戻る"
-    stomach:
-      header: "胃の健康レポート"
-      back_link: "レポート一覧に戻る"
-    kidney:
-      header: "腎臓健康レポート"
-      back_link: "レポート一覧に戻る"
-    liver:
-      header: "肝臓健康レポート"
-      back_link: "レポート一覧に戻る"
-    pancreas:
-      header: "膵臓健康レポート"
-      back_link: "レポート一覧に戻る"
-    other:
-      header: "その他の健康レポート"
-      back_link: "レポート一覧に戻る"
+      title: "健康診断"
+      back: "%{petname}の健康診断"
+      heading: "健康診断"
+      edit: "編集"
+      destroy: "削除"
+      confirm_delete: "この健康診断を削除しますか？"
+      no_values: "この結果には値がありません。"
     create:
       notice: "健康診断の記録が正常に作成されました。"
     update:

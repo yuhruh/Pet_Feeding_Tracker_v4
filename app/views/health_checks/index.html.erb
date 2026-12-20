@@ -1,123 +1,77 @@
 <% content_for :title, t('.title', petname: @pet.petname.capitalize) %>
+<%# The lab reports: the anatomy picture and chips pick an organ (organ-tabs); each organ's panel
+    has the latest report's values (how each moved, or for All only those out of range) and a
+    table of every report, values down the side and dates across, newest first. %>
+<% petname = @pet.petname.capitalize %>
+<% muted = settings_class(:muted) %>
+<% reports = @health_checks.select(&:persisted?) %>
+<% organs = [ :all ] + HealthCheck::ORGANS.keys %>
+<%# The picture's hotspots: where each organ is drawn, in percent of the picture. %>
+<% spots = [ [ :liver, "left: 51%; top: 37.5%; width: 8%; height: 11%;" ], [ :kidney, "left: 60%; top: 37%; width: 5%; height: 11%;" ],
+             [ :pancreas, "left: 59%; top: 49%; width: 10%; height: 11%;" ], [ :stomach, "left: 50%; top: 55%; width: 8%; height: 7%;" ],
+             [ :heart, "left: 47%; top: 39.5%; width: 6%; height: 15%;" ], [ :blood, "left: 40%; top: 46%; width: 7%; height: 23%;" ],
+             [ :all, "left: 28%; top: 16%; width: 18%; height: 31%;" ] ] %>
 
-<div class="container mx-auto border-4 border-amber-600 rounded-lg shadow-2xl mb-4 p-4 w-full">
-  <div class="flex flex-col justify-center items-center">
-    <div class="flex justify-center">
-      <h1 class="text-center font-bold text-xl text-amber-700 mb-4 mt-2 underline underline-offset-8 decoration-amber-700 dark:text-amber-600 dark:decoration-amber-600 md:text-3xl"><%= t('.header') %></h1>
-    </div>
+<div id="health_checks" class="mx-auto w-full max-w-2xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
+  <%= web_back_link "‹ #{t('.back', petname: petname)}", pet_path(@pet), class: "text-sm #{muted} hover:underline" %>
+  <h1 class="mt-2 text-2xl font-bold md:text-3xl"><span aria-hidden="true">🩺</span> <%= t('.heading', petname: petname) %></h1>
+  <% if reports.any? %>
+    <p class="text-sm <%= muted %>"><%= t('.subline') %></p>
+  <% end %>
+  <div class="mt-4">
+    <%= link_to new_pet_health_check_path(@pet), class: settings_class(:primary) do %><span aria-hidden="true">＋</span> <%= t('.add_new') %><% end %>
   </div>
 
-  <div id="health_checks">
-
-    <div id="organs" class="flex flex-col justify-center items-center gap-4 mt-2 md:flex-row">
-      <div class="relative w-full md:w-1/2 mx-auto">
-        <%= image_tag "Leonard_Da_Vinci_Aji.png", class: "rounded-xl shadow-lg w-full mb-4" %>
-        <div class="absolute group hover:bg-red-500/50 organ" data-target="liver" style="left: 51%; top: 37.5%; width: 8%; height: 11%;">
-          <span class="absolute capitalize -top-1/2 right-full mr-2 -translate-y-1/2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.liver') %>
-          </span>
-        </div>
-        <div class="absolute group hover:bg-gray-500/50 organ" data-target="kidney" style="left: 60%; top: 37%; width: 5%; height: 11%;">
-          <span class="absolute capitalize -top-8 left-1/2 -translate-x-2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.kidney') %>
-          </span>
-        </div>
-        <div class= "absolute group hover:bg-green-500/50 organ" data-target="pancreas" style="left: 59%; top: 49%; width: 10%; height: 11%;">
-          <span class="absolute capitalize top-full mt-2 left-1/2 -translate-x-2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.pancreas') %>
-          </span>
-        </div>
-        <div class="absolute group hover:bg-blue-500/50 organ" data-target="stomach" style="left: 50%; top: 55%; width: 8%; height: 7%;">
-          <span class="absolute capitalize right-full mr-2 top-full mt-2 -translate-y-1/2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.stomach') %>
-          </span>
-        </div>
-        <div class= "absolute group hover:bg-orange-500/50 organ" data-target="heart" style= "left: 47%; top: 39.5%; width: 6%; height: 15%;">
-          <span class="absolute capitalize right-full mr-2 top-full mt-2 -translate-y-1/2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.heart') %>
-          </span>
-        </div>
-        <div class= "absolute group hover:bg-lime-500/50 organ" data-target="blood" style= "left: 40%; top: 46%; width: 7%; height: 23%;">
-          <span class="absolute capitalize right-full mr-2 top-full mt-2 -translate-y-1/2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.blood') %>
-          </span>
-        </div>
-        <div class="absolute group hover:bg-violet-500/50 organ" data-target="all" style="left: 28%; top: 16%; width: 18%; height: 31%;">
-          <span class="absolute capitalize -top-8 left-1/2 -translate-x-2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.all') %>
-          </span>
-        </div>
-        <div class="absolute group hover:bg-violet-500/50 organ" data-target="all" style="left: 34%; top: 46%; width: 3%; height: 6%;">
-          <span class="absolute capitalize -top-8 left-1/2 -translate-x-2 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <%= t('.organs.all') %>
-          </span>
-        </div>
+  <% if reports.empty? %>
+    <p class="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm <%= muted %> dark:border-slate-600"><%= t('.empty', petname: petname) %></p>
+  <% else %>
+    <div data-controller="organ-tabs">
+      <div class="relative mt-4 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
+        <%= image_tag "Leonard_Da_Vinci_Aji.png", alt: t('.picture_alt'), class: "block w-full" %>
+        <% spots.each do |organ, style| %>
+          <%# .organ and data-target: the intro video taps these. %>
+          <div class="organ group absolute cursor-pointer rounded data-[active=true]:bg-sky-500/30 data-[active=true]:ring-2 data-[active=true]:ring-sky-500 hover:bg-sky-500/20"
+               style="<%= style %>" role="button" tabindex="0" aria-label="<%= t("health_checks.index.chips.#{organ}") %>"
+               data-target="<%= organ %>" data-organ-tabs-target="spot" data-active="false"
+               data-action="click->organ-tabs#show keydown.enter->organ-tabs#show">
+            <span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-slate-800 px-2 py-0.5 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100"><%= t("health_checks.index.chips.#{organ}") %></span>
+          </div>
+        <% end %>
       </div>
-    </div>
 
-    <div class="flex flex-col md:flex-row justify-center items-center md:space-x-4 space-y-2 md:space-y-0 mb-4 text-amber-600 font-bold">
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="all"><%= t('.organs.all') %></div>
-      <span class="hidden md:inline">|</span>
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="liver"><%= t('.organs.liver') %></div>
-      <span class="hidden md:inline">|</span>
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="kidney" ><%= t('.organs.kidney') %></div>
-      <span class="hidden md:inline">|</span>
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="pancreas"><%= t('.organs.pancreas') %></div>
-      <span class="hidden md:inline">|</span>
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="stomach" ><%= t('.organs.stomach') %></div>
-      <span class= "hidden md:inline">|</span>
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="heart"><%= t('.organs.heart') %></div>
-      <span class= "hidden md:inline">|</span>
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="blood"><%= t('.organs.blood') %></div>
-      <span class="hidden md:inline">|</span>
-      <div class= "capitalize hover:underline hover:scale-110 transition-all duration-300 organ" data-target="other"><%= t('.organs.other') %></div>
-    </div>
-  </div>
+      <div class="mt-4 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="<%= t('.organs_label') %>">
+        <% organs.each do |organ| %>
+          <button type="button" data-target="<%= organ %>" data-organ-tabs-target="chip" data-action="organ-tabs#show" aria-pressed="<%= organ == :all %>"
+                  class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 px-3 py-1 text-sm hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800
+                         aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900">
+            <span aria-hidden="true"><%= organ_emoji(organ) %></span> <%= t("health_checks.index.chips.#{organ}") %>
+          </button>
+        <% end %>
+      </div>
 
-  <div class="flex flex-col justify-center items-center gap-2 mb-4 font-bold md:flex-row">
-    <div id="all" class="report all">
-      <%= render 'health_check', class: "relative rounded-lg shadow-lg z-10" %>
-    </div> 
+      <% organs.each do |organ| %>
+        <section id="<%= organ %>" data-organ-tabs-target="panel" data-organ="<%= organ %>" <%= "hidden" unless organ == :all %>>
+          <%= render "health_checks/latest", organ: organ, reports: reports %>
+          <h2 class="<%= settings_class(:heading) %>"><%= t('.every_report') %></h2>
+          <% if organ == :all %>
+            <% HealthCheck::FORM_SECTIONS.each do |section, fields| %>
+              <% next unless fields.any? { |field| reports.any? { |report| report[field].present? } } %>
+              <p class="mb-1.5 mt-4 px-5 text-sm font-medium first-of-type:mt-0"><span aria-hidden="true"><%= emoji_icon(HealthCheck::SECTION_EMOJI[section]) %></span> <%= t("health_checks.form.section_names.#{section}") %></p>
+              <%= render "health_checks/values_table", fields: fields, reports: reports %>
+            <% end %>
+          <% elsif HealthCheck::ORGANS[organ].any? { |field| reports.any? { |report| report[field].present? } } %>
+            <%= render "health_checks/values_table", fields: HealthCheck::ORGANS[organ], reports: reports %>
+          <% else %>
+            <p class="<%= settings_class(:card) %> px-5 py-4 text-sm <%= muted %>"><%= t('.never_tested') %></p>
+          <% end %>
+        </section>
+      <% end %>
 
-    <div id="heart" class="report heart">
-      <%= render 'heart', class: "relative rounded-lg shadow-lg z-10" %>
+      <p class="<%= settings_class(:note) %>">
+        <span class="<%= HealthChecksHelper::RANGE_TEXT[:high] %>">↑ <%= t('.legend.high_word') %></span> <%= t('.legend.high') %> ·
+        <span class="<%= HealthChecksHelper::RANGE_TEXT[:low] %>">↓ <%= t('.legend.low_word') %></span> <%= t('.legend.low') %>
+      </p>
+      <p class="px-5 mt-1 text-xs <%= muted %>"><%= t('.table_note') %></p>
     </div>
-
-    <div id="stomach" class="report stomach">
-      <%= render 'stomach', class: "relative rounded-lg shadow-lg z-10" %>
-    </div>
-
-    <div id="blood" class="report blood">
-      <%= render 'blood', class: "relative rounded-lg shadow-lg z-10" %>
-    </div>
-
-    <div id="kidney" class="report kidney">
-      <%= render 'kidney', class: "relative rounded-lg shadow-lg z-10" %>
-    </div>
-
-    <div id="liver" class="report liver">
-      <%= render 'liver', class: "relative rounded-lg shadow-lg z-10" %>
-    </div>
-
-    <div id="pancreas" class="report pancreas/pancreatic islet">
-      <%= render 'pancreas', class: "relative rounded-lg shadow-lg z-10" %>
-    </div>
-
-    <div id="other" class="report other">
-      <%= render 'other', class: "relative rounded-lg shadow-lg z-10" %>
-    </div>
-  </div>
-  <div class="flex flex-col md:flex-row justify-center items-center md:space-x-4 space-y-2 md:space-y-0 mb-4 font-bold">
-    <%= link_to new_pet_health_check_path, class: "text-center rounded-md px-3.5 py-2.5 text-white bg-gray-600 hover:bg-white hover:text-gray-600 hover:border-2 hover:border-gray-600 inline-flex items-center font-medium cursor-pointer" do %>
-      <svg width="25px" height="25px" viewBox="0 0 48 48" version="1" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 48 48" class="mr-2">
-        <circle fill="#4CAF50" cx="24" cy="24" r="21"/>
-        <g fill="currentColor">
-            <rect x="21" y="14" width="6" height="20"/>
-            <rect x="14" y="21" width="20" height="6"/>
-        </g>
-      </svg>
-      <%= t('.add_new') %>
-    <% end %>
-    <%= link_to t('.go_back_home'), root_path, class: "text-center rounded-md px-3.5 py-2.5 text-white bg-amber-600 hover:bg-white hover:text-amber-600 hover:border-2 hover:border-amber-600 inline-block font-medium cursor-pointer" %>
-  </div>
+  <% end %>
 </div>

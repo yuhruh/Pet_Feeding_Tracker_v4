@@ -1,0 +1,34 @@
+<%# Every report's values: one row per value (only values some report has), one column per
+    report, newest first; a column's date opens that report. Swipes sideways on a phone.
+    Locals: fields, reports. %>
+<% rows = fields.select { |field| reports.any? { |report| report[field].present? } } %>
+<% muted = settings_class(:muted) %>
+<div class="<%= settings_class(:card) %> overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 dark:border-slate-700">
+        <th scope="col" class="sticky left-0 z-10 whitespace-nowrap bg-white px-4 py-2 text-left text-xs font-medium <%= muted %> dark:bg-slate-800"><%= t('health_checks.index.value_range') %></th>
+        <% reports.each do |report| %>
+          <th scope="col" class="whitespace-nowrap px-3 py-2 text-right text-xs font-medium">
+            <%= link_to (report.exam_date&.strftime("%Y-%m-%d") || "—"), pet_health_check_path(@pet, report),
+                  class: "text-sky-700 underline decoration-dotted underline-offset-2 hover:decoration-solid dark:text-sky-400" %>
+          </th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+      <% rows.each do |field| %>
+        <% name, unit = health_value_parts(field) %>
+        <tr>
+          <th scope="row" class="sticky left-0 z-10 whitespace-nowrap bg-white px-4 py-2.5 text-left font-normal dark:bg-slate-800">
+            <span class="font-medium"><%= name %></span>
+            <span class="block text-[11px] <%= muted %>"><%= health_range_text(field) || unit %></span>
+          </th>
+          <% reports.each do |report| %>
+            <td class="whitespace-nowrap px-3 py-2.5 text-right"><%= health_value_tag(field, report[field]) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

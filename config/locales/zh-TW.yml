@@ -744,7 +744,14 @@ zh-TW:
             items:
               - "打開：從寵物的檔案頁進入「健康檢查」，新增一筆。"
               - "輸入結果：先填檢查日期，再依身體系統填報告上的數值：血液常規、腎臟、肝臟、蛋白質、電解質、血糖與血脂、胰臟、心臟，以及傳染病（FeLV、FIV）。上方的標籤可以跳到各區塊，並顯示已填幾項；每個欄位都標有單位；報告上沒有的數值留空即可。"
-              - "儲存：點下方的「儲存報告」。結果會依日期列出，也可以一次刪除多筆。要修改時，打開該筆、編輯後點「儲存變更」。"
+              - "儲存：點下方的「儲存報告」。之後要修改時，打開那份報告，點「編輯」再點「儲存變更」；「刪除」也在同一頁。"
+          - title: "閱讀報告"
+            ordered: false
+            items:
+              - "選器官：點圖中的器官，或點標籤（全部、肝臟、腎臟、胰臟、胃、心臟、血液、其他）。"
+              - "最新：最新一份報告中這個器官的數值，以及和上一次結果相比的變化。選「全部」時只列出超出範圍的數值。"
+              - "所有報告：表格左邊是項目，上方是報告日期，最新的在前。左右滑動看更早的報告，點日期可打開那份報告。"
+              - "紅色加 ↑ 表示高於參考範圍，藍色加 ↓ 表示低於參考範圍。"
           - title: "用 AI 讀報告"
             ordered: true
             items:
@@ -2140,26 +2147,46 @@ zh-TW:
     required: "您必須登入才能存取此頁面"
   health_checks:
     index:
-      title: "%{petname} 的健康報告"
-      header: "年度健康檢查報告"
-      add_new: "新增報告"
-      go_back_home: "回到首頁"
-      organs:
+      title: "%{petname} 的健康檢查"
+      heading: "%{petname} 的健康檢查"
+      back: "%{petname} 的資料"
+      subline: "點圖中的器官，或下方的標籤。"
+      add_new: "新增健康檢查"
+      empty: "%{petname} 還沒有健康檢查。新增一份，也可以拍檢驗報告讓它自動填入。"
+      picture_alt: "貓咪器官位置圖"
+      organs_label: "器官"
+      chips:
+        all: "全部"
         liver: "肝臟"
         kidney: "腎臟"
-        pancreas: "胰臟/胰島"
+        pancreas: "胰臟"
         stomach: "胃"
         heart: "心臟"
         blood: "血液"
-        all: "全部"
         other: "其他"
-      legend:
-        red: "紅色表示數值高於參考範圍/異常"
-        blue: "藍色表示數值低於參考範圍"
-      reference_range: "參考範圍"
-      no_report: "找不到 %{petname} 的 %{organ} 健康檢查報告"
+      latest: "最新 · %{date}"
+      latest_none: "最新的報告沒有這個器官的數值。"
+      in_range:
+        other: "%{count} 項數值都在範圍內"
+      out_of_range:
+        other: "%{total} 項中有 %{count} 項超出範圍"
+      change_note: "▲▼ 與上一次結果相比"
+      first_time: "第一次"
+      change_html: "%{arrow} %{diff}（前次 %{previous}）"
+      open_report: "查看報告"
       edit: "編輯"
-      delete: "刪除"
+      every_report: "所有報告"
+      value_range: "項目 · 參考範圍"
+      never_tested: "報告中還沒有這個器官的數值。"
+      status:
+        high: "（偏高）"
+        low: "（偏低）"
+      legend:
+        high_word: "紅色"
+        high: "高於參考範圍"
+        low_word: "藍色"
+        low: "低於參考範圍"
+      table_note: "表格可左右滑動看更早的報告，點日期可打開那份報告。沒檢驗過的項目不會列出。"
     new:
       title: "新增 %{petname} 的健康檢查"
       add_button: "儲存報告"
@@ -2185,33 +2212,13 @@ zh-TW:
       filled: "已填 %{count}/%{total}"
       cancel: "取消"
     show:
-      title: "顯示健康檢查"
-      back: "回到健康檢查列表"
-      edit: "編輯此健康檢查"
-      destroy: "刪除此健康檢查"
-      confirm: "您確定嗎？"
-      confirm_delete: "您確定要刪除此健康檢查嗎？"
-    blood:
-      header: "血液健康報告"
-      back_link: "回到報告列表"
-    heart:
-      header: "心臟報告"
-      back_link: "回到報告列表"
-    stomach:
-      header: "胃部健康報告"
-      back_link: "回到報告列表"
-    kidney:
-      header: "腎臟健康報告"
-      back_link: "回到報告列表"
-    liver:
-      header: "肝臟健康報告"
-      back_link: "回到報告列表"
-    pancreas:
-      header: "胰臟健康報告"
-      back_link: "回到報告列表"
-    other:
-      header: "其他健康報告"
-      back_link: "回到報告列表"
+      title: "健康檢查"
+      back: "%{petname} 的健康檢查"
+      heading: "健康檢查"
+      edit: "編輯"
+      destroy: "刪除"
+      confirm_delete: "要刪除這份健康檢查嗎？"
+      no_values: "這份報告沒有數值。"
     create:
       notice: "健康檢查記錄已成功建立。"
     update:

@@ -1,0 +1,51 @@
+<%# The newest report, for one organ: whether its values are in range and how each moved since
+    the report before that has it. For All: only the values out of range.
+    Locals: organ, reports (newest first). %>
+<% latest = reports.first %>
+<% earlier = reports.drop(1) %>
+<% muted = settings_class(:muted) %>
+<% fields = organ == :all ? HealthCheck::VALUE_FIELDS : HealthCheck::ORGANS[organ] %>
+<% present = fields.select { |field| latest[field].present? } %>
+<% out = present.select { |field| HealthCheck.range_status(field, latest[field]) } %>
+<% inner = "mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 text-sm dark:divide-slate-700 dark:border-slate-700" %>
+<h2 class="<%= settings_class(:heading) %>"><%= t('health_checks.index.latest', date: latest.exam_date ? l(latest.exam_date, format: :long) : "—") %></h2>
+<section class="<%= settings_class(:card) %> p-4" id="<%= organ %>_latest">
+  <% if present.empty? %>
+    <p class="text-sm <%= muted %>"><%= t('health_checks.index.latest_none') %></p>
+  <% else %>
+    <div class="flex items-center gap-3">
+      <span class="text-2xl" aria-hidden="true"><%= out.any? ? "⚠️" : "✅" %></span>
+      <div>
+        <p class="font-semibold">
+          <%= out.any? ? t('health_checks.index.out_of_range', count: out.size, total: present.size) : t('health_checks.index.in_range', count: present.size) %>
+        </p>
+        <% if organ != :all && earlier.any? %>
+          <p class="text-xs <%= muted %>"><%= t('health_checks.index.change_note') %></p>
+        <% end %>
+      </div>
+    </div>
+    <% shown = organ == :all ? out : present %>
+    <% if shown.any? %>
+      <div class="<%= inner %>">
+        <% shown.each do |field| %>
+          <div class="flex items-center gap-3 px-3 py-2">
+            <span class="w-16 shrink-0 font-medium [overflow-wrap:anywhere]"><%= health_value_parts(field).first %></span>
+            <span class="min-w-0 flex-1 text-xs <%= muted %>">
+              <% if organ == :all %>
+                <% section = HealthCheck.section_of(field) %>
+                <span aria-hidden="true"><%= emoji_icon(HealthCheck::SECTION_EMOJI[section]) %></span> <%= t("health_checks.form.section_names.#{section}") %> · <%= health_range_text(field) %>
+              <% else %>
+                <%= health_change_text(field, latest[field], earlier) %>
+              <% end %>
+            </span>
+            <span class="shrink-0 text-right"><%= health_value_tag(field, latest[field], pill: true) %></span>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+  <div class="mt-3 flex gap-2">
+    <%= link_to t('health_checks.index.open_report'), pet_health_check_path(@pet, latest), class: settings_class(:button) %>
+    <%= link_to t('health_checks.index.edit'), edit_pet_health_check_path(@pet, latest), class: settings_class(:button) %>
+  </div>
+</section>

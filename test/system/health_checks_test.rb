@@ -10,13 +10,13 @@ class HealthChecksTest < ApplicationSystemTestCase
   test "visiting the index" do
     sign_in_as @user
     visit pet_health_checks_url(locale: I18n.default_locale, pet_id: @pet.id)
-    assert_selector "h1", text: "Annual Health Check-up Report"
+    assert_selector "h1", text: "Mystring's health checks"
   end
 
   test "should create health check" do
     sign_in_as @user
     visit pet_health_checks_url(locale: I18n.default_locale, pet_id: @pet.id)
-    click_on "Add new report"
+    click_on "Add a health check"
 
     fill_values
     click_on "Save report"
@@ -28,9 +28,7 @@ class HealthChecksTest < ApplicationSystemTestCase
   test "should update Health check" do
     sign_in_as @user
     visit pet_health_checks_url(locale: I18n.default_locale, pet_id: @pet.id)
-    find("div[data-target='all']", match: :first).click
-    assert_selector "#edit_health_check_#{@health_check.id}"
-    find("#edit_health_check_#{@health_check.id}").click
+    within("#all_latest") { click_on "Edit" }
 
     fill_in "health_check_crea", with: "2.4"
     click_on "Save changes"
@@ -49,6 +47,27 @@ class HealthChecksTest < ApplicationSystemTestCase
     fill_in "health_check_bun", with: "24"
     assert_selector "#health_section_kidney h2", text: "Kidney · 2 of 3 filled"
     assert_selector "a[href='#health_section_kidney']", text: "Kidney · 2/3"
+  end
+
+  test "picking an organ by chip or in the picture shows its panel, and a report opens from its date" do
+    sign_in_as @user
+    visit pet_health_checks_url(locale: I18n.default_locale, pet_id: @pet.id)
+
+    assert_selector "#all", visible: true
+    assert_selector "#kidney", visible: :hidden
+    click_on "Kidney"
+    assert_selector "#kidney", visible: true
+    assert_selector "#all", visible: :hidden
+    assert_selector "button[aria-pressed=true]", text: "Kidney"
+    find(".organ[data-target='liver']").click
+    assert_selector "#liver", visible: true
+    assert_selector "#kidney", visible: :hidden
+
+    within("#liver") { find("thead a", match: :first).click }
+    assert_selector "h1", text: "Health check"
+    accept_confirm { click_on "Delete" }
+    assert_text "Health check was successfully destroyed"
+    assert_not HealthCheck.exists?(@health_check.id)
   end
 
   private

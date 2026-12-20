@@ -744,7 +744,14 @@ en:
             items:
               - "Open it: From your pet's profile, go to 'Health Checks' and add a new one."
               - "Enter the results: The exam date, then the values from the report, sorted by body system: blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart, and infections (FeLV, FIV). Each box shows its unit; leave out values your report doesn't have. The chips at the top jump to each section and show how many of its values are filled (e.g. Kidney · 2/3)."
-              - "Save: Tap Save report at the bottom. The results are listed by date, and you can delete several at once. To fix one, open it, edit it and tap Save changes."
+              - "Save: Tap Save report at the bottom. To fix one later, open it, tap Edit and then Save changes; Delete is on the same page."
+          - title: "Reading Your Reports"
+            ordered: false
+            items:
+              - "Pick an organ: tap it in the picture, or tap a chip (All, Liver, Kidney, Pancreas, Stomach, Heart, Blood, Other)."
+              - "Latest: the newest report's values for that organ, with how each changed since the result before. With All, only the values out of range are listed."
+              - "Every report: a table with the values down the side and the report dates across, newest first. Swipe it sideways for older reports and tap a date to open that report."
+              - "Red with ↑ is above the reference range, blue with ↓ below it."
           - title: "Reading Reports with AI"
             ordered: true
             items:
@@ -2158,25 +2165,47 @@ en:
   health_checks:
     index:
       title: "%{petname}'s Health Reports"
-      header: "Annual Health Check-up Report"
-      add_new: "Add new report"
-      go_back_home: "Go Back to Home"
-      organs:
-        liver: "liver"
-        kidney: "kidney"
-        pancreas: "pancreas/pancreatic islet"
-        stomach: "stomach"
-        heart: "heart"
-        blood: "blood"
-        all: "all"
-        other: "other"
+      heading: "%{petname}'s health checks"
+      back: "%{petname}'s profile"
+      subline: "Tap an organ in the picture, or a chip."
+      add_new: "Add a health check"
+      empty: "No health checks for %{petname} yet. Add one, and fill it in from photos of the lab report if you like."
+      picture_alt: "A drawing of a cat showing where each organ is"
+      organs_label: "Organs"
+      chips:
+        all: "All"
+        liver: "Liver"
+        kidney: "Kidney"
+        pancreas: "Pancreas"
+        stomach: "Stomach"
+        heart: "Heart"
+        blood: "Blood"
+        other: "Other"
+      latest: "Latest · %{date}"
+      latest_none: "No values for this organ in the latest report."
+      in_range:
+        one: "The 1 value is in range"
+        other: "All %{count} values in range"
+      out_of_range:
+        one: "%{count} of %{total} values out of range"
+        other: "%{count} of %{total} values out of range"
+      change_note: "▲▼ change since the result before"
+      first_time: "first time"
+      change_html: "%{arrow} %{diff} from %{previous}"
+      open_report: "Open report"
+      edit: "Edit"
+      every_report: "Every report"
+      value_range: "Value · range"
+      never_tested: "No values for this organ in any report yet."
+      status:
+        high: "(high)"
+        low: "(low)"
       legend:
-        red: "Red means the value is higher than reference range/abnormal"
-        blue: "Blue means the value is lower than reference range"
-      reference_range: "Reference Range"
-      no_report: "No %{petname}'s %{organ} health checks report"
-      edit: "edit"
-      delete: "delete"
+        high_word: "red"
+        high: "above the reference range"
+        low_word: "blue"
+        low: "below it"
+      table_note: "Swipe a table sideways for older reports. Tap a date to open that report. Values never tested are left out."
     new:
       title: "New %{petname}'s health check"
       add_button: "Save report"
@@ -2202,33 +2231,13 @@ en:
       filled: "%{count} of %{total} filled"
       cancel: "Cancel"
     show:
-      title: "Showing health check"
-      back: "Back to health checks"
-      edit: "Edit this health check"
-      destroy: "Destroy this health check"
-      confirm: "Are you sure?"
-      confirm_delete: "Are you sure you want to delete this health check?"
-    blood:
-      header: "Blood Health Report"
-      back_link: "Go Back to Report Index"
-    heart:
-      header: "Heart Report"
-      back_link: "Go Back to Report Index"
-    stomach:
-      header: "Stomach Health Report"
-      back_link: "Go Back to Report Index"
-    kidney:
-      header: "Kidney Health Report"
-      back_link: "Go Back to Report Index"
-    liver:
-      header: "Liver Health Report"
-      back_link: "Go Back to Report Index"
-    pancreas:
-      header: "Pancreas Health Report"
-      back_link: "Go Back to Report Index"
-    other:
-      header: "Other Health Report"
-      back_link: "Go Back to Report Index"
+      title: "Health check"
+      back: "%{petname}'s health checks"
+      heading: "Health check"
+      edit: "Edit"
+      destroy: "Delete"
+      confirm_delete: "Delete this health check?"
+      no_values: "No values in this report."
     create:
       notice: "Health check was successfully created."
     update:

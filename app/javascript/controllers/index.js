@@ -43,6 +43,9 @@ application.register("clearable-choice", ClearableChoiceController)
 import VetChoiceController from "controllers/vet_choice_controller"
 application.register("vet-choice", VetChoiceController)
 
+import OrganTabsController from "controllers/organ_tabs_controller"
+application.register("organ-tabs", OrganTabsController)
+
 import EchartController from "controllers/echart_controller"
 application.register("echart", EchartController)
 

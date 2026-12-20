@@ -1,13 +1,37 @@
 <% content_for :title, t('.title') %>
-
-<div class="md:w-2/3 w-full">
-  <h1 class="font-bold text-4xl"><%= t('.title') %></h1>
-
-  <%= render 'health_check' %>
-
-  <%= link_to t('.edit'), edit_pet_health_check_path(@health_check), class: "mt-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to t('.back'), pet_health_checks_path, class: "ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <div class="inline-block ml-2">
-    <%= button_to t('.destroy'), pet_health_check_path(@pet, @health_check), method: :delete, class: "mt-2 rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium" %>
+<%# One lab report: its values by body system, each with its range, out-of-range ones in red
+    or blue; Edit and Delete. %>
+<% petname = @pet.petname.capitalize %>
+<% muted = settings_class(:muted) %>
+<div id="health_check_report" class="mx-auto w-full max-w-2xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
+  <%= web_back_link "‹ #{t('.back', petname: petname)}", pet_health_checks_path(@pet), class: "text-sm #{muted} hover:underline" %>
+  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true">🩺</span> <%= t('.heading') %></h1>
+  <p class="text-sm <%= muted %>"><%= @health_check.exam_date ? l(@health_check.exam_date, format: :long) : "—" %></p>
+  <div class="mt-4 flex items-center gap-2">
+    <%= link_to t('.edit'), edit_pet_health_check_path(@pet, @health_check), class: settings_class(:primary) %>
+    <%= button_to t('.destroy'), pet_health_check_path(@pet, @health_check), method: :delete, class: "#{settings_class(:button)} text-red-600 dark:text-red-400",
+          form: { data: { turbo_confirm: t('.confirm_delete') } } %>
   </div>
+
+  <% sections = HealthCheck::FORM_SECTIONS.filter_map { |section, fields| present = fields.select { |field| @health_check[field].present? }; [ section, present ] if present.any? } %>
+  <% if sections.empty? %>
+    <p class="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm <%= muted %> dark:border-slate-600"><%= t('.no_values') %></p>
+  <% else %>
+    <% sections.each do |section, fields| %>
+      <h2 class="<%= settings_class(:heading) %>"><span aria-hidden="true"><%= emoji_icon(HealthCheck::SECTION_EMOJI[section]) %></span> <%= t("health_checks.form.section_names.#{section}") %></h2>
+      <section id="<%= section %>_values" class="<%= settings_class(:group) %>">
+        <% fields.each do |field| %>
+          <div class="flex items-center gap-3 px-5 py-3 text-sm">
+            <span class="w-20 shrink-0 font-medium [overflow-wrap:anywhere]"><%= health_value_parts(field).first %></span>
+            <span class="min-w-0 flex-1 text-xs <%= muted %>"><%= health_range_text(field) || health_value_parts(field).last %></span>
+            <span class="shrink-0 text-right"><%= health_value_tag(field, @health_check[field], pill: true) %></span>
+          </div>
+        <% end %>
+      </section>
+    <% end %>
+    <p class="<%= settings_class(:note) %>">
+      <span class="<%= HealthChecksHelper::RANGE_TEXT[:high] %>">↑ <%= t('health_checks.index.legend.high_word') %></span> <%= t('health_checks.index.legend.high') %> ·
+      <span class="<%= HealthChecksHelper::RANGE_TEXT[:low] %>">↓ <%= t('health_checks.index.legend.low_word') %></span> <%= t('health_checks.index.legend.low') %>
+    </p>
+  <% end %>
 </div>

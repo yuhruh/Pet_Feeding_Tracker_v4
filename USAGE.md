@@ -43,6 +43,7 @@ This guide provides detailed instructions on how to use the key features of Pet 
   - [Refreshing and the Monthly Email](#refreshing-and-the-monthly-email)
 - [Health Checks](#health-checks)
   - [Adding a Health Check](#adding-a-health-check)
+  - [Reading Your Reports](#reading-your-reports)
   - [Reading Reports with AI](#reading-reports-with-ai)
 - [Vet Visits](#vet-visits)
 - [Progressive Web App (PWA)](#progressive-web-app-pwa)
@@ -300,7 +301,14 @@ Keep your pet's checkups and blood test results in one place and see how they ch
 
 1.  **Open it:** from your pet's profile, go to **Health Checks** and add a new one.
 2.  **Enter the results:** the exam date, then the values from the report, sorted by body system: **blood count, kidney, liver, protein, electrolytes, sugar and fat, pancreas, heart**, and **infections** (FeLV, FIV). Each box shows its unit; leave out values your report doesn't have. The chips at the top jump to each section and show how many of its values are filled (e.g. `Kidney · 2/3`).
-3.  **Save:** tap **Save report** at the bottom. The results are listed by date, and you can delete several at once. To fix one, open it, edit it and tap **Save changes**.
+3.  **Save:** tap **Save report** at the bottom. To fix one later, open it, tap **Edit** and then **Save changes**; **Delete** is on the same page.
+
+### Reading Your Reports
+
+-   **Pick an organ:** tap it in the picture, or tap a chip (All, Liver, Kidney, Pancreas, Stomach, Heart, Blood, Other).
+-   **Latest:** the newest report's values for that organ, with how each changed since the result before (e.g. `BUN ▼ 9 from 38↑`). With **All**, only the values out of range are listed.
+-   **Every report:** a table with the values down the side and the report dates across, newest first. Swipe it sideways for older reports, and tap a date to open that report.
+-   Red with **↑** is above the reference range; blue with **↓** is below it.
 
 ### Reading Reports with AI
 
