@@ -118,7 +118,7 @@
 
     <% if @vet_visits.any? %>
       <%# Edit all: one save for everything. %>
-      <div data-bulk-edit-target="editState" class="hidden sticky bottom-0 z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/95">
+      <div data-bulk-edit-target="editState" class="hidden sticky bottom-0 above-tab-bar z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/95">
         <button type="button" data-action="click->bulk-edit#toggleEdit" class="<%= settings_class(:button) %> cursor-pointer"><%= t('.cancel') %></button>
         <%= form.submit t('.save_all_changes'), class: "#{settings_class(:primary)} cursor-pointer" %>
       </div>

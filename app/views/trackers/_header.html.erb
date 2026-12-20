@@ -65,6 +65,20 @@
     </div>
   </div>
 
+  <%# With several cats, switch to another cat's trackers without going back to the menu. %>
+  <% cats = authenticated? ? nav_pets(:trackers).map(&:first) : [] %>
+  <% if cats.many? %>
+    <nav id="cat_switcher" class="mt-3 flex flex-wrap gap-2" aria-label="<%= t('trackers.index.switch_cat') %>">
+      <% cats.each do |cat| %>
+        <% current = cat.id == @pet.id %>
+        <%= link_to pet_trackers_path(cat), aria: { current: current ? "page" : nil },
+              class: "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm #{current ? 'border-transparent bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-slate-300 hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800'}" do %>
+          <span aria-hidden="true"><%= Pet::SPECIES_EMOJI[cat.species] %></span><%= nav_pet_name(cat) %>
+        <% end %>
+      <% end %>
+    </nav>
+  <% end %>
+
   <% if household_policy.can?(:manage_trackers) %>
   <details id="import_csv" class="group">
     <summary class="hidden"></summary>

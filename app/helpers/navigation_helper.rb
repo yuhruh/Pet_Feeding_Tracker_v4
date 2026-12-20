@@ -1,6 +1,8 @@
-# The top bar on wide screens: five sections (Today, Trackers, Dry food, Health,
-# Vet visits) and an account menu. A section for one cat links straight to that
-# cat's page; for several it opens a menu that asks which cat.
+# The navigation. Wide screens: a top bar with five sections (Today, Trackers,
+# Dry food, Health, Vet visits) and an account menu. Phones (below the nav
+# breakpoint) and the Android app: a tab bar at the bottom (Today, Trackers,
+# Food, Health, More), where More holds Vet visits and the account. A section
+# for one cat links straight to that cat's page; for several it asks which cat.
 module NavigationHelper
   NAV_LINK = "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium cursor-pointer"
   NAV_IDLE = "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -19,6 +21,25 @@ module NavigationHelper
     health: %w[health_checks],
     vet_visits: %w[vet_visits]
   }.freeze
+
+  # Phone tab bar: the pages under More (vet visits and the account's pages).
+  MORE_CONTROLLERS = %w[
+    vet_visits users pets households household_members household_invitations household_memberships care_records
+    care_spots ownership_transfers ownership_transfer_offers viewer_links pet_shares reminder_settings
+    reminder_channels sign_in_methods drive_backups medications pages
+  ].freeze
+
+  TAB = "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer"
+
+  def nav_tab_class(section)
+    active = section == :more ? MORE_CONTROLLERS.include?(controller_name) : nav_active?(section)
+    "#{TAB} #{active ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}"
+  end
+
+  def nav_tab_icon_class(section)
+    active = section == :more ? MORE_CONTROLLERS.include?(controller_name) : nav_active?(section)
+    "grid h-7 w-12 place-items-center rounded-full text-lg #{'bg-slate-200 dark:bg-slate-700' if active}"
+  end
 
   def nav_link_class(section)
     "#{NAV_LINK} #{nav_active?(section) ? NAV_ACTIVE : NAV_IDLE}"

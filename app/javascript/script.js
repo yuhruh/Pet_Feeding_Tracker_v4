@@ -1,30 +1,11 @@
-// Global function to handle window resize
-const handleResize = () => {
-  const hamburgerBtn = document.getElementById('menu-btn');
-  const hamburgerMenu = document.getElementById('menu');
-  // The ☰ button is hidden (nav:hidden) once the full bar shows, which leaves
-  // an open menu with nothing to close it. Asking the page rather than
-  // comparing widths keeps the breakpoint in config/tailwind.config.js only.
-  if (hamburgerBtn && getComputedStyle(hamburgerBtn).display === 'none') {
-    if (hamburgerMenu && !hamburgerMenu.classList.contains('hidden')) {
-      hamburgerBtn.classList.remove('open');
-      hamburgerMenu.classList.add('hidden');
-      hamburgerMenu.classList.remove('flex');
-    }
-  }
-};
-
 // --- Click handling ---
 // One listener on the document, added once when this module loads, handles
 // every click below. Listeners added to elements on turbo:load would pile up on
 // pages that morph (Today, a viewer's page): morphing keeps the elements and
 // fires turbo:load again, so after a refresh each click ran twice, and a menu
 // or the dark mode switch toggled open and shut again at once.
-const toggleHamburgerMenu = (hamburgerBtn, hamburgerMenu) => {
-  hamburgerBtn.classList.toggle('open');
-  hamburgerMenu.classList.toggle('flex');
-  hamburgerMenu.classList.toggle('hidden');
-};
+// Menus: the top bar's drop-downs and the phone's sheets (layouts/nav) are .menu
+// elements, opened by the .btn whose data-target names them.
 
 const toggleTheme = () => {
   const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
@@ -54,8 +35,6 @@ const showTab = (target) => {
 
 const handleClick = (event) => {
   const dropdownMenus = document.querySelectorAll('.menu');
-  const hamburgerBtn = document.getElementById('menu-btn');
-  const hamburgerMenu = document.getElementById('menu');
 
   // A dropdown button opens its menu and closes the others.
   const dropdownButton = event.target.closest('.btn[data-target]');
@@ -70,12 +49,6 @@ const handleClick = (event) => {
     return;
   }
 
-  if (hamburgerBtn && hamburgerMenu && hamburgerBtn.contains(event.target)) {
-    event.preventDefault();
-    toggleHamburgerMenu(hamburgerBtn, hamburgerMenu);
-    return;
-  }
-
   const themeToggleBtn = document.getElementById('theme-toggle');
   if (themeToggleBtn && themeToggleBtn.contains(event.target)) {
     event.preventDefault();
@@ -83,9 +56,16 @@ const handleClick = (event) => {
     return;
   }
 
-  // Close the hamburger menu when one of its links is clicked.
-  if (hamburgerBtn && hamburgerMenu && event.target.closest('#menu a') && !hamburgerMenu.classList.contains('hidden')) {
-    toggleHamburgerMenu(hamburgerBtn, hamburgerMenu);
+  // A sheet's dimmed backdrop closes it.
+  if (event.target.closest('[data-menu-close]')) {
+    dropdownMenus.forEach(menu => menu.classList.add('hidden'));
+    return;
+  }
+
+  // A link in a menu or sheet closes it (a page that morphs in place would keep it open).
+  if (event.target.closest('.menu a')) {
+    dropdownMenus.forEach(menu => menu.classList.add('hidden'));
+    return;
   }
 
   const tab = event.target.closest('.tab');
@@ -93,16 +73,12 @@ const handleClick = (event) => {
 
   // A click outside every menu closes them.
   const isClickInsideDropdownMenu = Array.from(dropdownMenus).some(menu => menu.contains(event.target));
-  const isClickInsideHamburgerMenu = hamburgerMenu ? hamburgerMenu.contains(event.target) : false;
-  if (!isClickInsideDropdownMenu && !isClickInsideHamburgerMenu) {
+  if (!isClickInsideDropdownMenu) {
     dropdownMenus.forEach(menu => menu.classList.add('hidden'));
-    if (hamburgerMenu) hamburgerMenu.classList.add('hidden');
   }
 };
 
 // Remove existing global listeners to avoid duplicates (though they are only added once outside turbo:load)
-window.removeEventListener('resize', handleResize);
-window.addEventListener('resize', handleResize);
 document.removeEventListener('click', handleClick);
 document.addEventListener('click', handleClick);
 
@@ -111,7 +87,7 @@ document.addEventListener('click', handleClick);
 // under the reader's pointer.
 document.addEventListener('turbo:before-morph-attribute', (event) => {
   const element = event.target;
-  if (event.detail.attributeName === 'class' && (element.matches('.menu') || element.id === 'menu' || element.id === 'menu-btn')) {
+  if (event.detail.attributeName === 'class' && element.matches('.menu')) {
     event.preventDefault();
   }
 });
@@ -119,13 +95,6 @@ document.addEventListener('turbo:before-morph-attribute', (event) => {
 // Close the menus before Turbo caches the page, so Back doesn't show one open.
 document.addEventListener('turbo:before-cache', () => {
   document.querySelectorAll('.menu').forEach(menu => menu.classList.add('hidden'));
-  const hamburgerBtn = document.getElementById('menu-btn');
-  const hamburgerMenu = document.getElementById('menu');
-  if (hamburgerBtn) hamburgerBtn.classList.remove('open');
-  if (hamburgerMenu) {
-    hamburgerMenu.classList.add('hidden');
-    hamburgerMenu.classList.remove('flex');
-  }
 });
 
 // Runs on every turbo:load, so it only sets things up; clicks are handled above.

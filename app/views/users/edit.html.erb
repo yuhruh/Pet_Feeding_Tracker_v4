@@ -99,7 +99,7 @@
       </div>
     </fieldset>
 
-    <div class="sticky bottom-0 z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-700 dark:bg-[#1e2433]/95">
+    <div class="sticky bottom-0 above-tab-bar z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-700 dark:bg-[#1e2433]/95">
       <%= link_to t(".cancel_button"), users_path, class: "#{settings_class(:button)} !py-1.5" %>
       <% if demo_account? %>
         <%= demo_locked_button t(".update_profile_button"), note: false %>

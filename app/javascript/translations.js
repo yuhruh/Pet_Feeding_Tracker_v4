@@ -268,6 +268,7 @@ export default {
           "needs_revisits": "Needs revisit times",
           "new_food": "New food"
         },
+        "switch_cat": "Switch to another pet",
         "tiles": {
           "down": "▼ %{change} vs the week before",
           "dry_today": "Dry today",
@@ -601,6 +602,7 @@ export default {
           "needs_revisits": "戻った時間が未入力",
           "new_food": "初めてのフード"
         },
+        "switch_cat": "ほかのペットに切り替え",
         "tiles": {
           "down": "▼ 前週より %{change} 低い",
           "dry_today": "今日のドライ",
@@ -934,6 +936,7 @@ export default {
           "needs_revisits": "待填回來吃的時間",
           "new_food": "新食物"
         },
+        "switch_cat": "換看其他寵物",
         "tiles": {
           "down": "▼ 比前一週低 %{change}",
           "dry_today": "今天乾食",

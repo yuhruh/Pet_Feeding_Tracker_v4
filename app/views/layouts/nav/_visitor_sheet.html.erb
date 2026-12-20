@@ -1,0 +1,17 @@
+<%# Phones, signed out: the ☰ button's sheet. %>
+<% b = "layouts.navigation.bar" %>
+<%= render layout: "layouts/nav/sheet", locals: { id: "sheet-visitor", label: t("#{b}.more"), above_tabs: false } do %>
+  <% row = settings_class(:row_link) %>
+  <% chev = tag.span("›", class: settings_class(:muted), aria: { hidden: true }) %>
+  <div class="<%= settings_class(:group) %>">
+    <%= link_to home_path(anchor: "features"), class: row do %><span class="flex-1"><%= t("#{b}.features") %></span><%= chev %><% end %>
+    <%= link_to about_path, class: row do %><span class="flex-1"><%= t("#{b}.about") %></span><%= chev %><% end %>
+    <%= link_to doc_path, class: row do %><span class="flex-1"><%= t("#{b}.guide") %></span><%= chev %><% end %>
+  </div>
+  <p class="<%= settings_class(:heading) %> px-1"><%= t("#{b}.language") %></p>
+  <div class="<%= settings_class(:card) %> py-1"><%= render "layouts/nav/languages" %></div>
+  <div class="mt-4 grid grid-cols-2 gap-2">
+    <%= link_to t("layouts.navigation.get_started"), new_registrations_path, class: "#{settings_class(:button)} py-2.5 text-center" %>
+    <%= link_to t("layouts.navigation.sign_in"), new_session_path, class: "#{settings_class(:primary)} justify-center py-2.5" %>
+  </div>
+<% end %>

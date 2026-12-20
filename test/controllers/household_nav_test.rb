@@ -1,7 +1,7 @@
 require "test_helper"
 
 # The top bar: Today for everyone; owners find the household page and care
-# records in the account menu (and in the phone menu).
+# records in the account menu (and on a phone, under More).
 class HouseholdNavTest < ActionDispatch::IntegrationTest
   L = { locale: I18n.default_locale }.freeze
 
@@ -12,7 +12,7 @@ class HouseholdNavTest < ActionDispatch::IntegrationTest
     assert_select "nav a[href='#{today_path(**L)}']", text: "Today"
     assert_select "#nav-account a[href='#{household_path(**L)}']", text: /Household settings/
     assert_select "#nav-account a[href='#{household_care_records_path(**L)}']", text: /Care records/
-    assert_select "#menu a[href='#{household_care_records_path(**L)}']", text: "📋 Care records"
+    assert_select "#sheet-more a[href='#{household_care_records_path(**L)}']", text: /Care records/
   end
 
   test "a caregiver without a household gets Today, Trackers and the account menu, without the owner's pages" do
@@ -24,6 +24,7 @@ class HouseholdNavTest < ActionDispatch::IntegrationTest
 
     assert_select "nav a[href='#{today_path(**L)}'][aria-current=page]", text: "Today"
     assert_select "nav a[href='#{pet_trackers_path(pets(:one), **L)}']", text: "Trackers"
+    assert_select "#tab-bar a[href='#{dry_foods_path(**L)}']", count: 0
     assert_select "nav a[href='#{dry_foods_path(**L)}']", count: 0
     assert_select "a[href='#{household_care_records_path(**L)}']", count: 0
     assert_select "#nav-account a[href='#{pets_path(**L)}']", count: 0

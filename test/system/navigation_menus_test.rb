@@ -102,25 +102,52 @@ class NavigationMenusTest < ApplicationSystemTestCase
     assert_selector "#nav-account", visible: :hidden
   end
 
-  test "on a phone, the menu button opens and closes the menu after a tap on Today" do
+  test "on a phone, More opens its sheet after a tap on Today, and the backdrop closes it" do
     sign_in(@owner)
     page.driver.browser.manage.window.resize_to(400, 900)
     visit today_url(locale: LOCALE)
     tap "🍽 Fed", on: [ @pet, :care ]
 
-    find("#menu-btn").click
-    assert_selector "#menu", visible: true
-    within("#menu") { assert_no_link I18n.t("layouts.navigation.mobile.get_started"), href: new_registrations_path(locale: LOCALE) }
-    # The ✕ sits above the Gemini key banner, which stays at the top of the screen.
+    find(".btn[data-target='sheet-more']").click
+    assert_selector "#sheet-more", visible: true
+    within("#sheet-more") do
+      assert_link "Care records", href: household_care_records_path(locale: LOCALE)
+      assert_no_link I18n.t("layouts.navigation.get_started")
+    end
+    # The Gemini key banner stays at the top of the screen.
     assert_selector "#gemini-key-banner"
-    find("#menu-btn").click
-    assert_selector "#menu", visible: :hidden
+    page.driver.browser.action.move_to_location(10, 60).click.perform # the dimmed page above the sheet
+    assert_selector "#sheet-more", visible: :hidden
   ensure
     page.driver.browser.manage.window.resize_to(1400, 1400)
   end
 
-  # The full bar from 1150px (the nav breakpoint in config/tailwind.config.js), the ☰ menu below it.
-  test "the navigation bar shows every item from 1150px wide and the menu button below that" do
+  test "on a phone with two cats, the Health tab asks which cat" do
+    momo = households(:one).pets.create!(petname: "Momo")
+    sign_in(@owner)
+    page.driver.browser.manage.window.resize_to(400, 900)
+    visit today_url(locale: LOCALE)
+    find(".btn[data-target='sheet-health']").click
+    within("#sheet-health") { find("a[href='#{pet_health_checks_path(momo, locale: LOCALE)}']").click }
+    assert_selector "h1", text: "Momo's health checks"
+    assert_selector "#tab-bar .btn[data-target='sheet-health'][aria-current=page]"
+    assert_selector "#sheet-health", visible: :hidden
+  ensure
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
+
+  test "on a phone, a Save bar that sticks to the bottom sits above the tab bar" do
+    sign_in(@owner)
+    resize_viewport(400)
+    visit new_dry_food_url(locale: LOCALE)
+    tab_bar = page.evaluate_script("document.getElementById('tab-bar').getBoundingClientRect().height")
+    assert_equal "#{tab_bar.round}px", page.evaluate_script("getComputedStyle(document.querySelector('.above-tab-bar')).bottom")
+  ensure
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
+
+  # The full bar from 1150px (the nav breakpoint in config/tailwind.config.js), the tab bar below it.
+  test "the navigation bar shows every item from 1150px wide and the tab bar below that" do
     sign_in(@owner)
     { 1149 => false, 1150 => true }.each do |width, full_bar|
       page.driver.browser.manage.window.resize_to(width, 900)
@@ -129,26 +156,8 @@ class NavigationMenusTest < ApplicationSystemTestCase
       visit today_url(locale: LOCALE)
       assert_equal width, page.evaluate_script("window.innerWidth")
       assert_selector ".btn[data-target='nav-account']", visible: full_bar ? true : :hidden
-      assert_selector "#menu-btn", visible: full_bar ? :hidden : true
+      assert_selector "#tab-bar", visible: full_bar ? :hidden : true
     end
-  ensure
-    page.driver.browser.manage.window.resize_to(1400, 1400)
-  end
-
-  test "an open phone menu closes when the window grows wide enough for the full bar" do
-    sign_in(@owner)
-    page.driver.browser.manage.window.resize_to(800, 900)
-    visit today_url(locale: LOCALE)
-    find("#menu-btn").click
-    assert_selector "#menu", visible: true
-
-    page.driver.browser.manage.window.resize_to(1400, 900)
-    assert_selector "#menu", visible: :hidden
-    assert_no_selector "#menu-btn.open", visible: :all
-
-    page.driver.browser.manage.window.resize_to(800, 900)
-    assert_selector "#menu-btn", visible: true
-    assert_selector "#menu", visible: :hidden # it stays closed
   ensure
     page.driver.browser.manage.window.resize_to(1400, 1400)
   end

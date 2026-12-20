@@ -1,0 +1,79 @@
+<%# Phones and the Android app: the tab bar at the bottom, and the sheets it opens. %>
+<% b = "layouts.navigation.bar" %>
+<% helper_only = Current.user.helper_only? %>
+<nav id="tab-bar" aria-label="<%= t("#{b}.tabs") %>"
+     class="nav:hidden fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+  <div class="mx-auto flex h-16 max-w-lg items-stretch px-1">
+    <%= link_to today_path, class: nav_tab_class(:today), aria: { current: nav_current(:today) } do %>
+      <span class="<%= nav_tab_icon_class(:today) %>" aria-hidden="true">📅</span><span class="truncate"><%= t("#{b}.today") %></span>
+    <% end %>
+    <%= render "layouts/nav/tab", section: :trackers, icon: "🍽️", label: t("#{b}.trackers"), path: ->(pet) { pet_trackers_path(pet) } %>
+    <% unless helper_only %>
+      <%= link_to dry_foods_path, class: nav_tab_class(:food), aria: { current: nav_current(:food) } do %>
+        <span class="<%= nav_tab_icon_class(:food) %>" aria-hidden="true"><%= emoji_icon("🥣") %></span><span class="truncate"><%= t("#{b}.food_short") %></span>
+      <% end %>
+      <%= render "layouts/nav/tab", section: :health, icon: "🩺", label: t("#{b}.health"), path: ->(pet) { pet_health_checks_path(pet) } %>
+    <% end %>
+    <button type="button" class="btn <%= nav_tab_class(:more) %>" data-target="sheet-more" aria-haspopup="dialog">
+      <span class="<%= nav_tab_icon_class(:more) %>" aria-hidden="true">☰</span><span class="truncate"><%= t("#{b}.more") %></span>
+    </button>
+  </div>
+</nav>
+
+<% if nav_pets(:trackers).many? %>
+  <%= render "layouts/nav/cat_sheet", section: :trackers, heading: t("#{b}.trackers_for"),
+        path: ->(pet) { pet_trackers_path(pet) }, add_path: ->(pet) { new_pet_tracker_path(pet) },
+        add_label: ->(name) { t("#{b}.add_meal", petname: name) } %>
+<% end %>
+<% if !helper_only && nav_pets(:health).many? %>
+  <%= render "layouts/nav/cat_sheet", section: :health, heading: t("#{b}.health_for"),
+        path: ->(pet) { pet_health_checks_path(pet) }, add_path: ->(pet) { new_pet_health_check_path(pet) },
+        add_label: ->(name) { t("#{b}.add_report", petname: name) } %>
+<% end %>
+<% if nav_pets(:vet_visits).many? %>
+  <%= render "layouts/nav/cat_sheet", section: :vet_visits, heading: t("#{b}.vet_visits_for"),
+        path: ->(pet) { pet_vet_visits_path(pet) }, add_path: nil, add_label: nil %>
+<% end %>
+
+<%= render layout: "layouts/nav/sheet", locals: { id: "sheet-more", label: t("#{b}.more"), above_tabs: true } do %>
+  <% row = settings_class(:row_link) %>
+  <% chev = tag.span("›", class: settings_class(:muted), aria: { hidden: true }) %>
+  <div class="<%= settings_class(:group) %>">
+    <%= link_to users_path, class: row do %>
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber-100 font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-200" aria-hidden="true"><%= nav_user_initial %></span>
+      <span class="min-w-0 flex-1"><span class="block truncate font-semibold"><%= Current.user.username %></span><span class="block truncate text-xs <%= settings_class(:muted) %>"><%= Current.user.email_address %></span></span><%= chev %>
+    <% end %>
+    <% vet_pets = nav_pets(:vet_visits) %>
+    <% if vet_pets.many? %>
+      <button type="button" class="btn <%= row %> w-full text-left cursor-pointer" data-target="sheet-vet-visits" aria-haspopup="dialog">
+        <span class="w-6 text-center" aria-hidden="true">🏥</span><span class="flex-1"><%= t("#{b}.vet_visits") %></span>
+        <span class="truncate text-sm <%= settings_class(:muted) %>"><%= vet_pets.map { nav_pet_name(it.first) }.first(3).join(" · ") %></span><%= chev %>
+      </button>
+    <% elsif vet_pets.one? %>
+      <%= link_to pet_vet_visits_path(vet_pets.first.first), class: row do %>
+        <span class="w-6 text-center" aria-hidden="true">🏥</span><span class="flex-1"><%= t("#{b}.vet_visits") %></span><%= chev %>
+      <% end %>
+    <% end %>
+    <% unless helper_only %>
+      <%= link_to pets_path, class: row do %>
+        <span class="w-6 text-center" aria-hidden="true">🐾</span><span class="flex-1"><%= t("#{b}.my_pets.#{my_pets_kind}") %></span><%= chev %>
+      <% end %>
+    <% end %>
+    <% if Current.user.owned_household %>
+      <% [ [ "layouts.navigation.household_settings", household_path ], [ "layouts.navigation.household_care_records", household_care_records_path ] ].each do |key, path| %>
+        <% icon, label = t(key).split(" ", 2) %>
+        <%= link_to path, class: row do %><span class="w-6 text-center" aria-hidden="true"><%= icon %></span><span class="flex-1"><%= label %></span><%= chev %><% end %>
+      <% end %>
+    <% end %>
+    <%= link_to doc_path, class: row do %>
+      <span class="w-6 text-center" aria-hidden="true">📖</span><span class="flex-1"><%= t("#{b}.guide") %></span><%= chev %>
+    <% end %>
+  </div>
+  <p class="<%= settings_class(:heading) %> px-1"><%= t("#{b}.language") %></p>
+  <div class="<%= settings_class(:card) %> py-1"><%= render "layouts/nav/languages" %></div>
+  <div class="<%= settings_class(:group) %> mt-3">
+    <%= button_to session_path, method: :delete, form_class: "w-full", class: settings_class(:danger_row) do %>
+      <span class="w-6 text-center" aria-hidden="true">↪︎</span><span><%= t("#{b}.sign_out") %></span>
+    <% end %>
+  </div>
+<% end %>

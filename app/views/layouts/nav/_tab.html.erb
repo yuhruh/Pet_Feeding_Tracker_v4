@@ -1,0 +1,13 @@
+<%# One tab with cats: one cat links to its page, several open the sheet that asks which cat, none hides it.
+    Locals: section, icon, label, path (pet -> url) %>
+<% pets = nav_pets(section) %>
+<% if pets.many? %>
+  <button type="button" class="btn <%= nav_tab_class(section) %>" data-target="sheet-<%= section.to_s.dasherize %>" aria-haspopup="dialog"
+          <%= "aria-current=page" if nav_active?(section) %>>
+    <span class="<%= nav_tab_icon_class(section) %>" aria-hidden="true"><%= icon %></span><span class="truncate"><%= label %></span>
+  </button>
+<% elsif pets.one? %>
+  <%= link_to path.call(pets.first.first), class: nav_tab_class(section), aria: { current: nav_current(section) } do %>
+    <span class="<%= nav_tab_icon_class(section) %>" aria-hidden="true"><%= icon %></span><span class="truncate"><%= label %></span>
+  <% end %>
+<% end %>

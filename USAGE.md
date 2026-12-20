@@ -82,7 +82,7 @@ The "Pets" section allows you to create and manage profiles for each of your pet
 
 ### Adding a Pet
 
-1.  **Go to your pets:** Open the account menu (your initial, top right) and choose "My cats" ("My dogs" or "My pets" the same way). On a phone, it's under My Profile in the ☰ menu.
+1.  **Go to your pets:** Open the account menu (your initial, top right) and choose "My cats" ("My dogs" or "My pets" the same way). On a phone, tap **More** at the bottom, then "My cats".
 2.  **New Pet:** Click "Add a cat" at the top of "My cats" ("Add a dog" or "Add a pet" in the same way).
 3.  **Enter Pet Details:** The **About** card has a photo (tap "Add photo"; it shows before you save), the name, **Cat** or **Dog**, and the gender. The **Details** card has the birthday, the weight and the breed. Name, species, gender and weight are required (*).
 4.  **Save:** Tap "Add pet". From then on the pages call it a cat or a dog, and say "pets" when you have both.
@@ -103,7 +103,7 @@ The "Dry Food Management" feature helps you keep track of your pet's dry food in
 
 ### Adding Dry Food
 
-1.  **Go to Dry Foods:** tap **Dry food** in the top bar (on a phone, **Dry Food Storage** in the ☰ menu).
+1.  **Go to Dry Foods:** tap **Dry food** in the top bar (on a phone, **Food** in the tab bar at the bottom).
 2.  **New bag:** tap **＋ Add bag** at the top.
 3.  **Enter the bag:** choose **Kibble** or **Freeze-dried**, then the brand, the food as it's sold (with the flavor) and the bag size in grams. The quick sizes (300 g, 1 kg, 1.5 kg, 2 kg, 3 lb) fill it in.
 4.  **Save:** tap **Add bag**. All four are needed.
@@ -174,7 +174,7 @@ Your pets, food bags, litter boxes and water spots form your **household**. You'
 -   **Caregivers** (family, a pet sitter) record feeding, litter, water and medicine, and can read your trackers and charts. They need an account.
 -   **Viewers** (say, Grandma) see today's status, the timeline and the charts, read-only. They use a personal link and don't need an account.
 
-Open **My household** from the account menu (your initial, top right → **🏠 Household settings**) or your account page. It has four parts: **People**, **Litter boxes and water spots**, **Records** and **Ownership**. **Today** is the first link in the top bar for everyone; the owner's account menu also holds **📋 Care records**. On a phone, these are under **My household** in the ☰ menu.
+Open **My household** from the account menu (your initial, top right → **🏠 Household settings**) or your account page. It has four parts: **People**, **Litter boxes and water spots**, **Records** and **Ownership**. **Today** is the first link in the top bar for everyone; the owner's account menu also holds **📋 Care records**. On a phone, Today is the first tab at the bottom and these are under **More**.
 
 ### Inviting a Caregiver
 

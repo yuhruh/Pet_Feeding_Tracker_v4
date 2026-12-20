@@ -1,6 +1,6 @@
 <%# The sections in the top bar, from the nav breakpoint (1150px); below it the ☰ menu has them. %>
 <% b = "layouts.navigation.bar" %>
-<div class="hidden nav:flex flex-1 items-center gap-1 ml-4 xl:ml-6">
+<div id="nav-bar" class="hidden nav:flex flex-1 items-center gap-1 ml-4 xl:ml-6">
   <% if authenticated? %>
     <%= link_to t("#{b}.today"), today_path, class: nav_link_class(:today), aria: { current: nav_current(:today) } %>
     <%= render "layouts/nav/section", section: :trackers, label: t("#{b}.trackers"), heading: t("#{b}.trackers_for"),
