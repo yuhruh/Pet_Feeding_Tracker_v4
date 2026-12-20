@@ -19,6 +19,9 @@ application.register("care-details", CareDetailsController)
 import CopyController from "controllers/copy_controller"
 application.register("copy", CopyController)
 
+import GuideController from "controllers/guide_controller"
+application.register("guide", GuideController)
+
 import HealthFormController from "controllers/health_form_controller"
 application.register("health-form", HealthFormController)
 

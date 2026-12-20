@@ -27,7 +27,7 @@ class ContentSecurityPolicyTest < ApplicationSystemTestCase
 
   test "public pages load without CSP violations" do
     [ root_url, new_session_url(locale: LOCALE), new_registrations_url(locale: LOCALE),
-      about_url(locale: LOCALE), doc_url(locale: LOCALE), new_password_url(locale: LOCALE) ].each do |url|
+      about_url(locale: LOCALE), doc_url(locale: LOCALE), doc_topic_url(topic: "import", locale: LOCALE), new_password_url(locale: LOCALE) ].each do |url|
       visit url
       assert_no_csp_violations url
     end

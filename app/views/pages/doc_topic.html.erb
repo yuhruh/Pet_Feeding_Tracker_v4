@@ -1,0 +1,68 @@
+<%# One guide topic: its parts as cards of numbered steps, the topic list beside it on a wide
+    screen, and Previous / Next in the hub's order (Guide). %>
+<% content_for :title, "#{@topic.title} · #{t('doc_page.ui.guide')}" %>
+<div id="guide_topic" class="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100 lg:flex lg:gap-8">
+  <aside class="hidden w-64 shrink-0 lg:block" aria-label="<%= t("doc_page.ui.topics") %>">
+    <div class="sticky top-4">
+      <%= link_to "‹ #{t('doc_page.ui.guide')}", doc_path, class: "text-sm #{settings_class(:muted)} hover:underline" %>
+      <%= render "pages/guide_search", hub: false %>
+      <% Guide::GROUPS.each do |group, ids| %>
+        <h2 class="mb-1 mt-4 px-3 text-xs uppercase tracking-wide <%= settings_class(:muted) %>"><%= t("doc_page.ui.groups.#{group}") %></h2>
+        <ul class="text-sm">
+          <% @topics.select { |topic| ids.include?(topic.id) }.each do |topic| %>
+            <li>
+              <%= link_to doc_topic_path(topic: topic.id), aria: { current: ("page" if topic.id == @topic.id) },
+                    class: "block rounded-lg px-3 py-1.5 #{topic.id == @topic.id ? 'bg-slate-900 font-medium text-white dark:bg-white dark:text-slate-900' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}" do %>
+                <span aria-hidden="true"><%= topic.emoji %></span> <%= topic.title %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </aside>
+
+  <main class="min-w-0 flex-1">
+    <div class="lg:hidden"><%= web_back_link "‹ #{t('doc_page.ui.guide')}", doc_path, class: "text-sm #{settings_class(:muted)} hover:underline" %></div>
+    <div class="mt-3 flex items-center gap-3 lg:mt-0">
+      <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-orange-100 text-2xl" aria-hidden="true"><%= @topic.emoji %></span>
+      <div class="min-w-0">
+        <p class="text-xs uppercase tracking-wide <%= settings_class(:muted) %>"><%= t("doc_page.ui.groups.#{@topic.group}") %></p>
+        <h1 class="text-2xl font-bold md:text-3xl"><%= @topic.title %></h1>
+      </div>
+    </div>
+    <p class="mt-3 <%= settings_class(:muted) %>"><%= @topic.description %></p>
+
+    <div class="mt-5 grid items-start gap-4 lg:grid-cols-2">
+      <% @topic.parts.each do |part| %>
+        <%= render "pages/guide_part", part: part %>
+      <% end %>
+    </div>
+
+    <%= render "pages/guide_csv" if @topic.csv_guide? %>
+
+    <% if @topic.image %>
+      <details class="mt-4 <%= settings_class(:card) %> p-4">
+        <summary class="cursor-pointer list-none text-sm font-medium text-sky-700 dark:text-sky-400"><span aria-hidden="true">🖼</span> <%= t("doc_page.ui.see_picture") %> ›</summary>
+        <%= image_tag @topic.image, alt: @topic.title, loading: "lazy", class: "mt-3 w-full rounded-xl border border-slate-200 dark:border-slate-700" %>
+      </details>
+    <% end %>
+
+    <nav class="mt-6 grid grid-cols-2 gap-3 text-sm" aria-label="<%= t("doc_page.ui.topics") %>">
+      <% if @previous %>
+        <%= link_to doc_topic_path(topic: @previous.id), rel: "prev", class: "#{settings_class(:card)} p-3 hover:bg-slate-50 dark:hover:bg-slate-700/50" do %>
+          <span class="block <%= settings_class(:muted) %>">‹ <%= t("doc_page.ui.previous") %></span>
+          <span class="font-medium"><span aria-hidden="true"><%= @previous.emoji %></span> <%= @previous.title %></span>
+        <% end %>
+      <% else %>
+        <span></span>
+      <% end %>
+      <% if @next %>
+        <%= link_to doc_topic_path(topic: @next.id), rel: "next", class: "#{settings_class(:card)} p-3 text-right hover:bg-slate-50 dark:hover:bg-slate-700/50" do %>
+          <span class="block <%= settings_class(:muted) %>"><%= t("doc_page.ui.next") %> ›</span>
+          <span class="font-medium"><span aria-hidden="true"><%= @next.emoji %></span> <%= @next.title %></span>
+        <% end %>
+      <% end %>
+    </nav>
+  </main>
+</div>

@@ -80,6 +80,7 @@ Rails.application.routes.draw do
     get "/home", to: "pages#hero_section"
     get "/about", to: "pages#about"
     get "/doc", to: "pages#doc"
+    get "/doc/:topic", to: "pages#doc_topic", as: :doc_topic, constraints: { topic: /[a-z_]+/ }
     get "/privacy", to: "pages#privacy"
     get "/terms", to: "pages#terms"
   end

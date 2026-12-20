@@ -1,0 +1,10 @@
+<%# The guide's search box. On the hub it filters the topics; on a topic page it goes to the hub, filtered. %>
+<%= form_with url: doc_path, method: :get, class: "mt-4 #{'md:mt-0 md:w-80' if hub}", data: { turbo_action: "replace" } do %>
+  <label for="guide_search" class="sr-only"><%= t("doc_page.ui.search_label") %></label>
+  <div class="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900/40">
+    <span aria-hidden="true">🔍</span>
+    <input type="search" id="guide_search" name="q" value="<%= params[:q] %>" placeholder="<%= hub ? t("doc_page.ui.search_placeholder") : t("doc_page.ui.search_label") %>" autocomplete="off"
+           class="w-full min-w-0 border-0 bg-transparent p-0 text-base focus:outline-none focus:ring-0"
+           <% if hub %>data-guide-target="query" data-action="input->guide#filter"<% end %>>
+  </div>
+<% end %>

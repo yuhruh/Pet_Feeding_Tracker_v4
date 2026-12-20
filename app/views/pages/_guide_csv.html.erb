@@ -1,0 +1,37 @@
+<%# The CSV import topic's file format: the columns, the "hungry" phrases, and an example row. %>
+<% columns = %w[date feed_time food_type brand description amount hungry] %>
+<% example = [ "2026-01-14", "19:50, 21:46, ", "Wet", "ciao", "IMC-222 果凍杯 鮪魚+雞肉+干貝 x3", "105", "💖 Yes, eat right away" ] %>
+<section id="import_format" class="mt-4 <%= settings_class(:card) %> p-5">
+  <h2 class="mb-2 font-semibold"><%= t("doc_page.import_guide_title") %></h2>
+  <p class="text-sm <%= settings_class(:muted) %>"><%= t("doc_page.import_guide_description") %></p>
+  <p class="mt-2 text-sm <%= settings_class(:muted) %>"><%= t("doc_page.import_format_note") %></p>
+
+  <h3 class="mb-1 mt-4 text-sm font-semibold"><%= t("doc_page.ui.csv_columns") %></h3>
+  <ul class="divide-y divide-slate-200 rounded-xl border border-slate-200 text-sm dark:divide-slate-700 dark:border-slate-700">
+    <% columns.each do |column| %>
+      <li class="grid grid-cols-[7rem_1fr] gap-x-3 px-3 py-2 sm:grid-cols-[8rem_1fr_10rem]">
+        <code class="font-semibold"><%= t("doc_page.table_#{column}_name") %></code>
+        <span><%= t("doc_page.table_#{column}_description") %></span>
+        <span class="col-start-2 text-xs <%= settings_class(:muted) %> sm:col-start-3 sm:text-sm"><%= t("doc_page.table_column_example") %>: <%= t("doc_page.table_#{column}_example") %></span>
+      </li>
+    <% end %>
+  </ul>
+
+  <h3 class="mb-1 mt-4 text-sm font-semibold"><%= t("doc_page.hungry_options_title") %></h3>
+  <p class="text-sm <%= settings_class(:muted) %>"><%= t("doc_page.hungry_options_description") %></p>
+  <ul class="mt-1 space-y-1 text-sm">
+    <% 1.upto(3) do |i| %><li><code><%= t("doc_page.hungry_option_#{i}") %></code></li><% end %>
+  </ul>
+
+  <h3 class="mb-1 mt-4 text-sm font-semibold"><%= t("doc_page.csv_example_title") %></h3>
+  <p class="text-sm <%= settings_class(:muted) %>"><%= t("doc_page.csv_example_description") %></p>
+  <dl class="mt-2 divide-y divide-slate-200 rounded-xl border border-slate-200 text-sm dark:divide-slate-700 dark:border-slate-700">
+    <% columns.zip(example).each do |column, value| %>
+      <div class="grid grid-cols-[7rem_1fr] gap-x-3 px-3 py-2 sm:grid-cols-[8rem_1fr]"><dt><code><%= t("doc_page.table_#{column}_name") %></code></dt><dd class="break-words"><%= value %></dd></div>
+    <% end %>
+  </dl>
+  <details class="mt-3">
+    <summary class="cursor-pointer list-none text-sm font-medium text-sky-700 dark:text-sky-400"><span aria-hidden="true">🖼</span> <%= t("doc_page.ui.see_picture") %> ›</summary>
+    <%= image_tag "import_csv_1.png", alt: t("doc_page.csv_example_title"), loading: "lazy", class: "mt-3 w-full rounded-xl border border-slate-200 dark:border-slate-700" %>
+  </details>
+</section>
