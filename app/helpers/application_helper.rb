@@ -1,7 +1,9 @@
 module ApplicationHelper
-  # Emoji drawn as pictures (small copies of kibble.png, freeze_dried_food.png and liver.png);
-  # any other emoji stays text. size: Tailwind height classes; the width follows the picture.
-  EMOJI_IMAGES = { "🥣" => "kibble_icon.png", "🧊" => "freeze_dried_icon.png", "🟤" => "liver_icon.png" }.freeze
+  # Emoji drawn as pictures (small copies of kibble.png, freeze_dried_food.png, liver.png and
+  # kidney.png); any other emoji stays text. size: Tailwind height classes; the width follows the picture.
+  EMOJI_IMAGES = {
+    "🥣" => "kibble_icon.png", "🧊" => "freeze_dried_icon.png", "🟤" => "liver_icon.png", "🫘" => "kidney_icon.png"
+  }.freeze
 
   def emoji_icon(emoji, size: "h-[1.15em]")
     image = EMOJI_IMAGES[emoji] or return emoji
