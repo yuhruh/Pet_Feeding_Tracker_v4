@@ -43,6 +43,25 @@ zh-TW:
       litter_box: "貓砂盆"
       water_bowl: "水碗"
       water_fountain: "飲水機"
+    form:
+      name_placeholder: "例如：樓上的砂盆"
+      name_hint: "會顯示在「今天」頁面的按鈕上。留空就用它的種類當名字。"
+      fountain_hint: "飲水機還有 🔄 換濾心。"
+      reminders: "提醒我"
+      cancel: "取消"
+    edit:
+      back: "我的家"
+      subline: "%{kind} · 在「今天」頁面有自己的按鈕"
+      order: "在「今天」頁面的順序"
+      position:
+        one: "只有一個"
+        other: "第 %{number} 個，共 %{count} 個"
+      remove: "移除這個%{kind}"
+      save: "儲存"
+    new:
+      title: "新增貓砂盆或水碗"
+      subline: "新增後再設定它的提醒。"
+      add: "新增"
   care_chart:
     title: "每日照顧紀錄"
     explanation: "貓砂盆與水是全家的紀錄；餵食、給藥與貓砂盆觀察是這隻%{pet}的。"
@@ -582,8 +601,8 @@ zh-TW:
           - title: "貓砂盆與喝水地點"
             ordered: false
             items:
-              - "新增、改名、選擇碗或飲水機、上下移動，以及移除每個貓砂盆和喝水地點。"
-              - "每個地點的每項工作都有一行提醒設定：關閉、每隔幾小時或幾天，或固定時間。用該地點的「儲存」按鈕儲存。"
+              - "家庭頁面列出每個貓砂盆和喝水地點，以及它們的提醒（例如 💧 每 2 天）；灰色的表示關閉。用「＋ 新增貓砂盆或水碗」新增。"
+              - "點一個地點會打開它自己的頁面：改名、選擇碗或飲水機、為每項工作設定提醒（關閉、每隔幾小時或幾天，或固定時間）、調整在「今天」頁面的順序，或移除。最後按下方的「儲存」。"
           - title: "成員、離開與移交"
             ordered: false
             items:
@@ -637,7 +656,7 @@ zh-TW:
           - title: "設定提醒"
             ordered: true
             items:
-              - "選擇頻率（擁有者）：在家庭頁面，為每個貓砂盆和喝水地點的工作選擇一天 3 次、一天 2 次、每天、一週 2 次、每週、每 2 週、一個月 2 次、每月或自訂（小時或天），從上次完成的時間起算；或固定時間（最多 6 個，例如 08:00 和 20:00）。"
+              - "選擇頻率（擁有者）：在家庭頁面點一個貓砂盆或喝水地點，為它的每項工作選擇一天 3 次、一天 2 次、每天、一週 2 次、每週、每 2 週、一個月 2 次、每月或自訂（小時或天），從上次完成的時間起算；或固定時間（最多 6 個，例如 08:00 和 20:00）。"
               - "開啟提醒：在今天頁面您家庭名稱下方，按 🔔 提醒旁的「開啟」。每位擁有者和照顧者各自選擇；觀看者不會收到提醒。"
               - "在今天頁面查看：例如「🧽 飲水機清洗 4 天後到期」或「🚽 清貓砂 20:00 到期」。"
           - title: "何時、如何收到"
@@ -1581,7 +1600,6 @@ zh-TW:
       caregiver: "照顧者"
       viewer: "觀看者"
     show:
-      reminders_every: "提醒頻率"
       reminder_for: "%{job}的提醒"
       unit:
         hours: "小時"
@@ -1649,15 +1667,28 @@ zh-TW:
       delete_anyway: "刪除我的帳號、家庭和%{pets}"
       delete_anyway_confirm: "要刪除你的帳號、家庭、%{pets}和所有紀錄嗎？此動作無法復原。"
       care_spots: "貓砂盆與喝水地點"
-      care_spots_explanation: "每一個在今天頁面都有自己的按鈕。飲水機另外有「🔄 換濾心」。"
+      care_spots_explanation: "每一個在「今天」頁面都有自己的按鈕。點一下可以改名字和提醒。"
       spot_name: "名稱"
       spot_kind: "類型"
-      spot_name_placeholder: "例如：樓上的砂盆"
-      save: "儲存"
       move_up: "上移"
       move_down: "下移"
       remove_spot_confirm: "要移除 %{name} 嗎？它會從今天頁面消失，過去的紀錄會保留。"
-      add_spot: "新增"
+      add_spot: "新增貓砂盆或水碗"
+      header: "我的家"
+      people: "成員"
+      email_label: "對方的 Email"
+      viewer_name_label: "給誰看"
+      records: "紀錄"
+      download_hint: "CSV 檔，以家裡的時區"
+      ownership: "擁有權"
+      transfer_to: "交給"
+      every_amount:
+        days:
+          one: "每天"
+          other: "每 %{count} 天"
+        hours:
+          one: "每小時"
+          other: "每 %{count} 小時"
   household_invitations:
     create:
       notice: "已寄出邀請給 %{email}。"

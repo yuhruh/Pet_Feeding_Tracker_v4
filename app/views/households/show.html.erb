@@ -1,229 +1,198 @@
 <% content_for :title, household_name(@household) %>
 <%# "cats", "dogs" or "pets" in the sentences below, from the household's pets. %>
 <% words = household_pet_words(@household) %>
+<% field = settings_class(:field) %>
 
-<div class="container mx-auto w-full px-2 md:w-2/3 mb-8 space-y-6">
-  <div class="text-center">
-    <h1 class="font-bold text-3xl md:text-4xl mb-2"><%= household_name(@household) %></h1>
-    <p class="text-sm text-gray-600 dark:text-gray-300"><%= t(".intro", **words) %></p>
+<div id="household" class="mx-auto w-full max-w-xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
+  <h1 class="text-2xl font-bold md:text-3xl"><span aria-hidden="true">🏠</span> <%= t(".header") %></h1>
+  <p class="text-sm <%= settings_class(:muted) %>"><span id="household_name" class="font-medium"><%= household_name(@household) %></span> · <span id="household_intro"><%= t(".intro", **words) %></span></p>
+
+  <%# People: caregivers and viewers with an account, inviting, viewer links %>
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".people") %></h2>
+  <div class="<%= settings_class(:group) %>">
+    <section id="members" class="px-5 py-3.5">
+      <h3 class="font-medium"><span aria-hidden="true">👥</span> <%= t(".members") %></h3>
+      <% if @members.empty? %>
+        <p class="text-sm <%= settings_class(:muted) %>"><%= t(".no_members") %></p>
+      <% else %>
+        <ul class="mt-1 divide-y divide-slate-100 dark:divide-slate-700/70">
+          <% @members.each do |membership| %>
+            <li class="flex items-center justify-between gap-2 py-2">
+              <span class="min-w-0">
+                <span class="font-medium"><%= membership.user.username %></span>
+                <span class="ml-1 rounded-full bg-sky-100 px-2 py-0.5 text-xs text-sky-800 dark:bg-sky-500/15 dark:text-sky-300"><%= t("households.roles.#{membership.role}") %></span>
+                <span class="block truncate text-xs <%= settings_class(:muted) %>"><%= membership.user.email_address %></span>
+              </span>
+              <%= button_to t(".remove"), household_member_path(membership), method: :delete,
+                    form: { data: { turbo_confirm: t(".remove_confirm", name: membership.user.username) } }, class: settings_class(:danger_link) %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+
+    <section id="invite" class="px-5 py-3.5">
+      <h3 class="font-medium"><span aria-hidden="true">✉️</span> <%= t(".invite_caregiver") %></h3>
+      <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".invite_explanation") %></p>
+      <%= form_with url: household_invitations_path, method: :post, class: "flex gap-2" do |form| %>
+        <%= form.email_field :email, required: true, placeholder: t(".email_placeholder"), autocomplete: "off", disabled: demo_account?,
+              "aria-label": t(".email_label"), class: "#{field} min-w-0 flex-1 !py-1.5" %>
+        <% if demo_account? %>
+          <%= demo_locked_button t(".send_invitation") %>
+        <% else %>
+          <%= form.submit t(".send_invitation"), class: "#{settings_class(:primary)} cursor-pointer" %>
+        <% end %>
+      <% end %>
+      <% if @invitations.any? %>
+        <h4 class="mt-3 text-xs font-medium <%= settings_class(:muted) %>"><%= t(".pending_invitations") %></h4>
+        <ul class="divide-y divide-slate-100 text-sm dark:divide-slate-700/70">
+          <% @invitations.each do |invitation| %>
+            <li class="flex items-center justify-between gap-2 py-2">
+              <span class="min-w-0 break-all"><%= invitation.email %> <span class="<%= settings_class(:muted) %>">· <%= t(".expires", date: l(invitation.expires_at.to_date, format: :long)) %></span></span>
+              <%= button_to t(".cancel"), household_invitation_path(invitation), method: :delete, class: settings_class(:danger_link) %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+
+    <section id="viewer_links" class="px-5 py-3.5">
+      <h3 class="font-medium"><span aria-hidden="true">🔗</span> <%= t(".viewer_links") %></h3>
+      <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".viewer_links_explanation", **words) %></p>
+
+      <% if @new_viewer_link_url %>
+        <div class="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-100">
+          <p class="mb-2 text-sm font-medium"><%= t(".new_link_once") %></p>
+          <div class="flex gap-2">
+            <input type="text" readonly value="<%= @new_viewer_link_url %>" class="<%= field %> min-w-0 flex-1 !py-1 text-sm" id="new_viewer_link" aria-label="<%= t(".viewer_links") %>">
+            <button type="button" data-controller="copy" data-copy-text-value="<%= @new_viewer_link_url %>" data-copy-done-value="<%= t(".copied") %>"
+                    data-action="copy#copy" class="<%= settings_class(:primary) %> cursor-pointer"><%= t(".copy") %></button>
+          </div>
+        </div>
+      <% end %>
+
+      <%= form_with url: household_viewer_links_path, method: :post, class: "flex flex-wrap gap-2" do |form| %>
+        <%= form.text_field :name, required: true, maxlength: 40, placeholder: t(".viewer_name_placeholder"), disabled: demo_account?,
+              "aria-label": t(".viewer_name_label"), class: "#{field} min-w-0 flex-1 basis-40 !py-1.5" %>
+        <span class="flex items-center gap-2">
+          <%= form.label :expires_in, t(".expires_in"), class: "text-sm #{settings_class(:muted)}" %>
+          <%= form.select :expires_in, ViewerLinksController::EXPIRY.keys.map { |key| [ t(".expiry.#{key}"), key ] }, {},
+                class: "#{field} !py-1.5" %>
+        </span>
+        <% if demo_account? %>
+          <%= demo_locked_button t(".create_link") %>
+        <% else %>
+          <%= form.submit t(".create_link"), class: "#{settings_class(:primary)} cursor-pointer" %>
+        <% end %>
+      <% end %>
+
+      <% if @viewer_links.any? %>
+        <ul class="mt-3 divide-y divide-slate-100 text-sm dark:divide-slate-700/70">
+          <% @viewer_links.each do |link| %>
+            <li class="flex items-center justify-between gap-2 py-2">
+              <span class="min-w-0">
+                <span class="font-medium"><%= link.name %></span>
+                <span class="block text-xs <%= settings_class(:muted) %>">
+                  <% if link.active? %>
+                    <span class="text-emerald-700 dark:text-emerald-400"><%= link.expires_at ? t(".active_until", date: l(link.expires_at.to_date, format: :long)) : t(".active") %></span>
+                  <% else %>
+                    <%= link.revoked_at ? t(".turned_off") : t(".expired") %>
+                  <% end %>
+                  · <%= link.last_used_at ? t(".last_used", time: time_ago_in_words(link.last_used_at)) : t(".never_used") %>
+                </span>
+              </span>
+              <% if link.active? %>
+                <%= button_to t(".turn_off"), household_viewer_link_path(link), method: :delete,
+                      form: { data: { turbo_confirm: t(".turn_off_confirm", name: link.name) } }, class: settings_class(:danger_link) %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
   </div>
 
-  <%# Caregivers and viewers with an account %>
-  <section class="border-2 border-slate-200 rounded-xl shadow-lg p-4">
-    <h2 class="font-semibold text-xl mb-3"><%= t(".members") %></h2>
-    <% if @members.empty? %>
-      <p class="text-gray-600 dark:text-gray-300"><%= t(".no_members") %></p>
-    <% else %>
-      <ul class="divide-y divide-slate-200">
-        <% @members.each do |membership| %>
-          <li class="flex flex-wrap justify-between items-center gap-2 py-2">
-            <span>
-              <span class="font-medium"><%= membership.user.username %></span>
-              <span class="text-sm text-gray-500"><%= membership.user.email_address %></span>
-              <span class="ml-2 rounded-full px-2 py-0.5 text-xs bg-sky-100 text-sky-700"><%= t("households.roles.#{membership.role}") %></span>
-            </span>
-            <%= button_to t(".remove"), household_member_path(membership), method: :delete,
-                  form: { data: { turbo_confirm: t(".remove_confirm", name: membership.user.username) } },
-                  class: "text-sm text-red-600 underline cursor-pointer" %>
-          </li>
-        <% end %>
-      </ul>
-    <% end %>
-  </section>
-
-  <%# Inviting a caregiver %>
-  <section class="border-2 border-slate-200 rounded-xl shadow-lg p-4">
-    <h2 class="font-semibold text-xl mb-1"><%= t(".invite_caregiver") %></h2>
-    <p class="text-sm text-gray-600 dark:text-gray-300 mb-3"><%= t(".invite_explanation") %></p>
-    <%= form_with url: household_invitations_path, method: :post, class: "flex flex-col gap-2 sm:flex-row" do |form| %>
-      <%= form.email_field :email, required: true, placeholder: t(".email_placeholder"), autocomplete: "off", disabled: demo_account?,
-            class: "flex-1 shadow-sm rounded-md border px-3 py-2 dark:text-black" %>
-      <% if demo_account? %>
-        <%= demo_locked_button t(".send_invitation") %>
-      <% else %>
-      <%= form.submit t(".send_invitation"), class: "rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium cursor-pointer hover:bg-gray-100" %>
-      <% end %>
-    <% end %>
-
-    <% if @invitations.any? %>
-      <h3 class="font-medium mt-4 mb-1"><%= t(".pending_invitations") %></h3>
-      <ul class="divide-y divide-slate-200 text-sm">
-        <% @invitations.each do |invitation| %>
-          <li class="flex flex-wrap justify-between items-center gap-2 py-2">
-            <span><%= invitation.email %> · <%= t(".expires", date: l(invitation.expires_at.to_date, format: :long)) %></span>
-            <%= button_to t(".cancel"), household_invitation_path(invitation), method: :delete, class: "text-red-600 underline cursor-pointer" %>
-          </li>
-        <% end %>
-      </ul>
-    <% end %>
-  </section>
-
-  <%# Viewer links %>
-  <section class="border-2 border-slate-200 rounded-xl shadow-lg p-4">
-    <h2 class="font-semibold text-xl mb-1"><%= t(".viewer_links") %></h2>
-    <p class="text-sm text-gray-600 dark:text-gray-300 mb-3"><%= t(".viewer_links_explanation", **words) %></p>
-
-    <% if @new_viewer_link_url %>
-      <div class="mb-4 p-3 rounded-lg border-2 border-emerald-200 bg-emerald-50 dark:text-gray-800">
-        <p class="text-sm font-medium mb-2"><%= t(".new_link_once") %></p>
-        <div class="flex flex-col gap-2 sm:flex-row">
-          <input type="text" readonly value="<%= @new_viewer_link_url %>" class="flex-1 rounded-md border px-2 py-1 text-sm" id="new_viewer_link">
-          <button type="button" data-controller="copy" data-copy-text-value="<%= @new_viewer_link_url %>" data-copy-done-value="<%= t(".copied") %>"
-                  data-action="copy#copy" class="rounded-md px-3 py-1 text-emerald-800 bg-emerald-200 font-medium cursor-pointer"><%= t(".copy") %></button>
-        </div>
-      </div>
-    <% end %>
-
-    <%= form_with url: household_viewer_links_path, method: :post, class: "flex flex-col gap-2 sm:flex-row sm:items-center" do |form| %>
-      <%= form.text_field :name, required: true, maxlength: 40, placeholder: t(".viewer_name_placeholder"), disabled: demo_account?,
-            class: "flex-1 min-w-0 sm:w-0 shadow-sm rounded-md border px-3 py-2 dark:text-black" %>
-      <%= form.label :expires_in, t(".expires_in"), class: "text-sm" %>
-      <%= form.select :expires_in, ViewerLinksController::EXPIRY.keys.map { |key| [ t(".expiry.#{key}"), key ] }, {},
-            class: "rounded-md border px-2 py-2 dark:text-black" %>
-      <% if demo_account? %>
-        <%= demo_locked_button t(".create_link") %>
-      <% else %>
-      <%= form.submit t(".create_link"), class: "rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium cursor-pointer hover:bg-gray-100" %>
-      <% end %>
-    <% end %>
-
-    <% if @viewer_links.any? %>
-      <ul class="divide-y divide-slate-200 text-sm mt-4">
-        <% @viewer_links.each do |link| %>
-          <li class="flex flex-wrap justify-between items-center gap-2 py-2">
-            <span>
-              <span class="font-medium"><%= link.name %></span> ·
-              <% if link.active? %>
-                <span class="text-emerald-700"><%= link.expires_at ? t(".active_until", date: l(link.expires_at.to_date, format: :long)) : t(".active") %></span>
-              <% else %>
-                <span class="text-gray-500"><%= link.revoked_at ? t(".turned_off") : t(".expired") %></span>
-              <% end %>
-              · <span class="text-gray-500"><%= link.last_used_at ? t(".last_used", time: time_ago_in_words(link.last_used_at)) : t(".never_used") %></span>
-            </span>
-            <% if link.active? %>
-              <%= button_to t(".turn_off"), household_viewer_link_path(link), method: :delete,
-                    form: { data: { turbo_confirm: t(".turn_off_confirm", name: link.name) } }, class: "text-red-600 underline cursor-pointer" %>
-            <% end %>
-          </li>
-        <% end %>
-      </ul>
-    <% end %>
-  </section>
-  <%# Litter boxes and water spots %>
-  <section id="care_spots" class="border-2 border-slate-200 rounded-xl shadow-lg p-4">
-    <h2 class="font-semibold text-xl mb-1"><%= t(".care_spots") %></h2>
-    <p class="text-sm text-gray-600 dark:text-gray-300 mb-3"><%= t(".care_spots_explanation") %></p>
-    <ul class="divide-y divide-slate-200">
-      <% @care_spots.each_with_index do |spot, index| %>
-        <li id="<%= dom_id(spot) %>" class="flex flex-wrap items-center gap-2 py-2">
-          <%= form_with model: spot, url: household_care_spot_path(spot), method: :patch, class: "flex w-full min-w-0 flex-wrap items-center gap-2" do |form| %>
-            <%# w-0: the 40-character maxlength mustn't set the box's width; on phones it takes its own line. %>
-            <%= form.text_field :name, placeholder: t("care_spots.kinds.#{spot.kind}"), maxlength: 40, "aria-label": t(".spot_name"),
-                  class: "w-0 min-w-0 flex-1 basis-full sm:basis-0 sm:min-w-32 rounded-md border px-2 py-1 dark:text-black" %>
-            <% if spot.litter_box? %>
-              <span class="text-sm text-gray-500"><%= t("care_spots.kinds.litter_box") %></span>
-            <% else %>
-              <%= form.select :kind, %w[water_bowl water_fountain].map { |kind| [ t("care_spots.kinds.#{kind}"), kind ] }, {},
-                    "aria-label": t(".spot_kind"), class: "rounded-md border px-2 py-1 dark:text-black" %>
-            <% end %>
-            <%# Reminders per job, saved with the name: every … or at set times (checkpoints H, H2). %>
-            <div id="<%= dom_id(spot, :routines) %>" class="basis-full flex flex-col gap-2 text-sm">
-              <span class="text-gray-600 dark:text-gray-300"><%= t(".reminders_every") %></span>
+  <%# Litter boxes and water spots: one row each, with its reminders; each opens its own page %>
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".care_spots") %></h2>
+  <ul id="care_spots" class="<%= settings_class(:group) %>">
+    <% @care_spots.each do |spot| %>
+      <li id="<%= dom_id(spot) %>">
+        <%= link_to edit_household_care_spot_path(spot), class: settings_class(:row_link) do %>
+          <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= CareEventsHelper::SPOT_ICONS[spot.kind] %></span>
+          <span class="min-w-0 flex-1">
+            <span class="font-medium"><%= care_spot_name(spot) %></span>
+            <% if spot.name.present? %><span class="text-xs <%= settings_class(:muted) %>">· <%= t("care_spots.kinds.#{spot.kind}") %></span><% end %>
+            <span id="<%= dom_id(spot, :routines) %>" class="mt-1 flex flex-wrap gap-1">
               <% CareEvent::SPOT_ACTIONS.fetch(spot.kind).each do |action| %>
                 <% routine = spot.care_routines.find { |r| r.action == action } %>
-                <% amount, unit = routine ? routine.custom_amount : [ nil, "days" ] %>
-                <% job = care_action_done(spot, action) %>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1" data-controller="routine-fields">
-                  <span class="basis-full sm:basis-auto sm:w-36"><%= care_action_label(spot, action) %></span>
-                  <%= select_tag "routines[#{action}][every]",
-                        options_for_select([ [ t(".every.off"), "off" ], *CareRoutine::PRESETS.keys.map { |key| [ t(".every.#{key}"), key ] },
-                                             [ t(".every.custom"), "custom" ], [ t(".every.set_times"), "set_times" ] ],
-                                           routine ? routine.preset : "off"),
-                        id: "routines_#{spot.id}_#{action}_every", "aria-label": t(".reminder_for", job: job),
-                        data: { routine_fields_target: "choice", action: "change->routine-fields#show" },
-                        class: "rounded-md border px-2 py-1 dark:text-black" %>
-                  <span class="flex items-center gap-1" data-routine-fields-target="custom">
-                    <%= number_field_tag "routines[#{action}][amount]", amount, min: 1, max: CareRoutine::MAX_HOURS, step: 1,
-                          id: "routines_#{spot.id}_#{action}_amount", "aria-label": t(".custom_amount", job: job),
-                          class: "w-20 rounded-md border px-2 py-1 dark:text-black" %>
-                    <%= select_tag "routines[#{action}][unit]", options_for_select([ [ t(".unit.hours"), "hours" ], [ t(".unit.days"), "days" ] ], unit),
-                          id: "routines_#{spot.id}_#{action}_unit", "aria-label": t(".custom_unit", job: job),
-                          class: "rounded-md border px-2 py-1 dark:text-black" %>
-                  </span>
-                  <span class="basis-full flex flex-wrap items-center gap-1" data-routine-fields-target="times">
-                    <% set_times = routine&.mode_set_times? ? routine.times : [] %>
-                    <% [ set_times.size + 2, 2 ].max.clamp(..CareRoutine::MAX_TIMES).times do |slot| %>
-                      <%= time_field_tag "routines[#{action}][times][]", set_times[slot], id: "routines_#{spot.id}_#{action}_time_#{slot}",
-                            "aria-label": t(".set_time", job: job, number: slot + 1), class: "rounded-md border px-2 py-1 dark:text-black" %>
-                    <% end %>
-                    <span class="text-xs text-gray-500"><%= t(".set_times_hint", count: CareRoutine::MAX_TIMES) %></span>
-                  </span>
-                </div>
+                <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs <%= routine ? 'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-700/50 dark:text-slate-400' %>"
+                      title="<%= care_action_done(spot, action) %>">
+                  <%= care_action_label(spot, action).split(" ", 2).first %> <%= care_routine_summary(routine) %>
+                  <span class="sr-only"><%= care_action_done(spot, action) %></span>
+                </span>
               <% end %>
-            </div>
-            <%= form.submit t(".save"), class: "rounded-md px-2 py-1 text-sm bg-sky-100 text-sky-800 cursor-pointer" %>
-          <% end %>
-          <span class="flex items-center gap-1">
-            <% unless index.zero? %>
-              <%= button_to "↑", move_household_care_spot_path(spot), method: :patch, params: { direction: "up" }, "aria-label": t(".move_up"), class: "px-2 cursor-pointer" %>
-            <% end %>
-            <% unless index == @care_spots.size - 1 %>
-              <%= button_to "↓", move_household_care_spot_path(spot), method: :patch, params: { direction: "down" }, "aria-label": t(".move_down"), class: "px-2 cursor-pointer" %>
-            <% end %>
-            <%= button_to t(".remove"), household_care_spot_path(spot), method: :delete,
-                  form: { data: { turbo_confirm: t(".remove_spot_confirm", name: care_spot_name(spot)) } }, class: "text-sm text-red-600 underline cursor-pointer" %>
+            </span>
           </span>
-        </li>
-      <% end %>
-    </ul>
-    <%= form_with model: CareSpot.new, url: household_care_spots_path, method: :post, class: "mt-3 flex flex-col gap-2 sm:flex-row sm:items-center" do |form| %>
-      <%= form.text_field :name, maxlength: 40, placeholder: t(".spot_name_placeholder"), "aria-label": t(".spot_name"),
-            class: "flex-1 min-w-0 sm:w-0 rounded-md border px-3 py-2 dark:text-black" %>
-      <%= form.select :kind, CareSpot.kinds.keys.map { |kind| [ t("care_spots.kinds.#{kind}"), kind ] }, {}, "aria-label": t(".spot_kind"),
-            class: "rounded-md border px-2 py-2 dark:text-black" %>
-      <%= form.submit t(".add_spot"), class: "rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium cursor-pointer hover:bg-gray-100" %>
+          <span class="text-slate-400" aria-hidden="true">›</span>
+        <% end %>
+      </li>
     <% end %>
-  </section>
+    <li>
+      <%= link_to new_household_care_spot_path, id: "add_care_spot", class: "#{settings_class(:row_link)} font-medium text-sky-700 dark:text-sky-300" do %>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">＋</span><span class="flex-1"><%= t(".add_spot") %></span>
+      <% end %>
+    </li>
+  </ul>
+  <p class="<%= settings_class(:note) %>"><%= t(".care_spots_explanation") %></p>
 
-  <%# Every care record as a CSV file %>
-  <section id="care_records" class="border-2 border-slate-200 rounded-xl shadow-lg p-4">
-    <h2 class="font-semibold text-xl mb-1"><%= t(".care_records") %></h2>
-    <p class="text-sm text-gray-600 dark:text-gray-300 mb-3"><%= t(".care_records_explanation") %></p>
-    <%= link_to t(".view_care_records"), household_care_records_path,
-          class: "inline-block rounded-md px-3.5 py-2 text-amber-700 bg-amber-200 border-2 border-amber-200 font-medium hover:bg-gray-100" %>
-    <%= link_to t(".download_care_records"), household_care_records_path(format: :csv), data: { turbo: false },
-          class: "inline-block rounded-md px-3.5 py-2 text-sky-700 bg-sky-200 border-2 border-sky-200 font-medium hover:bg-gray-100" %>
-  </section>
+  <%# Every care record: view and change, or download as CSV %>
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".records") %></h2>
+  <ul id="care_records" class="<%= settings_class(:group) %>">
+    <li>
+      <%= link_to household_care_records_path, class: settings_class(:row_link) do %>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">📋</span>
+        <span class="min-w-0 flex-1"><span class="block font-medium"><%= t(".view_care_records") %></span><span class="block text-xs <%= settings_class(:muted) %>"><%= t(".care_records_explanation") %></span></span>
+        <span class="text-slate-400" aria-hidden="true">›</span>
+      <% end %>
+    </li>
+    <li>
+      <%= link_to household_care_records_path(format: :csv), data: { turbo: false }, class: settings_class(:row_link) do %>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">⬇️</span>
+        <span class="min-w-0 flex-1"><span class="block font-medium"><%= t(".download_care_records") %></span><span class="block text-xs <%= settings_class(:muted) %>"><%= t(".download_hint") %></span></span>
+      <% end %>
+    </li>
+  </ul>
 
   <%# Handing the household to a member %>
-  <section id="transfer" class="border-2 border-slate-200 rounded-xl shadow-lg p-4">
-    <h2 class="font-semibold text-xl mb-1"><%= t(".transfer") %></h2>
-    <p class="text-sm text-gray-600 dark:text-gray-300 mb-3"><%= t(".transfer_explanation", **words) %></p>
-    <% if @pending_transfer %>
-      <div class="flex flex-wrap justify-between items-center gap-2">
-        <span><%= t(".transfer_waiting", name: @pending_transfer.to_user.username, date: l(@pending_transfer.expires_at.to_date, format: :long)) %></span>
-        <%= button_to t(".cancel"), household_ownership_transfer_path(@pending_transfer), method: :delete, class: "text-sm text-red-600 underline cursor-pointer" %>
-      </div>
-    <% elsif @members.any? %>
-      <%= form_with url: household_ownership_transfers_path, method: :post, class: "flex flex-col gap-2 sm:flex-row sm:items-center",
-            data: { turbo_confirm: t(".transfer_confirm") } do |form| %>
-        <%= form.select :to_user_id, @members.map { |membership| [ membership.user.username, membership.user_id ] }, {},
-              class: "flex-1 rounded-md border px-2 py-2 dark:text-black" %>
-        <% if demo_account? %>
-          <%= demo_locked_button t(".transfer_button") %>
-        <% else %>
-        <%= form.submit t(".transfer_button"), class: "rounded-md px-3.5 py-2 text-amber-800 bg-amber-200 border-2 border-amber-200 font-medium cursor-pointer hover:bg-gray-100" %>
+  <h2 class="<%= settings_class(:heading) %>"><%= t(".ownership") %></h2>
+  <section id="transfer" class="<%= settings_class(:group) %>">
+    <div class="px-5 py-3.5">
+      <h3 class="font-medium"><span aria-hidden="true">🤝</span> <%= t(".transfer") %></h3>
+      <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".transfer_explanation", **words) %></p>
+      <% if @pending_transfer %>
+        <div class="flex items-center justify-between gap-2 text-sm">
+          <span><%= t(".transfer_waiting", name: @pending_transfer.to_user.username, date: l(@pending_transfer.expires_at.to_date, format: :long)) %></span>
+          <%= button_to t(".cancel"), household_ownership_transfer_path(@pending_transfer), method: :delete, class: settings_class(:danger_link) %>
+        </div>
+      <% elsif @members.any? %>
+        <%= form_with url: household_ownership_transfers_path, method: :post, class: "flex gap-2", data: { turbo_confirm: t(".transfer_confirm") } do |form| %>
+          <%= form.select :to_user_id, @members.map { |membership| [ membership.user.username, membership.user_id ] }, {},
+                "aria-label": t(".transfer_to"), class: "#{field} min-w-0 flex-1 !py-1.5" %>
+          <% if demo_account? %>
+            <%= demo_locked_button t(".transfer_button") %>
+          <% else %>
+            <%= form.submit t(".transfer_button"), class: "#{settings_class(:button)} !py-1.5" %>
+          <% end %>
         <% end %>
+      <% else %>
+        <p class="text-sm"><%= t(".transfer_needs_member") %></p>
       <% end %>
-    <% else %>
-      <p class="text-sm"><%= t(".transfer_needs_member") %></p>
-    <% end %>
-
+    </div>
     <% if @members.any? %>
-      <div class="mt-4 pt-3 border-t border-slate-200">
-        <p class="text-sm text-gray-600 dark:text-gray-300 mb-2"><%= t(".delete_anyway_explanation", **words) %></p>
+      <div class="px-5 py-3.5">
+        <p class="mb-1 text-xs <%= settings_class(:muted) %>"><%= t(".delete_anyway_explanation", **words) %></p>
         <%= button_to t(".delete_anyway", **words), users_path, method: :delete, params: { household: "delete" },
-              form: { data: { turbo_confirm: t(".delete_anyway_confirm", **words) } }, class: "text-sm text-red-600 underline cursor-pointer" %>
+              form: { data: { turbo_confirm: t(".delete_anyway_confirm", **words) } }, class: settings_class(:danger_link) %>
       </div>
     <% end %>
   </section>

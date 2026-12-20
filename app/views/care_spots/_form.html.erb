@@ -1,0 +1,75 @@
+<%# A spot's name and kind, then (for a saved spot) a reminder line per job: every …, custom
+    or at set times (routine-fields shows the right boxes). The page's bottom bar submits it. %>
+<% field = settings_class(:field) %>
+<% s = "households.show" %>
+<%= form_with model: spot, url: (spot.persisted? ? household_care_spot_path(spot) : household_care_spots_path),
+              method: (spot.persisted? ? :patch : :post), id: "care_spot_form" do |form| %>
+  <div class="<%= settings_class(:card) %> space-y-4 p-5">
+    <% spot.errors.full_messages.each do |message| %>
+      <p class="text-sm text-red-600 dark:text-red-400"><%= message %></p>
+    <% end %>
+    <div>
+      <%= form.label :name, t("#{s}.spot_name"), class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :name, maxlength: 40, placeholder: t("care_spots.form.name_placeholder"), autocomplete: "off",
+            class: "#{field} block w-full" %>
+      <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t("care_spots.form.name_hint") %></p>
+    </div>
+
+    <% kinds = spot.persisted? ? (spot.litter_box? ? [] : %w[water_bowl water_fountain]) : CareSpot.kinds.keys %>
+    <% if kinds.any? %>
+      <fieldset>
+        <legend class="mb-1 block text-sm font-medium"><%= t("#{s}.spot_kind") %></legend>
+        <div class="grid gap-2" style="grid-template-columns: repeat(<%= kinds.size %>, minmax(0, 1fr))">
+          <% kinds.each do |kind| %>
+            <label class="cursor-pointer">
+              <%= form.radio_button :kind, kind, class: "peer sr-only" %>
+              <span class="block rounded-xl border border-slate-300 px-2 py-2.5 text-center text-sm peer-checked:border-2 peer-checked:border-slate-900 peer-checked:font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-sky-500 dark:border-slate-600 dark:peer-checked:border-white">
+                <span aria-hidden="true"><%= CareEventsHelper::SPOT_ICONS[kind] %></span> <%= t("care_spots.kinds.#{kind}") %>
+              </span>
+            </label>
+          <% end %>
+        </div>
+        <% if spot.persisted? %><p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t("care_spots.form.fountain_hint") %></p><% end %>
+      </fieldset>
+    <% end %>
+  </div>
+
+  <% if spot.persisted? %>
+    <h2 class="<%= settings_class(:heading) %>"><%= t("care_spots.form.reminders") %></h2>
+    <div id="<%= dom_id(spot, :routines) %>" class="<%= settings_class(:group) %>">
+      <% CareEvent::SPOT_ACTIONS.fetch(spot.kind).each do |action| %>
+        <% routine = spot.care_routines.find { |r| r.action == action } %>
+        <% amount, unit = routine ? routine.custom_amount : [ nil, "days" ] %>
+        <% job = care_action_done(spot, action) %>
+        <div class="px-5 py-3.5" data-controller="routine-fields">
+          <%= label_tag "routines_#{spot.id}_#{action}_every", care_action_label(spot, action), class: "mb-1.5 block text-sm font-medium" %>
+          <div class="flex flex-wrap items-center gap-2">
+            <%= select_tag "routines[#{action}][every]",
+                  options_for_select([ [ t("#{s}.every.off"), "off" ], *CareRoutine::PRESETS.keys.map { |key| [ t("#{s}.every.#{key}"), key ] },
+                                       [ t("#{s}.every.custom"), "custom" ], [ t("#{s}.every.set_times"), "set_times" ] ],
+                                     routine ? routine.preset : "off"),
+                  id: "routines_#{spot.id}_#{action}_every", "aria-label": t("#{s}.reminder_for", job: job),
+                  data: { routine_fields_target: "choice", action: "change->routine-fields#show" },
+                  class: "#{field} !py-1.5" %>
+            <span class="flex items-center gap-2" data-routine-fields-target="custom">
+              <%= number_field_tag "routines[#{action}][amount]", amount, min: 1, max: CareRoutine::MAX_HOURS, step: 1, inputmode: "numeric",
+                    id: "routines_#{spot.id}_#{action}_amount", "aria-label": t("#{s}.custom_amount", job: job),
+                    class: "#{field} w-20 !py-1.5" %>
+              <%= select_tag "routines[#{action}][unit]", options_for_select([ [ t("#{s}.unit.hours"), "hours" ], [ t("#{s}.unit.days"), "days" ] ], unit),
+                    id: "routines_#{spot.id}_#{action}_unit", "aria-label": t("#{s}.custom_unit", job: job),
+                    class: "#{field} !py-1.5" %>
+            </span>
+            <span class="flex basis-full flex-wrap items-center gap-2" data-routine-fields-target="times">
+              <% set_times = routine&.mode_set_times? ? routine.times : [] %>
+              <% [ set_times.size + 2, 2 ].max.clamp(..CareRoutine::MAX_TIMES).times do |slot| %>
+                <%= time_field_tag "routines[#{action}][times][]", set_times[slot], id: "routines_#{spot.id}_#{action}_time_#{slot}",
+                      "aria-label": t("#{s}.set_time", job: job, number: slot + 1), class: "#{field} !py-1.5" %>
+              <% end %>
+              <span class="basis-full text-xs <%= settings_class(:muted) %>"><%= t("#{s}.set_times_hint", count: CareRoutine::MAX_TIMES) %></span>
+            </span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

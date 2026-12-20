@@ -1,9 +1,19 @@
-# The owner's litter boxes and water spots: add, rename, bowl or fountain,
-# reorder, remove. Removing archives a spot, so past records keep its name.
+# The owner's litter boxes and water spots: add, rename, bowl or fountain, reminders,
+# reorder, remove. Each spot has its own page (edit); the household page lists them.
+# Removing archives a spot, so past records keep its name.
 class CareSpotsController < ApplicationController
   include OwnedHousehold
 
-  before_action :set_spot, only: %i[update move destroy]
+  before_action :set_spot, only: %i[edit update move destroy]
+
+  def new
+    @spot = @household.care_spots.new(kind: params[:kind].presence_in(CareSpot.kinds.keys) || "litter_box")
+  end
+
+  def edit
+    @position = @household.care_spots.active.ids.index(@spot.id)
+    @spot_count = @household.care_spots.active.count
+  end
 
   def create
     spot = @household.care_spots.new(spot_params)
@@ -11,7 +21,8 @@ class CareSpotsController < ApplicationController
     if spot.save
       redirect_to household_path(anchor: "care_spots"), notice: t(".notice", name: helpers.care_spot_name(spot))
     else
-      redirect_to household_path(anchor: "care_spots"), alert: spot.errors.map(&:message).to_sentence
+      @spot = spot
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -20,7 +31,7 @@ class CareSpotsController < ApplicationController
     # A litter box stays a litter box; a water spot can be a bowl or a fountain.
     attributes.delete(:kind) if @spot.litter_box? || attributes[:kind] == "litter_box"
     unless @spot.update(attributes)
-      return redirect_to household_path(anchor: "care_spots"), alert: @spot.errors.map(&:message).to_sentence
+      return redirect_to edit_household_care_spot_path(@spot), alert: @spot.errors.map(&:message).to_sentence
     end
 
     # Reminder intervals per job (checkpoint H), after a change of kind.
@@ -28,7 +39,7 @@ class CareSpotsController < ApplicationController
     if failed.empty?
       redirect_to household_path(anchor: "care_spots"), notice: t(".notice")
     else
-      redirect_to household_path(anchor: "care_spots"), alert: failed.flat_map { |routine| routine.errors.map(&:message) }.uniq.to_sentence
+      redirect_to edit_household_care_spot_path(@spot), alert: failed.flat_map { |routine| routine.errors.map(&:message) }.uniq.to_sentence
     end
   end
 
@@ -40,7 +51,8 @@ class CareSpotsController < ApplicationController
       spots[index], spots[target] = spots[target], spots[index]
       spots.each_with_index { |spot, position| spot.update_column(:position, position) }
     end
-    redirect_to household_path(anchor: "care_spots"), status: :see_other
+    # Back to the spot's page, where the move buttons are.
+    redirect_to edit_household_care_spot_path(@spot), status: :see_other
   end
 
   def destroy

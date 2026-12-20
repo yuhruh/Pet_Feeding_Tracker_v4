@@ -25,8 +25,8 @@ class PetWordsTest < ActionDispatch::IntegrationTest
   test "a household with only dogs is named and described with dogs" do
     @cat.update!(species: "dog")
     get household_url(**L)
-    assert_select "h1", text: "Userone's dogs"
-    assert_select "p", text: "The people who help look after your dogs."
+    assert_select "#household_name", text: "Userone's dogs"
+    assert_select "#household_intro", text: "The people who help look after your dogs."
 
     get today_url(**L)
     assert_select "section h2", text: "My dogs"
@@ -37,7 +37,7 @@ class PetWordsTest < ActionDispatch::IntegrationTest
   test "a household with cats and dogs is named and described with pets" do
     @household.pets.create!(petname: "Rex", weight: 24, gender: "♂️ Male", species: "dog")
     get household_url(**L)
-    assert_select "h1", text: "Userone's pets"
+    assert_select "#household_name", text: "Userone's pets"
     get today_url(**L)
     assert_select "section h2", text: "My pets"
   end
@@ -45,9 +45,9 @@ class PetWordsTest < ActionDispatch::IntegrationTest
   test "in other languages too" do
     @cat.update!(species: "dog")
     get household_url(locale: "zh-TW")
-    assert_select "h1", text: "Userone 的狗狗"
+    assert_select "#household_name", text: "Userone 的狗狗"
     get household_url(locale: "ja")
-    assert_select "h1", text: "Useroneの犬たち"
+    assert_select "#household_name", text: "Useroneの犬たち"
   end
 
   test "the litter details ask which dog, and the invitation email is about dogs" do

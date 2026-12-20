@@ -187,7 +187,7 @@ Open the household page from the menu (**My household ▾** → **🏠 Household
 
 ### Litter Boxes and Water Spots
 
-Under "Litter boxes and water spots": add, rename, choose bowl or fountain, move up or down, and remove. Each one has a line per job for **reminders** (see [Reminders](#reminders)): Off, every few hours or days, or at set times. Save with the spot's **Save** button.
+Under "Litter boxes and water spots", each one is listed with its **reminders** (e.g. 💧 Every 2 days; greyed ones are off). Add one with **＋ Add a litter box or water spot**. Tap a spot to open its own page: rename it, choose bowl or fountain, set a reminder per job (see [Reminders](#reminders)): Off, every few hours or days, or at set times; move it up or down on Today, or remove it. Tap **Save** at the bottom.
 
 ### Members, Leaving and Handing Over
 
@@ -232,7 +232,7 @@ In a litter record's **Add details**: which pet (if you know), pee clumps, the n
 
 ## Reminders
 
--   **Set them up (owner):** on the household page, for each litter box and water spot job, choose how often: **3 times a day, twice a day, daily, twice a week, weekly, every 2 weeks, twice a month, monthly, custom** (hours or days), counted from the last time it was done; or **at set times** (up to 6, e.g. 08:00 and 20:00).
+-   **Set them up (owner):** on the household page, tap a litter box or water spot, then for each job choose how often: **3 times a day, twice a day, daily, twice a week, weekly, every 2 weeks, twice a month, monthly, custom** (hours or days), counted from the last time it was done; or **at set times** (up to 6, e.g. 08:00 and 20:00).
 -   **See them on Today:** "🧽 Fountain cleaned due in 4 days", "🚽 Scooped due at 20:00", or for set times "08:00 ✓ 07:55 by Mom · 20:00 due".
 -   **Get them:** under your household's name on Today, tap **Turn on** next to 🔔 Reminders. Each owner and caregiver chooses for themselves; viewers don't get reminders.
 -   **When:** a job due on a day is sent at **9am** in your time zone; a shorter interval when it's due, between 9am and 9pm; a set time at that time. If it's still not done, there's one follow-up. Overdue doses are reminded once.

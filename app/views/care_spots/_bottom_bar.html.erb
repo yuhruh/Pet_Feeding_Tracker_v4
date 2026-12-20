@@ -1,0 +1,4 @@
+<div class="sticky bottom-0 z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-700 dark:bg-[#1e2433]/95">
+  <%= link_to t("care_spots.form.cancel"), household_path(anchor: "care_spots"), class: "#{settings_class(:button)} !py-1.5" %>
+  <%= button_tag submit, type: "submit", form: "care_spot_form", class: "#{settings_class(:primary)} cursor-pointer" %>
+</div>

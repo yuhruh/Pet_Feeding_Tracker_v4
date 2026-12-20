@@ -15,6 +15,9 @@ module SettingsListHelper
             "hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer",
     primary: "inline-flex items-center gap-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 " \
              "px-3 py-1.5 text-sm font-medium hover:opacity-90",
+    # A text box or select in a settings form; light and dark.
+    field: "rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 " \
+           "dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-100 dark:placeholder:text-slate-500",
     danger_link: "shrink-0 text-sm text-red-600 dark:text-red-400 hover:underline cursor-pointer",
     danger_row: "w-full flex items-center gap-3 px-5 py-3.5 text-left text-red-600 dark:text-red-400 " \
                 "hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer"

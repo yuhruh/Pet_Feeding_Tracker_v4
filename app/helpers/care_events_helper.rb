@@ -1,6 +1,21 @@
 module CareEventsHelper
   KIND_ICONS = { "fed" => "🍽", "weight" => "⚖️", "litter" => "🚽", "water" => "💧", "meds" => "💊" }.freeze
 
+  SPOT_ICONS = { "litter_box" => "🚽", "water_bowl" => "🥛", "water_fountain" => "⛲" }.freeze
+
+  # A job's reminder in a few words, for the household page's chips: "Off", "Twice a week",
+  # "Every 16 days", "08:00, 20:00". routine is nil when the job has none.
+  def care_routine_summary(routine)
+    case routine&.preset
+    when nil then t("households.show.every.off")
+    when "set_times" then routine.times.join(", ")
+    when "custom"
+      amount, unit = routine.custom_amount
+      t("households.show.every_amount.#{unit}", count: amount)
+    else t("households.show.every.#{routine.preset}")
+    end
+  end
+
   # "Litter box" in the reader's language, unless the owner named it.
   def care_spot_name(spot)
     spot.name.presence || t("care_spots.kinds.#{spot.kind}")

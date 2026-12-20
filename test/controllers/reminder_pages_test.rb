@@ -26,7 +26,7 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
 
   test "the owner sets how often each job is due, with the spot's name" do
     log_in_as(@owner)
-    get household_url(**L)
+    get edit_household_care_spot_url(@fountain, **L)
     assert_select "##{dom_id(@fountain, :routines)} select[name$='[every]']", count: 3
     assert_select "select[name='routines[filter_changed][every]'] option[selected][value=off]"
 
@@ -37,6 +37,9 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
     assert_equal %w[08:00 18:00], @fountain.care_routines.find_by(action: "refilled").times
 
     get household_url(**L)
+    assert_equal [ "💧 08:00, 18:00", "🧽 Twice a week", "🔄 Every 10 days" ],
+                 css_select("##{dom_id(@fountain, :routines)} > span").map { |chip| chip.children.reject { |c| c["class"] == "sr-only" }.map(&:text).join.squish }
+    get edit_household_care_spot_url(@fountain, **L)
     assert_select "select[name='routines[cleaned][every]'] option[selected][value=twice_a_week]"
     assert_select "select[name='routines[filter_changed][every]'] option[selected][value=custom]"
     assert_select "input[name='routines[filter_changed][amount]'][value='10']"

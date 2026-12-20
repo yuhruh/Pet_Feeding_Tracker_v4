@@ -43,6 +43,25 @@ en:
       litter_box: "Litter box"
       water_bowl: "Water bowl"
       water_fountain: "Water fountain"
+    form:
+      name_placeholder: "e.g. Upstairs box"
+      name_hint: "Shown on its buttons on the Today page. Leave it empty to use its kind."
+      fountain_hint: "A fountain also has 🔄 Filter changed."
+      reminders: "Remind me"
+      cancel: "Cancel"
+    edit:
+      back: "My household"
+      subline: "%{kind} · its own buttons on the Today page"
+      order: "Order on the Today page"
+      position:
+        one: "Only one"
+        other: "%{number} of %{count}"
+      remove: "Remove this %{kind}"
+      save: "Save"
+    new:
+      title: "Add a litter box or water spot"
+      subline: "You'll set its reminders after adding it."
+      add: "Add"
   care_chart:
     title: "Care by day"
     explanation: "Litter and water jobs are the household's; feedings, doses and litter observations are this %{pet}'s."
@@ -582,8 +601,8 @@ en:
           - title: "Litter Boxes and Water Spots"
             ordered: false
             items:
-              - "Add, rename, choose bowl or fountain, move up or down, and remove each litter box and water spot."
-              - "Each one has a line per job for reminders: Off, every few hours or days, or at set times. Save with the spot's 'Save' button."
+              - "The household page lists each litter box and water spot with its reminders (e.g. 💧 Every 2 days); greyed ones are off. Add one with '＋ Add a litter box or water spot'."
+              - "Tap a spot to open its own page: rename it, choose bowl or fountain, set a reminder per job (Off, every few hours or days, or at set times), move it up or down on Today, or remove it. Tap 'Save' at the bottom."
           - title: "Members, Leaving and Handing Over"
             ordered: false
             items:
@@ -637,7 +656,7 @@ en:
           - title: "Setting Up Reminders"
             ordered: true
             items:
-              - "Choose how often (owner): On the household page, for each litter box and water spot job, choose 3 times a day, twice a day, daily, twice a week, weekly, every 2 weeks, twice a month, monthly or custom (hours or days), counted from the last time it was done; or at set times (up to 6, e.g. 08:00 and 20:00)."
+              - "Choose how often (owner): On the household page, tap a litter box or water spot, then for each job choose 3 times a day, twice a day, daily, twice a week, weekly, every 2 weeks, twice a month, monthly or custom (hours or days), counted from the last time it was done; or at set times (up to 6, e.g. 08:00 and 20:00)."
               - "Turn them on: Under your household's name on Today, tap 'Turn on' next to 🔔 Reminders. Each owner and caregiver chooses for themselves; viewers don't get reminders."
               - "See them on Today: e.g. '🧽 Fountain cleaned due in 4 days' or '🚽 Scooped due at 20:00'."
           - title: "When and How They Arrive"
@@ -1583,7 +1602,6 @@ en:
       caregiver: "Caregiver"
       viewer: "Viewer"
     show:
-      reminders_every: "Reminders: every"
       reminder_for: "Reminder for %{job}"
       unit:
         hours: "hours"
@@ -1651,15 +1669,28 @@ en:
       delete_anyway: "Delete my account, household and %{pets}"
       delete_anyway_confirm: "Delete your account, your household, its %{pets} and all their records? This can't be undone."
       care_spots: "Litter boxes and water spots"
-      care_spots_explanation: "Each one gets its own buttons on the Today page. A fountain also has 🔄 Filter changed."
+      care_spots_explanation: "Each one gets its own buttons on the Today page. Tap one to change its name and reminders."
       spot_name: "Name"
       spot_kind: "Kind"
-      spot_name_placeholder: "e.g. Upstairs box"
-      save: "Save"
       move_up: "Move up"
       move_down: "Move down"
       remove_spot_confirm: "Remove %{name}? It disappears from the Today page; its past records stay."
-      add_spot: "Add"
+      add_spot: "Add a litter box or water spot"
+      header: "My household"
+      people: "People"
+      email_label: "Their email"
+      viewer_name_label: "Who it's for"
+      records: "Records"
+      download_hint: "A CSV file, in your household's time zone"
+      ownership: "Ownership"
+      transfer_to: "Hand it to"
+      every_amount:
+        days:
+          one: "Every day"
+          other: "Every %{count} days"
+        hours:
+          one: "Every hour"
+          other: "Every %{count} hours"
   household_invitations:
     create:
       notice: "Invitation sent to %{email}."

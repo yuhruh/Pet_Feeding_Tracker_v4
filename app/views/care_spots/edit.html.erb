@@ -1,0 +1,31 @@
+<% content_for :title, care_spot_name(@spot) %>
+<div class="mx-auto w-full max-w-lg px-4 pt-6 text-slate-900 dark:text-slate-100">
+  <%= web_back_link "‹ #{t('.back')}", household_path(anchor: "care_spots"), class: "text-sm #{settings_class(:muted)} hover:underline" %>
+  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true"><%= CareEventsHelper::SPOT_ICONS[@spot.kind] %></span> <%= care_spot_name(@spot) %></h1>
+  <p class="mb-5 text-sm <%= settings_class(:muted) %>"><%= t('.subline', kind: t("care_spots.kinds.#{@spot.kind}")) %></p>
+
+  <%= render "form", spot: @spot %>
+
+  <h2 class="<%= settings_class(:heading) %>"><%= t('.order') %></h2>
+  <div id="<%= dom_id(@spot, :order) %>" class="<%= settings_class(:group) %>">
+    <div class="<%= settings_class(:row) %> justify-between">
+      <span class="text-sm"><%= t('.position', number: @position + 1, count: @spot_count) %></span>
+      <span class="flex gap-2">
+        <% unless @position.zero? %>
+          <%= button_to move_household_care_spot_path(@spot), method: :patch, params: { direction: "up" }, class: settings_class(:button) do %><span aria-hidden="true">↑</span> <%= t("households.show.move_up") %><% end %>
+        <% end %>
+        <% unless @position == @spot_count - 1 %>
+          <%= button_to move_household_care_spot_path(@spot), method: :patch, params: { direction: "down" }, class: settings_class(:button) do %><span aria-hidden="true">↓</span> <%= t("households.show.move_down") %><% end %>
+        <% end %>
+      </span>
+    </div>
+  </div>
+
+  <div class="mt-6 text-center">
+    <%= button_to t('.remove', kind: t("care_spots.kinds.#{@spot.kind}").downcase), household_care_spot_path(@spot), method: :delete,
+          form: { data: { turbo_confirm: t("households.show.remove_spot_confirm", name: care_spot_name(@spot)) } },
+          class: settings_class(:danger_link) %>
+  </div>
+
+  <%= render "bottom_bar", submit: t('.save') %>
+</div>

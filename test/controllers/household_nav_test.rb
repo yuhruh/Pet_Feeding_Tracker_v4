@@ -31,10 +31,11 @@ class HouseholdNavTest < ActionDispatch::IntegrationTest
     assert_select "a[href='#{household_care_records_path(**L)}']", count: 0
   end
 
-  test "the care records button on the household page is amber" do
+  test "the household page links to the care records and their CSV" do
     log_in_as(users(:one))
     get household_url(**L)
 
-    assert_select "#care_records a.bg-amber-200.text-amber-700[href='#{household_care_records_path(**L)}']"
+    assert_select "#care_records a[href='#{household_care_records_path(**L)}']", text: /View and change care records/
+    assert_select "#care_records a[href='#{household_care_records_path(format: :csv, **L)}'][data-turbo=false]"
   end
 end

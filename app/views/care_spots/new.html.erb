@@ -1,0 +1,10 @@
+<% content_for :title, t('.title') %>
+<div class="mx-auto w-full max-w-lg px-4 pt-6 text-slate-900 dark:text-slate-100">
+  <%= web_back_link "‹ #{t('care_spots.edit.back')}", household_path(anchor: "care_spots"), class: "text-sm #{settings_class(:muted)} hover:underline" %>
+  <h1 class="mt-2 text-2xl font-bold"><%= t('.title') %></h1>
+  <p class="mb-5 text-sm <%= settings_class(:muted) %>"><%= t('.subline') %></p>
+
+  <%= render "form", spot: @spot %>
+
+  <%= render "bottom_bar", submit: t('.add') %>
+</div>

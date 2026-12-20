@@ -1,7 +1,7 @@
 require "application_system_test_case"
 
-# On a phone or tablet, the litter box and water spot rows stay inside their list
-# and the page doesn't scroll sideways.
+# On a phone or tablet, the household page's rows and a spot's own page stay inside
+# their lists and the page doesn't scroll sideways.
 class HouseholdPageLayoutTest < ApplicationSystemTestCase
   LOCALE = I18n.default_locale
 
@@ -20,20 +20,22 @@ class HouseholdPageLayoutTest < ApplicationSystemTestCase
 
   test "care spot rows and the forms fit on small screens" do
     sign_in_as(@owner)
+    spot = @household.care_spots.find_by!(name: "Study Room")
     [ 320, 375, 600, 800 ].each do |width|
       screen(width)
-      visit household_url(locale: LOCALE)
-
-      outside = page.evaluate_script(<<~JS)
-        (() => {
-          const list = document.querySelector("#care_spots ul").getBoundingClientRect();
-          return [...document.querySelectorAll("#care_spots ul li *")]
-            .filter((el) => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().right > list.right + 0.5)
-            .map((el) => el.outerHTML.slice(0, 80));
-        })()
-      JS
-      assert_empty outside, "at #{width}px"
-      assert_equal width, page.evaluate_script("document.documentElement.scrollWidth"), "no sideways scrolling at #{width}px"
+      { household_url(locale: LOCALE) => "#household", edit_household_care_spot_url(spot, locale: LOCALE) => "#care_spot_form" }.each do |url, box|
+        visit url
+        outside = page.evaluate_script(<<~JS)
+          (() => {
+            const box = document.querySelector("#{box}").getBoundingClientRect();
+            return [...document.querySelectorAll("#{box} *")]
+              .filter((el) => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().right > box.right + 0.5)
+              .map((el) => el.outerHTML.slice(0, 80));
+          })()
+        JS
+        assert_empty outside, "#{url} at #{width}px"
+        assert_equal width, page.evaluate_script("document.documentElement.scrollWidth"), "no sideways scrolling on #{url} at #{width}px"
+      end
     end
   end
 end
