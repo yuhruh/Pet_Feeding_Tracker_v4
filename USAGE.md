@@ -44,6 +44,7 @@ This guide provides detailed instructions on how to use the key features of Pet 
 - [Health Checks](#health-checks)
   - [Adding a Health Check](#adding-a-health-check)
   - [Reading Reports with AI](#reading-reports-with-ai)
+- [Vet Visits](#vet-visits)
 - [Progressive Web App (PWA)](#progressive-web-app-pwa)
 
 ## User Account
@@ -306,6 +307,16 @@ Keep your pet's checkups and blood test results in one place and see how they ch
 1.  **Add your Gemini API key:** on your account page, tap **Edit** and paste your own Google Gemini API key under **Health report photos** (tap **How to get a free key** for the steps).
 2.  **Fill it from photos:** on the health check form, tap **Choose** under **Fill it from photos** and pick photos of the report (up to 5 photos, 10 MB each, 14 MB in total).
 3.  **Check the results:** Gemini fills in the values it finds and says how many it filled (e.g. `Filled 34 of 41 values`). Filled boxes stay **outlined in green** until you change them. Check them against the report, then save; nothing is saved until you do.
+
+## Vet Visits
+
+Prepare questions before a vet visit and record the vet's answers afterwards. Open it from your pet's profile.
+
+-   **Each visit is a card,** newest first: the vet, the purpose and how long it took (and how long you waited, which is part of that time) at the top, then each question with the vet's answer, or **No answer yet**.
+-   **Prepare a visit (owner):** the visit date, your questions, and if you like the vet's name, the purpose (vaccination, checkup, dental cleaning, surgery, grooming, emergency, follow-up or other) and the times.
+-   **Share it:** add other members by email so they can see those questions and help answer them. The owner sees who each question is shared with.
+-   **Edit all:** turns every question and answer into a text box, to fill in all the answers at once; **Save all changes** at the bottom saves them together. Members can change only the answers.
+-   **Edit** on a question opens its full form; the owner can also **Delete** it.
 
 ## Progressive Web App (PWA)
 

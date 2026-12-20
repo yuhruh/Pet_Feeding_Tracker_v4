@@ -1,166 +1,127 @@
 <% content_for :title, t('.title', petname: @pet.petname.capitalize) %>
+<% owner = @pet.owner == Current.user %>
+<% muted = settings_class(:muted) %>
+<% field = settings_class(:field) %>
+<% chip = "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs" %>
+<% plain_chip = "#{chip} bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-200" %>
+<% amber_chip = "#{chip} bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" %>
 
+<%# "Edit all" (bulk-edit) swaps every question and answer for a text box, saved together at the bottom. %>
 <%= form_with url: batch_update_pet_vet_visits_path(@pet), method: :patch, local: true, data: { controller: "bulk-edit" } do |form| %>
+  <div id="vet_visits_page" class="mx-auto w-full max-w-2xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
+    <%= web_back_link "‹ #{t('.back_to_pet', petname: @pet.petname.capitalize)}", pet_path(@pet), class: "text-sm #{muted} hover:underline" %>
+    <h1 class="mt-2 text-2xl font-bold md:text-3xl"><span aria-hidden="true">🩺</span> <%= t('.header', petname: @pet.petname.capitalize) %></h1>
+    <p class="text-sm <%= muted %>"><%= t('.intro') %></p>
 
-  <div class="container mx-auto border-4 border-amber-600 rounded-lg shadow-2xl mb-6 p-6 w-full md:w-4/5 bg-white dark:bg-gray-900">
-    <div class="flex flex-col justify-center items-center mb-6">
-      <h1 class="text-center font-bold text-3xl text-amber-700 dark:text-amber-500 underline underline-offset-8 decoration-amber-700 decoration-2 capitalize md:text-4xl">
-        <%= t('.header', petname: @pet.petname.capitalize) %>
-      </h1>
-
-      <% # Show Vet Name, Purpose, Consultation Time & Waiting Time at the very top of the entire questions list %>
-      <% latest_visit = @vet_visits.detect { |v| v.vet_name.present? || v.consultation_time.present? || v.waiting_time.present? || v.purpose.present? } || @vet_visits.first %>
-      <% if latest_visit && (latest_visit.vet_name.present? || latest_visit.consultation_time.present? || latest_visit.waiting_time.present? || latest_visit.purpose.present?) %>
-        <div class="mt-4 p-4 bg-amber-50/55 dark:bg-gray-800/50 border-2 border-amber-200 dark:border-gray-700 rounded-xl text-center max-w-md w-full shadow-sm">
-          <h2 class="font-bold text-xs text-amber-800 dark:text-amber-400 mb-1 tracking-wider uppercase">
-            <%= t('.latest_visit_info', default: "Vet Visit Info") %> (<%= latest_visit.visit_date %>)
-          </h2>
-          <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-1 text-sm text-gray-700 dark:text-gray-300 font-medium">
-            <% if latest_visit.vet_name.present? %>
-              <div>👨‍⚕️ <%= t('.vet_name_label') %>: <span class="text-gray-900 dark:text-white font-bold"><%= latest_visit.vet_name %></span></div>
-            <% end %>
-            <% if latest_visit.purpose.present? %>
-              <div>📋 <%= t('.purpose_label', default: 'Purpose') %>: <span class="text-gray-900 dark:text-white font-bold"><%= t("vet_visits.purpose_options.#{latest_visit.purpose}") %></span></div>
-            <% end %>
-            <% if latest_visit.consultation_time.present? %>
-              <div>⏱️ <%= t('.duration_label') %>: <span class="text-gray-900 dark:text-white font-bold"><%= latest_visit.consultation_time %> <%= t('.minutes', default: 'mins') %></span></div>
-            <% end %>
-            <% if latest_visit.waiting_time.present? %>
-              <div>⏳ <%= t('.waiting_label', default: 'Waiting') %>: <span class="text-gray-900 dark:text-white font-bold"><%= latest_visit.waiting_time %> <%= t('.minutes', default: 'mins') %></span></div>
-            <% end %>
-          </div>
-          <% if latest_visit.waiting_time.present? && latest_visit.consultation_time.present? %>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1"><%= t('.waiting_time_note', default: 'Waiting time is included in the total consultation time above.') %></p>
-          <% end %>
-        </div>
+    <div data-bulk-edit-target="viewState" class="mt-4 flex flex-wrap gap-2">
+      <% if owner %>
+        <%= link_to new_pet_vet_visit_path(@pet), class: settings_class(:primary) do %><span aria-hidden="true">＋</span> <%= t('.add_new_visit') %><% end %>
       <% end %>
-    </div>
-
-    <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-6">
-      <% if @pet.owner == Current.user %>
-        <%= link_to t('.add_new_visit'), new_pet_vet_visit_path(@pet), class: "text-center rounded-md px-5 py-2.5 text-white bg-amber-600 hover:bg-white hover:text-amber-600 border-2 border-amber-600 font-semibold cursor-pointer transition duration-300 w-full md:w-auto" %>
-      <% end %>
-
       <% if @vet_visits.any? %>
-        <button type="button"
-                data-bulk-edit-target="editButton"
-                data-action="click->bulk-edit#toggleEdit"
-                class="text-center rounded-md px-5 py-2.5 text-white bg-green-600 hover:bg-white hover:text-green-600 border-2 border-green-600 font-semibold cursor-pointer transition duration-300 w-full md:w-auto">
-          <%= t('.edit_all_visits', default: "Edit All") %>
-        </button>
-
-        <%= form.submit t('.save_all_changes', default: "Save Changes"),
-                        data: { bulk_edit_target: "saveButton" },
-                        class: "hidden text-center rounded-md px-5 py-2.5 text-white bg-green-600 hover:bg-white hover:text-green-600 border-2 border-green-600 font-semibold cursor-pointer transition duration-300 w-full md:w-auto" %>
-
-        <button type="button"
-                data-bulk-edit-target="cancelButton"
-                data-action="click->bulk-edit#toggleEdit"
-                class="hidden text-center rounded-md px-5 py-2.5 text-white bg-gray-500 hover:bg-white hover:text-gray-500 border-2 border-gray-500 font-semibold cursor-pointer transition duration-300 w-full md:w-auto">
-          <%= t('.cancel', default: "Cancel") %>
+        <button type="button" data-action="click->bulk-edit#toggleEdit" class="<%= settings_class(:button) %> cursor-pointer">
+          <span aria-hidden="true">✏️</span> <%= t('.edit_all_visits') %>
         </button>
       <% end %>
     </div>
+    <p data-bulk-edit-target="editState" class="hidden mt-4 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100">
+      <span aria-hidden="true">✏️</span> <%= t(owner ? '.editing_note' : '.editing_note_member') %>
+    </p>
 
-    <div id="vet_visits" class="space-y-6">
+    <div id="vet_visits">
       <% if @vet_visits.any? %>
         <% @vet_visits.group_by(&:visit_date).each do |visit_date, visits| %>
           <% first_visit = visits.first %>
-          <div class="border-2 border-amber-200 rounded-xl p-6 shadow-md bg-amber-50/30 dark:bg-gray-800/50 space-y-4">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-amber-200 pb-3 gap-2">
-              <div>
-                <span class="text-sm font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wider"><%= t('.visit_date') %>:</span>
-                
-                <span data-bulk-edit-target="viewState" class="ml-1 text-lg font-bold text-gray-800 dark:text-white">
-                  <%= visit_date %>
-                </span>
-
-                <div data-bulk-edit-target="editState" class="hidden ml-1 inline-block">
-                  <% if @pet.owner == Current.user %>
-                    <%= form.date_field "vet_visits[#{first_visit.id}][visit_date]", value: visit_date, class: "rounded-md border border-gray-300 dark:border-gray-700 px-3 py-1 bg-white dark:bg-gray-800 dark:[color-scheme:dark] text-gray-800 dark:text-white font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500" %>
-                  <% else %>
-                    <span class="text-lg font-bold text-gray-800 dark:text-white"><%= visit_date %></span>
-                  <% end %>
-                </div>
-              </div>
-              <div class="text-sm text-gray-500 space-y-1 md:text-right">
-                <div><%= t('.created_date') %>: <%= first_visit.created_at.to_date %></div>
-              </div>
-            </div>
-
-            <div class="space-y-4 pt-2">
-              <% visits.each do |visit| %>
-                <div class="border border-amber-100 dark:border-gray-700 p-4 rounded-lg bg-white/50 dark:bg-gray-900/50 space-y-3">
-                  <div>
-                    <h4 class="font-bold text-sm text-amber-900 dark:text-amber-400"><%= t('.question_label') %>:</h4>
-                    
-                    <p data-bulk-edit-target="viewState" class="text-gray-700 dark:text-gray-200 italic">
-                      <%= visit.question %>
-                    </p>
-
-                    <div data-bulk-edit-target="editState" class="hidden">
-                      <% if @pet.owner == Current.user %>
-                        <%= form.text_area "vet_visits[#{visit.id}][question]", value: visit.question, rows: 2, class: "w-full rounded-md border border-gray-300 dark:border-gray-700 p-2 text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-white font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500" %>
-                      <% else %>
-                        <p class="text-gray-500 dark:text-gray-400 italic text-sm bg-gray-100 dark:bg-gray-800/80 p-2 rounded">
-                          <%= visit.question %>
-                        </p>
-                      <% end %>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 class="font-bold text-sm text-amber-900 dark:text-amber-400"><%= t('.answer_label') %>:</h4>
-                    
-                    <% if visit.answer.present? %>
-                      <p data-bulk-edit-target="viewState" class="text-gray-700 dark:text-gray-200">
-                        <%= visit.answer %>
-                      </p>
-                    <% else %>
-                      <p data-bulk-edit-target="viewState" class="text-gray-400 italic">
-                        <%= t('.no_answer_yet') %>
-                      </p>
-                    <% end %>
-
-                    <div data-bulk-edit-target="editState" class="hidden">
-                      <%= form.text_area "vet_visits[#{visit.id}][answer]", value: visit.answer, rows: 2, class: "w-full rounded-md border border-gray-300 dark:border-gray-700 p-2 text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500" %>
-                    </div>
-                  </div>
-
-                  <% if @pet.owner == Current.user && visit.members.any? %>
-                    <div class="pt-2">
-                      <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider"><%= t('.shared_members') %>:</span>
-                      <div class="flex flex-wrap gap-2 mt-1">
-                        <% visit.members.each do |member| %>
-                          <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">
-                            <%# Only the address the owner typed: the account's name isn't the owner's to learn. %><%= member.email_address %>
-                          </span>
-                        <% end %>
-                      </div>
-                    </div>
-                  <% end %>
-
-                  <div data-bulk-edit-target="viewState" class="flex flex-wrap items-center gap-3 pt-2 border-t border-amber-50 dark:border-gray-800">
-                    <%= link_to t('.edit'), edit_pet_vet_visit_path(@pet, visit), class: "text-center rounded-md px-4 py-2 text-green-600 bg-green-100 hover:bg-green-200 font-bold text-sm transition duration-300" %>
-                    <% if @pet.owner == Current.user %>
-                      <%= link_to t('.delete'), pet_vet_visit_path(@pet, visit), data: { turbo_method: :delete, turbo_confirm: t('.confirm_delete') }, class: "text-center rounded-md px-4 py-2 text-red-600 bg-red-100 hover:bg-red-200 font-bold text-sm transition duration-300" %>
-                    <% end %>
-                  </div>
-                </div>
+          <%# The visit's details: the first question of the day that has any. %>
+          <% info = visits.find { |v| v.vet_name.present? || v.purpose.present? || v.consultation_time.present? || v.waiting_time.present? } %>
+          <h2 class="<%= settings_class(:heading) %> flex flex-wrap items-center gap-2">
+            <span data-bulk-edit-target="viewState"><%= l(visit_date, format: :long) %></span>
+            <span data-bulk-edit-target="editState" class="hidden normal-case tracking-normal">
+              <% if owner %>
+                <%= form.date_field "vet_visits[#{first_visit.id}][visit_date]", value: visit_date, "aria-label": t('.visit_date'),
+                      class: "#{field} !py-1 text-sm dark:[color-scheme:dark]" %>
+              <% else %>
+                <%= l(visit_date, format: :long) %>
               <% end %>
-            </div>
-          </div>
+            </span>
+          </h2>
+          <section id="<%= dom_id(first_visit, :day) %>" class="<%= settings_class(:group) %>">
+            <% if info %>
+              <div data-bulk-edit-target="viewState" class="px-5 py-3">
+                <div class="flex flex-wrap gap-1.5">
+                  <% if info.vet_name.present? %><span class="<%= plain_chip %>"><span aria-hidden="true">👩‍⚕️</span> <%= info.vet_name %></span><% end %>
+                  <% if info.purpose.present? %><span class="<%= amber_chip %>"><span aria-hidden="true">📋</span> <%= t("vet_visits.purpose_options.#{info.purpose}") %></span><% end %>
+                  <% if info.consultation_time.present? %><span class="<%= plain_chip %>"><span aria-hidden="true">⏱️</span> <%= t('.duration_chip', count: info.consultation_time) %></span><% end %>
+                  <% if info.waiting_time.present? %><span class="<%= plain_chip %>"><span aria-hidden="true">⏳</span> <%= t('.waiting_chip', count: info.waiting_time) %></span><% end %>
+                </div>
+                <% if info.waiting_time.present? && info.consultation_time.present? %>
+                  <p class="mt-1.5 text-xs <%= muted %>"><%= t('.waiting_time_note') %></p>
+                <% end %>
+              </div>
+            <% end %>
+
+            <% visits.each do |visit| %>
+              <div id="<%= dom_id(visit) %>" class="px-5 py-3.5">
+                <%# Reading %>
+                <div data-bulk-edit-target="viewState">
+                  <div class="flex gap-2">
+                    <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sky-100 text-[11px] font-bold text-sky-800 dark:bg-sky-500/20 dark:text-sky-200" aria-hidden="true">Q</span>
+                    <p class="min-w-0 whitespace-pre-line text-sm font-medium"><span class="sr-only"><%= t('.question_label') %>: </span><%= visit.question %></p>
+                  </div>
+                  <div class="mt-2 flex gap-2">
+                    <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200" aria-hidden="true">A</span>
+                    <% if visit.answer.present? %>
+                      <p class="min-w-0 whitespace-pre-line text-sm <%= muted %>"><span class="sr-only"><%= t('.answer_label') %>: </span><%= visit.answer %></p>
+                    <% else %>
+                      <span class="<%= amber_chip %>"><%= t('.no_answer_yet') %></span>
+                    <% end %>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pl-7">
+                    <% if owner && visit.members.any? %>
+                      <%# Only the address the owner typed: the account's name isn't the owner's to learn. %>
+                      <span class="min-w-0 break-all text-xs <%= muted %>"><span aria-hidden="true">👥</span> <%= t('.shared_with', emails: visit.members.map(&:email_address).to_sentence) %></span>
+                    <% else %>
+                      <span></span>
+                    <% end %>
+                    <span class="ml-auto flex items-center gap-4 text-sm">
+                      <%= link_to t('.edit'), edit_pet_vet_visit_path(@pet, visit), class: "text-sky-700 hover:underline dark:text-sky-400" %>
+                      <% if owner %>
+                        <%= link_to t('.delete'), pet_vet_visit_path(@pet, visit), data: { turbo_method: :delete, turbo_confirm: t('.confirm_delete') }, class: settings_class(:danger_link) %>
+                      <% end %>
+                    </span>
+                  </div>
+                </div>
+
+                <%# Edit all %>
+                <div data-bulk-edit-target="editState" class="hidden space-y-2">
+                  <div>
+                    <label for="vet_visits_<%= visit.id %>_question" class="text-xs font-medium <%= muted %>"><%= t('.question_label') %></label>
+                    <% if owner %>
+                      <%= form.text_area "vet_visits[#{visit.id}][question]", value: visit.question, rows: 3, id: "vet_visits_#{visit.id}_question", class: "#{field} mt-1 w-full text-sm" %>
+                    <% else %>
+                      <p class="mt-1 whitespace-pre-line rounded-lg bg-slate-100 p-2 text-sm <%= muted %> dark:bg-slate-900/40"><%= visit.question %></p>
+                    <% end %>
+                  </div>
+                  <div>
+                    <label for="vet_visits_<%= visit.id %>_answer" class="text-xs font-medium <%= muted %>"><%= t('.answer_label') %></label>
+                    <%= form.text_area "vet_visits[#{visit.id}][answer]", value: visit.answer, rows: 3, id: "vet_visits_#{visit.id}_answer",
+                          placeholder: t('.answer_placeholder'), class: "#{field} mt-1 w-full text-sm" %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </section>
         <% end %>
       <% else %>
-        <div class="text-center py-4">
-          <p class="text-gray-500 text-lg mb-4"><%= t('.no_visits', petname: @pet.petname.capitalize) %></p>
-        </div>
+        <p class="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm <%= muted %> dark:border-slate-600"><%= t('.no_visits', petname: @pet.petname.capitalize) %></p>
       <% end %>
     </div>
 
-    <div class="flex justify-center mt-6">
-      <%= link_to t('.back_to_pet', petname: @pet.petname.capitalize), pet_path(@pet), class: "text-center rounded-md px-5 py-2.5 text-white bg-gray-500 hover:bg-white hover:text-gray-500 border-2 border-gray-500 inline-block font-semibold cursor-pointer transition duration-300" %>
-    </div>
+    <% if @vet_visits.any? %>
+      <%# Edit all: one save for everything. %>
+      <div data-bulk-edit-target="editState" class="hidden sticky bottom-0 z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/95">
+        <button type="button" data-action="click->bulk-edit#toggleEdit" class="<%= settings_class(:button) %> cursor-pointer"><%= t('.cancel') %></button>
+        <%= form.submit t('.save_all_changes'), class: "#{settings_class(:primary)} cursor-pointer" %>
+      </div>
+    <% end %>
   </div>
-
 <% end %>
