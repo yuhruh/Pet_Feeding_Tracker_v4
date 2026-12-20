@@ -41,7 +41,7 @@ class SessionsController < ApplicationController
 
   def destroy
     terminate_session
-    redirect_to new_session_path, alert: t(".alert"), status: :see_other
+    redirect_to new_session_path, notice: t(".notice"), status: :see_other
   end
 
   def destroy_others

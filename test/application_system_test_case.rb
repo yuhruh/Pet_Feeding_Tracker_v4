@@ -23,7 +23,7 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
 
   def sign_in_as(user)
     visit new_session_url
-    assert_selector "h1", text: /Sign In Cat Trackers App/i
+    assert_selector "h1", text: /Welcome back/i
 
     find("#email_address").set(user.email_address)
     find("#password").set("password123")
