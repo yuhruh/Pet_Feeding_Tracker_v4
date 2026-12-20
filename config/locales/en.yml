@@ -315,6 +315,7 @@ en:
       delete: "Delete"
       add_to_trackers: "Add to trackers"
       from_trackers: "(tracker)"
+      tap_hint: "Tap a record to change or delete it."
     notice:
       change_time: "Change time:"
       minutes_ago:
@@ -331,7 +332,7 @@ en:
       notice: "Saved."
     undo:
       notice: "Undone."
-      too_late: "Undo works for 10 seconds after a tap. Use Change on the timeline instead."
+      too_late: "Undo works for 10 seconds after a tap. Tap the record under Last 24 hours to change or delete it instead."
   ownership_transfers:
     create:
       notice: "Offer sent to %{name}."
@@ -428,8 +429,29 @@ en:
         caregiver: "you're a caregiver"
         viewer: "you're a viewer"
       no_cats: "No pets here yet."
-      pet_trackers: "%{pet}'s trackers and charts"
-      pet_charts: "%{pet}'s charts"
+      needs_doing: "Needs doing"
+      record_care: "Record care"
+      status: "Latest care"
+      done: "Done ✓"
+      done_label: "%{spot}: %{job} done"
+      all_done: "All done for now"
+      next: "Next: %{what} %{when}"
+      trackers: "Trackers"
+      charts: "Charts"
+      due:
+        overdue:
+          one: "1 day overdue"
+          other: "%{count} days overdue"
+        today: "due today"
+        tomorrow: "due tomorrow"
+        in_days:
+          one: "in 1 day"
+          other: "in %{count} days"
+        at: "due at %{time}"
+        tomorrow_at: "due tomorrow at %{time}"
+        "on": "due %{when}"
+        overdue_since: "overdue since %{when}"
+        late: "%{time} not done"
       transfer_offer: "%{owner} wants to hand %{household} to you."
       review_offer: "Review"
   household_memberships:
@@ -633,7 +655,7 @@ en:
               - "Someone who only helps can still add their own pet from their account page ('Add my own pet'), which creates their own household."
       - id: "today"
         title: "The Today Page"
-        description: "Today shows each household you're in: a row per litter box and water spot, a card per pet, and a timeline of the last 24 hours. Everyone's changes appear without reloading."
+        description: "Today shows each household you're in: Needs doing (reminders due soon), Record care (a row per litter box, water spot and pet, with its buttons), and the last 24 hours. Everyone's changes appear without reloading."
         groups:
           - title: "Recording Care"
             ordered: false
@@ -641,13 +663,14 @@ en:
               - "One tap records what you did, now: 🍽 Fed, ⚖️ Weight (enter the kg), 💊 Meds, 🚽 Scooped / ♻️ Full change / 🧽 Box cleaned, 💧 Refilled / 🧽 Cleaned / 🔄 Filter changed."
               - "A notice appears with Undo (10 seconds), '5 · 10 · 15 min ago' to change the time, and 'Add details'."
               - "'Record it again?' appears if the same care was just recorded by anyone in the last 30 minutes."
-              - "Feeding details suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with 'Add to trackers'."
+              - "Needs doing lists the jobs that are overdue (in red), due today or tomorrow, and set times today not done yet. 'Done ✓' records that job, the same as its button under Record care. When nothing is due, it says 'All done for now' and what comes next."
+              - "Feeding details suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with 'Add to trackers' on its page."
           - title: "Fixing a Record"
             ordered: false
             items:
               - "Undo right after a tap (10 seconds)."
-              - "Change a record on the timeline: the time (caregivers up to 7 days back; the owner any past time), the jobs, the details or a note."
-              - "Delete a mistaken record after you confirm; it is removed from Today, the charts, the CSV and reminders."
+              - "Tap a record under Last 24 hours to open it, and change the time (caregivers up to 7 days back; the owner any past time), the jobs, the details or a note."
+              - "Delete a mistaken record from its page after you confirm; it is removed from Today, the charts, the CSV and reminders."
               - "The owner can change and delete any record, however old; a caregiver their own records, for 24 hours."
           - title: "Litter Observations"
             ordered: false
@@ -659,7 +682,7 @@ en:
             items:
               - "Open it from the menu (My household ▾ → 📋 Care records) or the household page's 'View and change care records' button."
               - "Pick a day (or Previous day, Next day, Today), and filter by pet or spot and by type."
-              - "Every record has Change and Delete, on any day. Afterwards you're back on the same day, with the same filters."
+              - "Tap any record, on any day, to change or delete it. Afterwards you're back on the same day, with the same filters."
               - "To keep a copy of everything, use 'Download care records (CSV)' on the household page."
       - id: "medications"
         title: "Medications"
@@ -680,7 +703,7 @@ en:
             items:
               - "Choose how often (owner): On the household page, tap a litter box or water spot, then for each job choose 3 times a day, twice a day, daily, twice a week, weekly, every 2 weeks, twice a month, monthly or custom (hours or days), counted from the last time it was done; or at set times (up to 6, e.g. 08:00 and 20:00)."
               - "Turn them on: Under your household's name on Today, tap 'Turn on' next to 🔔 Reminders. Each owner and caregiver chooses for themselves; viewers don't get reminders."
-              - "See them on Today: e.g. '🧽 Fountain cleaned due in 4 days' or '🚽 Scooped due at 20:00'."
+              - "See them on Today, under Needs doing when they're overdue, due today or tomorrow: e.g. 'Kitchen · Fountain cleaned, 1 day overdue' or 'Upstairs box · Scooped, due at 20:00'."
           - title: "When and How They Arrive"
             ordered: false
             items:

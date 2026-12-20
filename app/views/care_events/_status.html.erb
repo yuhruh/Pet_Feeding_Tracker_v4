@@ -1,49 +1,70 @@
-<%# The rows for litter boxes and water spots, then one card per cat. Buttons only for people who may record care. %>
+<%# Each litter box and water spot, then each pet: when it was last looked after, and the buttons to
+    record care (only for people who may). pet_links: a link to each pet's trackers or charts. %>
 <% household = day.household %>
 <% zone = day.zone %>
-<ul class="divide-y divide-slate-200">
+<% pet_links = local_assigns.fetch(:pet_links, false) %>
+<% chip = "rounded-full border px-3 py-1 text-sm font-medium cursor-pointer" %>
+<%# Not clipped: the Weight and Meds panels open over the rows below. %>
+<ul class="<%= settings_class(:group).sub("overflow-hidden", "") %>">
   <% day.spots.each do |spot| %>
     <% last = day.last_done(spot) %>
-    <li id="<%= dom_id(spot) %>" class="py-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <span class="font-medium"><%= care_spot_name(spot) %></span>
+    <li id="<%= dom_id(spot) %>" class="px-5 py-3.5">
+      <div class="flex items-start gap-3">
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= CareEventsHelper::SPOT_ICONS[spot.kind] %></span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-semibold"><%= care_spot_name(spot) %></span>
+          <span class="block text-xs <%= settings_class(:muted) %>">
+            <% counts = day.today_counts(spot) %>
+            <% if last && counts.values.any? { |count| count > 1 } %>
+              <%# Several times today (checkpoint H2): "scooped 3× today · last 15:20 by Mom". %>
+              <%= t("care_events.status.today_counts", counts: counts.map { |action, count| t("care_events.status.times", job: care_action_done(spot, action), count: count) }.join(", "),
+                    when: care_when(last.occurred_at, day), person: care_person(last.actor)) %>
+            <% elsif last %>
+              <%= t("care_events.status.last", actions: last.actions.map { |action| care_action_done(spot, action) }.join(t("support.array.words_connector")),
+                    when: care_when(last.occurred_at, day), person: care_person(last.actor)) %>
+            <% else %>
+              <%= t("care_events.status.not_yet") %>
+            <% end %>
+          </span>
+        </span>
+      </div>
       <% if can_record %>
-        <span class="flex flex-wrap gap-2">
+        <div class="mt-2.5 flex flex-wrap gap-2 pl-10">
           <% CareEvent::SPOT_ACTIONS.fetch(spot.kind).each do |action| %>
             <%= button_to care_action_label(spot, action), care_events_path, params: { care_spot_id: spot.id, care_action: action },
-                  class: "rounded-full px-3 py-1 text-sm font-medium bg-sky-100 text-sky-800 border border-sky-200 cursor-pointer hover:bg-sky-200" %>
+                  class: "#{chip} border-sky-200 bg-sky-100 text-sky-800 hover:bg-sky-200 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-200" %>
           <% end %>
-        </span>
+        </div>
       <% end %>
-      <span class="text-sm text-gray-600 dark:text-gray-300">
-        <% counts = day.today_counts(spot) %>
-        <% if last && counts.values.any? { |count| count > 1 } %>
-          <%# Several times today (checkpoint H2): "scooped 3× today · last 15:20 by Mom". %>
-          <%= t("care_events.status.today_counts", counts: counts.map { |action, count| t("care_events.status.times", job: care_action_done(spot, action), count: count) }.join(", "),
-                when: care_when(last.occurred_at, day), person: care_person(last.actor)) %>
-        <% elsif last %>
-          <%= t("care_events.status.last", actions: last.actions.map { |action| care_action_done(spot, action) }.join(t("support.array.words_connector")),
-                when: care_when(last.occurred_at, day), person: care_person(last.actor)) %>
-        <% else %>
-          <%= t("care_events.status.not_yet") %>
-        <% end %>
-        <% day.routines(spot).each do |routine| %>
-          <%= render "care_events/routine_due", routine: routine, day: day %>
-        <% end %>
-      </span>
     </li>
   <% end %>
 
   <% day.pets.each do |pet| %>
     <% fed = day.last_fed(pet) %>
     <% weight = day.last_weight(pet) %>
-    <li id="<%= dom_id(pet, :care) %>" class="py-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <span class="font-semibold"><%= pet_display_name(pet) %></span>
+    <li id="<%= dom_id(pet, :care) %>" class="px-5 py-3.5">
+      <div class="flex items-start gap-3">
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= Pet::SPECIES_EMOJI.fetch(pet.species, "🐾") %></span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-semibold"><%= pet_display_name(pet) %></span>
+          <span class="block text-xs <%= settings_class(:muted) %>">
+            <%= fed ? t("care_events.status.fed", when: care_time(fed.first, zone), person: care_person(fed.last)) : t("care_events.status.not_fed") %>
+            <% if weight %>
+              · <%= t("care_events.status.weight", kg: format("%g", weight.value), when: care_when(weight.occurred_at, day)) %>
+            <% end %>
+            <%= render "care_events/meds_status", day: day, pet: pet %>
+          </span>
+        </span>
+        <% if pet_links %>
+          <%= link_to pet_trackers_path(pet), class: "shrink-0 text-xs text-sky-700 hover:underline dark:text-sky-400" do %><%= t(pet_links == :charts ? "today.show.charts" : "today.show.trackers") %> ›<% end %>
+        <% end %>
+      </div>
       <% if can_record %>
-        <span class="flex flex-wrap items-center gap-2">
+        <div class="mt-2.5 flex flex-wrap items-center gap-2 pl-10">
           <%= button_to t("care_events.buttons.fed"), care_events_path, params: { pet_id: pet.id, kind: "fed" },
-                class: "rounded-full px-3 py-1 text-sm font-medium bg-orange-100 text-orange-800 border border-orange-200 cursor-pointer hover:bg-orange-200" %>
+                class: "#{chip} border-orange-200 bg-orange-100 text-orange-800 hover:bg-orange-200 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-200" %>
           <details class="relative">
-            <summary class="list-none rounded-full px-3 py-1 text-sm font-medium bg-violet-100 text-violet-800 border border-violet-200 cursor-pointer hover:bg-violet-200"><%= t("care_events.buttons.weight") %></summary>
+            <summary class="list-none <%= chip %> border-violet-200 bg-violet-100 text-violet-800 hover:bg-violet-200 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-200"><%= t("care_events.buttons.weight") %></summary>
             <%= form_with url: care_events_path, method: :post, class: "absolute z-20 mt-1 flex items-center gap-2 p-2 bg-white border rounded-md shadow-lg dark:bg-slate-700" do |form| %>
               <%= hidden_field_tag :pet_id, pet.id %>
               <%= hidden_field_tag :kind, "weight" %>
@@ -53,15 +74,8 @@
             <% end %>
           </details>
           <%= render "care_events/meds_panel", day: day, pet: pet %>
-        </span>
+        </div>
       <% end %>
-      <span class="text-sm text-gray-600 dark:text-gray-300">
-        <%= fed ? t("care_events.status.fed", when: care_time(fed.first, zone), person: care_person(fed.last)) : t("care_events.status.not_fed") %>
-        <% if weight %>
-          · <%= t("care_events.status.weight", kg: format("%g", weight.value), when: care_when(weight.occurred_at, day)) %>
-        <% end %>
-        <%= render "care_events/meds_status", day: day, pet: pet %>
-      </span>
     </li>
   <% end %>
 </ul>

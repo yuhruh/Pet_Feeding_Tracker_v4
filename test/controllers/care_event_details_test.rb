@@ -73,7 +73,7 @@ class CareEventDetailsTest < ActionDispatch::IntegrationTest
   test "the owner adds a feeding to trackers, prefilled, and it then shows once" do
     @fed.update!(details: { food_type: "kibble", brand: "曙光", description: "無穀滋養鴨肉", amount_g: "40", dry_food_id: @bag.id })
     log_in_as(@owner)
-    get today_url(**L)
+    get edit_care_event_url(@fed, **L)
     assert_select "a[href='#{new_pet_tracker_path(@pet, care_event_id: @fed.id)}']"
 
     get new_pet_tracker_url(@pet, care_event_id: @fed.id, **L)
@@ -93,12 +93,13 @@ class CareEventDetailsTest < ActionDispatch::IntegrationTest
 
     get today_url(**L)
     assert_select "ol li", text: /無穀滋養鴨肉/, count: 1
+    get edit_care_event_url(@fed, **L)
     assert_select "a[href='#{new_pet_tracker_path(@pet, care_event_id: @fed.id)}']", count: 0
   end
 
   test "a caregiver gets no Add to trackers, and can't use one" do
     log_in_as(@mom)
-    get today_url(**L)
+    get edit_care_event_url(@fed, **L)
     assert_select "a[href='#{new_pet_tracker_path(@pet, care_event_id: @fed.id)}']", count: 0
     get new_pet_tracker_url(@pet, care_event_id: @fed.id, **L)
     assert_equal I18n.t("households.owner_only", petname: @pet.petname.capitalize), flash[:alert]

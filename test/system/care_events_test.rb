@@ -79,7 +79,8 @@ class CareEventsTest < ApplicationSystemTestCase
     click_on "Sign out", match: :first
     sign_in(@owner, lands_on: /my cats/i)
     visit today_url(locale: LOCALE)
-    within("##{ActionView::RecordIdentifier.dom_id(fed)}") { click_on "Add to trackers" }
+    find("##{ActionView::RecordIdentifier.dom_id(fed)} a").click # the record opens its page
+    click_on "Add to trackers"
     assert_field "tracker[brand]", with: "Aurora"
     choose "tracker_hungry_eat_right_away", allow_label_click: true # the owner adds what only they record
     click_on "Add a record for Aji", match: :first

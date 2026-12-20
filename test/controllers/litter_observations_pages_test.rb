@@ -25,7 +25,7 @@ class LitterObservationsPagesTest < ActionDispatch::IntegrationTest
   test "an old litter record shows as before, and its page offers the observations" do
     log_in_as(@mom)
     get today_url(**L)
-    assert_select "##{dom_id(@scooped)}", text: /Upstairs box: scooped · Mom\s*Change/
+    assert_select "##{dom_id(@scooped)} a[href='#{edit_care_event_path(@scooped, **L)}']", text: /Upstairs box: scooped\s*· Mom/
 
     get edit_care_event_url(@scooped, **L)
     assert_select "#litter_observations select[name=pet_id] option", count: 3, message: "not sure, Aji and Umi"

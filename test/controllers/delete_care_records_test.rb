@@ -33,8 +33,10 @@ class DeleteCareRecordsTest < ActionDispatch::IntegrationTest
   test "a caregiver deletes their own mistaken feeding; it's gone from Today and the status, and who deleted it is kept" do
     log_in_as(@mom)
     get today_url(**L)
-    assert_select "#{row} form[action='#{care_event_path(@fed)}'] input[name=_method][value=delete]"
-    assert_select "#{row} form[data-turbo-confirm*='Delete “Aji: fed” at']"
+    assert_select "#{row} a[href='#{edit_care_event_path(@fed, **L)}']", message: "the record opens its page"
+    get edit_care_event_url(@fed, **L)
+    assert_select "form[action='#{care_event_path(@fed, **L)}'] input[name=_method][value=delete]"
+    assert_select "form[data-turbo-confirm*='Delete “Aji: fed” at']"
 
     delete care_event_url(@fed, **L)
     assert_redirected_to today_url(**L)
@@ -51,7 +53,7 @@ class DeleteCareRecordsTest < ActionDispatch::IntegrationTest
   test "the owner deletes anyone's record; a caregiver not another's or an older one; viewers and outsiders never" do
     log_in_as(@dad)
     get today_url(**L)
-    assert_select "#{row} input[name=_method][value=delete]", count: 0
+    assert_select "#{row} a", count: 0, message: "not Dad's record to change"
     delete care_event_url(@fed, **L)
     assert_equal "You can delete your own records for 24 hours; the owner can delete any record.", flash[:alert]
     assert_not @fed.reload.undone?
@@ -59,7 +61,7 @@ class DeleteCareRecordsTest < ActionDispatch::IntegrationTest
     delete session_url(**L)
     log_in_as(@grandma)
     get today_url(**L)
-    assert_select "#{row} input[name=_method][value=delete]", count: 0
+    assert_select "#{row} a", count: 0
     delete care_event_url(@fed, **L)
     assert_equal I18n.t("care_events.not_allowed"), flash[:alert], "a viewer can't record care at all"
     assert_not @fed.reload.undone?
@@ -115,8 +117,9 @@ class DeleteCareRecordsTest < ActionDispatch::IntegrationTest
     @fed.update!(tracker: tracker)
     log_in_as(@owner)
     get today_url(**L)
-    assert_select "#{row} form[data-turbo-confirm*='tracker stays']"
     assert_no_match(/\(tracker\)/, css_select("#today_status, section").text)
+    get edit_care_event_url(@fed, **L)
+    assert_select "form[data-turbo-confirm*='tracker stays']"
 
     delete care_event_url(@fed, **L)
     assert_includes flash[:notice], "The tracker added from it stays."
@@ -156,7 +159,7 @@ class DeleteCareRecordsTest < ActionDispatch::IntegrationTest
       get today_url(**L)
       assert_select "h3", text: "Last 24 hours"
       assert_select "##{dom_id(late)}", text: /yesterday 23:50\s+🍽 Aji: fed · Userone/
-      assert_select "##{dom_id(late)} input[name=_method][value=delete]"
+      assert_select "##{dom_id(late)} a[href='#{edit_care_event_path(late, **L)}']"
       assert_select "##{dom_id(@fed)}", count: 0, message: "older than 24 hours"
       assert_select "##{dom_id(@pet, :care)}", text: /Not fed yet today/, message: "the status is still about today"
     end

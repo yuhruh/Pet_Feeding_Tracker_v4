@@ -82,6 +82,22 @@ class HouseholdDay
     @routines.fetch(spot.id, [])
   end
 
+  # When one reminder is next due, for "Needs doing" on Today. state is :overdue, :today,
+  # :tomorrow or :later; for "every … days" due_in is the days left (negative when
+  # overdue); for "every … hours" and set times, at is the moment.
+  Due = Struct.new(:spot, :routine, :state, :due_in, :at, :late, keyword_init: true) do
+    def needs_doing? = state != :later
+  end
+
+  # Every reminder's next due, soonest (most overdue) first.
+  def due_jobs(now: Time.current)
+    @due_jobs ||= spots.flat_map { |spot| routines(spot).filter_map { |routine| next_due(spot, routine, now) } }
+                       .sort_by { |due| [ due.state == :overdue ? 0 : 1, sort_time(due), spots.index(due.spot), due.routine.id ] }
+  end
+
+  # Overdue, due today or tomorrow, and set times today not done yet.
+  def needs_doing(now: Time.current) = due_jobs(now: now).select(&:needs_doing?)
+
   # The cat's medications in use today.
   def medications(pet)
     @medications ||= Medication.current.where(pet_id: pets.map(&:id)).order(:name).to_a
@@ -102,6 +118,33 @@ class HouseholdDay
 
   def last_given(medication)
     medication.care_events.kept.where(dose_status: "given").order(occurred_at: :desc).includes(:actor).first
+  end
+
+  def next_due(spot, routine, now)
+    if routine.mode_set_times?
+      slots = routine.slots([ date, date + 1 ]).reject(&:done?)
+      late = slots.find { |slot| slot.at.to_date == date && slot.status(now) == "late" }
+      return Due.new(spot: spot, routine: routine, state: :overdue, at: late.at, late: true) if late
+
+      slot = slots.find { |each| each.at + CareRoutine::LATE_AFTER > now }
+      return unless slot
+
+      Due.new(spot: spot, routine: routine, state: slot.at.to_date == date ? :today : :tomorrow, at: slot.at)
+    elsif routine.hourly?
+      at = routine.due_at
+      local = at.in_time_zone(zone).to_date
+      state = if at <= now then :overdue elsif local == date then :today elsif local == date + 1 then :tomorrow else :later end
+      Due.new(spot: spot, routine: routine, state: state, at: at)
+    else
+      due_in = (routine.due_on - date).to_i
+      state = if due_in.negative? then :overdue elsif due_in.zero? then :today elsif due_in == 1 then :tomorrow else :later end
+      Due.new(spot: spot, routine: routine, state: state, due_in: due_in)
+    end
+  end
+
+  # A job due on a day counts from that morning (reminders go at 9am).
+  def sort_time(due)
+    due.at || zone.local(date.year, date.month, date.day, 9) + due.due_in.days
   end
 
   def tracker_time(tracker)

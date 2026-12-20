@@ -40,9 +40,10 @@ class DeleteCareRecordTest < ApplicationSystemTestCase
 
     using_session(:mom) do
       sign_in(@mom, lands_on: "Today")
-      dismiss_confirm(/Delete “Aji: fed” at/) { within(entry) { click_on "Delete" } }
-      assert_selector entry
-      accept_confirm(/removed from Today, the charts and reminders/) { within(entry) { click_on "Delete" } }
+      find("#{entry} a").click # the record opens its page, which has Delete
+      dismiss_confirm(/Delete “Aji: fed” at/) { click_on "Delete" }
+      assert @fed.reload.deleted_by.nil?
+      accept_confirm(/removed from Today, the charts and reminders/) { click_on "Delete" }
       assert_text "Deleted. Aji: fed at"
       assert_no_selector entry
       assert_text "Not fed yet today"

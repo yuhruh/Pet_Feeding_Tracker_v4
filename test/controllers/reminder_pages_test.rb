@@ -59,20 +59,51 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
     assert_empty @fountain.care_routines
   end
 
-  test "Today shows when each job is due, also on the viewer page" do
-    @fountain.care_routines.create!(action: "cleaned", every_hours: 96, started_on: @today - 6)
-    @fountain.care_routines.create!(action: "filter_changed", every_hours: 360, started_on: @today)
-    @fountain.care_routines.create!(action: "refilled", every_hours: 24, started_on: @today - 1)
+  def needs_doing = "##{dom_id(@household, :needs_doing)}"
+  def due_row(routine) = "##{dom_id(routine, :due)}"
+
+  test "Needs doing on Today lists overdue jobs first, then today's, with Done; also on the viewer page" do
+    cleaned = @fountain.care_routines.create!(action: "cleaned", every_hours: 96, started_on: @today - 6)
+    filter = @fountain.care_routines.create!(action: "filter_changed", every_hours: 360, started_on: @today)
+    refilled = @fountain.care_routines.create!(action: "refilled", every_hours: 24, started_on: @today - 1)
 
     log_in_as(@mom)
     get today_url(**L)
-    assert_select "##{dom_id(@fountain)} .text-red-600", text: "🧽 Fountain cleaned 2 days overdue"
-    assert_select "##{dom_id(@fountain)}", text: /🔄 Filter changed due in 15 days/
-    assert_select "##{dom_id(@fountain)} .text-amber-700", text: "💧 Refilled due today"
+    assert_select "#{needs_doing} li", count: 2
+    assert_select "#{needs_doing} li:first-child#{due_row(cleaned)}", text: /Kitchen fountain · Fountain cleaned/
+    assert_select "#{due_row(cleaned)} .text-red-600", text: "2 days overdue"
+    assert_select "#{due_row(refilled)} .text-amber-700", text: "due today"
+    assert_select due_row(filter), count: 0, message: "due in 15 days"
+    assert_select "#{due_row(cleaned)} form[action='#{care_events_path(**L)}'] input[name=care_action][value=cleaned]"
+    assert_select "#{due_row(cleaned)} form input[name=care_spot_id][value='#{@fountain.id}']"
 
     link = @household.viewer_links.create!(name: "Grandma", created_by: @owner)
     get viewer_page_url(token: link.token, **L)
-    assert_select "##{dom_id(@fountain)}", text: /Fountain cleaned 2 days overdue/
+    assert_select "#{due_row(cleaned)}", text: /2 days overdue/
+    assert_select "#{needs_doing} button", count: 0
+  end
+
+  test "Done records the job like its button, and the job leaves Needs doing" do
+    cleaned = @fountain.care_routines.create!(action: "cleaned", every_hours: 96, started_on: @today - 6)
+    @fountain.care_routines.create!(action: "filter_changed", every_hours: 48, started_on: @today)
+
+    log_in_as(@mom)
+    assert_difference -> { CareEvent.count } do
+      post care_events_url(**L), params: { care_spot_id: @fountain.id, care_action: "cleaned" }
+    end
+    assert_equal [ "cleaned" ], CareEvent.last.actions
+    follow_redirect!
+    assert_select "#care_notice", text: /Kitchen fountain: fountain cleaned/
+    assert_select due_row(cleaned), count: 0
+    assert_select "#{needs_doing} li", count: 1
+    assert_select "#{needs_doing} li", text: /All done for now.*Next: 🔄 Kitchen fountain · Filter changed in 2 days/m
+  end
+
+  test "no reminders, no Needs doing" do
+    log_in_as(@mom)
+    get today_url(**L)
+    assert_select needs_doing, count: 0
+    assert_select "##{dom_id(@fountain)} button", text: "🧽 Fountain cleaned"
   end
 
   test "the owner and caregivers turn their own reminders on and off; viewers can't" do
@@ -125,8 +156,8 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
       log_in_as(@mom)
       get today_url(**L)
     end
-    assert_select "##{dom_id(box)} .text-emerald-700", text: "00:30 ✓ 00:20 by Mom"
-    assert_select "##{dom_id(box)} .text-gray-600", text: "23:59 due"
+    routine = box.care_routines.sole
+    assert_select "#{due_row(routine)} .text-amber-700", text: "due at 23:59", message: "00:30 is done"
     assert_select "##{dom_id(box)}", text: /scooped 2× today/
   end
 
@@ -136,7 +167,7 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
       log_in_as(@mom)
       get today_url(**L)
     end
-    assert_select "##{dom_id(box)} .text-red-600", text: "08:00 not done"
+    assert_select "#{due_row(box.care_routines.sole)} .text-red-600", text: "08:00 not done"
   end
 
   test "Today shows a due time for intervals under a day" do
@@ -145,11 +176,11 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
       scoop(at(9, 15))
       log_in_as(@mom)
       get today_url(**L)
-      assert_select "##{dom_id(box)}", text: /🚽 Scooped due at 17:15/
+      assert_select due_row(box.care_routines.sole), text: /Upstairs box · Scooped\s+due at 17:15/
     end
     travel_to(at(18)) do
       get today_url(**L)
-      assert_select "##{dom_id(box)} .text-red-600", text: "🚽 Scooped overdue since 17:15"
+      assert_select "#{due_row(box.care_routines.sole)} .text-red-600", text: "overdue since 17:15"
     end
   end
 

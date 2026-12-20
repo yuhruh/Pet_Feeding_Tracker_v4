@@ -50,11 +50,13 @@ class CareRecordsPagesTest < ActionDispatch::IntegrationTest
     assert_select "##{dom_id(@fed)}", text: /Aji: fed/
     assert_select "##{dom_id(@scooped)}"
     assert_select "##{dom_id(@fed)} a[href='#{edit_care_event_path(@fed, **L, return_date: @day.iso8601)}']"
-    assert_select "##{dom_id(@fed)} form input[name=return_date][value='#{@day.iso8601}']"
     assert_select "#next-day[href*='date=#{(@day + 1).iso8601}']"
 
     get edit_care_event_url(@fed, **L, return_date: @day.iso8601)
     assert_select "input[type=hidden][name=return_date][value='#{@day.iso8601}']"
+    assert_select "form input[name=_method][value=delete] ~ input[name=return_date][value='#{@day.iso8601}'], " \
+                  "form input[name=return_date][value='#{@day.iso8601}'] ~ input[name=_method][value=delete]",
+                  message: "Delete on the record's page goes back to that day too"
     assert_select "a[href='#{household_care_records_path(**L, date: @day.iso8601)}']", text: "Back to care records"
 
     patch care_event_url(@fed, **L), params: { return_date: @day.iso8601, note: "half a bowl" }
@@ -69,8 +71,9 @@ class CareRecordsPagesTest < ActionDispatch::IntegrationTest
   test "the owner changes and deletes records of any age, and moves a time any day back" do
     log_in_as(@owner)
     get page(date: (@today - 10).iso8601)
-    assert_select "##{dom_id(@old)} a", text: "Change"
-    assert_select "##{dom_id(@old)} input[name=_method][value=delete]"
+    assert_select "##{dom_id(@old)} a[href^='#{edit_care_event_path(@old, **L)}']"
+    get edit_care_event_url(@old, **L)
+    assert_select "input[name=_method][value=delete]"
 
     get edit_care_event_url(@old, **L, return_date: (@today - 10).iso8601)
     assert_select "input[name=occurred_at]:not([min])", message: "no earliest time for the owner"
@@ -119,8 +122,7 @@ class CareRecordsPagesTest < ActionDispatch::IntegrationTest
     get page(date: @day.iso8601, kind: "litter", subject: "spot-#{@box.id}")
     back = { return_date: @day.iso8601, return_kind: "litter", return_subject: "spot-#{@box.id}" }
     filtered = household_care_records_url(**L, date: @day.iso8601, kind: "litter", subject: "spot-#{@box.id}")
-    assert_select "##{dom_id(@scooped)} form input[name=return_kind][value=litter]"
-    assert_select "##{dom_id(@scooped)} form input[name=return_subject][value='spot-#{@box.id}']"
+    assert_select "##{dom_id(@scooped)} a[href='#{edit_care_event_path(@scooped, **L, **back)}']"
 
     get edit_care_event_url(@scooped, **L, **back)
     assert_select "input[type=hidden][name=return_kind][value=litter]"

@@ -207,20 +207,21 @@ Open **My household** from the menu (**My household ▾** → **🏠 Household s
 
 ## The Today Page
 
-**Today** shows each household you're in: a row per litter box and water spot, a card per pet, and a **timeline of the last 24 hours**. Everyone's changes appear without reloading.
+**Today** shows each household you're in: **Needs doing** (reminders due soon), **Record care** (a row per litter box, water spot and pet, with its buttons) and the **last 24 hours**. Everyone's changes appear without reloading.
 
 ### Recording Care
 
 -   **One tap** records what you did, now: 🍽 **Fed**, ⚖️ **Weight** (enter the kg), 💊 **Meds**, 🚽 **Scooped** / ♻️ **Full change** / 🧽 **Box cleaned**, 💧 **Refilled** / 🧽 **Cleaned** / 🔄 **Filter changed**.
 -   **A notice** appears with **Undo** (10 seconds), **5 · 10 · 15 min ago** to change the time, and **Add details**. For water, tick the other jobs you did in the same notice.
 -   **"Record it again?"** appears if the same care was just recorded (by anyone): feeding and water within 30 minutes, the same litter job within 30 minutes.
--   **Feeding details** (food type, brand, amount) suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with **Add to trackers**.
+-   **Needs doing** lists the jobs that are overdue (in red), due today or tomorrow, and set times today not done yet. **Done ✓** records that job, the same as its button under Record care. When nothing is due, it says **All done for now** and what comes next.
+-   **Feeding details** (food type, brand, amount) suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with **Add to trackers** on its page.
 
 ### Fixing a Record: Undo, Change, Delete
 
 -   **Undo** right after a tap (10 seconds).
--   **Change** on the timeline: the time (caregivers up to 7 days back; the owner any past time), the jobs, the details or a note.
--   **Delete** on the timeline or the details page removes a mistaken record from Today, the charts, the CSV and reminders, after you confirm.
+-   **Change:** tap a record under Last 24 hours to open it, and change the time (caregivers up to 7 days back; the owner any past time), the jobs, the details or a note.
+-   **Delete** on the record's page removes a mistaken record from Today, the charts, the CSV and reminders, after you confirm.
 -   **Who:** the owner can change and delete any record, however old; a caregiver their own records, for 24 hours.
 
 ### Litter Observations
@@ -231,7 +232,7 @@ In a litter record's **Add details**: which pet (if you know), pee clumps, the n
 
 -   **Open it** from the menu (**My household ▾** → **📋 Care records**) or the household page's **View and change care records** row.
 -   **Pick a day** (or **Previous day**, **Next day**, **Today**), and filter by **pet or spot** and by **type**.
--   **Every record** has **Change** and **Delete**, on any day. Afterwards you're back on the same day, with the same filters.
+-   **Tap any record**, on any day, to change or delete it. Afterwards you're back on the same day, with the same filters.
 -   **Care by day:** each pet's trackers page (and the viewer page) has a chart of each day's 🍽 feeding taps, 🚽 litter jobs, 💧 water jobs, 💊 doses given and not given, and litter observations, each in its own soft color.
 
 ### Medications
@@ -243,7 +244,7 @@ In a litter record's **Add details**: which pet (if you know), pee clumps, the n
 ## Reminders
 
 -   **Set them up (owner):** on the household page, tap a litter box or water spot, then for each job choose how often: **3 times a day, twice a day, daily, twice a week, weekly, every 2 weeks, twice a month, monthly, custom** (hours or days), counted from the last time it was done; or **at set times** (up to 6, e.g. 08:00 and 20:00).
--   **See them on Today:** "🧽 Fountain cleaned due in 4 days", "🚽 Scooped due at 20:00", or for set times "08:00 ✓ 07:55 by Mom · 20:00 due".
+-   **See them on Today,** under **Needs doing** when they're overdue, due today or tomorrow: "Kitchen · Fountain cleaned, 1 day overdue", "Upstairs box · Scooped, due at 20:00", or for a set time not done an hour later "08:00 not done". Tap **Done ✓** when you've done it.
 -   **Get them:** under your household's name on Today, tap **Turn on** next to 🔔 Reminders. Each owner and caregiver chooses for themselves; viewers don't get reminders.
 -   **When:** a job due on a day is sent at **9am** in your time zone; a shorter interval when it's due, between 9am and 9pm; a set time at that time. If it's still not done, there's one follow-up. Overdue doses are reminded once.
 -   **How:** choose on your account page, under **🔔 How you get reminders**: **App notification**, **LINE** (if you signed in with LINE) or **Email**. It's one choice for all your reminders. Until you choose, it's the Android app if you use it, else LINE, else email. Today shows which one, with a **How reminders come** link.

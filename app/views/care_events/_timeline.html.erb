@@ -1,44 +1,45 @@
 <%# The last 24 hours of records in one household, newest first, or the entries given (the care records page, which passes
-    `back`: its day and filters, so changing or deleting goes back to the same view). Links to change or delete a record only
-    where the reader may. %>
+    `back`: its day and filters, so changing or deleting goes back to the same view). A record the reader may change is
+    a row that opens its page, where it can also be deleted (and a feeding added to the trackers). %>
 <% entries = local_assigns.fetch(:entries) { day.timeline } %>
 <% back = local_assigns[:back] || {} %>
-<div class="mt-4">
-  <h3 class="font-semibold text-lg mb-2"><%= local_assigns[:title] || t("care_events.timeline.title") %></h3>
+<% muted = settings_class(:muted) %>
+<div class="mt-2">
+  <h3 class="<%= settings_class(:heading) %>"><%= local_assigns[:title] || t("care_events.timeline.title") %></h3>
   <% if entries.empty? %>
-    <p class="text-sm text-gray-600 dark:text-gray-300"><%= local_assigns[:empty] || t("care_events.timeline.empty") %></p>
+    <p class="<%= settings_class(:note) %> !text-sm"><%= local_assigns[:empty] || t("care_events.timeline.empty") %></p>
   <% else %>
-    <ol class="space-y-1 text-sm">
+    <% any_editable = false %>
+    <ol class="<%= settings_class(:group) %> text-sm">
       <% entries.each do |entry| %>
-        <li class="flex flex-wrap gap-x-2" <%= "id=#{dom_id(entry.event)}" if entry.event %>>
-          <span class="font-mono text-gray-500"><%= care_when(entry.at, day) %></span>
-          <% if (event = entry.event) %>
-            <span>
-              <%= CareEventsHelper::KIND_ICONS[event.kind] %> <%= care_event_summary(event) %> · <%= care_person(event.actor) %>
-              <% if event.fed? && event.details.any? %>· <%= fed_details_text(event.details["brand"], event.details["description"], event.details["amount_g"]) %><% end %>
-              <% if event.observations? %>· <span class="<%= event.observation_warning? ? "text-red-600 font-semibold" : "text-gray-700 dark:text-gray-300" %>"><%= litter_observations_text(event) %></span><% end %>
-              <% if event.edited? %><span class="text-gray-500"><%= t("care_events.timeline.changed") %></span><% end %>
-            </span>
-            <% if reader && event.editable_by?(reader) %>
-              <%= link_to t("care_events.timeline.change"), edit_care_event_path(event, **back), class: "text-sky-700 underline" %>
+        <% event = entry.event %>
+        <% editable = reader && event&.editable_by?(reader) %>
+        <% any_editable ||= editable %>
+        <li <%= "id=#{dom_id(event)}" if event %>>
+          <%= content_tag(editable ? :a : :div, href: (edit_care_event_path(event, **back) if editable),
+                class: "flex items-start gap-3 px-5 py-2.5 #{'hover:bg-slate-50 dark:hover:bg-slate-700/50' if editable}") do %>
+            <span class="w-16 shrink-0 font-mono text-xs leading-5 <%= muted %>"><%= care_when(entry.at, day) %></span>
+            <% if event %>
+              <span class="min-w-0 flex-1 leading-5">
+                <%= CareEventsHelper::KIND_ICONS[event.kind] %> <span class="font-medium"><%= care_event_summary(event) %></span> <span class="<%= muted %>">· <%= care_person(event.actor) %></span>
+                <% if event.fed? && event.details.any? %><span class="block text-xs <%= muted %>"><%= fed_details_text(event.details["brand"], event.details["description"], event.details["amount_g"]) %></span><% end %>
+                <% if event.observations? %>· <span class="<%= event.observation_warning? ? "text-red-600 font-semibold" : "text-gray-700 dark:text-gray-300" %>"><%= litter_observations_text(event) %></span><% end %>
+                <% if event.edited? %><span class="<%= muted %>"><%= t("care_events.timeline.changed") %></span><% end %>
+              </span>
+              <% if editable %><span class="<%= muted %>" aria-hidden="true">›</span><% end %>
+            <% else %>
+              <% tracker = entry.tracker %>
+              <span class="min-w-0 flex-1 leading-5">
+                🍽 <span class="font-medium"><%= t("care_events.summary.fed", pet: pet_display_name(tracker.pet)) %></span> <span class="<%= muted %>">· <%= care_person(day.household.owner) %></span>
+                <span class="block text-xs <%= muted %>"><%= fed_details_text(tracker.brand, tracker.description, tracker.amount) %> <%= t("care_events.timeline.from_trackers") %></span>
+              </span>
             <% end %>
-            <% if reader && event.deletable_by?(reader) %>
-              <%= button_to t("care_events.timeline.delete"), care_event_path(event), method: :delete, params: back,
-                    form: { class: "inline", data: { turbo_confirm: care_delete_confirm(event, day.zone) } }, class: "text-red-600 underline cursor-pointer" %>
-            <% end %>
-            <% if reader && event.fed? && event.tracker_id.nil? && HouseholdPolicy.new(reader, day.household).owner? %>
-              <%= link_to t("care_events.timeline.add_to_trackers"), new_pet_tracker_path(event.pet, care_event_id: event.id), class: "text-emerald-700 underline" %>
-            <% end %>
-          <% else %>
-            <% tracker = entry.tracker %>
-            <span>
-              🍽 <%= t("care_events.summary.fed", pet: pet_display_name(tracker.pet)) %> · <%= care_person(day.household.owner) %>
-              · <%= fed_details_text(tracker.brand, tracker.description, tracker.amount) %>
-              <span class="text-gray-500"><%= t("care_events.timeline.from_trackers") %></span>
-            </span>
           <% end %>
         </li>
       <% end %>
     </ol>
+    <% if any_editable %>
+      <p class="<%= settings_class(:note) %>"><%= t("care_events.timeline.tap_hint") %></p>
+    <% end %>
   <% end %>
 </div>

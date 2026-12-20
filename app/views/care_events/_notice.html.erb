@@ -1,7 +1,7 @@
 <%# Shown right after a tap: Undo for 10 seconds, quick time changes, Add details, and a water spot's checkboxes. %>
 <% zone = event.household.time_zone %>
 <%# keep-on-refresh: someone else's change refreshes the page; the notice stays open. %>
-<div id="care_notice" data-controller="keep-on-refresh" data-action="turbo:before-morph-element->keep-on-refresh#keep" class="mb-3 p-3 rounded-lg border-2 border-emerald-200 bg-emerald-50 text-sm dark:text-gray-800 space-y-2">
+<div id="care_notice" data-controller="keep-on-refresh" data-action="turbo:before-morph-element->keep-on-refresh#keep" class="mt-4 p-3 rounded-xl border-2 border-emerald-200 bg-emerald-50 text-sm text-slate-800 space-y-2 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-50">
   <p class="font-medium">✔ <%= care_event_summary(event) %> · <%= care_time(event.occurred_at, zone) %></p>
 
   <% if event.water? %>
@@ -27,9 +27,9 @@
     <span><%= t("care_events.notice.change_time") %></span>
     <% [ 5, 10, 15 ].each do |minutes| %>
       <%= button_to t("care_events.notice.minutes_ago", count: minutes), care_event_path(event), method: :patch,
-            params: { minutes_ago: minutes, from_notice: 1 }, class: "rounded px-2 py-0.5 bg-white border cursor-pointer hover:bg-gray-100" %>
+            params: { minutes_ago: minutes, from_notice: 1 }, class: "rounded px-2 py-0.5 bg-white border cursor-pointer hover:bg-gray-100 dark:bg-slate-800 dark:border-slate-600 dark:hover:bg-slate-700" %>
     <% end %>
-    <%= link_to t("care_events.notice.add_details"), edit_care_event_path(event), class: "text-sky-700 underline" %>
+    <%= link_to t("care_events.notice.add_details"), edit_care_event_path(event), class: "text-sky-700 underline dark:text-sky-300" %>
     <% if event.undoable_by?(Current.user) %>
       <%= button_to t("care_events.notice.undo"), undo_care_event_path(event), data: { controller: "expire", expire_after_value: ((event.created_at + CareEvent::UNDO_WINDOW - Time.current) * 1000).to_i },
             class: "rounded px-2 py-0.5 bg-red-100 text-red-700 border border-red-200 cursor-pointer" %>

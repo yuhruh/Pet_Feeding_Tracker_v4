@@ -119,6 +119,35 @@ module CareEventsHelper
     end
   end
 
+  # A job's label split into its emoji and words: ["🧽", "Fountain cleaned"].
+  def care_action_parts(spot, action)
+    care_action_label(spot, action).split(" ", 2)
+  end
+
+  DUE_CLASSES = { overdue: "text-red-600 dark:text-red-400 font-semibold", today: "text-amber-700 dark:text-amber-400 font-semibold",
+                  tomorrow: "text-slate-500 dark:text-slate-400", later: "text-slate-500 dark:text-slate-400" }.freeze
+
+  # When a reminder is due, without the job (HouseholdDay::Due): "1 day overdue", "due today",
+  # "due at 20:00", "08:00 not done", "in 3 days".
+  def due_short_text(due, day)
+    return t("today.show.due.late", time: care_time(due.at, day.zone)) if due.late
+
+    if due.due_in
+      if due.due_in.negative? then t("today.show.due.overdue", count: -due.due_in)
+      elsif due.due_in.zero? then t("today.show.due.today")
+      elsif due.due_in == 1 then t("today.show.due.tomorrow")
+      else t("today.show.due.in_days", count: due.due_in)
+      end
+    else
+      local = due.at.in_time_zone(day.zone)
+      if due.at <= Time.current then t("today.show.due.overdue_since", when: care_when(due.at, day))
+      elsif local.to_date == day.date then t("today.show.due.at", time: care_time(due.at, day.zone))
+      elsif local.to_date == day.date + 1 then t("today.show.due.tomorrow_at", time: care_time(due.at, day.zone))
+      else t("today.show.due.on", when: "#{local.month}/#{local.day} #{care_time(due.at, day.zone)}")
+      end
+    end
+  end
+
   # "Delete “Aji: fed” at 08:12? ..." (checkpoint H3), with a word about a linked tracker.
   def care_delete_confirm(event, zone)
     text = t("care_events.delete.confirm", what: care_event_summary(event), time: care_time(event.occurred_at, zone))
