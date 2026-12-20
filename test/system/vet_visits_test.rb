@@ -73,4 +73,26 @@ class VetVisitsTest < ApplicationSystemTestCase
     assert_equal [ other ], visit_record.members.to_a
     assert_nil visit_record.purpose
   end
+
+  test "choosing a past vet, or Someone else for a new one" do
+    @pet.vet_visits.create!(visit_date: Date.today - 30, question: "Teeth?", vet_name: "Dr. Chiu")
+    visit_record = @pet.vet_visits.create!(visit_date: Date.today, question: "Limping?")
+    sign_in_as @user
+    visit edit_pet_vet_visit_url(locale: I18n.default_locale, pet_id: @pet.id, id: visit_record.id)
+
+    within "#vet_choice" do
+      assert_no_selector "#vet_visit_vet_name" # hidden until "Someone else"
+      choose "Someone else"
+      find("#vet_visit_vet_name").set("24h ER - Dr. Chen")
+    end
+    click_on "Save changes"
+    assert_text "Limping?"
+    assert_equal "24h ER - Dr. Chen", visit_record.reload.vet_name
+
+    visit edit_pet_vet_visit_url(locale: I18n.default_locale, pet_id: @pet.id, id: visit_record.id)
+    within("#vet_choice") { choose "Dr. Chiu" }
+    click_on "Save changes"
+    assert_text "Limping?"
+    assert_equal "Dr. Chiu", visit_record.reload.vet_name
+  end
 end

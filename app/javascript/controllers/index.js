@@ -40,6 +40,9 @@ application.register("dynamic-emails", DynamicEmailsController)
 import ClearableChoiceController from "controllers/clearable_choice_controller"
 application.register("clearable-choice", ClearableChoiceController)
 
+import VetChoiceController from "controllers/vet_choice_controller"
+application.register("vet-choice", VetChoiceController)
+
 import EchartController from "controllers/echart_controller"
 application.register("echart", EchartController)
 

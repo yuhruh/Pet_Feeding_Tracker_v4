@@ -60,4 +60,35 @@ class VetVisitFormTest < ActionDispatch::IntegrationTest
     assert_nil @visit.reload.purpose
     assert_equal [ @member ], @visit.members.to_a
   end
+
+  test "the vet is picked from the owner's recent vets, other cats' included, most recent first" do
+    other_cat = Pet.create!(petname: "Momo", species: "cat", gender: "female", weight: 4, household: @pet.household)
+    other_cat.vet_visits.create!(visit_date: Date.new(2026, 8, 1), question: "Shots?", vet_name: "24h ER - Dr. Chen")
+    @pet.vet_visits.create!(visit_date: Date.new(2026, 1, 5), question: "Weight?", vet_name: "Dr. Lin")
+    log_in_as(@owner)
+    get edit_pet_vet_visit_url(@pet, @visit, **L)
+
+    rows = css_select("#vet_choice label").map { |row| row.text.squish }
+    assert_equal [ "24h ER - Dr. Chen last Aug 01", "Dr. Chiu last Jul 09", "Dr. Lin last Jan 05", "Someone else" ], rows
+    assert_select "#vet_choice input[type=radio][value='Dr. Chiu'][checked]"
+    assert_select "#vet_choice input[type=text][name='vet_visit[vet_name]'][disabled]"
+    assert_select "#vet_choice input[type=hidden][name='vet_visit[vet_name]'][value='']"
+  end
+
+  test "with no vets yet, the vet is a plain box" do
+    VetVisit.where(pet_id: Pet.owned_by(@owner).select(:id)).update_all(vet_name: nil)
+    log_in_as(@owner)
+    get new_pet_vet_visit_url(@pet, **L)
+
+    assert_select "#vet_choice", count: 0
+    assert_select "input[type=text][name='vet_visit[vet_name]']:not([disabled])"
+  end
+
+  test "another owner's vets aren't offered" do
+    Pet.owned_by(@member).first&.vet_visits&.create!(visit_date: Date.today, question: "Hi?", vet_name: "Their own vet")
+    log_in_as(@owner)
+    get new_pet_vet_visit_url(@pet, **L)
+
+    assert_no_match "Their own vet", response.body
+  end
 end

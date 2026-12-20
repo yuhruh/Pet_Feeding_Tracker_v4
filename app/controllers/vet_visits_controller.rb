@@ -1,6 +1,9 @@
 class VetVisitsController < ApplicationController
   include ConfirmedEmailRequired
   MAX_NEW_MEMBERS_PER_SAVE = 10
+  KNOWN_VETS = 5
+
+  helper_method :known_vets
 
   before_action :require_authentication
   before_action :set_pet
@@ -94,6 +97,14 @@ class VetVisitsController < ApplicationController
   end
 
   private
+
+  # The form's vet choices: the vets on the owner's cats' visits, most recent first,
+  # as [[name, last visit date], ...].
+  def known_vets
+    @known_vets ||= VetVisit.where(pet_id: Pet.owned_by(Current.user).select(:id)).where.not(vet_name: [ nil, "" ])
+                            .group(:vet_name).maximum(:visit_date)
+                            .sort_by { |_name, date| date }.reverse.first(KNOWN_VETS)
+  end
 
   # A pet or visit that doesn't exist gets the same answer as one the user may
   # not see, so ids can't be tried to learn which exist.

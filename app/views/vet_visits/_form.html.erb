@@ -57,10 +57,18 @@
 
     <h2 class="<%= settings_class(:heading) %>"><%= t('vet_visits.form.vet_and_time') %></h2>
     <section id="vet_visit_details" class="<%= settings_class(:card) %> space-y-4 p-4">
-      <div>
-        <%= form.label :vet_name, t('vet_visits.form.vet_name'), class: label %>
-        <%= form.text_field :vet_name, placeholder: t('vet_visits.form.vet_name_placeholder'), class: field %>
-      </div>
+      <% vets = known_vets %>
+      <% current_vet = vet_visit.vet_name.presence %>
+      <%# A vet not among the recent ones (or just typed, if the save failed) is listed too. %>
+      <% vets = [ [ current_vet, nil ] ] + vets if current_vet && vets.none? { |name, _date| name == current_vet } %>
+      <% if vets.any? %>
+        <%= render "vet_visits/vet_choice", form: form, vets: vets, current_vet: current_vet, field: field, label: label %>
+      <% else %>
+        <div>
+          <%= form.label :vet_name, t('vet_visits.form.vet_name'), class: label %>
+          <%= form.text_field :vet_name, placeholder: t('vet_visits.form.vet_name_placeholder'), class: field %>
+        </div>
+      <% end %>
       <div>
         <div class="grid grid-cols-2 gap-3">
           <% [ [ :consultation_time, 1 ], [ :waiting_time, 0 ] ].each do |attribute, min| %>

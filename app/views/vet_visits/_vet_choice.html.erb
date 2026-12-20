@@ -1,0 +1,33 @@
+<%# The vet: one of the owner's recent vets, or "Someone else" with a box for a new one
+    (an emergency clinic, say). Every choice is a vet_visit[vet_name] field; the box is
+    disabled until "Someone else" is chosen, and the hidden blank sends "no vet".
+    Locals: form, vets ([[name, last visit date or nil], ...]), current_vet, field, label. %>
+<% radio = "h-4 w-4 shrink-0 accent-slate-900 dark:accent-white" %>
+<% row = "flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700/50" %>
+<div id="vet_choice" data-controller="vet-choice">
+  <span id="vet_choice_label" class="<%= label %>"><%= t('vet_visits.form.vet_name') %></span>
+  <%= hidden_field_tag "vet_visit[vet_name]", "", id: nil %>
+  <div role="radiogroup" aria-labelledby="vet_choice_label" class="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+    <% vets.each_with_index do |(name, date), index| %>
+      <label class="<%= row %>">
+        <%= radio_button_tag "vet_visit[vet_name]", name, name == current_vet, id: "vet_choice_#{index}", class: radio,
+              data: { action: "click->vet-choice#pick" } %>
+        <span class="min-w-0 flex-1 text-sm [overflow-wrap:anywhere]"><%= name %></span>
+        <% if date %>
+          <span class="shrink-0 text-xs <%= settings_class(:muted) %>"><%= t('vet_visits.form.last_visit', date: l(date, format: :short)) %></span>
+        <% end %>
+      </label>
+    <% end %>
+    <div>
+      <label class="<%= row %>">
+        <%= radio_button_tag "vet_visit[vet_name]", "", false, id: "vet_choice_other", class: radio,
+              data: { action: "click->vet-choice#pick", vet_choice_target: "other" } %>
+        <span class="flex-1 text-sm"><%= t('vet_visits.form.someone_else') %></span>
+      </label>
+      <div class="px-4 pb-3" hidden data-vet-choice-target="panel">
+        <%= form.text_field :vet_name, value: nil, disabled: true, placeholder: t('vet_visits.form.new_vet_placeholder'),
+              "aria-label": t('vet_visits.form.new_vet_label'), class: field, data: { vet_choice_target: "input" } %>
+      </div>
+    </div>
+  </div>
+</div>
