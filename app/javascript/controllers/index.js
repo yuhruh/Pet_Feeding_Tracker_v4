@@ -7,6 +7,9 @@ import { application } from "controllers/application"
 import AutoSubmitController from "controllers/auto_submit_controller"
 application.register("auto-submit", AutoSubmitController)
 
+import BagFormController from "controllers/bag_form_controller"
+application.register("bag-form", BagFormController)
+
 import BulkDeleteController from "controllers/bulk_delete_controller"
 application.register("bulk-delete", BulkDeleteController)
 

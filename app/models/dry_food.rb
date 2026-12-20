@@ -9,6 +9,9 @@ class DryFood < ApplicationRecord
   scope :owned_by, ->(user) { where(household_id: Household.where(owner_id: user.id).select(:id)) }
 
   validates :carried_over_amount, numericality: { greater_than_or_equal_to: 0 }
+  # A new bag needs all four; older bags saved without them still restock and update.
+  validates :food_type, :brand, :description, presence: true, on: :create
+  validates :amount, numericality: { greater_than: 0, less_than_or_equal_to: 15_000 }, on: :create
   validates :amount, numericality: { greater_than: 0, less_than_or_equal_to: 15_000 }, on: :restock
 
   before_create :set_left_amount

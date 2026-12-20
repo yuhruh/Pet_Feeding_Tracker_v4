@@ -100,18 +100,16 @@ The "Dry Food Management" feature helps you keep track of your pet's dry food in
 
 ### Adding Dry Food
 
-1.  **Go to Dry Foods:** Navigate to the "Dry Foods" section.
-2.  **New Dry Food:** Click the "New Dry Food" button.
-3.  **Enter Food Details:** Provide the brand, name, and quantity of the dry food.
-4.  **Save:** Click "Create Dry Food" to add it to your inventory.
+1.  **Go to Dry Foods:** in the menu, open **Dry Food Storage**.
+2.  **New bag:** tap **＋ Add bag** at the top.
+3.  **Enter the bag:** choose **Kibble** or **Freeze-dried**, then the brand, the food as it's sold (with the flavor) and the bag size in grams. The quick sizes (300 g, 1 kg, 1.5 kg, 2 kg, 3 lb) fill it in.
+4.  **Save:** tap **Add bag**. All four are needed.
 
 ### Managing Inventory
 
--   **View:** See a list of all your dry foods and their current quantities.
--   **Show:** Click on a dry food item to see more details.
--   **Edit:** Update the details or quantity of a dry food entry.
--   **Restock:** When you open a new bag, click "Restock" and enter its amount, and how much is still left in the old bag (the app fills in its estimate; enter 0 if you threw it away). The food left starts again from the new bag plus what was kept. The first feeding after a restock still only takes from the bag what it adds on top of the leftover in the bowl.
--   **Delete:** Remove a dry food entry from your inventory.
+-   **View:** one card per bag, the soonest to run out first. The bar shows what's left: **red** when it runs out within 3 days, **amber** within a week, **green** after. Under it are grams per day, grams used and when it runs out (Today, Tomorrow or a date). A bag not fed from yet says so and goes last.
+-   **Restock:** when you open a new bag, tap **↻ Restock** on its card and enter its amount, and how much is still left in the old bag (the app fills in its estimate; enter 0 if you threw it away). The food left starts again from the new bag plus what was kept. The first feeding after a restock still only takes from the bag what it adds on top of the leftover in the bowl.
+-   **Delete:** tap **Delete** on the bag's card and confirm.
 
 ## Trackers
 

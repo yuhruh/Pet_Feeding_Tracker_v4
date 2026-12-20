@@ -1,41 +1,54 @@
-<%= form_with(model: dry_food, id: "dry-food-form", class: "contents") do |form| %>
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <%= render 'shared/errors', obj: @dry_food %>
-  </div>
+<%# Add a food bag: type as two big buttons, brand, food (as it's sold), and the bag size in grams
+    with quick sizes (bag_form_controller). Errors show under each box. %>
+<% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-100" %>
+<% label = "mb-1 block text-sm font-medium" %>
+<% error = ->(attribute) { safe_join(dry_food.errors.full_messages_for(attribute).map { |message| tag.p(message, class: "mt-1 text-sm text-red-600 dark:text-red-400") }) } %>
+<%= form_with(model: dry_food, id: "dry-food-form", data: { controller: "bag-form" }) do |form| %>
+  <div class="<%= settings_class(:card) %> space-y-4 p-5">
+    <fieldset>
+      <legend class="<%= label %>"><%= t(".food_type") %></legend>
+      <div class="grid grid-cols-2 gap-2">
+        <% DryFood.food_types.each_key do |type| %>
+          <label class="cursor-pointer">
+            <%= form.radio_button :food_type, type, class: "peer sr-only", required: true %>
+            <span class="block rounded-xl border border-slate-300 px-3 py-2.5 text-center peer-checked:border-2 peer-checked:border-slate-900 peer-checked:font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-sky-500 dark:border-slate-600 dark:peer-checked:border-white">
+              <span aria-hidden="true"><%= DryFoodsHelper::TYPE_EMOJI[type] %></span> <%= t(".#{type}") %>
+            </span>
+          </label>
+        <% end %>
+      </div>
+      <%= error.(:food_type) %>
+    </fieldset>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :brand, t(".brand"), class: "text-base font-medium text-gray-700 dark:text-gray-100 capitalize required"%>
+    <div>
+      <%= form.label :brand, t(".brand"), class: label %>
+      <%= form.text_field :brand, required: true, autocomplete: "off", class: "#{field} #{'!border-red-500' if dry_food.errors[:brand].any?}" %>
+      <%= error.(:brand) %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.text_field :brand, class: "input-field mt-2" %>
-    </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :food_type, t(".food_type"), class: "text-base font-medium text-gray-700 dark:text-gray-100 capitalize required" %>
+    <div>
+      <%= form.label :description, t(".description"), class: label %>
+      <%= form.text_field :description, required: true, autocomplete: "off", aria: { describedby: "dry_food_description_hint" }, class: "#{field} #{'!border-red-500' if dry_food.errors[:description].any?}" %>
+      <p id="dry_food_description_hint" class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t(".description_hint") %></p>
+      <%= error.(:description) %>
     </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.select :food_type, DryFood.food_types.keys.map { |ft| [t(".#{ft}"), ft.to_s] }, { prompt: t('.prompt') }, required: true, class: "input-field mt-2" %>
-    </div>
-  </div>
 
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :description, t(".description"), class: "text-base font-medium text-gray-700 dark:text-gray-100 capitalize required" %>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.text_field :description, class: "input-field mt-2" %>
-    </div>
-  </div>
-
-  <div class="flex flex-col justify-center space-x-3 items-center mb-4 md:flex-row">
-    <div class="flex justify-center md:justify-end md:w-1/3">
-      <%= form.label :amount, t(".amount"), class: "text-base font-medium text-gray-700 dark:text-gray-100 capitalize required" %>
-    </div>
-    <div class="flex flex-col items-center md:items-start md:w-5/6">
-      <%= form.number_field :amount, step: :any, class: "input-field mt-2" %>
+    <div>
+      <%= form.label :amount, t(".amount"), class: label %>
+      <div class="flex items-center gap-2">
+        <%= form.number_field :amount, step: :any, min: 1, max: 15_000, required: true, inputmode: "decimal",
+              class: "#{field} flex-1 #{'!border-red-500' if dry_food.errors[:amount].any?}",
+              data: { bag_form_target: "amount", action: "input->bag-form#highlight" } %>
+        <span class="<%= settings_class(:muted) %>">g</span>
+      </div>
+      <div class="mt-2 flex flex-wrap gap-2 text-sm" role="group" aria-label="<%= t(".quick_sizes") %>">
+        <% DryFoodsHelper::QUICK_SIZES.each do |grams| %>
+          <button type="button" data-bag-form-target="size" data-grams="<%= grams %>" data-action="bag-form#pick"
+                  class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white dark:border-slate-600 dark:hover:bg-slate-800 dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900"
+                  aria-pressed="false"><%= quick_size_label(grams) %></button>
+        <% end %>
+      </div>
+      <%= error.(:amount) %>
     </div>
   </div>
 <% end %>

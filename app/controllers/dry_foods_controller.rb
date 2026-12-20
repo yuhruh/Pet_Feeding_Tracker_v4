@@ -4,7 +4,10 @@ class DryFoodsController < ApplicationController
 
   # GET /dry_foods or /dry_foods.json
   def index
-    @dry_foods = Current.user.owned_dry_foods
+    # The soonest to run out first; bags not fed from yet (no date) last.
+    @dry_foods = Current.user.owned_dry_foods.sort_by { |food| [ food.days_remaining ? 0 : 1, food.days_remaining || Date.new(9999), food.id ] }
+    zone = ActiveSupport::TimeZone[Current.user.timezone.to_s] || Time.zone
+    @today = Time.current.in_time_zone(zone).to_date
     respond_to do |format|
       format.html
       format.json { render json: @dry_foods }
