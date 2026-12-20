@@ -63,14 +63,14 @@
     <nav class="sticky top-0 z-10 -mx-4 mt-4 flex gap-2 overflow-x-auto bg-white/95 px-4 py-2 backdrop-blur dark:bg-[#1e2433]/95" aria-label="<%= t('health_checks.form.sections') %>">
       <% HealthCheck::FORM_SECTIONS.each do |section, fields| %>
         <a href="#health_section_<%= section %>" class="<%= chip %>">
-          <span aria-hidden="true"><%= HealthCheck::SECTION_EMOJI[section] %></span> <%= t("health_checks.form.section_names.#{section}") %><span class="font-semibold text-emerald-600 dark:text-emerald-400" data-health-form-count="<%= section %>" data-total="<%= fields.size %>"></span>
+          <span aria-hidden="true"><%= emoji_icon(HealthCheck::SECTION_EMOJI[section]) %></span> <%= t("health_checks.form.section_names.#{section}") %><span class="font-semibold text-emerald-600 dark:text-emerald-400" data-health-form-count="<%= section %>" data-total="<%= fields.size %>"></span>
         </a>
       <% end %>
     </nav>
 
     <% HealthCheck::FORM_SECTIONS.each do |section, fields| %>
       <section id="health_section_<%= section %>" class="scroll-mt-16" data-health-form-section="<%= section %>">
-        <h2 class="mb-2 mt-5 px-1 font-semibold"><span aria-hidden="true"><%= HealthCheck::SECTION_EMOJI[section] %></span> <%= t("health_checks.form.section_names.#{section}") %>
+        <h2 class="mb-2 mt-5 px-1 font-semibold"><span aria-hidden="true"><%= emoji_icon(HealthCheck::SECTION_EMOJI[section]) %></span> <%= t("health_checks.form.section_names.#{section}") %>
           <span class="text-xs font-normal <%= settings_class(:muted) %>">· <span data-health-form-filled="<%= section %>"><%= t("health_checks.form.filled", count: fields.count { |name| health_check.public_send(name).present? }, total: fields.size) %></span></span></h2>
         <div class="<%= settings_class(:card) %> grid grid-cols-3 gap-x-2 gap-y-3 p-4 sm:grid-cols-4 md:grid-cols-6">
           <% fields.each do |name| %>
