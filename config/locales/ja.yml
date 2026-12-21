@@ -915,12 +915,12 @@
     footer:
       features: "特徴"
       about: "概要"
-      docs: "ドキュメント"
+      guide: "ガイド"
       privacy: プライバシー
       terms: 利用規約
-      sign_out: "サインアウト"
+      label: "サイトのリンク"
       get_started: "はじめに"
-      copyright: "© 2025 アジトラッカー"
+      copyright: "© %{year} アジトラッカー"
     navigation:
       household_settings: "🏠 家庭の設定"
       household_care_records: "📋 お世話の記録"

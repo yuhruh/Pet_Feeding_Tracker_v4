@@ -1,60 +1,33 @@
-<footer class="py-16 bg-veryDarkBlue">
-  <div class="container flex flex-col items-center justify-between gap-16 mx-auto px-6 md:gap-10 xl:flex-row xl:gap-12">
-    <div class="flex flex-col items-center gap-8 min-w-0 text-lg font-light md:flex-row md:flex-wrap md:justify-center md:gap-x-10 md:gap-y-6 xl:gap-x-14 text-grayishBlue">
-      <%= image_tag('footer_aji_logo.png', width: "80px") %>
-      <a href="/home#features" class="uppercase hover:text-softRed"><%= t('layouts.footer.features') %></a>
-      <%= link_to t('layouts.footer.about'), about_path, class: 'uppercase hover:text-softRed'%>
-      <%= link_to t('layouts.footer.docs'), doc_path, class: 'uppercase hover:text-softRed'%>
-      <%= link_to t('layouts.footer.privacy'), privacy_path, class: 'uppercase hover:text-softRed'%>
-      <%= link_to t('layouts.footer.terms'), terms_path, class: 'uppercase hover:text-softRed'%>
-      <% if authenticated? %>
-        <%= button_to t('layouts.footer.sign_out'), session_path, class: "px-8 py-2 uppercase text-white bg-softRed border-2 border-softRed rounded-lg shadow-md hover:text-softRed hover:bg-white", method: :delete %>
-      <% else %>
-        <%= link_to t('layouts.footer.get_started'), new_registrations_path, class: 'uppercase hover:text-softRed'%>
+<%# One slim line in the page's own colours: logo and name, the links, the icons and ©.
+    Phones: the links on one line, then the logo, © and icons. Sign out lives in the
+    account menu and the More tab; visitors get "Get started" here. %>
+<% link = "hover:text-slate-900 hover:underline dark:hover:text-white" %>
+<footer class="border-t border-slate-200 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+  <div class="container mx-auto flex flex-col items-center gap-3 px-6 py-5 md:flex-row md:gap-6 md:py-4">
+    <%= link_to (authenticated? ? today_path : home_path), class: "hidden shrink-0 items-center gap-2 font-semibold text-slate-700 md:flex dark:text-slate-200" do %>
+      <%= image_tag "footer_aji_logo.png", alt: "", class: "h-7 w-auto" %>Aji Tracker
+    <% end %>
+
+    <nav aria-label="<%= t("layouts.footer.label") %>" class="flex flex-wrap justify-center gap-x-4 gap-y-2 md:gap-x-5">
+      <%= link_to t("layouts.footer.features"), "/home#features", class: link %>
+      <%= link_to t("layouts.footer.about"), about_path, class: link %>
+      <%= link_to t("layouts.footer.guide"), doc_path, class: link %>
+      <%= link_to t("layouts.footer.privacy"), privacy_path, class: link %>
+      <%= link_to t("layouts.footer.terms"), terms_path, class: link %>
+      <% unless authenticated? %>
+        <%= link_to t("layouts.footer.get_started"), new_registrations_path, class: "font-semibold text-slate-700 hover:underline dark:text-slate-200" %>
       <% end %>
+    </nav>
 
-    </div>
-
-    <div class="flex flex-col items-center gap-8 shrink-0">
-      <div class="flex flex-row justify-center space-x-10">
-        <a href="https://www.linkedin.com/in/yuruhuang/" target="_blank" class='h-6 ficon'>
-          <svg stroke-width="0" viewBox="0 0 25 25" height="35px" width="35px" xmlns="http://www.w3.org/2000/svg">
-            <g>
-              <path fill="#f0f4e9" d="M18.44,3.06H5.56a2.507,2.507,0,0,0-2.5,2.5V18.44a2.507
-                  ,2.507,0,0,0,2.5,2.5H18.44a2.5,2.5,0,0,0,2.5-2.5V5.56A2.5,2.5,0,
-                  0,0,18.44,3.06Zm1.5,15.38a1.511,1.511,0,0,1-1.5,1.5H5.56a1.511,
-                  1.511,0,0,1-1.5-1.5V5.56a1.511,1.511,0,0,1,1.5-1.5H18.44a1.511,1.511,
-                  0,0,1,1.5,1.5Z"></path>
-            </g>
-            <g>
-              <path fill="#f0f4e9" d="M6.376,10.748a1,1,0,1,1,2,0v6.5h0a1,1,0,0,1-2,0Z"></path>
-              <circle fill="#f0f4e9" cx="7.376" cy="6.744" r="1"></circle>
-              <path fill="#f0f4e9" d="M17.62,13.37v3.88a1,1,0,1,1-2,0V13.37a1.615,1.615,0,1,0-3.23,0v3.88
-              a1,1,0,0,1-2,0v-6.5a1.016,1.016,0,0,1,1-1,.94.94,0,0,1,.84.47,3.609,3.609,0,
-              0,1,5.39,3.15Z"></path>
-            </g>
-          </svg>
-        </a>
-        <a href="https://github.com/yuhruh" target="_blank" class='h-6 ficon'>
-          <svg fill="#ffffff" stroke-width="0" viewBox="0 0 496 512" height="25px" width="25px" xmlns="http://www.w3.org/2000/svg">
-            <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2
-            1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 
-            5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 
-            2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 
-            2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 
-            23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 
-            69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 
-            33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 
-            1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 
-            4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 
-            1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 
-            0-6.2-1.4-2.3-4-3.3-5.6-2z">
-            </path>
-          </svg>
-        </a>
-      </div>
-      <div class="flex flex-col justify-center text-white font-bold"><%= t('layouts.footer.copyright') %></div>
-      
+    <div class="flex items-center gap-3 md:ml-auto md:gap-4">
+      <%= image_tag "footer_aji_logo.png", alt: "", class: "h-6 w-auto md:hidden" %>
+      <span><%= t("layouts.footer.copyright", year: Date.current.year) %></span>
+      <a href="https://www.linkedin.com/in/yuruhuang/" target="_blank" rel="noopener" aria-label="LinkedIn" class="<%= link %>">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM8.3 18H5.7V9.8h2.6V18zM7 8.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM18.3 18h-2.6v-4c0-1-.1-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6V9.8h2.5v1.1a2.8 2.8 0 012.5-1.3c2.6 0 3.2 1.7 3.2 4V18z"/></svg>
+      </a>
+      <a href="https://github.com/yuhruh" target="_blank" rel="noopener" aria-label="GitHub" class="<%= link %>">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>
+      </a>
     </div>
   </div>
 </footer>

@@ -915,12 +915,12 @@ zh-TW:
     footer:
       features: "功能"
       about: "關於"
-      docs: "文件"
+      guide: "使用說明"
       privacy: 隱私權政策
       terms: 服務條款
-      sign_out: "登出"
+      label: "網站連結"
       get_started: "開始使用"
-      copyright: "© 2025 AjiTracker"
+      copyright: "© %{year} Aji Tracker"
     navigation:
       household_settings: "🏠 家庭設定"
       household_care_records: "📋 照顧紀錄"

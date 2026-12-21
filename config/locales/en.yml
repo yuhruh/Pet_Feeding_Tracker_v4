@@ -915,12 +915,12 @@ en:
     footer:
       features: "Features"
       about: "About"
-      docs: "Docs"
+      guide: "Guide"
       privacy: Privacy
       terms: Terms
-      sign_out: "Sign Out"
+      label: "Site links"
       get_started: "Get Started"
-      copyright: "© 2025 AjiTracker"
+      copyright: "© %{year} Aji Tracker"
     navigation:
       household_settings: "🏠 Household settings"
       household_care_records: "📋 Care records"

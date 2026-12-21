@@ -168,20 +168,23 @@ class NavigationMenusTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(width + (width - inner), 900) if inner != width
   end
 
-  # Below 1440px the footer's links sit on one centered row above the icons; from 1440px, beside them.
-  test "the footer's links stay on one row from 960px, beside the icons from 1440px" do
+  # The footer is one slim line from 768px: logo, links, © and icons side by side; on
+  # phones the links take one line and the logo, © and icons the next.
+  test "the footer is one slim line from 768px and two short lines on phones" do
     sign_in(@owner)
-    { 960 => false, 1149 => false, 1300 => false, 1440 => true }.each do |width, side_by_side|
+    { 768 => 1, 960 => 1, 1300 => 1, 1440 => 1, 390 => 2 }.each do |width, lines|
       resize_viewport(width)
       visit today_url(locale: LOCALE)
-      links, icons = page.evaluate_script(<<~JS)
-        [...document.querySelectorAll('footer > div > div')].map(group => {
-          const r = group.getBoundingClientRect();
-          return { top: r.top, bottom: r.bottom, rows: new Set([...group.children].map(c => { const k = c.getBoundingClientRect(); return Math.round((k.top + k.height / 2) / 30) })).size };
-        })
+      rows = page.evaluate_script(<<~JS)
+        new Set([...document.querySelectorAll("footer a, footer span")].filter(e => e.offsetParent)
+          .map(e => { const r = e.getBoundingClientRect(); return Math.round((r.top + r.height / 2) / 24) })).size
       JS
-      assert_equal 1, links["rows"], "footer links wrapped at #{width}px"
-      assert_equal side_by_side, icons["top"] < links["bottom"], "footer layout at #{width}px"
+      assert_equal lines, rows, "footer lines at #{width}px"
+    end
+    within("footer") do
+      assert_link "Guide"
+      assert_no_button "Sign Out" # it's in the account menu
+      assert_text "© #{Date.current.year} Aji Tracker"
     end
   ensure
     page.driver.browser.manage.window.resize_to(1400, 1400)
