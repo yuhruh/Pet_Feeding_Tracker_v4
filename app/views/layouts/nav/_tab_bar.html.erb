@@ -12,7 +12,7 @@
       <%= link_to dry_foods_path, class: nav_tab_class(:food), aria: { current: nav_current(:food) } do %>
         <span class="<%= nav_tab_icon_class(:food) %>" aria-hidden="true"><%= emoji_icon("🥣") %></span><span class="truncate"><%= t("#{b}.food_short") %></span>
       <% end %>
-      <%= render "layouts/nav/tab", section: :health, icon: "🩺", label: t("#{b}.health"), path: ->(pet) { pet_health_checks_path(pet) } %>
+      <%= render "layouts/nav/tab", section: :health, icon: emoji_icon("🩺"), label: t("#{b}.health"), path: ->(pet) { pet_health_checks_path(pet) } %>
     <% end %>
     <button type="button" class="btn <%= nav_tab_class(:more) %>" data-target="sheet-more" aria-haspopup="dialog">
       <span class="<%= nav_tab_icon_class(:more) %>" aria-hidden="true">☰</span><span class="truncate"><%= t("#{b}.more") %></span>

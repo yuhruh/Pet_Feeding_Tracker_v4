@@ -14,7 +14,7 @@
 
 <div id="health_checks" class="mx-auto w-full max-w-2xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
   <%= web_back_link "‹ #{t('.back', petname: petname)}", pet_path(@pet), class: "text-sm #{muted} hover:underline" %>
-  <h1 class="mt-2 text-2xl font-bold md:text-3xl"><span aria-hidden="true">🩺</span> <%= t('.heading', petname: petname) %></h1>
+  <h1 class="mt-2 text-2xl font-bold md:text-3xl"><span aria-hidden="true"><%= emoji_icon("🩺") %></span> <%= t('.heading', petname: petname) %></h1>
   <% if reports.any? %>
     <p class="text-sm <%= muted %>"><%= t('.subline') %></p>
   <% end %>

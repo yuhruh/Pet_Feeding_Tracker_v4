@@ -52,7 +52,9 @@ module HealthChecksHelper
     t("health_checks.index.change_html", arrow: arrow, diff: health_number(diff.abs), previous: health_value_tag(field, previous))
   end
 
+  # 🍽️ means meals elsewhere, so the stomach's picture is chosen here, not in EMOJI_IMAGES.
   def organ_emoji(organ)
+    return picture_icon("stomach_icon.png") if organ.to_sym == :stomach
     emoji_icon(HealthCheck::ORGAN_EMOJI.fetch(organ.to_sym))
   end
 end
