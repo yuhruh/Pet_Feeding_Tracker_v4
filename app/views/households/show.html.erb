@@ -11,7 +11,7 @@
   <h2 class="<%= settings_class(:heading) %>"><%= t(".people") %></h2>
   <div class="<%= settings_class(:group) %>">
     <section id="members" class="px-5 py-3.5">
-      <h3 class="font-medium"><span aria-hidden="true">👥</span> <%= t(".members") %></h3>
+      <h3 class="font-medium"><span aria-hidden="true"><%= picture_icon("shared_icon.png") %></span> <%= t(".members") %></h3>
       <% if @members.empty? %>
         <p class="text-sm <%= settings_class(:muted) %>"><%= t(".no_members") %></p>
       <% else %>

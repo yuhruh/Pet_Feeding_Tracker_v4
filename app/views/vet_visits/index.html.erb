@@ -10,7 +10,7 @@
 <%= form_with url: batch_update_pet_vet_visits_path(@pet), method: :patch, local: true, data: { controller: "bulk-edit" } do |form| %>
   <div id="vet_visits_page" class="mx-auto w-full max-w-2xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
     <%= web_back_link "‹ #{t('.back_to_pet', petname: @pet.petname.capitalize)}", pet_path(@pet), class: "text-sm #{muted} hover:underline" %>
-    <h1 class="mt-2 text-2xl font-bold md:text-3xl"><span aria-hidden="true">🩺</span> <%= t('.header', petname: @pet.petname.capitalize) %></h1>
+    <h1 class="mt-2 text-2xl font-bold md:text-3xl"><span aria-hidden="true"><%= picture_icon("stethoscope_icon.png") %></span> <%= t('.header', petname: @pet.petname.capitalize) %></h1>
     <p class="text-sm <%= muted %>"><%= t('.intro') %></p>
 
     <div data-bulk-edit-target="viewState" class="mt-4 flex flex-wrap gap-2">
@@ -78,7 +78,7 @@
                   <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pl-7">
                     <% if owner && visit.members.any? %>
                       <%# Only the address the owner typed: the account's name isn't the owner's to learn. %>
-                      <span class="min-w-0 break-all text-xs <%= muted %>"><span aria-hidden="true">👥</span> <%= t('.shared_with', emails: visit.members.map(&:email_address).to_sentence) %></span>
+                      <span class="min-w-0 break-all text-xs <%= muted %>"><span aria-hidden="true"><%= picture_icon("shared_icon.png") %></span> <%= t('.shared_with', emails: visit.members.map(&:email_address).to_sentence) %></span>
                     <% else %>
                       <span></span>
                     <% end %>

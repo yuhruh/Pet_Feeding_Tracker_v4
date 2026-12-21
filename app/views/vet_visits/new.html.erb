@@ -3,7 +3,7 @@
 <div class="mx-auto w-full max-w-2xl px-4 pb-10 text-slate-900 dark:text-slate-100">
   <div class="pt-6">
     <%= web_back_link "‹ #{t('.back_link', petname: @pet.petname.capitalize)}", pet_vet_visits_path(@pet), class: "text-sm #{settings_class(:muted)} hover:underline" %>
-    <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true">🩺</span> <%= t('.header') %></h1>
+    <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true"><%= picture_icon("stethoscope_icon.png") %></span> <%= t('.header') %></h1>
     <p class="text-sm <%= settings_class(:muted) %>"><%= t('.subline') %></p>
   </div>
   <%= render "form", vet_visit: @vet_visit, submit: t('.add_button') %>
