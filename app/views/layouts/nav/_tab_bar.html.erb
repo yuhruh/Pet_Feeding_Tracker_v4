@@ -5,9 +5,9 @@
      class="nav:hidden fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
   <div class="mx-auto flex h-16 max-w-lg items-stretch px-1">
     <%= link_to today_path, class: nav_tab_class(:today), aria: { current: nav_current(:today) } do %>
-      <span class="<%= nav_tab_icon_class(:today) %>" aria-hidden="true">📅</span><span class="truncate"><%= t("#{b}.today") %></span>
+      <span class="<%= nav_tab_icon_class(:today) %>" aria-hidden="true"><%= picture_icon("checklist_icon.png") %></span><span class="truncate"><%= t("#{b}.today") %></span>
     <% end %>
-    <%= render "layouts/nav/tab", section: :trackers, icon: "🍽️", label: t("#{b}.trackers"), path: ->(pet) { pet_trackers_path(pet) } %>
+    <%= render "layouts/nav/tab", section: :trackers, icon: picture_icon("nav_trackers_icon.png"), label: t("#{b}.trackers"), path: ->(pet) { pet_trackers_path(pet) } %>
     <% unless helper_only %>
       <%= link_to dry_foods_path, class: nav_tab_class(:food), aria: { current: nav_current(:food) } do %>
         <span class="<%= nav_tab_icon_class(:food) %>" aria-hidden="true"><%= emoji_icon("🥣") %></span><span class="truncate"><%= t("#{b}.food_short") %></span>
