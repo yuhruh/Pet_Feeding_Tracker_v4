@@ -24,7 +24,7 @@
             <label class="cursor-pointer">
               <%= form.radio_button :kind, kind, class: "peer sr-only" %>
               <span class="block rounded-xl border border-slate-300 px-2 py-2.5 text-center text-sm peer-checked:border-2 peer-checked:border-slate-900 peer-checked:font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-sky-500 dark:border-slate-600 dark:peer-checked:border-white">
-                <span aria-hidden="true"><%= CareEventsHelper::SPOT_ICONS[kind] %></span> <%= t("care_spots.kinds.#{kind}") %>
+                <span aria-hidden="true"><%= emoji_icon(CareEventsHelper::SPOT_ICONS[kind]) %></span> <%= t("care_spots.kinds.#{kind}") %>
               </span>
             </label>
           <% end %>

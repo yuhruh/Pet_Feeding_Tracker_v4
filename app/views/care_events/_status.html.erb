@@ -10,7 +10,7 @@
     <% last = day.last_done(spot) %>
     <li id="<%= dom_id(spot) %>" class="px-5 py-3.5">
       <div class="flex items-start gap-3">
-        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= CareEventsHelper::SPOT_ICONS[spot.kind] %></span>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon(CareEventsHelper::SPOT_ICONS[spot.kind]) %></span>
         <span class="min-w-0 flex-1">
           <span class="block font-semibold"><%= care_spot_name(spot) %></span>
           <span class="block text-xs <%= settings_class(:muted) %>">
