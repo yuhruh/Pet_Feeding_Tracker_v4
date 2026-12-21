@@ -34,6 +34,9 @@ application.register("profile-form", ProfileFormController)
 import DismissController from "controllers/dismiss_controller"
 application.register("dismiss", DismissController)
 
+import FlashController from "controllers/flash_controller"
+application.register("flash", FlashController)
+
 import DynamicEmailsController from "controllers/dynamic_emails_controller"
 application.register("dynamic-emails", DynamicEmailsController)
 

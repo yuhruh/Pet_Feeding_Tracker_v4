@@ -1,13 +1,14 @@
 <%# Only messages for people: notice (green) and alert (red). Other flash keys
     carry data between requests (the saved care record, the "Record it again?"
-    question, a new viewer link) and are shown by their own pages. %>
-<div class="container flex flex-col justify-center items-center gap-4 mx-auto px-4">
-  <% flash.to_hash.slice("notice", "alert").each do |name, msg| %>
-    <div class="alert-message flex justify-between text-start items-center p-4 mb-4 text-base rounded-lg <%= name == 'notice' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' %> transition-opacity duration-300 ease-in opacity-100 w-full md:w-2/3" role="alert" data-controller="dismiss">
-      <div>
-        <%= msg %>
-      </div>
-      <button type="button" class="text-2xl font-bold" data-action="dismiss#close" aria-label="Close">&times;</button>
-    </div>
-  <% end %>
-</div>
+    question, a new viewer link) and are shown by their own pages.
+    A slim strip under the top bar that goes away by itself (flash_controller):
+    notices after 3 s, alerts after 6 s so there is time to read what went wrong. %>
+<% flash.to_hash.slice("notice", "alert").each do |name, msg| %>
+  <% notice = name == "notice" %>
+  <div class="alert-message flex items-center justify-center gap-2 px-4 py-2 text-center text-sm <%= notice ? 'bg-green-50 text-green-800 dark:bg-emerald-900/60 dark:text-emerald-100' : 'bg-red-50 text-red-800 dark:bg-red-900/60 dark:text-red-100' %>"
+       role="<%= notice ? 'status' : 'alert' %>" data-controller="flash" data-flash-delay-value="<%= notice ? 3000 : 6000 %>"
+       data-action="mouseenter->flash#pause mouseleave->flash#resume focusin->flash#pause focusout->flash#resume">
+    <span aria-hidden="true"><%= notice ? "✓" : "⚠️" %></span>
+    <span><%= msg %></span>
+  </div>
+<% end %>

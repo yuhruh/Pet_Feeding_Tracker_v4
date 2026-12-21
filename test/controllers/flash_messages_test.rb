@@ -15,7 +15,8 @@ class FlashMessagesTest < ActionDispatch::IntegrationTest
     log_in_as(@owner)
   end
 
-  def message_boxes = css_select("[role=alert].alert-message").map { |box| box.text.squish.delete_suffix(" ×") }
+  # Notices are role=status, alerts role=alert; each starts with an icon (✓ or ⚠️).
+  def message_boxes = css_select(".alert-message").map { |box| box.css("span:not([aria-hidden])").text.squish }
 
   test "a tap shows the saved notice, not the record's id" do
     post care_events_url(**L), params: { pet_id: @pet.id, kind: "fed" }
@@ -46,6 +47,6 @@ class FlashMessagesTest < ActionDispatch::IntegrationTest
     post household_viewer_links_url(**L), params: { name: "Grandma", expires_in: "never" }
     follow_redirect!
     assert_equal [ I18n.t("viewer_links.create.notice", name: "Grandma") ], message_boxes
-    assert_select "[role=alert].bg-red-100", count: 0
+    assert_select ".alert-message[role=alert]", count: 0
   end
 end

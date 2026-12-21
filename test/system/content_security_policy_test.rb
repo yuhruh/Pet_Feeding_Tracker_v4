@@ -71,8 +71,8 @@ class ContentSecurityPolicyTest < ApplicationSystemTestCase
   test "controls that used inline event handlers still work" do
     sign_in_as(@user) # leaves a "Welcome back" flash message and the Gemini key banner
 
-    find(".alert-message button[aria-label='Close']").click
-    assert_no_selector ".alert-message"
+    assert_selector ".alert-message"
+    assert_no_selector ".alert-message", wait: 6 # goes away by itself after 3 s
 
     find("#gemini-key-banner button[aria-label='Dismiss']").click
     assert_no_selector "#gemini-key-banner"
