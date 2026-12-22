@@ -158,7 +158,7 @@ class DeleteCareRecordsTest < ActionDispatch::IntegrationTest
       log_in_as(@owner)
       get today_url(**L)
       assert_select "h3", text: "Last 24 hours"
-      assert_select "##{dom_id(late)}", text: /yesterday 23:50\s+🍽 Aji: fed · Userone/
+      assert_select "##{dom_id(late)}", text: /yesterday 23:50\s+Aji: fed · Userone/
       assert_select "##{dom_id(late)} a[href='#{edit_care_event_path(late, **L)}']"
       assert_select "##{dom_id(@fed)}", count: 0, message: "older than 24 hours"
       assert_select "##{dom_id(@pet, :care)}", text: /Not fed yet today/, message: "the status is still about today"

@@ -28,7 +28,7 @@ class CareEventsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "##{ActionView::RecordIdentifier.dom_id(@box)} button", text: "Scooped"
     assert_select "##{ActionView::RecordIdentifier.dom_id(@fountain)} button", text: "🔄 Filter changed"
-    assert_select "##{ActionView::RecordIdentifier.dom_id(@pet, :care)} button", text: "🍽 Fed"
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@pet, :care)} button", text: "Fed"
     assert_select "##{ActionView::RecordIdentifier.dom_id(@pet, :care)}", text: /Not fed yet today/
   end
 
@@ -135,7 +135,7 @@ class CareEventsControllerTest < ActionDispatch::IntegrationTest
     tap_fed
     assert_equal I18n.t("care_events.not_allowed"), flash[:alert]
     get today_url(**L)
-    assert_select "##{ActionView::RecordIdentifier.dom_id(@household)} button", text: "🍽 Fed", count: 0
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@household)} button", text: "Fed", count: 0
     assert_empty CareEvent.all
   end
 

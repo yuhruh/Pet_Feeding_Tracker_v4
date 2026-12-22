@@ -33,7 +33,7 @@ class MedsOnTodayTest < ActionDispatch::IntegrationTest
       follow_redirect!
       assert_select "#care_notice", text: /Aji: Clavamox 1 tablet \(20:00\), given/
       assert_select card, text: /20:00 given by Mom at 19:50/
-      assert_select "ol li", text: /💊 Aji: Clavamox 1 tablet \(20:00\), given · Mom/
+      assert_select "ol li", text: /Aji: Clavamox 1 tablet \(20:00\), given · Mom/
     end
   end
 

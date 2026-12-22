@@ -3,7 +3,7 @@
 <% owner = HouseholdPolicy.new(Current.user, day.household).owner? %>
 <% if medications.any? || owner %>
   <details class="relative" id="<%= dom_id(pet, :meds) %>">
-    <summary class="list-none rounded-full px-3 py-1 text-sm font-medium bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer hover:bg-rose-200 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200"><%= t("care_events.buttons.meds") %></summary>
+    <summary class="list-none rounded-full px-3 py-1 text-sm font-medium bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer hover:bg-rose-200 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200"><%= emoji_label(t("care_events.buttons.meds")) %></summary>
     <div class="absolute z-20 mt-1 w-80 max-w-[90vw] p-3 space-y-3 bg-white border rounded-md shadow-lg text-sm dark:bg-slate-700">
       <% choices = day.pending_doses(pet).map { |dose| [ dose.medication, dose.time ] } + medications.select(&:as_needed?).map { |medication| [ medication, nil ] } %>
       <% choices.each do |medication, time| %>

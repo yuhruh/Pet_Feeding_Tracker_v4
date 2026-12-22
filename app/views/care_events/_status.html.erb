@@ -44,7 +44,7 @@
     <% weight = day.last_weight(pet) %>
     <li id="<%= dom_id(pet, :care) %>" class="px-5 py-3.5">
       <div class="flex items-start gap-3">
-        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= Pet::SPECIES_EMOJI.fetch(pet.species, "🐾") %></span>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= picture_icon("pet_icon.png") %></span>
         <span class="min-w-0 flex-1">
           <span class="block font-semibold"><%= pet_display_name(pet) %></span>
           <span class="block text-xs <%= settings_class(:muted) %>">
@@ -61,10 +61,10 @@
       </div>
       <% if can_record %>
         <div class="mt-2.5 flex flex-wrap items-center gap-2 pl-10">
-          <%= button_to t("care_events.buttons.fed"), care_events_path, params: { pet_id: pet.id, kind: "fed" },
+          <%= button_to emoji_label(t("care_events.buttons.fed")), care_events_path, params: { pet_id: pet.id, kind: "fed" },
                 class: "#{chip} border-orange-200 bg-orange-100 text-orange-800 hover:bg-orange-200 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-200" %>
           <details class="relative">
-            <summary class="list-none <%= chip %> border-violet-200 bg-violet-100 text-violet-800 hover:bg-violet-200 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-200"><%= t("care_events.buttons.weight") %></summary>
+            <summary class="list-none <%= chip %> border-violet-200 bg-violet-100 text-violet-800 hover:bg-violet-200 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-200"><%= emoji_label(t("care_events.buttons.weight")) %></summary>
             <%= form_with url: care_events_path, method: :post, class: "absolute z-20 mt-1 flex items-center gap-2 p-2 bg-white border rounded-md shadow-lg dark:bg-slate-700" do |form| %>
               <%= hidden_field_tag :pet_id, pet.id %>
               <%= hidden_field_tag :kind, "weight" %>

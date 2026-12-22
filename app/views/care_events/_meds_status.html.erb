@@ -1,7 +1,7 @@
 <%# Each medication on the cat's line: today's doses (given, couldn't give, due, overdue), or the last as-needed dose. %>
 <% day.medications(pet).each do |medication| %>
   <span class="block">
-    💊 <%= medication.label %>:
+    <span aria-hidden="true"><%= emoji_icon("💊") %></span> <%= medication.label %>:
     <% if medication.as_needed? %>
       <% last = day.last_given(medication) %>
       <%= last ? t("care_events.meds.as_needed_last", when: care_when(last.occurred_at, day), person: care_person(last.actor)) : t("care_events.meds.as_needed") %>

@@ -77,7 +77,7 @@ class NavigationMenusTest < ApplicationSystemTestCase
     visit today_url(locale: LOCALE)
     account_menu_toggles
 
-    tap "🍽 Fed", on: [ @pet, :care ]
+    tap "Fed", on: [ @pet, :care ]
     account_menu_toggles
     tap "Scooped", on: @box
     account_menu_toggles
@@ -86,7 +86,7 @@ class NavigationMenusTest < ApplicationSystemTestCase
   test "the dark mode switch flips once per click after a tap on Today" do
     sign_in(@owner)
     visit today_url(locale: LOCALE)
-    tap "🍽 Fed", on: [ @pet, :care ]
+    tap "Fed", on: [ @pet, :care ]
 
     dark = page.evaluate_script("document.documentElement.classList.contains('dark')")
     find("#theme-toggle").click
@@ -106,7 +106,7 @@ class NavigationMenusTest < ApplicationSystemTestCase
     sign_in(@owner)
     page.driver.browser.manage.window.resize_to(400, 900)
     visit today_url(locale: LOCALE)
-    tap "🍽 Fed", on: [ @pet, :care ]
+    tap "Fed", on: [ @pet, :care ]
 
     find(".btn[data-target='sheet-more']").click
     assert_selector "#sheet-more", visible: true

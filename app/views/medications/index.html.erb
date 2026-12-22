@@ -2,7 +2,7 @@
 
 <div class="container mx-auto w-full px-2 md:w-2/3 mb-8 space-y-6">
   <div class="text-center">
-    <h1 class="font-bold text-3xl md:text-4xl mb-2">💊 <%= t(".title", petname: pet_display_name(@pet)) %></h1>
+    <h1 class="font-bold text-3xl md:text-4xl mb-2"><span aria-hidden="true"><%= emoji_icon("💊") %></span> <%= t(".title", petname: pet_display_name(@pet)) %></h1>
     <p class="text-sm text-gray-600 dark:text-gray-300"><%= t(".intro") %></p>
   </div>
 

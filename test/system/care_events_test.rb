@@ -42,7 +42,7 @@ class CareEventsTest < ApplicationSystemTestCase
     sign_in(@mom, lands_on: "Today")
 
     # Fed, then feeding details with a suggestion from the household's bags
-    row([ @pet, :care ]).click_on "🍽 Fed"
+    row([ @pet, :care ]).click_on "Fed"
     within("#care_notice") { assert_text "Aji: fed" }
     within("#care_notice") { click_on "Add details" }
     select "Kibble", from: "Food type"
