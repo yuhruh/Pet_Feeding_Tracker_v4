@@ -12,7 +12,7 @@
         <label class="flex items-center gap-1 cursor-pointer">
           <%= check_box_tag "care_actions[]", action, ticked, id: "care_action_#{action}", data: { controller: "auto-submit", action: "change->auto-submit#submit" },
                 disabled: ticked && event.actions.one? %>
-          <%= care_action_label(event.care_spot, action) %>
+          <%= emoji_label(care_action_label(event.care_spot, action)) %>
         </label>
       <% end %>
       <%# The last ticked action stays; a disabled box isn't sent, so it's sent here. %>

@@ -63,8 +63,8 @@ class CareSpotsControllerTest < ActionDispatch::IntegrationTest
     @bowl.care_routines.create!(action: "refilled", every_hours: 48, started_on: Date.current)
     get household_url(**L)
     assert_select "#care_spots li##{ActionView::RecordIdentifier.dom_id(@box)} a[href=?]", edit_household_care_spot_path(@box, **L), text: /Litter box/
-    assert_select "##{ActionView::RecordIdentifier.dom_id(@bowl, :routines)}", text: /💧 Every 2 days/
-    assert_select "##{ActionView::RecordIdentifier.dom_id(@bowl, :routines)}", text: /🧽 Off/
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@bowl, :routines)}", text: /Every 2 days/
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@bowl, :routines)}", text: /Off/
     assert_select "#add_care_spot[href=?]", new_household_care_spot_path(**L)
   end
 

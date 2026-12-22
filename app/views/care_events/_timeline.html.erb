@@ -21,7 +21,7 @@
             <span class="w-16 shrink-0 font-mono text-xs leading-5 <%= muted %>"><%= care_when(entry.at, day) %></span>
             <% if event %>
               <span class="min-w-0 flex-1 leading-5">
-                <%= CareEventsHelper::KIND_ICONS[event.kind] %> <span class="font-medium"><%= care_event_summary(event) %></span> <span class="<%= muted %>">· <%= care_person(event.actor) %></span>
+                <span aria-hidden="true"><%= emoji_icon(CareEventsHelper::KIND_ICONS[event.kind]) %></span> <span class="font-medium"><%= care_event_summary(event) %></span> <span class="<%= muted %>">· <%= care_person(event.actor) %></span>
                 <% if event.fed? && event.details.any? %><span class="block text-xs <%= muted %>"><%= fed_details_text(event.details["brand"], event.details["description"], event.details["amount_g"]) %></span><% end %>
                 <% if event.observations? %>· <span class="<%= event.observation_warning? ? "text-red-600 font-semibold" : "text-gray-700 dark:text-gray-300" %>"><%= litter_observations_text(event) %></span><% end %>
                 <% if event.edited? %><span class="<%= muted %>"><%= t("care_events.timeline.changed") %></span><% end %>

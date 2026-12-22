@@ -1,0 +1,16 @@
+require "test_helper"
+
+class ApplicationHelperTest < ActionView::TestCase
+  test "emoji_label draws a label's leading emoji as its picture" do
+    label = Nokogiri::HTML.fragment(emoji_label("💧 Refilled"))
+    assert_match "refill_icon", label.at("img")["src"]
+    assert_equal "true", label.at("img")["aria-hidden"]
+    assert_equal "Refilled", label.text.strip
+  end
+
+  test "emoji_label leaves a label without a picture as it is, and escapes the words" do
+    assert_equal "♻️ Full change", emoji_label("♻️ Full change")
+    assert_equal "Refilled", emoji_label("Refilled")
+    assert_includes emoji_label("🧽 <b>Cleaned</b>"), "&lt;b&gt;"
+  end
+end

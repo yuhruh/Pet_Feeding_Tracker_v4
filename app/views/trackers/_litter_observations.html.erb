@@ -1,6 +1,6 @@
 <%# The cat's litter observations (litter records that name it), newest first. Owner and caregivers only. %>
 <section id="litter_observations" class="mt-8 <%= settings_class(:card) %> p-4 sm:p-5">
-  <h2 class="mb-2 font-semibold">🚽 <%= t("trackers.index.litter_observations.title") %></h2>
+  <h2 class="mb-2 font-semibold"><span aria-hidden="true"><%= emoji_icon("🚽") %></span> <%= t("trackers.index.litter_observations.title") %></h2>
   <% if events.empty? %>
     <p class="text-sm <%= settings_class(:muted) %>"><%= t("trackers.index.litter_observations.empty") %></p>
   <% else %>

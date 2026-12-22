@@ -36,7 +36,7 @@
         <%# Each owner or caregiver's own reminders for this household (checkpoint H). %>
         <% reminders_on = household.reminders_on_for?(Current.user) %>
         <div id="<%= dom_id(household, :reminders) %>" class="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm <%= settings_class(:muted) %>">
-          <span><%= t(reminders_on ? ".reminders.on" : ".reminders.off", channel: t(".reminders.channels.#{@reminder_channel}")) %></span>
+          <span><%= emoji_label(t(reminders_on ? ".reminders.on" : ".reminders.off", channel: t(".reminders.channels.#{@reminder_channel}"))) %></span>
           <%= link_to t(".reminders.change_channel"), users_path(anchor: "reminder-channel"), class: "text-sky-700 hover:underline dark:text-sky-400" %>
           <%= button_to t(reminders_on ? ".reminders.turn_off" : ".reminders.turn_on"), household_reminders_path(household), method: :patch,
                 params: { enabled: !reminders_on }, class: "text-sky-700 hover:underline cursor-pointer dark:text-sky-400" %>

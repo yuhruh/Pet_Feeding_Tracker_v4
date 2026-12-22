@@ -55,14 +55,14 @@ class CareEventsTest < ApplicationSystemTestCase
     assert_equal({ "food_type" => "kibble", "brand" => "Aurora", "description" => "Duck", "amount_g" => "40", "dry_food_id" => @bag.id.to_s }, fed.details)
 
     # Refilled, then the notice's checkboxes add the cleaning to the same record
-    row(@fountain).click_on "💧 Refilled"
+    row(@fountain).click_on "Refilled"
     assert_selector "#care_notice", text: "Kitchen fountain: refilled"
-    within("#care_notice") { check "🧽 Fountain cleaned" }
+    within("#care_notice") { check "Fountain cleaned" }
     assert_text "Kitchen fountain: refilled, fountain cleaned"
     assert_equal %w[refilled cleaned], CareEvent.water.sole.actions
 
     # Scooped, then "10 min ago"
-    row(@box).click_on "🚽 Scooped"
+    row(@box).click_on "Scooped"
     assert_selector "#care_notice", text: "Upstairs box: scooped"
     within("#care_notice") { click_on "10 min ago" }
     scooped = CareEvent.litter.sole

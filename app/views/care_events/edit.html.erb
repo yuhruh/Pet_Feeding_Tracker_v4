@@ -4,7 +4,7 @@
 
 <div class="container mx-auto w-full px-2 md:w-1/2 mb-8">
   <h1 class="text-center font-bold text-2xl md:text-3xl mb-1">
-    <%= CareEventsHelper::KIND_ICONS[@event.kind] %> <%= care_event_summary(@event) %>
+    <span aria-hidden="true"><%= emoji_icon(CareEventsHelper::KIND_ICONS[@event.kind]) %></span> <%= care_event_summary(@event) %>
   </h1>
   <p class="text-center text-sm text-gray-500 mb-4">
     <%= household_name(household) %> · <%= t(".recorded_by", person: care_person(@event.actor)) %>
@@ -29,7 +29,7 @@
         <% @event.available_actions.each do |action| %>
           <label class="flex items-center gap-1">
             <%= check_box_tag "care_actions[]", action, @event.actions.include?(action), id: "care_action_#{action}" %>
-            <%= care_action_label(@event.care_spot, action) %>
+            <%= emoji_label(care_action_label(@event.care_spot, action)) %>
           </label>
         <% end %>
       </fieldset>

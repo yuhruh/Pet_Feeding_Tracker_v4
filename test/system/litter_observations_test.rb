@@ -27,7 +27,7 @@ class LitterObservationsTest < ApplicationSystemTestCase
 
   test "a caregiver adds litter observations, the owner and the viewer see them" do
     sign_in(@mom, lands_on: "Today")
-    find("##{ActionView::RecordIdentifier.dom_id(@box)}").click_on "🚽 Scooped"
+    find("##{ActionView::RecordIdentifier.dom_id(@box)}").click_on "Scooped"
     within("#care_notice") { click_on "Add details" }
 
     within("#litter_observations") do

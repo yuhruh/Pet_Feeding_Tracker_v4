@@ -79,7 +79,7 @@ class NavigationMenusTest < ApplicationSystemTestCase
 
     tap "🍽 Fed", on: [ @pet, :care ]
     account_menu_toggles
-    tap "🚽 Scooped", on: @box
+    tap "Scooped", on: @box
     account_menu_toggles
   end
 

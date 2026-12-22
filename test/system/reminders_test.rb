@@ -43,7 +43,7 @@ class RemindersTest < ApplicationSystemTestCase
     end
     click_on "Save"
     assert_text "Saved."
-    assert_selector "##{ActionView::RecordIdentifier.dom_id(box, :routines)}", text: "🚽 08:00, 20:00"
+    assert_selector "##{ActionView::RecordIdentifier.dom_id(box, :routines)}", text: "08:00, 20:00"
     assert_equal [ "set_times", %w[08:00 20:00] ], box.care_routines.sole.then { |routine| [ routine.mode, routine.times ] }
 
     click_on "Kitchen fountain"
@@ -67,7 +67,7 @@ class RemindersTest < ApplicationSystemTestCase
       assert_text(/Fountain cleaned\s+due (tomorrow )?at \d\d:\d\d/)
       assert_no_text "Filter changed", wait: 0 # due in 10 days
     end
-    within("##{ActionView::RecordIdentifier.dom_id(@fountain)}") { click_on "💧 Refilled" }
+    within("##{ActionView::RecordIdentifier.dom_id(@fountain)}") { click_on "Refilled" }
     assert_selector "#care_notice", text: "Kitchen fountain: refilled" # the tap's page refresh is done
     within("##{ActionView::RecordIdentifier.dom_id(@household, :reminders)}") do
       assert_text "Reminders: off"

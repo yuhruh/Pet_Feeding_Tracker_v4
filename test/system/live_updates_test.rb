@@ -54,7 +54,7 @@ class LiveUpdatesTest < ApplicationSystemTestCase
 
     using_session(:mom) do
       sign_in(@mom, lands_on: "Today")
-      row(@box).click_on "🚽 Scooped"
+      row(@box).click_on "Scooped"
       assert_selector "#care_notice", text: "Upstairs box: scooped"
     end
 
@@ -83,7 +83,7 @@ class LiveUpdatesTest < ApplicationSystemTestCase
       assert_selector "#care_notice", text: "Upstairs box: scooped · #{moved}"
     end
     using_session(:viewer) do
-      assert_selector "##{ActionView::RecordIdentifier.dom_id(scooped)}", text: /#{moved}\s+🚽 Upstairs box: scooped · Mom \(changed\)/, wait: 10
+      assert_selector "##{ActionView::RecordIdentifier.dom_id(scooped)}", text: /#{moved}\s+Upstairs box: scooped · Mom \(changed\)/, wait: 10
       assert_not_reloaded
     end
   end

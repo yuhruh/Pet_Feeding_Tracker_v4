@@ -8,7 +8,7 @@
     <% needs.each do |due| %>
       <% emoji, job = care_action_parts(due.spot, due.routine.action) %>
       <li id="<%= dom_id(due.routine, :due) %>" class="<%= settings_class(:row) %> <%= "bg-red-50/70 dark:bg-red-500/10" if due.state == :overdue %>">
-        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji %></span>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon(emoji) %></span>
         <span class="min-w-0 flex-1">
           <span class="block text-sm font-semibold"><%= care_spot_name(due.spot) %> · <%= job %></span>
           <span class="block text-xs <%= CareEventsHelper::DUE_CLASSES[due.state] %>"><%= due_short_text(due, day) %></span>

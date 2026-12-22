@@ -31,7 +31,7 @@
       <% if can_record %>
         <div class="mt-2.5 flex flex-wrap gap-2 pl-10">
           <% CareEvent::SPOT_ACTIONS.fetch(spot.kind).each do |action| %>
-            <%= button_to care_action_label(spot, action), care_events_path, params: { care_spot_id: spot.id, care_action: action },
+            <%= button_to emoji_label(care_action_label(spot, action)), care_events_path, params: { care_spot_id: spot.id, care_action: action },
                   class: "#{chip} border-sky-200 bg-sky-100 text-sky-800 hover:bg-sky-200 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-200" %>
           <% end %>
         </div>

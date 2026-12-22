@@ -26,7 +26,7 @@ class CareEventsControllerTest < ActionDispatch::IntegrationTest
   test "Today shows the household's spots and cats with buttons for a caregiver" do
     get today_url(**L)
 
-    assert_select "##{ActionView::RecordIdentifier.dom_id(@box)} button", text: "🚽 Scooped"
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@box)} button", text: "Scooped"
     assert_select "##{ActionView::RecordIdentifier.dom_id(@fountain)} button", text: "🔄 Filter changed"
     assert_select "##{ActionView::RecordIdentifier.dom_id(@pet, :care)} button", text: "🍽 Fed"
     assert_select "##{ActionView::RecordIdentifier.dom_id(@pet, :care)}", text: /Not fed yet today/
@@ -87,7 +87,7 @@ class CareEventsControllerTest < ActionDispatch::IntegrationTest
   test "a litter box has three jobs: scooped, full change (new litter) and box cleaned" do
     get today_url(**L)
     assert_select "##{ActionView::RecordIdentifier.dom_id(@box)} button", text: "♻️ Full change"
-    assert_select "##{ActionView::RecordIdentifier.dom_id(@box)} button", text: "🧽 Box cleaned"
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@box)} button", text: "Box cleaned"
   end
 
   test "change time with a quick pick, and undo within 10 seconds" do

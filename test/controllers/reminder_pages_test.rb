@@ -37,7 +37,7 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
     assert_equal %w[08:00 18:00], @fountain.care_routines.find_by(action: "refilled").times
 
     get household_url(**L)
-    assert_equal [ "💧 08:00, 18:00", "🧽 Twice a week", "🔄 Every 10 days" ],
+    assert_equal [ "08:00, 18:00", "Twice a week", "🔄 Every 10 days" ],
                  css_select("##{dom_id(@fountain, :routines)} > span").map { |chip| chip.children.reject { |c| c["class"] == "sr-only" }.map(&:text).join.squish }
     get edit_household_care_spot_url(@fountain, **L)
     assert_select "select[name='routines[cleaned][every]'] option[selected][value=twice_a_week]"
@@ -103,7 +103,7 @@ class ReminderPagesTest < ActionDispatch::IntegrationTest
     log_in_as(@mom)
     get today_url(**L)
     assert_select needs_doing, count: 0
-    assert_select "##{dom_id(@fountain)} button", text: "🧽 Fountain cleaned"
+    assert_select "##{dom_id(@fountain)} button", text: "Fountain cleaned"
   end
 
   test "the owner and caregivers turn their own reminders on and off; viewers can't" do
