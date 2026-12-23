@@ -272,17 +272,32 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
   end
 
   # users(:one) is in Asia/Taipei: 00:20 is stored as 16:20 UTC and 09:25 as 01:25 UTC.
-  test "the top tiles show today's wet and dry food, with kibble and freeze-dried apart" do
+  test "the top tiles show today's wet and dry food beside yesterday's, with yesterday's meals and kibble and freeze-dried apart" do
     travel_to Time.utc(2026, 12, 18, 4, 0) do # noon in Taipei
       @pet.trackers.create!(date: "2026-12-18", feed_time: "08:00", food_type: "wet", brand: "Ciao", description: "Tuna cup", amount: 50, left_amount: 7.5, total_ate_amount: 42.5, come_back_to_eat: "09:00")
       @pet.trackers.create!(date: "2026-12-18", feed_time: "09:00", food_type: "kibble", brand: "Orijen", description: "Six fish", amount: 20, left_amount: 7, total_ate_amount: 13, come_back_to_eat: "10:00")
-      @pet.trackers.create!(date: "2026-12-18", feed_time: "10:00", food_type: "freeze_dried", brand: "Ziwi", description: "Venison", amount: 5, left_amount: 0, total_ate_amount: 5, come_back_to_eat: "11:00")
+      @pet.trackers.create!(date: "2026-12-17", feed_time: "08:00", food_type: "wet", brand: "Ciao", description: "Tuna cup", amount: 60, left_amount: 0, total_ate_amount: 60, come_back_to_eat: "09:00")
+      @pet.trackers.create!(date: "2026-12-17", feed_time: "18:00", food_type: "wet", brand: "Ciao", description: "Tuna cup", amount: 40, left_amount: 10, total_ate_amount: 30, come_back_to_eat: "19:00")
+      @pet.trackers.create!(date: "2026-12-17", feed_time: "09:00", food_type: "kibble", brand: "Orijen", description: "Six fish", amount: 20, left_amount: 2, total_ate_amount: 18, come_back_to_eat: "10:00")
+      @pet.trackers.create!(date: "2026-12-17", feed_time: "10:00", food_type: "freeze_dried", brand: "Ziwi", description: "Venison", amount: 5, left_amount: 0, total_ate_amount: 5, come_back_to_eat: "11:00")
 
       get pet_trackers_url(@pet, locale: :en)
       assert_response :success
-      assert_select "#tile_wet_today", text: /Wet today\s+42\.5 g\s+\/ 50 g.*1 meal\s+85% eaten/m
-      assert_select "#tile_dry_today", text: /Dry today\s+18 g\s+\/ 25 g.*Kibble\s+13 g\s+Freeze-Dried\s+5 g/m
-      assert_select "#tracker_summary", text: /Meals today/, count: 0
+      assert_select "#tile_wet_today", text: /Today\s+42\.5 g\s+\/ 50 g\s+85%/
+      assert_select "#tile_wet_yesterday", text: /Yesterday\s+90 g\s+\/ 100 g\s+90%/
+      assert_select "#tile_wet", text: /Yesterday 2 meals/
+      assert_select "#tile_dry_today", text: /Today\s+13 g\s+\/ 20 g\s+65%/
+      assert_select "#tile_dry_yesterday", text: /Yesterday\s+23 g\s+\/ 25 g\s+92%/
+      assert_select "#tile_dry", text: /Yesterday kibble 18 g · freeze-dried 5 g/
+    end
+  end
+
+  test "the food tiles say so when there were no meals yesterday" do
+    travel_to Time.utc(2026, 12, 18, 4, 0) do
+      get pet_trackers_url(@pet, locale: :en)
+      assert_select "#tile_wet_yesterday", text: /Yesterday\s+0 g\s+—/
+      assert_select "#tile_wet", text: /No meals yesterday/
+      assert_select "#tile_dry", text: /No meals yesterday/
     end
   end
 

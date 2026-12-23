@@ -1,10 +1,10 @@
 # The four tiles at the top of a cat's trackers page: the wet and the dry food it
-# ate today, its average favorite score this week, and its latest weight. Always from
+# ate today and yesterday, its average favorite score this week, and its latest weight. Always from
 # all of the cat's meals (not the searched ones), with "today" on the given clock.
 class TrackerSummary
   WEEK = 7
 
-  # Grams served and eaten over some of today's meals. A meal without its
+  # Grams served and eaten over some of a day's meals. A meal without its
   # leftover yet counts as served but not eaten.
   Totals = Data.define(:meals, :served, :eaten) do
     def self.of(trackers)
@@ -25,15 +25,21 @@ class TrackerSummary
     @today = Time.find_zone(time_zone)&.today || Date.current
   end
 
-  def todays_meals
-    @todays_meals ||= @pet.trackers.where(date: today).to_a
-  end
+  def yesterday = today - 1
 
-  def wet_today = Totals.of(todays_meals.select(&:wet?))
-  # Dry is kibble and freeze-dried, as in the chart.
-  def dry_today = Totals.of(todays_meals.select { |meal| meal.kibble? || meal.freeze_dried? })
+  # Today's and yesterday's meals, read in one query.
+  def todays_meals = meals_on(today)
+  def yesterdays_meals = meals_on(yesterday)
+
+  def wet_today = wet(todays_meals)
+  def dry_today = dry(todays_meals)
   def kibble_today = Totals.of(todays_meals.select(&:kibble?))
   def freeze_dried_today = Totals.of(todays_meals.select(&:freeze_dried?))
+
+  def wet_yesterday = wet(yesterdays_meals)
+  def dry_yesterday = dry(yesterdays_meals)
+  def kibble_yesterday = Totals.of(yesterdays_meals.select(&:kibble?))
+  def freeze_dried_yesterday = Totals.of(yesterdays_meals.select(&:freeze_dried?))
 
   # The average favorite score of the finished meals of the last 7 days (today
   # included), or nil without any.
@@ -56,6 +62,15 @@ class TrackerSummary
   end
 
   private
+
+  def meals_on(date)
+    @two_days ||= @pet.trackers.where(date: yesterday..today).group_by(&:date)
+    @two_days.fetch(date, [])
+  end
+
+  def wet(meals) = Totals.of(meals.select(&:wet?))
+  # Dry is kibble and freeze-dried, as in the chart.
+  def dry(meals) = Totals.of(meals.select { |meal| meal.kibble? || meal.freeze_dried? })
 
   def newest_first(trackers)
     trackers.newest_first(@time_zone)

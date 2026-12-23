@@ -1412,8 +1412,13 @@ en:
       day_dry: "dry %{grams} g"
       to_finish: "To finish"
       tiles:
-        wet_today: "Wet today"
-        dry_today: "Dry today"
+        wet: "Wet"
+        dry: "Dry"
+        today: "Today"
+        yesterday: "Yesterday"
+        yesterday_meals: "Yesterday %{meals}"
+        yesterday_dry: "Yesterday kibble %{kibble} g · freeze-dried %{freeze_dried} g"
+        yesterday_none: "No meals yesterday"
         meals:
           one: "1 meal"
           other: "%{count} meals"

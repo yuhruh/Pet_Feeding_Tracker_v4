@@ -273,7 +273,7 @@
         "switch_cat": "Switch to another pet",
         "tiles": {
           "down": "▼ %{change} vs the week before",
-          "dry_today": "Dry today",
+          "dry": "Dry",
           "meals": {
             "one": "1 meal",
             "other": "%{count} meals"
@@ -283,10 +283,15 @@
           "out_of_50": "favorite score, out of 50",
           "percent_eaten": "%{percent}% eaten",
           "same": "same as the week before",
+          "today": "Today",
           "up": "▲ %{change} vs the week before",
           "week_score": "Avg score (7 days)",
           "weight": "Weight",
-          "wet_today": "Wet today"
+          "wet": "Wet",
+          "yesterday": "Yesterday",
+          "yesterday_dry": "Yesterday kibble %{kibble} g · freeze-dried %{freeze_dried} g",
+          "yesterday_meals": "Yesterday %{meals}",
+          "yesterday_none": "No meals yesterday"
         },
         "title": "%{petname}'s Trackers",
         "to_finish": "To finish",
@@ -609,7 +614,7 @@
         "switch_cat": "ほかのペットに切り替え",
         "tiles": {
           "down": "▼ 前週より %{change} 低い",
-          "dry_today": "今日のドライ",
+          "dry": "ドライ",
           "meals": {
             "one": "1 食",
             "other": "%{count} 食"
@@ -619,10 +624,15 @@
           "out_of_50": "お気に入りスコア（50点満点）",
           "percent_eaten": "%{percent}% 食べた",
           "same": "前週と同じ",
+          "today": "今日",
           "up": "▲ 前週より %{change} 高い",
           "week_score": "平均スコア（7日）",
           "weight": "体重",
-          "wet_today": "今日のウェット"
+          "wet": "ウェット",
+          "yesterday": "昨日",
+          "yesterday_dry": "昨日 ドライフード %{kibble} g · フリーズドライ %{freeze_dried} g",
+          "yesterday_meals": "昨日 %{meals}",
+          "yesterday_none": "昨日はなし"
         },
         "title": "%{petname}のトラッカー",
         "to_finish": "未完了",
@@ -945,7 +955,7 @@
         "switch_cat": "換看其他寵物",
         "tiles": {
           "down": "▼ 比前一週低 %{change}",
-          "dry_today": "今天乾食",
+          "dry": "乾食",
           "meals": {
             "one": "1 餐",
             "other": "%{count} 餐"
@@ -955,10 +965,15 @@
           "out_of_50": "喜愛分數，滿分 50",
           "percent_eaten": "吃了 %{percent}%",
           "same": "與前一週相同",
+          "today": "今天",
           "up": "▲ 比前一週高 %{change}",
           "week_score": "平均分數（7 天）",
           "weight": "體重",
-          "wet_today": "今天濕食"
+          "wet": "濕食",
+          "yesterday": "昨天",
+          "yesterday_dry": "昨天 乾飼料 %{kibble} g · 凍乾 %{freeze_dried} g",
+          "yesterday_meals": "昨天 %{meals}",
+          "yesterday_none": "昨天沒有餐點"
         },
         "title": "%{petname}的紀錄",
         "to_finish": "待完成",

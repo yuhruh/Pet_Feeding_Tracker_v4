@@ -1410,8 +1410,13 @@ zh-TW:
       day_dry: "乾食 %{grams} g"
       to_finish: "待完成"
       tiles:
-        wet_today: "今天濕食"
-        dry_today: "今天乾食"
+        wet: "濕食"
+        dry: "乾食"
+        today: "今天"
+        yesterday: "昨天"
+        yesterday_meals: "昨天 %{meals}"
+        yesterday_dry: "昨天 乾飼料 %{kibble} g · 凍乾 %{freeze_dried} g"
+        yesterday_none: "昨天沒有餐點"
         meals:
           one: "1 餐"
           other: "%{count} 餐"

@@ -1410,8 +1410,13 @@
       day_dry: "ドライ %{grams} g"
       to_finish: "未完了"
       tiles:
-        wet_today: "今日のウェット"
-        dry_today: "今日のドライ"
+        wet: "ウェット"
+        dry: "ドライ"
+        today: "今日"
+        yesterday: "昨日"
+        yesterday_meals: "昨日 %{meals}"
+        yesterday_dry: "昨日 ドライフード %{kibble} g · フリーズドライ %{freeze_dried} g"
+        yesterday_none: "昨日はなし"
         meals:
           one: "1 食"
           other: "%{count} 食"

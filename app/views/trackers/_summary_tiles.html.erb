@@ -1,37 +1,43 @@
-<%# Today at a glance (TrackerSummary): wet and dry food eaten today, this week's average favorite score and the latest weight. %>
+<%# At a glance (TrackerSummary): wet and dry food eaten today beside yesterday, this week's average favorite score
+    and the latest weight. Phones give Wet and Dry a whole row each and tablets half a row, so the two days stay side by side;
+    from the nav breakpoint all four share one row, the food tiles twice as wide. %>
 <% tile = "#{settings_class(:card)} p-4" %>
 <% label = "text-xs font-medium uppercase tracking-wide #{settings_class(:muted)}" %>
 <% value = "mt-1 text-2xl font-bold tabular-nums" %>
 <% small = "mt-0.5 text-xs #{settings_class(:muted)}" %>
-<div id="tracker_summary" class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-  <%# Wet and dry food eaten today, each with a bar of eaten / served. Dry lists kibble and freeze-dried. %>
-  <% [ [ :wet, summary.wet_today, "bg-[#5bb5aa] dark:bg-[#4fa69c]" ], [ :dry, summary.dry_today, "bg-[#ecc06a] dark:bg-[#d9ad57]" ] ].each do |kind, totals, color| %>
-    <div id="tile_<%= kind %>_today" class="<%= tile %>">
+<% muted = settings_class(:muted) %>
+<div id="tracker_summary" class="mt-5 grid grid-cols-2 gap-3 nav:grid-cols-6">
+  <%# Each day: grams eaten / served and a bar of the share eaten. The last line is yesterday's meals (wet) or its kibble and freeze-dried (dry). %>
+  <% [ [ :wet, summary.wet_today, summary.wet_yesterday, "bg-[#5bb5aa] dark:bg-[#4fa69c]" ],
+       [ :dry, summary.dry_today, summary.dry_yesterday, "bg-[#ecc06a] dark:bg-[#d9ad57]" ] ].each do |kind, today, yesterday, color| %>
+    <div id="tile_<%= kind %>" class="<%= tile %> col-span-2 md:col-span-1 nav:col-span-2">
       <div class="<%= label %> flex items-center gap-1.5">
-        <span class="h-2 w-2 flex-none rounded-full <%= color %>" aria-hidden="true"></span><%= t("trackers.index.tiles.#{kind}_today") %>
+        <span class="h-2 w-2 flex-none rounded-full <%= color %>" aria-hidden="true"></span><%= t("trackers.index.tiles.#{kind}") %>
       </div>
-      <div class="<%= value %>">
-        <%= grams(totals.eaten) %> g<% if totals.served.positive? %> <span class="text-sm font-medium <%= settings_class(:muted) %>">/ <%= grams(totals.served) %> g</span><% end %>
-      </div>
-      <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" role="img"
-           aria-label="<%= totals.percent ? t('trackers.index.tiles.percent_eaten', percent: totals.percent) : t('trackers.index.tiles.none_yet') %>">
-        <div class="h-full rounded-full <%= color %>" style="width: <%= totals.percent || 0 %>%"></div>
-      </div>
-      <div class="mt-2 grid gap-0.5 text-xs text-slate-600 dark:text-slate-300">
-        <% if totals.meals.zero? %>
-          <div class="<%= settings_class(:muted) %>"><%= t('trackers.index.tiles.none_yet') %></div>
-        <% elsif kind == :wet %>
-          <div class="flex justify-between gap-2">
-            <span><%= t('trackers.index.tiles.meals', count: totals.meals) %></span>
-            <span class="font-semibold tabular-nums"><%= t('trackers.index.tiles.percent_eaten', percent: totals.percent) %></span>
-          </div>
-        <% else %>
-          <% [ [ :kibble, summary.kibble_today ], [ :freeze_dried, summary.freeze_dried_today ] ].each do |type, part| %>
-            <div class="flex justify-between gap-2">
-              <span class="truncate"><%= t("trackers.food_types.#{type}") %></span>
-              <span class="font-semibold tabular-nums"><%= grams(part.eaten) %> g</span>
+      <div class="mt-2 grid grid-cols-2 gap-3">
+        <% [ [ :today, today ], [ :yesterday, yesterday ] ].each do |day, totals| %>
+          <div id="tile_<%= kind %>_<%= day %>" class="min-w-0 <%= "border-l border-slate-100 pl-3 dark:border-slate-700" if day == :yesterday %>">
+            <div class="text-[11px] <%= muted %>"><%= t("trackers.index.tiles.#{day}") %></div>
+            <div class="whitespace-nowrap text-xl font-bold tabular-nums <%= muted if day == :yesterday %>">
+              <%= grams(totals.eaten) %> g<% if totals.served.positive? %> <span class="text-xs font-medium <%= muted %>">/ <%= grams(totals.served) %> g</span><% end %>
             </div>
-          <% end %>
+            <div class="mt-1.5 flex items-center gap-2">
+              <div class="h-1 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" role="img"
+                   aria-label="<%= totals.percent ? t('trackers.index.tiles.percent_eaten', percent: totals.percent) : t(day == :today ? 'trackers.index.tiles.none_yet' : 'trackers.index.tiles.yesterday_none') %>">
+                <div class="h-full rounded-full <%= color %>" style="width: <%= totals.percent || 0 %>%"></div>
+              </div>
+              <span class="text-[11px] tabular-nums <%= muted %>" aria-hidden="true"><%= totals.percent ? "#{totals.percent}%" : "—" %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="mt-2 truncate text-xs <%= muted %>">
+        <% if yesterday.meals.zero? %>
+          <%= t("trackers.index.tiles.yesterday_none") %>
+        <% elsif kind == :wet %>
+          <%= t("trackers.index.tiles.yesterday_meals", meals: t("trackers.index.tiles.meals", count: yesterday.meals)) %>
+        <% else %>
+          <%= t("trackers.index.tiles.yesterday_dry", kibble: grams(summary.kibble_yesterday.eaten), freeze_dried: grams(summary.freeze_dried_yesterday.eaten)) %>
         <% end %>
       </div>
     </div>

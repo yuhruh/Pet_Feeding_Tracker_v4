@@ -46,6 +46,25 @@ class TrackerSummaryTest < ActiveSupport::TestCase
     end
   end
 
+  test "yesterday is the day before today on the user's clock, split the same way" do
+    travel_to Time.utc(2026, 12, 18, 17, 0) do # already the 19th in Taipei
+      meal("2026-12-18", amount: 60, eaten: 55)
+      meal("2026-12-18", amount: 40, eaten: 30)
+      meal("2026-12-18", amount: 20, eaten: 18, food_type: "kibble")
+      meal("2026-12-18", amount: 10, eaten: 4, food_type: "freeze_dried")
+      meal("2026-12-17", amount: 50, eaten: 50)                         # two days ago
+      meal("2026-12-19", amount: 70)                                    # today
+
+      summary = TrackerSummary.new(@pet, "Asia/Taipei")
+      assert_equal Date.new(2026, 12, 18), summary.yesterday
+      assert_equal TrackerSummary::Totals.new(meals: 2, served: 100.0, eaten: 85.0), summary.wet_yesterday
+      assert_equal TrackerSummary::Totals.new(meals: 2, served: 30.0, eaten: 22.0), summary.dry_yesterday
+      assert_equal 18.0, summary.kibble_yesterday.eaten
+      assert_equal 4.0, summary.freeze_dried_yesterday.eaten
+      assert_equal 1, summary.wet_today.meals
+    end
+  end
+
   test "averages the finished meals' scores of the last 7 days and compares them with the 7 days before" do
     travel_to Time.utc(2026, 12, 18, 4, 0) do
       meal("2026-12-18", eaten: 40, score: 30)
