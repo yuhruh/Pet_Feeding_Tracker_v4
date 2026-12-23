@@ -13,4 +13,9 @@ class ApplicationHelperTest < ActionView::TestCase
     assert_equal "Refilled", emoji_label("Refilled")
     assert_includes emoji_label("🧽 <b>Cleaned</b>"), "&lt;b&gt;"
   end
+
+  test "🥫 is the wet food picture and 🩺 the pet health check picture" do
+    assert_match "wet_food_icon", emoji_icon("🥫")
+    assert_match "pet_health_check_icon", emoji_icon("🩺")
+  end
 end
