@@ -67,7 +67,11 @@ class NavBarTest < ActionDispatch::IntegrationTest
     log_in_as(@owner)
     get pet_trackers_url(@aji, **L)
 
-    assert_select "a#favorite_foods_link[href='#{favorite_food_pet_trackers_path(@aji, **L)}']", text: /Favorites/
+    assert_select "a#favorite_foods_link[href='#{favorite_food_pet_trackers_path(@aji, **L)}']", text: /Favorites/ do |link|
+      assert_select link, "img[src*='favorites_icon'][aria-hidden=true]"
+      assert_select link, "svg[aria-hidden=true]" # the sparkle lines
+      assert_no_match(/🏆/, link.text)
+    end
     assert_select "#nav-bar a[href='#{pet_trackers_path(@aji, **L)}'][aria-current=page]", text: "Trackers"
     assert_select "#cat_switcher", count: 0 # one cat
   end

@@ -24,8 +24,14 @@
 
     <div class="flex items-center gap-2">
       <% if household_policy.can?(:view_trackers) %>
-        <%= link_to favorite_food_pet_trackers_path(@pet), id: "favorite_foods_link", class: "#{settings_class(:button)} py-1.5 whitespace-nowrap" do %>
-          <span aria-hidden="true">🏆</span> <%= t('trackers.index.favorites') %>
+        <%# The More button's shape in pink, with three little yellow sparkle lines above and to its left. %>
+        <%= link_to favorite_food_pet_trackers_path(@pet), id: "favorite_foods_link",
+              class: "relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-sm font-medium " \
+                     "hover:bg-rose-100 dark:border-rose-400/50 dark:bg-rose-500/15 dark:hover:bg-rose-500/25" do %>
+          <svg class="pointer-events-none absolute -left-4 -top-6 h-7 w-[30px]" viewBox="0 0 22 20" aria-hidden="true">
+            <g stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"><path d="M2 13 L7 15.5"/><path d="M6.5 5 L10 9.5"/><path d="M15 2 L16 7.5"/></g>
+          </svg>
+          <%= picture_icon("favorites_icon.svg", size: "h-[1.7em] -my-[0.25em]") %><%= t('trackers.index.favorites') %>
         <% end %>
       <% end %>
       <details class="relative" data-menu-target="menu" data-action="toggle->menu#place">
