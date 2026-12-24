@@ -3,7 +3,7 @@
 <% content_for :head, turbo_refreshes_with(method: :morph, scroll: :preserve) %>
 
 <div id="today" class="mx-auto w-full max-w-2xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
-  <h1 class="text-2xl font-bold md:text-3xl"><span aria-hidden="true">📅</span> <%= t(".title") %></h1>
+  <h1 class="text-2xl font-bold md:text-3xl"><span aria-hidden="true"><%= emoji_icon("📅") %></span> <%= t(".title") %></h1>
 
   <% Current.user.incoming_ownership_transfers.pending.includes(:from_user, household: :owner).each do |transfer| %>
     <div class="mt-4 rounded-xl border-2 border-amber-200 bg-amber-50 p-3 text-sm text-slate-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-50">

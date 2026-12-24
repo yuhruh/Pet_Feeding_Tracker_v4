@@ -10,7 +10,7 @@ module ApplicationHelper
     "🩸" => "cbc_icon.png", "🧪" => "pancreas_icon.png", "❤️" => "heart_icon.png", "🩺" => "pet_health_check_icon.png",
     "🦠" => "infections_icon.png", "🥛" => "water_bowl_icon.png", "⛲" => "water_fountain_icon.png",
     "🚽" => "toilet_icon.png", "💧" => "refill_icon.png", "🧽" => "clean_icon.png", "🔔" => "reminder_icon.png",
-    "🍽" => "fed_icon.png", "💊" => "meds_icon.png", "⚖️" => "weight_icon.png", "🥫" => "wet_food_icon.png"
+    "🍽" => "fed_icon.png", "💊" => "meds_icon.png", "⚖️" => "weight_icon.png", "🥫" => "wet_food_icon.png", "📅" => "calendar_icon.png"
   }.freeze
 
   def emoji_icon(emoji, size: "h-[1.15em]")
