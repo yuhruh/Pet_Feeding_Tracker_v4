@@ -1,12 +1,14 @@
-<% content_for :title, t('.title') %>
+<%# An archived bag opens here as "Buy again": only the new bag's size, nothing kept from the old one. %>
+<% again = @dry_food.archived? %>
+<% content_for :title, again ? t('.buy_again') : t('.title') %>
 <%# The old bag's estimate, or what was typed when the form comes back with errors. %>
 <% grams = ->(value) { number_with_precision(value.to_d, precision: 2, strip_insignificant_zeros: true) } %>
-<% kept = @dry_food.errors.any? ? @dry_food.carried_over_amount : @dry_food.left_amount.to_d %>
+<% kept = again ? 0 : (@dry_food.errors.any? ? @dry_food.carried_over_amount : @dry_food.left_amount.to_d) %>
 <% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-100" %>
 
 <div class="mx-auto w-full max-w-lg px-4 pt-6 text-slate-900 dark:text-slate-100">
   <%= web_back_link "‹ #{t('dry_foods.new.back')}", dry_foods_path, class: "text-sm #{settings_class(:muted)} hover:underline" %>
-  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true">↻</span> <%= t('.header') %></h1>
+  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true">↻</span> <%= again ? t('.buy_again') : t('.header') %></h1>
   <p class="mb-5 text-sm <%= settings_class(:muted) %>"><span aria-hidden="true"><%= emoji_icon(DryFoodsHelper::TYPE_EMOJI[@dry_food.food_type]) %></span> <%= @dry_food.brand %> · <%= @dry_food.description %></p>
 
   <%= form_with(model: @dry_food, url: restock_dry_food_path(@dry_food), method: :patch, id: "restock-form", data: { controller: "restock-form" }) do |form| %>
@@ -17,23 +19,33 @@
         <%= form.number_field :amount, value: (grams.(@dry_food.amount) if @dry_food.amount), class: field, step: :any, min: 0, max: 15000, required: true, placeholder: t('.new_amount_placeholder'), inputmode: "decimal",
               data: { restock_form_target: "newAmount", action: "input->restock-form#update" } %>
       </div>
-      <div>
-        <%= form.label :carried_over_amount, t('.kept_amount'), class: "mb-1 block text-sm font-medium" %>
-        <%= form.number_field :carried_over_amount, value: grams.(kept), class: field, step: :any, min: 0, max: 15000, inputmode: "decimal",
-              data: { restock_form_target: "keptAmount", action: "input->restock-form#update" } %>
-        <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t('.kept_hint', amount: grams.(@dry_food.left_amount)) %></p>
-      </div>
+      <% if again %>
+        <p class="-mt-2 text-xs <%= settings_class(:muted) %>"><%= t('.last_time', amount: bag_grams(@dry_food.amount_was || @dry_food.amount)) %></p>
+        <%= form.hidden_field :carried_over_amount, value: 0, data: { restock_form_target: "keptAmount" } %>
+      <% else %>
+        <div>
+          <%= form.label :carried_over_amount, t('.kept_amount'), class: "mb-1 block text-sm font-medium" %>
+          <%= form.number_field :carried_over_amount, value: grams.(kept), class: field, step: :any, min: 0, max: 15000, inputmode: "decimal",
+                data: { restock_form_target: "keptAmount", action: "input->restock-form#update" } %>
+          <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t('.kept_hint', amount: grams.(@dry_food.left_amount)) %></p>
+        </div>
+      <% end %>
       <p class="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-800 dark:border-sky-800 dark:bg-sky-500/10 dark:text-sky-200">
-        <%= t('.stock_html',
-              total: tag.span(grams.(@dry_food.amount.to_d + kept), data: { restock_form_target: "total" }),
-              kept: tag.span(grams.(kept), data: { restock_form_target: "kept" }),
-              new: tag.span(grams.(@dry_food.amount), data: { restock_form_target: "new" })) %>
+        <% if again %>
+          <%= t('.buy_again_stock_html', total: tag.span(grams.(@dry_food.amount), data: { restock_form_target: "total" })) %>
+          <span class="hidden"><span data-restock-form-target="kept"></span><span data-restock-form-target="new"></span></span>
+        <% else %>
+          <%= t('.stock_html',
+                total: tag.span(grams.(@dry_food.amount.to_d + kept), data: { restock_form_target: "total" }),
+                kept: tag.span(grams.(kept), data: { restock_form_target: "kept" }),
+                new: tag.span(grams.(@dry_food.amount), data: { restock_form_target: "new" })) %>
+        <% end %>
       </p>
     </div>
   <% end %>
 
   <div class="sticky bottom-0 above-tab-bar z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-700 dark:bg-[#1e2433]/95">
     <%= link_to t('.cancel'), dry_foods_path, class: "#{settings_class(:button)} !py-1.5" %>
-    <%= button_tag t('.submit'), type: "submit", form: "restock-form", class: "#{settings_class(:primary)} cursor-pointer" %>
+    <%= button_tag again ? t('.buy_again') : t('.submit'), type: "submit", form: "restock-form", class: "#{settings_class(:primary)} cursor-pointer" %>
   </div>
 </div>

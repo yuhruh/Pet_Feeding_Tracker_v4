@@ -84,7 +84,7 @@ class Guide
     when "dry_food"
       Topic.new(id: id, title: t.(:dry_food_storage_title), description: t.(:dry_food_storage_description), parts: [
         part.(t.(:adding_dry_food_title), steps.("adding_dry_food", 1..4)),
-        part.(t.(:managing_inventory_title), steps.("managing_inventory", 1..4), ordered: false)
+        part.(t.(:managing_inventory_title), steps.("managing_inventory", 1..5), ordered: false)
       ])
     when "trackers"
       Topic.new(id: id, title: t.(:trackers_title), description: t.(:trackers_description), parts: [

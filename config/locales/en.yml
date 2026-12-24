@@ -583,6 +583,7 @@ en:
     viewing_editing_pets_step_2: "Delete: Tap the red 'Delete … and all records' row at the bottom of the profile (or 'Delete…' on the list) and confirm. The pet's records are removed with it."
     managing_inventory_step_3: "Restock: When you open a new bag, click 'Restock' and enter its amount, and how much is still left in the old bag (the app fills in its estimate). The food left starts again from the new bag plus what was kept, and the first feeding after it still only tops up what is in the bowl."
     managing_inventory_step_4: "Run-out date: Each kibble tracker draws the bag down, so the app shows how much is left and predicts when it will run out."
+    managing_inventory_step_5: "Archive and buy again: When a bag is finished, tap 'Archive' on its card ('Undo' in the message brings it back). Archived bags keep their meals and are listed under 'Archived' below the cards; they leave the meal form's bag list. To buy one again, tap 'Buy again' and enter the new bag size, or pick it under 'Bought before' on the Add bag page, which fills in the whole form."
     feature_sections:
       - id: "favorite_food"
         title: "Favorite Food and Charts"
@@ -832,6 +833,10 @@ en:
     paragraph_3: "But using Excel for daily manual entry was tedious, and visualizing trends was a challenge. That's why I created Aji Tracker: to easily visualize eating trends over time and organize Aji's favorite foods, ensuring he stays well-fed and happy every day."
     pet_buddy_link: "Pet Buddy Cat Behavior, LLC"
   dry_foods:
+    archive:
+      notice: "%{name} archived."
+    unarchive:
+      notice: "%{name} is back in storage."
     dry_food:
       brand: "Brand"
       food_type: "Food type"
@@ -843,6 +848,8 @@ en:
       left_amount: "Left amount"
       days_remaining: "Days remaining"
     form:
+      bought_before: "Bought before"
+      bought_before_hint: "Tap one to fill in the form."
       brand: "Brand"
       food_type: "Type"
       description: "Food"
@@ -856,6 +863,14 @@ en:
       show: "Show this dry food"
       back: "Back to dry foods"
     index:
+      archive: "Archive"
+      archived:
+        one: "Archived · 1"
+        other: "Archived · %{count}"
+      archived_hint: "Finished bags, kept so you can buy them again."
+      archived_line: "%{type} · bag %{amount} · finished %{date}"
+      archived_date_format: "%-d %b %Y"
+      buy_again: "Buy again"
       title: "Dry Foods Storage"
       header: "Dry food storage"
       add: "Add bag"
@@ -895,8 +910,12 @@ en:
       destroy: "Destroy this dry food"
       confirm: "Are you sure?"
     create:
+      bought_again: "Bought again: the bag is back in storage."
       notice: "Dry food was successfully created."
     restock:
+      buy_again: "Buy again"
+      last_time: "Last time: %{amount}"
+      buy_again_stock_html: "In storage after this: <b>%{total}g</b>. The bag moves back from Archived."
       title: "Restock Dry Food"
       header: "Restock"
       new_amount: "New bag (g)"
@@ -1201,6 +1220,7 @@ en:
       new_here: "New here?"
       create_account: "Create an account"
   shared:
+    undo: "Undo"
     errors:
       prohibited_this_html: "prohibited this %{model} from being saved:"
     time_zone_select:

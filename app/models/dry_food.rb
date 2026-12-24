@@ -7,6 +7,10 @@ class DryFood < ApplicationRecord
 
   # Food bags in the household the user owns.
   scope :owned_by, ->(user) { where(household_id: Household.where(owner_id: user.id).select(:id)) }
+  # A finished bag can be archived instead of deleted: it keeps its name and its
+  # feedings, leaves the storage cards and the meal form, and can be bought again.
+  scope :in_storage, -> { where(archived_at: nil) }
+  scope :archived, -> { where.not(archived_at: nil) }
 
   validates :carried_over_amount, numericality: { greater_than_or_equal_to: 0 }
   # A new bag needs all four; older bags saved without them still restock and update.
@@ -15,6 +19,12 @@ class DryFood < ApplicationRecord
   validates :amount, numericality: { greater_than: 0, less_than_or_equal_to: 15_000 }, on: :restock
 
   before_create :set_left_amount
+
+  def archived? = archived_at.present?
+
+  def archive! = update_columns(archived_at: Time.current)
+
+  def unarchive! = update_columns(archived_at: nil)
 
   def brand_with_description
     "#{brand} - #{description}"
@@ -68,6 +78,7 @@ class DryFood < ApplicationRecord
 
   # Restocks with a new bag of `new_amount` grams, keeping `kept_amount` grams
   # still in the old one. Past feedings stay on record but no longer count.
+  # An archived bag bought again comes back into storage.
   def restock(new_amount, kept_amount)
     self.amount = new_amount
     self.carried_over_amount = kept_amount.presence || 0
@@ -76,7 +87,7 @@ class DryFood < ApplicationRecord
     transaction do
       save!(context: :restock)
       trackers.update_all(archived_dry_food: true)
-      update_columns(left_amount: amount + carried_over_amount, total_ate_amount: 0, average_used_amount: 0, days_remaining: nil)
+      update_columns(left_amount: amount + carried_over_amount, total_ate_amount: 0, average_used_amount: 0, days_remaining: nil, archived_at: nil)
     end
     true
   end

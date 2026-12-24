@@ -2,13 +2,19 @@
     carry data between requests (the saved care record, the "Record it again?"
     question, a new viewer link) and are shown by their own pages.
     A slim strip under the top bar that goes away by itself (flash_controller):
-    notices after 3 s, alerts after 6 s so there is time to read what went wrong. %>
+    notices after 3 s, alerts after 6 s so there is time to read what went wrong.
+    flash[:undo] ({ "path" => ... }) adds an Undo button to the notice (PATCH), and the
+    notice then stays 6 s too. %>
 <% flash.to_hash.slice("notice", "alert").each do |name, msg| %>
   <% notice = name == "notice" %>
+  <% undo = flash[:undo] if notice %>
   <div class="alert-message flex items-center justify-center gap-2 px-4 py-2 text-center text-sm <%= notice ? 'bg-green-50 text-green-800 dark:bg-emerald-900/60 dark:text-emerald-100' : 'bg-red-50 text-red-800 dark:bg-red-900/60 dark:text-red-100' %>"
-       role="<%= notice ? 'status' : 'alert' %>" data-controller="flash" data-flash-delay-value="<%= notice ? 3000 : 6000 %>"
+       role="<%= notice ? 'status' : 'alert' %>" data-controller="flash" data-flash-delay-value="<%= notice && !undo ? 3000 : 6000 %>"
        data-action="mouseenter->flash#pause mouseleave->flash#resume focusin->flash#pause focusout->flash#resume">
     <span aria-hidden="true"><%= notice ? "✓" : "⚠️" %></span>
     <span><%= msg %></span>
+    <% if undo %>
+      <%= button_to t("shared.undo"), undo["path"], method: :patch, form: { class: "inline" }, class: "font-medium underline underline-offset-2 hover:opacity-80 cursor-pointer" %>
+    <% end %>
   </div>
 <% end %>

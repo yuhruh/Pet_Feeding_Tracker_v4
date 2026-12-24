@@ -4,7 +4,7 @@
   <h1 class="mt-2 text-2xl font-bold"><%= t('.header') %></h1>
   <p class="mb-5 text-sm <%= settings_class(:muted) %>"><%= t('.subline') %></p>
 
-  <%= render "form", dry_food: @dry_food %>
+  <%= render "form", dry_food: @dry_food, bought_before: @bought_before %>
 
   <div class="sticky bottom-0 above-tab-bar z-10 -mx-4 mt-6 flex justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-700 dark:bg-[#1e2433]/95">
     <%= link_to t('.cancel'), dry_foods_path, class: "#{settings_class(:button)} !py-1.5" %>

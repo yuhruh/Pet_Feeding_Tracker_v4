@@ -39,7 +39,7 @@
 
     <div id="dry-food-options" data-tracker-form-target="dryFoodOptions" class="hidden">
       <%= form.label :dry_food_id, t('trackers.form.dry_food_list'), class: label %>
-      <%= form.collection_select :dry_food_id, @pet.household.dry_foods, :id, :brand_with_description, { prompt: t('trackers.form.select_dry_food') },
+      <%= form.collection_select :dry_food_id, @pet.household.dry_foods.in_storage.or(@pet.household.dry_foods.where(id: tracker.dry_food_id)), :id, :brand_with_description, { prompt: t('trackers.form.select_dry_food') },
             class: field, data: { action: "change->tracker-form#fillDryFoodFields", tracker_form_target: "dryFoodSelect" } %>
     </div>
 

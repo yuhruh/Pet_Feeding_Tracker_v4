@@ -6,6 +6,8 @@ Rails.application.routes.draw do
       member do
         get :restock
         patch :restock
+        patch :archive
+        patch :unarchive
       end
     end
     resources :pets do

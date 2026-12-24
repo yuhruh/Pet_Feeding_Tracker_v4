@@ -583,6 +583,7 @@
     viewing_editing_pets_step_2: "削除：プロフィールのいちばん下にある赤い削除の行（またはリストの「削除…」）をタップして確認します。ペットの記録も一緒に削除されます。"
     managing_inventory_step_3: "補充：新しい袋を開けたら「補充」を押して量と、古い袋の残り（アプリが推定値を入れます）を入力します。残量は新しい袋と残した分から数え直し、補充後の最初の記録も器に足した分だけを数えます。"
     managing_inventory_step_4: "なくなる日：ドライフードの記録ごとに袋から差し引かれるので、残りの量となくなる日の予測が表示されます。"
+    managing_inventory_step_5: "アーカイブとまた買う：袋を食べ終えたら、カードの「アーカイブ」をタップします（メッセージの「元に戻す」で戻せます）。アーカイブした袋は食事の記録を残したまま、カードの下の「アーカイブ済み」に並び、食事フォームの袋の一覧からは外れます。また買うときは「また買う」をタップして新しい袋の量を入れるか、袋を追加ページの「前に買ったもの」から選ぶとフォーム全体が入力されます。"
     feature_sections:
       - id: "favorite_food"
         title: "お気に入りのフードとグラフ"
@@ -832,6 +833,10 @@
     paragraph_3: "しかし、毎日の手動入力にExcelを使用するのは面倒で、傾向を視覚化するのは困難でした。そこで、アジトラッカーを作成しました。食事の傾向を長期的に簡単に視覚化し、アジの好物を整理して、毎日十分に栄養を摂取して幸せに過ごせるようにするためです。"
     pet_buddy_link: "ペットバディ猫の行動学、LLC"
   dry_foods:
+    archive:
+      notice: "%{name} をアーカイブしました。"
+    unarchive:
+      notice: "%{name} が在庫に戻りました。"
     dry_food:
       brand: "ブランド"
       food_type: "食事の種類"
@@ -843,6 +848,8 @@
       left_amount: "残量"
       days_remaining: "残り日数"
     form:
+      bought_before: "前に買ったもの"
+      bought_before_hint: "タップするとフォームに入力されます。"
       brand: "ブランド"
       food_type: "種類"
       description: "商品名"
@@ -856,6 +863,14 @@
       show: "このドライフードを表示"
       back: "ドライフードに戻る"
     index:
+      archive: "アーカイブ"
+      archived:
+        one: "アーカイブ済み · 1"
+        other: "アーカイブ済み · %{count}"
+      archived_hint: "食べ終わった袋です。また買うときのために残してあります。"
+      archived_line: "%{type} · 1袋 %{amount} · %{date} に完食"
+      archived_date_format: "%Y/%m/%d"
+      buy_again: "また買う"
       title: "ドライフードの保管"
       header: "ドライフードの在庫"
       add: "袋を追加"
@@ -895,8 +910,12 @@
       destroy: "このドライフードを破棄"
       confirm: "よろしいですか？"
     create:
+      bought_again: "また買いました：袋が在庫に戻りました。"
       notice: "ドライフードは正常に作成されました。"
     restock:
+      buy_again: "また買う"
+      last_time: "前回：%{amount}"
+      buy_again_stock_html: "この後の在庫：<b>%{total}g</b>。袋はアーカイブから在庫に戻ります。"
       title: "ドライフードの補充"
       header: "補充"
       new_amount: "新しい袋 (g)"
@@ -1201,6 +1220,7 @@
       new_here: "はじめての方は"
       create_account: "アカウントを作成"
   shared:
+    undo: "元に戻す"
     errors:
       prohibited_this_html: "この%{model}の保存は禁止されています："
     time_zone_select:

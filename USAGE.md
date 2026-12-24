@@ -112,6 +112,7 @@ The "Dry Food Management" feature helps you keep track of your pet's dry food in
 
 -   **View:** one card per bag, the soonest to run out first. The bar shows what's left: **red** when it runs out within 3 days, **amber** within a week, **green** after. Under it are grams per day, grams used and when it runs out (Today, Tomorrow or a date). A bag not fed from yet says so and goes last.
 -   **Restock:** when you open a new bag, tap **↻ Restock** on its card and enter its amount, and how much is still left in the old bag (the app fills in its estimate; enter 0 if you threw it away). The food left starts again from the new bag plus what was kept. The first feeding after a restock still only takes from the bag what it adds on top of the leftover in the bowl.
+-   **Archive and buy again:** when a bag is finished, tap **🗄️ Archive** on its card (**Undo** in the message brings it back). Archived bags keep their meals and are listed under **Archived** below the cards; they leave the meal form's bag list. To buy one again, tap **↻ Buy again** and enter the new bag size, or pick it under **Bought before** on the Add bag page, which fills in the whole form.
 -   **Delete:** tap **Delete** on the bag's card and confirm.
 
 ## Trackers

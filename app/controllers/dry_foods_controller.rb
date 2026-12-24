@@ -1,13 +1,15 @@
 class DryFoodsController < ApplicationController
-  before_action :set_dry_food, only: %i[ show destroy restock ]
+  before_action :set_dry_food, only: %i[ show destroy restock archive unarchive ]
   protect_demo_account only: :destroy
 
   # GET /dry_foods or /dry_foods.json
   def index
-    # The soonest to run out first; bags not fed from yet (no date) last.
-    @dry_foods = Current.user.owned_dry_foods.sort_by { |food| [ food.days_remaining ? 0 : 1, food.days_remaining || Date.new(9999), food.id ] }
-    zone = ActiveSupport::TimeZone[Current.user.timezone.to_s] || Time.zone
-    @today = Time.current.in_time_zone(zone).to_date
+    # The soonest to run out first; bags not fed from yet (no date) last. Archived
+    # bags are listed under the cards (HTML only: the meal form reads the JSON).
+    @dry_foods = Current.user.owned_dry_foods.in_storage.sort_by { |food| [ food.days_remaining ? 0 : 1, food.days_remaining || Date.new(9999), food.id ] }
+    @archived = Current.user.owned_dry_foods.archived.order(archived_at: :desc, id: :desc)
+    @zone = ActiveSupport::TimeZone[Current.user.timezone.to_s] || Time.zone
+    @today = Time.current.in_time_zone(@zone).to_date
     respond_to do |format|
       format.html
       format.json { render json: @dry_foods }
@@ -25,10 +27,17 @@ class DryFoodsController < ApplicationController
   # GET /dry_foods/new
   def new
     @dry_food = DryFood.new
+    @bought_before = Current.user.owned_dry_foods.archived.order(archived_at: :desc, id: :desc)
   end
 
   # POST /dry_foods or /dry_foods.json
   def create
+    # Picked from "Bought before" and not changed: that archived bag is bought
+    # again rather than added a second time.
+    if (archived = bought_again)
+      return redirect_to(dry_foods_path, notice: t(".bought_again")) if archived.restock(dry_food_params[:amount], 0)
+    end
+
     # Into the user's own household, created with their first bag.
     @dry_food = Household.for_owner(Current.user).dry_foods.build(dry_food_params)
 
@@ -37,7 +46,10 @@ class DryFoodsController < ApplicationController
         format.html { redirect_to dry_foods_path, notice: t(".notice") }
         format.json { render :show, status: :created, location: dry_foods_path }
       else
-        format.html { render :new, status: :unprocessable_entity }
+        format.html do
+          @bought_before = Current.user.owned_dry_foods.archived.order(archived_at: :desc, id: :desc)
+          render :new, status: :unprocessable_entity
+        end
         format.json { render_json_validation_errors(@dry_food) }
       end
     end
@@ -66,7 +78,28 @@ class DryFoodsController < ApplicationController
     end
   end
 
+  # Takes a finished bag off the storage cards; the strip offers to undo it.
+  def archive
+    @dry_food.archive!
+    flash[:undo] = { "path" => unarchive_dry_food_path(@dry_food) }
+    redirect_to dry_foods_path, notice: t(".notice", name: "#{@dry_food.brand} · #{@dry_food.description}"), status: :see_other
+  end
+
+  # Undo of an archive: back on the cards as it was, nothing restocked.
+  def unarchive
+    @dry_food.unarchive!
+    redirect_to dry_foods_path, notice: t(".notice", name: "#{@dry_food.brand} · #{@dry_food.description}"), status: :see_other
+  end
+
   private
+    # The archived bag the Add bag form was filled from, if its type, brand and food weren't changed.
+    def bought_again
+      id = params.dig(:dry_food, :bought_again_id).presence or return
+      bag = Current.user.owned_dry_foods.archived.find_by(id: id) or return
+      wanted = dry_food_params
+      bag if bag.food_type == wanted[:food_type] && bag.brand == wanted[:brand].to_s.strip && bag.description == wanted[:description].to_s.strip
+    end
+
     # Use callbacks to share common setup or constraints between actions.
     def set_dry_food
       @dry_food = Current.user.owned_dry_foods.find(params[:id])

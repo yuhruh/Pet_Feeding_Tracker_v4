@@ -583,6 +583,7 @@ zh-TW:
     viewing_editing_pets_step_2: "刪除：點個人資料最下方紅色的刪除列（或清單中的「刪除…」）並確認，寵物的紀錄也會一起刪除。"
     managing_inventory_step_3: "補貨：開新的一包時，按「補貨」並輸入份量，以及舊袋還剩多少（App 會先填入估計值）。剩餘量會從新的一包加上舊袋留下的重新計算，補貨後的第一餐仍只算補進碗裡的份量。"
     managing_inventory_step_4: "吃完日期：每筆乾糧紀錄都會從這包扣除，App 會顯示剩下多少，並預測什麼時候會吃完。"
+    managing_inventory_step_5: "封存與再買一次：一包吃完後，在卡片點「封存」（訊息裡的「復原」可以放回來）。封存的乾糧會保留餐點紀錄，列在卡片下方的「已封存」，也不會出現在新增餐點的乾糧清單裡。要再買時，點「再買一次」並輸入新的一包份量，或在新增一包頁面的「以前買過」點一下，整個表單就會自動填好。"
     feature_sections:
       - id: "favorite_food"
         title: "最愛食物與圖表"
@@ -832,6 +833,10 @@ zh-TW:
     paragraph_3: "但是每天手動輸入 Excel 很繁瑣，而且很難將趨勢可視化。這就是我建立 Aji 飲食紀錄的原因：為了輕鬆地將飲食趨勢可視化，並整理 Aji 最喜歡的食物，確保他每天都吃得飽飽的，開開心心的。"
     pet_buddy_link: "貼心毛寶 - 貓行為諮商與訓練"
   dry_foods:
+    archive:
+      notice: "已封存 %{name}。"
+    unarchive:
+      notice: "%{name} 已回到庫存。"
     dry_food:
       brand: "品牌"
       food_type: "食物類型"
@@ -843,6 +848,8 @@ zh-TW:
       left_amount: "剩餘份量"
       days_remaining: "剩餘天數"
     form:
+      bought_before: "以前買過"
+      bought_before_hint: "點一下就會自動填好表單。"
       brand: "品牌"
       food_type: "種類"
       description: "品名"
@@ -856,6 +863,14 @@ zh-TW:
       show: "顯示此乾糧"
       back: "返回乾糧"
     index:
+      archive: "封存"
+      archived:
+        one: "已封存 · 1"
+        other: "已封存 · %{count}"
+      archived_hint: "吃完的乾糧留在這裡，之後可以再買一次。"
+      archived_line: "%{type} · 一包 %{amount} · %{date} 吃完"
+      archived_date_format: "%Y/%m/%d"
+      buy_again: "再買一次"
       title: "乾糧儲存"
       header: "乾糧庫存"
       add: "新增一包"
@@ -895,8 +910,12 @@ zh-TW:
       destroy: "刪除此乾糧"
       confirm: "您確定嗎？"
     create:
+      bought_again: "已再買一次：這包回到庫存了。"
       notice: "乾糧已成功建立。"
     restock:
+      buy_again: "再買一次"
+      last_time: "上次：%{amount}"
+      buy_again_stock_html: "之後的庫存：<b>%{total}g</b>。這包會從已封存移回庫存。"
       title: "乾糧補貨"
       header: "補貨"
       new_amount: "新的一包 (克)"
@@ -1201,6 +1220,7 @@ zh-TW:
       new_here: "第一次使用？"
       create_account: "建立帳號"
   shared:
+    undo: "復原"
     errors:
       prohibited_this_html: "禁止儲存此 %{model}："
     time_zone_select:

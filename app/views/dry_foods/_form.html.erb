@@ -1,16 +1,37 @@
 <%# Add a food bag: type as two big buttons, brand, food (as it's sold), and the bag size in grams
-    with quick sizes (bag_form_controller). Errors show under each box. %>
+    with quick sizes (bag_form_controller). Errors show under each box. "Bought before" lists
+    archived bags: a tap fills the form, and saving it unchanged buys that bag again. %>
+<% bought_before = local_assigns.fetch(:bought_before, []) %>
 <% field = "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-100" %>
 <% label = "mb-1 block text-sm font-medium" %>
 <% error = ->(attribute) { safe_join(dry_food.errors.full_messages_for(attribute).map { |message| tag.p(message, class: "mt-1 text-sm text-red-600 dark:text-red-400") }) } %>
 <%= form_with(model: dry_food, id: "dry-food-form", data: { controller: "bag-form" }) do |form| %>
+  <%= hidden_field_tag "dry_food[bought_again_id]", params.dig(:dry_food, :bought_again_id), id: "dry_food_bought_again_id", data: { bag_form_target: "boughtAgain" } %>
+  <% if bought_before.any? %>
+    <div id="bought_before" class="<%= settings_class(:card) %> mb-3 p-4">
+      <p class="mb-2 text-sm font-medium"><span aria-hidden="true"><%= emoji_icon("🗄️") %></span> <%= t(".bought_before") %></p>
+      <div class="flex flex-wrap gap-2">
+        <% bought_before.each do |bag| %>
+          <button type="button" id="<%= dom_id(bag, :bought_before) %>" data-action="bag-form#fill"
+                  data-bag-id="<%= bag.id %>" data-food-type="<%= bag.food_type %>" data-brand="<%= bag.brand %>"
+                  data-description="<%= bag.description %>" data-grams="<%= number_with_precision(bag.amount.to_d, precision: 2, strip_insignificant_zeros: true) %>"
+                  class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-left text-sm hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 cursor-pointer">
+            <span aria-hidden="true"><%= emoji_icon(DryFoodsHelper::TYPE_EMOJI[bag.food_type]) %></span>
+            <span class="truncate"><%= bag.brand %> · <%= bag.description %></span>
+            <span class="shrink-0 <%= settings_class(:muted) %>"><%= bag_grams(bag.amount) %></span>
+          </button>
+        <% end %>
+      </div>
+      <p class="mt-2 text-xs <%= settings_class(:muted) %>"><%= t(".bought_before_hint") %></p>
+    </div>
+  <% end %>
   <div class="<%= settings_class(:card) %> space-y-4 p-5">
     <fieldset>
       <legend class="<%= label %>"><%= t(".food_type") %></legend>
       <div class="grid grid-cols-2 gap-2">
         <% DryFood.food_types.each_key do |type| %>
           <label class="cursor-pointer">
-            <%= form.radio_button :food_type, type, class: "peer sr-only", required: true %>
+            <%= form.radio_button :food_type, type, class: "peer sr-only", required: true, data: { bag_form_target: "foodType" } %>
             <span class="block rounded-xl border border-slate-300 px-3 py-2.5 text-center peer-checked:border-2 peer-checked:border-slate-900 peer-checked:font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-sky-500 dark:border-slate-600 dark:peer-checked:border-white">
               <span aria-hidden="true"><%= emoji_icon(DryFoodsHelper::TYPE_EMOJI[type]) %></span> <%= t(".#{type}") %>
             </span>
@@ -22,13 +43,13 @@
 
     <div>
       <%= form.label :brand, t(".brand"), class: label %>
-      <%= form.text_field :brand, required: true, autocomplete: "off", class: "#{field} #{'!border-red-500' if dry_food.errors[:brand].any?}" %>
+      <%= form.text_field :brand, required: true, autocomplete: "off", data: { bag_form_target: "brand" }, class: "#{field} #{'!border-red-500' if dry_food.errors[:brand].any?}" %>
       <%= error.(:brand) %>
     </div>
 
     <div>
       <%= form.label :description, t(".description"), class: label %>
-      <%= form.text_field :description, required: true, autocomplete: "off", aria: { describedby: "dry_food_description_hint" }, class: "#{field} #{'!border-red-500' if dry_food.errors[:description].any?}" %>
+      <%= form.text_field :description, required: true, autocomplete: "off", data: { bag_form_target: "description" }, aria: { describedby: "dry_food_description_hint" }, class: "#{field} #{'!border-red-500' if dry_food.errors[:description].any?}" %>
       <p id="dry_food_description_hint" class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t(".description_hint") %></p>
       <%= error.(:description) %>
     </div>

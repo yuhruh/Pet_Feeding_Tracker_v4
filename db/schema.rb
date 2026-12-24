@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_132648) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -154,6 +154,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
 
   create_table "dry_foods", force: :cascade do |t|
     t.decimal "amount"
+    t.datetime "archived_at"
     t.decimal "average_used_amount"
     t.decimal "carried_over_amount", default: "0.0", null: false
     t.string "brand"

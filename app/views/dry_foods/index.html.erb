@@ -1,5 +1,6 @@
 <%# Dry food storage: one card per bag, the soonest to run out first. The bar shows what's left
-    and is coloured by days left (DryFoodsHelper: red ≤ 3, amber ≤ 7, green after). %>
+    and is coloured by days left (DryFoodsHelper: red ≤ 3, amber ≤ 7, green after).
+    Archived (finished) bags fold under the cards, each with "Buy again" (the restock page). %>
 <% content_for :title, t('.title') %>
 <% runs = @dry_foods.to_h { |food| [ food.id, bag_run_out(food, @today) ] } %>
 <% low = runs.values.count { |run| run[:level] == :red } %>
@@ -50,7 +51,10 @@
           </div>
         </dl>
 
-        <div class="mt-2 text-right">
+        <div class="mt-2 flex items-center justify-between gap-2">
+          <%= button_to archive_dry_food_path(food), method: :patch, id: "archive_dry_food_#{food.id}", class: "text-sm #{settings_class(:muted)} hover:underline cursor-pointer" do %>
+            <span aria-hidden="true"><%= emoji_icon("🗄️") %></span> <%= t('.archive') %>
+          <% end %>
           <% if demo_account? %>
             <%= demo_locked_icon t('demo_account.delete') %>
           <% else %>
@@ -60,6 +64,28 @@
       </article>
     <% end %>
   </div>
+
+  <% if @archived.any? %>
+    <details id="archived_dry_foods" class="group mt-6" <%= "open" if @dry_foods.empty? || @archived.size <= 5 %>>
+      <summary class="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold <%= settings_class(:muted) %> [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" class="inline-block transition-transform group-open:rotate-90">▸</span>
+        <span aria-hidden="true"><%= emoji_icon("🗄️") %></span> <%= t('.archived', count: @archived.size) %>
+      </summary>
+      <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t('.archived_hint') %></p>
+      <div class="mt-2 <%= settings_class(:group) %>">
+        <% @archived.each do |food| %>
+          <div id="<%= dom_id(food, :archived) %>" class="flex items-center gap-3 px-4 py-3">
+            <div class="min-w-0 flex-1">
+              <div class="truncate font-medium"><span aria-hidden="true"><%= emoji_icon(DryFoodsHelper::TYPE_EMOJI[food.food_type]) %></span> <%= food.brand %> · <%= food.description %></div>
+              <div class="text-xs <%= settings_class(:muted) %>"><%= t('.archived_line', type: (t("dry_foods.form.#{food.food_type}") if food.food_type), amount: bag_grams(food.amount),
+                    date: l(food.archived_at.in_time_zone(@zone).to_date, format: t('.archived_date_format'))) %></div>
+            </div>
+            <%= link_to restock_dry_food_path(food), class: "#{settings_class(:button)} !py-1.5 whitespace-nowrap" do %><span aria-hidden="true">↻</span> <%= t('.buy_again') %><% end %>
+          </div>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
 
   <% if @dry_foods.empty? %>
     <div class="mt-5 <%= settings_class(:card) %> p-6 text-center">
