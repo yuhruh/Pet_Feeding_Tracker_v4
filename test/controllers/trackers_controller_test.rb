@@ -104,6 +104,27 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes wet_only, "dry"
   end
 
+  test "a year band starts each year's days when the meals span years, searches included" do
+    travel_to Time.zone.local(2026, 12, 25, 12) do
+      older = @pet.trackers.create!(date: "2025-12-21", feed_time: "18:40", food_type: "Wet", brand: "Ciao", description: "Gold can", amount: 70, total_ate_amount: 45, come_back_to_eat: "-", left_amount: 25)
+
+      get pet_trackers_url(@pet, q: "Ciao", per_page: 50, locale: :en)
+      assert_select "#year_2026", text: "2026"
+      assert_select "#year_2025", text: "2025"
+      body = response.body
+      assert_operator body.index("year_2026"), :<, body.index("meals_2026-01-01")
+      assert_operator body.index("meals_2026-01-01"), :<, body.index("year_2025")
+      assert_operator body.index("year_2025"), :<, body.index("meals_2025-12-21")
+
+      get pet_trackers_url(@pet, q: "Ciao", per_page: 50, locale: "zh-TW")
+      assert_select "#year_2025", text: "2025年"
+
+      older.destroy
+      get pet_trackers_url(@pet, per_page: 50, locale: :en)
+      assert_select "[id^='year_']", count: 0
+    end
+  end
+
   test "export offers the filtered records beside all of them only while a filter is on" do
     @pet.trackers.create!(date: "2026-01-02", feed_time: "09:00", food_type: "Kibble", brand: "Orijen", description: "Six fish", amount: 30, total_ate_amount: 30)
 

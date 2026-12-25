@@ -1349,6 +1349,7 @@ zh-TW:
         no_match: "沒有符合搜尋的食物。"
         bar_label: "分數 %{score}（滿分 50）；平常 %{usual}"
     index:
+      year_band: "%{year}年"
       litter_observations:
         title: "近 30 天的貓砂盆觀察"
         empty: "近 30 天沒有紀錄。"
