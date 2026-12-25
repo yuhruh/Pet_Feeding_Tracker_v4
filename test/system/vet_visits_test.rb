@@ -68,6 +68,7 @@ class VetVisitsTest < ApplicationSystemTestCase
     find("label", text: "Dental").click # chosen already: clears it
     click_on "Save changes"
 
+    assert_current_path pet_vet_visits_path(locale: I18n.default_locale, pet_id: @pet.id) # saved: back on the list
     assert_text "Teeth?"
     visit_record.reload
     assert_equal [ other ], visit_record.members.to_a
@@ -86,12 +87,14 @@ class VetVisitsTest < ApplicationSystemTestCase
       find("#vet_visit_vet_name").set("24h ER - Dr. Chen")
     end
     click_on "Save changes"
+    assert_current_path pet_vet_visits_path(locale: I18n.default_locale, pet_id: @pet.id) # saved: back on the list
     assert_text "Limping?"
     assert_equal "24h ER - Dr. Chen", visit_record.reload.vet_name
 
     visit edit_pet_vet_visit_url(locale: I18n.default_locale, pet_id: @pet.id, id: visit_record.id)
     within("#vet_choice") { choose "Dr. Chiu" }
     click_on "Save changes"
+    assert_current_path pet_vet_visits_path(locale: I18n.default_locale, pet_id: @pet.id) # saved: back on the list
     assert_text "Limping?"
     assert_equal "Dr. Chiu", visit_record.reload.vet_name
   end
