@@ -104,7 +104,7 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes wet_only, "dry"
   end
 
-  test "a year band starts each year's days when the meals span years, searches included" do
+  test "a year band starts each year's days, and each day heading carries its year" do
     travel_to Time.zone.local(2026, 12, 25, 12) do
       older = @pet.trackers.create!(date: "2025-12-21", feed_time: "18:40", food_type: "Wet", brand: "Ciao", description: "Gold can", amount: 70, total_ate_amount: 45, come_back_to_eat: "-", left_amount: 25)
 
@@ -115,7 +115,6 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
       assert_operator body.index("year_2026"), :<, body.index("meals_2026-01-01")
       assert_operator body.index("meals_2026-01-01"), :<, body.index("year_2025")
       assert_operator body.index("year_2025"), :<, body.index("meals_2025-12-21")
-
       # The band scrolls away in a long list, so each day heading says its year too.
       assert_select "h2", text: /Thu · 1 Jan 2026/
       assert_select "h2", text: /Sun · 21 Dec 2025/
@@ -124,10 +123,14 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
       assert_select "#year_2025", text: "2025年"
       assert_select "h2", text: /2025年12月21日/
 
+      # A page of only this year's meals still gets its band and years, Today included.
       older.destroy
+      @pet.trackers.create!(date: "2026-12-25", feed_time: "08:00", food_type: "Wet", brand: "Ciao", description: "Tuna", amount: 30, total_ate_amount: 30, come_back_to_eat: "-", left_amount: 0)
       get pet_trackers_url(@pet, per_page: 50, locale: :en)
-      assert_select "[id^='year_']", count: 0
-      assert_select "h2", text: /Thu · 1 Jan(?! 2026)/
+      assert_select "[id^='year_']", count: 1
+      assert_select "#year_2026"
+      assert_select "h2", text: /Today · 25 Dec 2026/
+      assert_select "h2", text: /Thu · 1 Jan 2026/
     end
   end
 

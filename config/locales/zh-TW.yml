@@ -1349,6 +1349,7 @@ zh-TW:
         no_match: "沒有符合搜尋的食物。"
         bar_label: "分數 %{score}（滿分 50）；平常 %{usual}"
     index:
+      day_year_format: "%Y年%-m月%-d日"
       weekday_year_format: "%Y年%-m月%-d日（%a）"
       year_band: "%{year}年"
       litter_observations:

@@ -1349,6 +1349,7 @@
         no_match: "検索に合うフードはありません。"
         bar_label: "スコア %{score}（50点満点）、いつもは %{usual}"
     index:
+      day_year_format: "%Y年%-m月%-d日"
       weekday_year_format: "%Y年%-m月%-d日（%a）"
       year_band: "%{year}年"
       litter_observations:

@@ -1,8 +1,8 @@
 <%# The page's meals: unfinished ones first under "To finish", then one group per
     day with the day's meal count and grams eaten (@day_totals, over all pages).
     Owners get checkboxes to delete several at once; caregivers read only. A year band
-    starts each year's days when the page isn't all this year (searches often span years),
-    and then every day heading carries its year too, for when the band is scrolled away. %>
+    starts each year's days, and every day heading carries its year too, for when the
+    band is scrolled away. %>
 <% can_manage = household_policy.can?(:manage_trackers) %>
 <% meals = @trackers.select(&:persisted?) %>
 <% to_finish, finished = meals.partition { |meal| unfinished_meal?(meal) } %>
@@ -42,12 +42,10 @@
       </div>
     <% end %>
 
-    <% years = finished.map { |meal| meal.date.year }.uniq %>
-    <% show_years = years.size > 1 || (years.any? && years.first != today.year) %>
     <% band_year = nil %>
     <% finished.group_by(&:date).each do |date, day_meals| %>
       <% totals = @day_totals&.fetch(date, nil) %>
-      <% if show_years && date.year != band_year %>
+      <% if date.year != band_year %>
         <% band_year = date.year %>
         <div id="year_<%= date.year %>" class="mb-1 mt-8 flex items-center gap-3 px-1">
           <span class="text-lg font-bold tabular-nums"><%= t('trackers.index.year_band', year: date.year) %></span>
@@ -55,7 +53,7 @@
         </div>
       <% end %>
       <h2 class="<%= heading %>">
-        <span><%= meal_day_heading(date, today, with_year: show_years) %></span>
+        <span><%= meal_day_heading(date, today, with_year: true) %></span>
         <span class="normal-case">
           <%= day_total_line(totals || day_totals_of(day_meals)) %>
         </span>
