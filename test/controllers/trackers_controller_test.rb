@@ -116,12 +116,18 @@ class TrackersControllerTest < ActionDispatch::IntegrationTest
       assert_operator body.index("meals_2026-01-01"), :<, body.index("year_2025")
       assert_operator body.index("year_2025"), :<, body.index("meals_2025-12-21")
 
+      # The band scrolls away in a long list, so each day heading says its year too.
+      assert_select "h2", text: /Thu · 1 Jan 2026/
+      assert_select "h2", text: /Sun · 21 Dec 2025/
+
       get pet_trackers_url(@pet, q: "Ciao", per_page: 50, locale: "zh-TW")
       assert_select "#year_2025", text: "2025年"
+      assert_select "h2", text: /2025年12月21日/
 
       older.destroy
       get pet_trackers_url(@pet, per_page: 50, locale: :en)
       assert_select "[id^='year_']", count: 0
+      assert_select "h2", text: /Thu · 1 Jan(?! 2026)/
     end
   end
 

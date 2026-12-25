@@ -149,13 +149,14 @@ module TrackersHelper
     end
   end
 
-  # "Today · 18 Dec", "Yesterday · 17 Dec", "Tue · 16 Dec".
-  def meal_day_heading(date, today)
+  # "Today · 18 Dec", "Yesterday · 17 Dec", "Tue · 16 Dec"; with_year (the list spans
+  # years, so it shows year bands) adds the year to older days: "Tue · 16 Dec 2025".
+  def meal_day_heading(date, today, with_year: false)
     day = l(date, format: t("trackers.index.day_format"))
     case date
     when today then t("trackers.index.today_heading", day: day)
     when today - 1 then t("trackers.index.yesterday_heading", day: day)
-    else l(date, format: t("trackers.index.weekday_format"))
+    else l(date, format: t(with_year ? "trackers.index.weekday_year_format" : "trackers.index.weekday_format"))
     end
   end
 

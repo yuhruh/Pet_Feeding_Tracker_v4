@@ -1,7 +1,8 @@
 <%# The page's meals: unfinished ones first under "To finish", then one group per
     day with the day's meal count and grams eaten (@day_totals, over all pages).
     Owners get checkboxes to delete several at once; caregivers read only. A year band
-    starts each year's days when the page isn't all this year (searches often span years). %>
+    starts each year's days when the page isn't all this year (searches often span years),
+    and then every day heading carries its year too, for when the band is scrolled away. %>
 <% can_manage = household_policy.can?(:manage_trackers) %>
 <% meals = @trackers.select(&:persisted?) %>
 <% to_finish, finished = meals.partition { |meal| unfinished_meal?(meal) } %>
@@ -54,7 +55,7 @@
         </div>
       <% end %>
       <h2 class="<%= heading %>">
-        <span><%= meal_day_heading(date, today) %></span>
+        <span><%= meal_day_heading(date, today, with_year: show_years) %></span>
         <span class="normal-case">
           <%= day_total_line(totals || day_totals_of(day_meals)) %>
         </span>
