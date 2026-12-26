@@ -1,4 +1,7 @@
 class DryFood < ApplicationRecord
+  # A bag added, restocked, archived or deleted refreshes the household's open pages.
+  include RefreshesHouseholdPages
+
   # A food bag belongs to a household, shared by its cats.
   belongs_to :household
   has_many :trackers, dependent: :nullify
@@ -22,9 +25,9 @@ class DryFood < ApplicationRecord
 
   def archived? = archived_at.present?
 
-  def archive! = update_columns(archived_at: Time.current)
+  def archive! = update_columns(archived_at: Time.current).tap { refresh_household_pages }
 
-  def unarchive! = update_columns(archived_at: nil)
+  def unarchive! = update_columns(archived_at: nil).tap { refresh_household_pages }
 
   def brand_with_description
     "#{brand} - #{description}"

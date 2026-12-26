@@ -1374,6 +1374,7 @@ en:
         no_match: "No foods match your search."
         bar_label: "Score %{score} out of 50; usual %{usual}"
     index:
+      live_waiting: "New meal or care from another device"
       day_year_format: "%-d %b %Y"
       weekday_year_format: "%a · %-d %b %Y"
       year_band: "%{year}"

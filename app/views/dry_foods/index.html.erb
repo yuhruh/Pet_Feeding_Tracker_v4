@@ -2,6 +2,9 @@
     and is coloured by days left (DryFoodsHelper: red ≤ 3, amber ≤ 7, green after).
     Archived (finished) bags fold under the cards, each with "Buy again" (the restock page). %>
 <% content_for :title, t('.title') %>
+<% content_for :head, turbo_refreshes_with(method: :morph, scroll: :preserve) %>
+<%# Live updates: meals and bag changes from another device refresh the cards. %>
+<%= turbo_stream_from Current.user.owned_household if Current.user.owned_household %>
 <% runs = @dry_foods.to_h { |food| [ food.id, bag_run_out(food, @today) ] } %>
 <% low = runs.values.count { |run| run[:level] == :red } %>
 <div id="dry_food_storage" class="mx-auto w-full max-w-5xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">

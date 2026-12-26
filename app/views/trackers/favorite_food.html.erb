@@ -1,6 +1,7 @@
 <% petname = @pet.petname.split(" ").map(&:capitalize).join(" ") %>
 <% content_for :title, t("trackers.favorite_food.list.title", petname: petname) %>
 <% content_for :head, turbo_refreshes_with(method: :morph, scroll: :preserve) %>
+<%= turbo_stream_from @pet.household %>
 <%# The pet's foods ranked by food score. All foods: a group per food type, each with its usual
     score in the heading, a top-5 podium, three more rows and "See all". One food type (a chip or
     "See all"): that type page by page, the podium on page 1. Every food has a bar (score out of

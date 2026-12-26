@@ -12,13 +12,20 @@
       <%= render "pets/avatar", pet: @pet, size_class: "h-11 w-11" %>
       <div class="min-w-0">
         <h1 class="truncate text-2xl font-bold"><%= t('trackers.index.title', petname: @pet.petname.capitalize) %></h1>
-        <% if @summary&.last_meal %>
-          <% last = @summary.last_meal %>
-          <p class="text-sm <%= settings_class(:muted) %>">
-            <%= t('trackers.index.meals_count', count: @summary.total_meals, formatted: number_with_delimiter(@summary.total_meals)) %> ·
-            <%= last.date == @summary.today ? t('trackers.index.last_fed_today', time: last.feed_time&.strftime("%H:%M")) : t('trackers.index.last_fed_on', date: l(last.date, format: t('trackers.index.short_date_format')), time: last.feed_time&.strftime("%H:%M")) %>
+        <%# While an update from another device waits for the person to finish (live_refresh.js),
+            the notice takes the meals line's place; on a wide screen it sits beside it. %>
+        <div data-live-notice class="group/live nav:flex nav:items-center nav:gap-3">
+          <% if @summary&.last_meal %>
+            <% last = @summary.last_meal %>
+            <p class="text-sm <%= settings_class(:muted) %> group-data-[waiting]/live:hidden nav:group-data-[waiting]/live:block">
+              <%= t('trackers.index.meals_count', count: @summary.total_meals, formatted: number_with_delimiter(@summary.total_meals)) %> ·
+              <%= last.date == @summary.today ? t('trackers.index.last_fed_today', time: last.feed_time&.strftime("%H:%M")) : t('trackers.index.last_fed_on', date: l(last.date, format: t('trackers.index.short_date_format')), time: last.feed_time&.strftime("%H:%M")) %>
+            </p>
+          <% end %>
+          <p role="status" class="hidden items-center gap-1.5 text-sm font-medium text-sky-700 group-data-[waiting]/live:flex dark:text-sky-300">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500" aria-hidden="true"></span><span class="truncate"><%= t("trackers.index.live_waiting") %></span>
           </p>
-        <% end %>
+        </div>
       </div>
     </div>
 

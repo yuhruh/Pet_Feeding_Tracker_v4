@@ -22,4 +22,5 @@ document.addEventListener("turbo:load", () => {
 
 import "controllers"
 import "script"
+import "live_refresh"
 import "@hotwired/hotwire-native-bridge"
