@@ -56,6 +56,8 @@ Rails.application.routes.draw do
     # The Android app's notification token (checkpoint I).
     resource :device_token, only: %i[create destroy], path: "device_tokens"
     get "today", to: "today#show", as: :today
+    # "Hide today" on the Trackers page's to-do strip.
+    patch "todo/hide", to: "todo_strips#hide", as: :hide_todo
     resources :care_events, only: %i[create edit update destroy] do
       post :undo, on: :member
     end

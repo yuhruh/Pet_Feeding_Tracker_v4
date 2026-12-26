@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_132648) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -539,6 +539,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_132648) do
     t.datetime "reminder_problem_at"
     t.integer "sign_in_count"
     t.string "timezone"
+    t.date "todo_hidden_on"
     t.datetime "updated_at", null: false
     t.string "username"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true

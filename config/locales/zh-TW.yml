@@ -176,6 +176,8 @@ zh-TW:
     finish:
       expired: "這個登入連結已過期或已使用過，請重新登入。"
   care_events:
+    create:
+      done_notice: "已完成：%{what}"
     dose:
       given: "已給"
       couldnt_give_because: "沒給成（%{reason}）"
@@ -1242,6 +1244,27 @@ zh-TW:
       page_singular: "張照片"
       page_plural: "張照片"
   trackers:
+    todo:
+      title: "待辦"
+      chip:
+        overdue: "逾期 %{count}"
+        today: "今天 %{count}"
+        soon: "即將到期 %{count}"
+        soon_short: "即將 %{count}"
+      hide: "隱藏待辦列"
+      ask_short: "隱藏到明天？沒完成的話明天會再出現。"
+      ask_html: "隱藏到明天？這些還沒完成的話，明天會再出現。也可以從<b>待辦</b>打開。"
+      hide_today: "今天先隱藏"
+      cancel: "取消"
+      button_count:
+        one: "%{count} 項待辦"
+        other: "%{count} 項待辦"
+      more_coming: "還有 %{count} 項即將到期"
+      all_on_today: "在今天頁看全部 ›"
+      food_left: "剩 %{left}"
+      runs_out_today: "今天吃完"
+      runs_out_tomorrow: "明天吃完"
+      runs_out_on: "%{date} 吃完"
     form:
       meal_heading: "這一餐"
       date: "日期"

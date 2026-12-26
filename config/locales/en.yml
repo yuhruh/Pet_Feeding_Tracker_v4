@@ -176,6 +176,8 @@ en:
     finish:
       expired: "That sign-in link has expired or was already used. Please sign in again."
   care_events:
+    create:
+      done_notice: "Done: %{what}"
     dose:
       given: "given"
       couldnt_give_because: "couldn't give (%{reason})"
@@ -1242,6 +1244,27 @@ en:
       page_singular: "photo"
       page_plural: "photos"
   trackers:
+    todo:
+      title: "To do"
+      chip:
+        overdue: "%{count} overdue"
+        today: "%{count} today"
+        soon: "%{count} coming up"
+        soon_short: "%{count} soon"
+      hide: "Hide the to-do strip"
+      ask_short: "Hide until tomorrow? It comes back if not done."
+      ask_html: "Hide until tomorrow? It comes back tomorrow if these aren't done. You can still open them from <b>To do</b>."
+      hide_today: "Hide today"
+      cancel: "Cancel"
+      button_count:
+        one: "%{count} job to do"
+        other: "%{count} jobs to do"
+      more_coming: "%{count} coming up"
+      all_on_today: "All jobs on Today ›"
+      food_left: "%{left} left"
+      runs_out_today: "runs out today"
+      runs_out_tomorrow: "runs out tomorrow"
+      runs_out_on: "runs out %{date}"
     form:
       meal_heading: "The meal"
       date: "Date"

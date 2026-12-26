@@ -34,8 +34,17 @@
           <%= picture_icon("favorites_icon.svg", size: "h-[1.7em] -my-[0.25em]") %><%= t('trackers.index.favorites') %>
         <% end %>
       <% end %>
+      <% if @todo&.hidden? %>
+        <%# After "Hide today": the to-do strip folds into this button (overdue + due today). %>
+        <button type="button" id="todo_button" class="relative <%= settings_class(:button) %> px-2 py-1.5 aria-pressed:ring-2 aria-pressed:ring-slate-300" aria-pressed="false" aria-controls="todo_all"
+                data-todo-target="chip" data-bucket="all" data-action="todo#toggle" data-todo-bucket-param="all">
+          <%= picture_icon("checklist_icon.png", size: "h-[1.3em]") %><span class="hidden sm:inline"> <%= t("trackers.todo.title") %></span>
+          <span class="sr-only"><%= t("trackers.todo.button_count", count: @todo.urgent.size) %></span>
+          <span class="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white" aria-hidden="true"><%= @todo.urgent.size %></span>
+        </button>
+      <% end %>
       <details class="relative" data-menu-target="menu" data-action="toggle->menu#place">
-        <summary class="list-none [&::-webkit-details-marker]:hidden <%= settings_class(:button) %> py-1.5">
+        <summary class="list-none whitespace-nowrap [&::-webkit-details-marker]:hidden <%= settings_class(:button) %> py-1.5">
           <%= t('trackers.index.more') %> <span aria-hidden="true">▾</span>
         </summary>
         <div data-menu-target="list" class="invisible absolute right-0 z-30 mt-1 w-60 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">

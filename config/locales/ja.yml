@@ -176,6 +176,8 @@
     finish:
       expired: "このログインリンクは期限切れか、すでに使われています。もう一度ログインしてください。"
   care_events:
+    create:
+      done_notice: "完了：%{what}"
     dose:
       given: "あげた"
       couldnt_give_because: "あげられなかった（%{reason}）"
@@ -1242,6 +1244,27 @@
       page_singular: "枚"
       page_plural: "枚"
   trackers:
+    todo:
+      title: "やること"
+      chip:
+        overdue: "期限切れ %{count}"
+        today: "今日 %{count}"
+        soon: "もうすぐ %{count}"
+        soon_short: "もうすぐ %{count}"
+      hide: "やることバーを隠す"
+      ask_short: "明日まで非表示？終わっていなければ明日また表示されます。"
+      ask_html: "明日まで非表示にしますか？終わっていなければ明日また表示されます。<b>やること</b>からいつでも開けます。"
+      hide_today: "今日は非表示"
+      cancel: "キャンセル"
+      button_count:
+        one: "やること %{count} 件"
+        other: "やること %{count} 件"
+      more_coming: "ほかにもうすぐ %{count} 件"
+      all_on_today: "すべては今日のページで ›"
+      food_left: "残り %{left}"
+      runs_out_today: "今日なくなります"
+      runs_out_tomorrow: "明日なくなります"
+      runs_out_on: "%{date}になくなります"
     form:
       meal_heading: "食事"
       date: "日付"

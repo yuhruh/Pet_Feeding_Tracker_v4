@@ -218,6 +218,7 @@ Open **My household** from the account menu (your initial, top right → **🏠 
 -   **A notice** appears with **Undo** (10 seconds), **5 · 10 · 15 min ago** to change the time, and **Add details**. For water, tick the other jobs you did in the same notice.
 -   **"Record it again?"** appears if the same care was just recorded (by anyone): feeding and water within 30 minutes, the same litter job within 30 minutes.
 -   **Needs doing** lists the jobs that are overdue (in red), due today or tomorrow, and set times today not done yet. **Done ✓** records that job, the same as its button under Record care. When nothing is due, it says **All done for now** and what comes next.
+-   **On a cat's Trackers page too:** while something is overdue or due today, a strip under the menu shows the counts (**1 overdue**, **3 today**, **3 coming up**). Tap one to open those jobs with **Done ✓** (you stay on the page); the owner also sees dry food that runs out today or within a week, with **↻ Restock**. **✕** asks **Hide until tomorrow?**: **Hide today** folds the strip into a small **To do** button for the rest of your day, and it comes back the next day if anything is still open. Hiding it is just for you.
 -   **Feeding details** (food type, brand, amount) suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with **Add to trackers** on its page.
 
 ### Fixing a Record: Undo, Change, Delete

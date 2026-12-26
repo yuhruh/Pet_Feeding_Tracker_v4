@@ -1,0 +1,18 @@
+<%# The jobs a to-do chip (or the To do button) opens, under the header; one list open at
+    a time. "all" (the To do button, after Hide today) is overdue and today together. %>
+<% lists = TodoList::BUCKETS.to_h { |bucket| [ bucket, todo.bucket(bucket) ] }.merge(all: todo.urgent) %>
+<% lists.each do |name, items| %>
+  <% next if items.empty? %>
+  <div id="todo_<%= name %>" hidden data-todo-target="panel" data-bucket="<%= name %>" class="mt-4 max-w-2xl <%= settings_class(:group) %>">
+    <% items.each do |item| %>
+      <%= render "trackers/todo_row", item: item, todo: todo %>
+    <% end %>
+    <% if name == :all && todo.count(:soon).positive? %>
+      <p class="px-4 py-2 text-xs <%= settings_class(:muted) %>">
+        <%= t("trackers.todo.more_coming", count: todo.count(:soon)) %> · <%= link_to t("trackers.todo.all_on_today"), today_path, class: "text-sky-700 hover:underline dark:text-sky-400" %>
+      </p>
+    <% elsif name != :all %>
+      <p class="px-4 py-2 text-xs"><%= link_to t("trackers.todo.all_on_today"), today_path, class: "text-sky-700 hover:underline dark:text-sky-400" %></p>
+    <% end %>
+  </div>
+<% end %>

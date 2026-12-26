@@ -1,0 +1,34 @@
+<%# The to-do strip under the menu (full width): the household's overdue, due-today and
+    coming-up counts as chips; a chip opens those jobs under the header (todo_controller).
+    ✕ turns the strip into "Hide until tomorrow?"; Hide today hides it for the rest of the
+    person's day, and the To do button in the header keeps the jobs one tap away. %>
+<% chip = "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-sm cursor-pointer aria-pressed:ring-2" %>
+<% chip_colors = { overdue: "border-red-300 bg-red-50 text-red-700 aria-pressed:ring-red-300 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300",
+                   today: "border-amber-300 bg-amber-50 text-amber-800 aria-pressed:ring-amber-300 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300",
+                   soon: "border-slate-300 bg-white text-slate-700 aria-pressed:ring-slate-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200" } %>
+<div id="todo_strip" class="relative left-1/2 -ml-[50vw] w-screen border-b border-amber-200 bg-amber-50 text-slate-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-slate-100">
+  <div data-todo-target="strip" class="mx-auto flex max-w-7xl [&[hidden]]:hidden flex-wrap items-center gap-2 px-4 py-2 lg:px-6">
+    <span class="flex items-center gap-1 text-sm font-semibold"><%= picture_icon("checklist_icon.png", size: "h-[1.3em]") %><span class="hidden sm:inline"><%= t("trackers.todo.title") %></span></span>
+    <% TodoList::BUCKETS.each do |bucket| %>
+      <% count = todo.count(bucket) %>
+      <% next if count.zero? %>
+      <button type="button" id="todo_chip_<%= bucket %>" class="<%= chip %> <%= chip_colors[bucket] %>" aria-pressed="false" aria-controls="todo_<%= bucket %>"
+              data-todo-target="chip" data-bucket="<%= bucket %>" data-action="todo#toggle" data-todo-bucket-param="<%= bucket %>">
+        <% if bucket == :soon %>
+          <span class="hidden sm:inline"><%= t("trackers.todo.chip.soon", count: count) %></span><span class="sm:hidden"><%= t("trackers.todo.chip.soon_short", count: count) %></span>
+        <% else %>
+          <%= t("trackers.todo.chip.#{bucket}", count: count) %>
+        <% end %>
+        <span class="text-[10px]" aria-hidden="true">▾</span>
+      </button>
+    <% end %>
+    <button type="button" id="todo_hide" class="ml-auto shrink-0 px-1 text-lg leading-none text-slate-500 hover:text-slate-800 cursor-pointer dark:text-slate-400 dark:hover:text-slate-100"
+            aria-label="<%= t("trackers.todo.hide") %>" data-action="todo#ask">✕</button>
+  </div>
+  <div data-todo-target="ask" hidden class="mx-auto flex max-w-7xl [&[hidden]]:hidden flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 text-sm lg:px-6">
+    <span class="min-w-0 flex-1"><span class="sm:hidden"><%= t("trackers.todo.ask_short") %></span><span class="hidden sm:inline"><%= t("trackers.todo.ask_html") %></span></span>
+    <%= button_to t("trackers.todo.hide_today"), hide_todo_path, method: :patch, id: "todo_hide_today",
+          class: "rounded-full bg-slate-900 px-3 py-1 font-medium text-white cursor-pointer hover:bg-slate-700 dark:bg-white dark:text-slate-900" %>
+    <button type="button" class="rounded-full border border-slate-300 bg-white px-3 py-1 cursor-pointer dark:border-slate-600 dark:bg-slate-800" data-action="todo#cancel"><%= t("trackers.todo.cancel") %></button>
+  </div>
+</div>

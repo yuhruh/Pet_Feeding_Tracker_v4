@@ -133,7 +133,13 @@ class CareEventsController < ApplicationController
     true
   end
 
+  # Back to Today with the saved notice (Undo, Change time…), or, from the Trackers
+  # page's to-do strip (return_to), back there with a short notice.
   def saved(event)
+    if (back = url_from(params[:return_to].presence))
+      return redirect_to(back, notice: t("care_events.create.done_notice", what: helpers.care_event_summary(event)))
+    end
+
     flash[:care_event_id] = event.id
     redirect_to today_path
   end

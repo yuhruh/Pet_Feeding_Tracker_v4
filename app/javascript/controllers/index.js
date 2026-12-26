@@ -112,6 +112,9 @@ application.register("photo-preview", PhotoPreviewController)
 import TimeZoneController from "controllers/time_zone_controller"
 application.register("time-zone", TimeZoneController)
 
+import TodoController from "controllers/todo_controller"
+application.register("todo", TodoController)
+
 import ToastController from "controllers/toast_controller"
 application.register("toast", ToastController)
 

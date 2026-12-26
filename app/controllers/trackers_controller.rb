@@ -54,6 +54,7 @@ class TrackersController < ApplicationController
     respond_to do |format|
       format.html do
         @summary = TrackerSummary.new(@pet, Current.user.timezone) if household_policy.can?(:view_trackers)
+        @todo = todo_list
         @day_totals = day_totals(@trackers.map(&:date).uniq)
         @litter_observations = @pet.care_events.kept.litter.where(occurred_at: LITTER_HISTORY.ago..)
                                    .includes(:actor, :care_spot).order(occurred_at: :desc)
@@ -174,6 +175,15 @@ class TrackersController < ApplicationController
   end
 
   private
+
+  # The household's overdue and due jobs for the to-do strip, for people who can
+  # record care (the owner also gets low dry food); nil when nothing is due.
+  def todo_list
+    return unless household_policy.can?(:record_care)
+
+    list = TodoList.new(@pet.household, user: Current.user, with_food: household_policy.owner?)
+    list if list.urgent?
+  end
     # What each action needs: a caregiver reads the list, a viewer only the charts,
     # and only the owner adds, changes, imports or exports.
     READ_PERMISSIONS = { index: :view_charts, show: :view_trackers, favorite_food: :view_trackers }.freeze
