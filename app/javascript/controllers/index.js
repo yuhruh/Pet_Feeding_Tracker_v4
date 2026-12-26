@@ -88,11 +88,17 @@ application.register("password-checklist", PasswordChecklistController)
 import PasswordFieldController from "controllers/password_field_controller"
 application.register("password-field", PasswordFieldController)
 
+import PopupController from "controllers/popup_controller"
+application.register("popup", PopupController)
+
 import PushController from "controllers/push_controller"
 application.register("push", PushController)
 
 import RangeFormController from "controllers/range_form_controller"
 application.register("range-form", RangeFormController)
+
+import RangeSliderController from "controllers/range_slider_controller"
+application.register("range-slider", RangeSliderController)
 
 import RestockFormController from "controllers/restock_form_controller"
 application.register("restock-form", RestockFormController)

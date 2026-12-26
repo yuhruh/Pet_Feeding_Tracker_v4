@@ -11,8 +11,10 @@ module TrackersCalculable
 
   # care: also the household's care records (⚖️ weights on the weight line and
   # the "Care by day" chart); not on the public share page.
-  def calculate_tracker_data(pet, params, user, care: false)
+  # dates: only these days (the temperature filter).
+  def calculate_tracker_data(pet, params, user, care: false, dates: nil)
     all_trackers = pet.trackers
+    all_trackers = all_trackers.where(date: dates) if dates
     trackers_table = Tracker.arel_table
 
     min_date = pet.trackers.minimum(:date)

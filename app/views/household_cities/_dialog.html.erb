@@ -1,7 +1,7 @@
 <%# The city pop-up: from the bottom of a phone, in the middle of a computer. Any
     city-dialog#open button on the page opens it; its list loads then (household_cities/show). %>
 <dialog id="city_dialog" data-controller="city-dialog" data-action="click->city-dialog#backdrop turbo:submit-end->city-dialog#picked" aria-labelledby="city_dialog_title"
-        class="mx-auto mb-4 mt-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50 sm:mb-auto dark:bg-slate-800 dark:text-slate-100">
+        class="<%= settings_class(:popup) %>">
   <div class="p-5">
     <div class="flex items-center justify-between">
       <h2 id="city_dialog_title" class="text-lg font-bold"><span aria-hidden="true">🌡️</span> <%= t("weather.city_title") %></h2>

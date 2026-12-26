@@ -18,6 +18,9 @@ module SettingsListHelper
     # A text box or select in a settings form; light and dark.
     field: "rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 " \
            "dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-100 dark:placeholder:text-slate-500",
+    # A <dialog>: from the bottom of a phone, in the middle of a computer.
+    popup: "mx-auto mb-4 mt-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50 " \
+           "sm:mb-auto dark:bg-slate-800 dark:text-slate-100",
     danger_link: "shrink-0 text-sm text-red-600 dark:text-red-400 hover:underline cursor-pointer",
     danger_row: "w-full flex items-center gap-3 px-5 py-3.5 text-left text-red-600 dark:text-red-400 " \
                 "hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer"

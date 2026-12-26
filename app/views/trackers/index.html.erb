@@ -32,7 +32,8 @@
   </section>
 
   <% if household_policy.can?(:view_trackers) %>
-    <div id="trackers" class="mt-6">
+    <%= render "trackers/temperature_card", pet: @pet, comparison: @comparison if @comparison.ready? %>
+    <div id="trackers" class="mt-6 scroll-mt-4">
       <%= render "trackers/search" %>
       <%= render "trackers/meal_list" %>
     </div>

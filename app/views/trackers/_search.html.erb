@@ -9,7 +9,7 @@
 <% food_type = params[:food_type].to_s.strip.downcase %>
 <%= form_with url: pet_trackers_path(@pet), method: :get, id: "tracker_search",
       data: { controller: "filter-form", turbo_action: "replace", action: "submit->filter-form#cancel turbo:before-morph-element->filter-form#keepTypedField" } do |form| %>
-  <%= hidden_list_params(form, :food_type, :range, :start_date, :end_date, :per_page) %>
+  <%= hidden_list_params(form, :food_type, :temperature, :cooler, :warmer, :range, :start_date, :end_date, :per_page) %>
   <div class="relative">
     <%= form.label :q, t('trackers.index.search_label'), class: "sr-only" %>
     <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 <%= settings_class(:muted) %>" aria-hidden="true">
@@ -23,6 +23,13 @@
     <%= link_to t('trackers.index.all_foods'), pet_trackers_path(@pet, **tracker_list_link_params(food_type: nil)), class: "#{chip} #{food_type.blank? ? chip_on : chip_off}" %>
     <% %w[wet kibble freeze_dried].each do |type| %>
       <%= link_to t("trackers.food_types.#{type}"), pet_trackers_path(@pet, **tracker_list_link_params(food_type: type)), class: "#{chip} #{food_type == type ? chip_on : chip_off}" %>
+    <% end %>
+    <% if @temperature_range %>
+      <%= link_to pet_trackers_path(@pet, **tracker_list_link_params(temperature: nil)), id: "temperature_filter", class: "#{chip} #{chip_on}",
+            aria: { label: t("weather.compare.clear_filter", range: temperature_range_label(@temperature_range, @comparison.bounds)) } do %>
+        <span aria-hidden="true">🌡️</span> <%= temperature_range_label(@temperature_range, @comparison.bounds) %> <span aria-hidden="true">✕</span>
+      <% end %>
+      <span class="text-sm <%= settings_class(:muted) %>"><%= t("weather.compare.days", count: @all_trackers.reorder(nil).distinct.count(:date)) %></span>
     <% end %>
   </div>
 
@@ -41,7 +48,7 @@
 
   <div class="mt-3 flex items-center justify-end gap-3 text-sm">
     <% if tracker_filter_params.except(:range, :start_date, :end_date).any? %>
-      <%= link_to t('trackers.index.clear'), pet_trackers_path(@pet, **tracker_list_link_params(q: nil, food_type: nil, brand: nil, description: nil, note: nil)), class: "#{settings_class(:muted)} hover:underline" %>
+      <%= link_to t('trackers.index.clear'), pet_trackers_path(@pet, **tracker_list_link_params(q: nil, food_type: nil, brand: nil, description: nil, note: nil, temperature: nil)), class: "#{settings_class(:muted)} hover:underline" %>
     <% end %>
     <%= form.submit t('trackers.index.search'), name: nil, class: "sr-only" %>
   </div>

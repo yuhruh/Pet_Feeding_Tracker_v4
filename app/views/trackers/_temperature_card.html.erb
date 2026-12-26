@@ -1,0 +1,86 @@
+<%# Does temperature change how much the pet eats? Two ranges of the day's high side by
+    side, wet and dry apart; tapping a range opens its slider, "See meals" lists those days. %>
+<% bounds = comparison.bounds %>
+<% cooler, warmer = comparison.cooler, comparison.warmer %>
+<% sides = { cooler: [ cooler, "❄️", "bg-sky-50 text-sky-950 dark:bg-sky-500/10 dark:text-sky-50" ],
+             warmer: [ warmer, "☀️", "bg-orange-50 text-orange-950 dark:bg-orange-500/10 dark:text-orange-50" ] } %>
+<% foods = { wet: "bg-[#5bb5aa] dark:bg-[#4fa69c]", dry: "bg-[#ecc06a] dark:bg-[#d9ad57]" }.select { |food, _| comparison.days.any? { |day| day.public_send(food).positive? } } %>
+<% widest = [ *foods.keys.flat_map { |food| [ cooler.average(food), warmer.average(food) ] }, 1 ].max %>
+<section id="temperature_card" class="mt-6 <%= settings_class(:card) %> p-4 sm:p-5" aria-labelledby="temperature_card_title">
+  <h2 id="temperature_card_title" class="font-semibold"><span aria-hidden="true">🌡️</span> <%= t("weather.compare.title", pet: pet.petname.capitalize) %></h2>
+
+  <div class="mt-3 grid grid-cols-2 gap-3">
+    <% sides.each do |name, (side, icon, colors)| %>
+      <div id="<%= name %>_days" class="min-w-0 rounded-xl p-3 <%= colors %>">
+        <h3 class="text-sm font-semibold"><span aria-hidden="true"><%= icon %></span> <%= t("weather.compare.#{name}") %></h3>
+        <button type="button" data-controller="popup" data-action="popup#open" data-popup-id-param="<%= name %>_dialog" aria-haspopup="dialog"
+                aria-label="<%= t("weather.compare.change_range", side: t("weather.compare.#{name}"), range: temperature_range_label(side.range, bounds)) %>"
+                class="mt-1.5 flex w-full cursor-pointer items-center justify-between gap-1 rounded-lg border border-slate-900/15 bg-white/70 px-2 py-1 text-left text-sm font-medium hover:bg-white dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20">
+          <span><%= temperature_range_label(side.range, bounds) %></span><span aria-hidden="true">▾</span>
+        </button>
+        <div class="mt-2 flex flex-wrap justify-between gap-x-2 text-xs">
+          <span class="opacity-80"><%= t("weather.compare.days", count: side.count) %></span>
+          <% if side.count.positive? %>
+            <%= link_to t("weather.compare.see_meals"), pet_trackers_path(pet, **tracker_list_link_params(temperature: side.param), anchor: "trackers"), class: "font-semibold underline",
+                  aria: { label: t("weather.compare.see_meals_of", range: temperature_range_label(side.range, bounds)) } %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if cooler.few? || warmer.few? %>
+    <p class="mt-3 text-sm <%= settings_class(:muted) %>"><%= t("weather.compare.few_days") %></p>
+  <% end %>
+
+  <% if cooler.count.positive? && warmer.count.positive? %>
+    <p class="mt-4 text-xs <%= settings_class(:muted) %>"><%= t("weather.compare.average") %></p>
+    <div class="grid gap-x-10 gap-y-4 md:grid-cols-2">
+      <% foods.each do |food, color| %>
+        <% difference = eaten_difference(cooler.average(food), warmer.average(food)) %>
+        <div id="compare_<%= food %>" class="mt-1">
+          <div class="flex items-baseline justify-between text-sm">
+            <h3 class="font-semibold"><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm <%= color %>" aria-hidden="true"></span><%= t("weather.compare.#{food}") %></h3>
+            <span class="font-semibold <%= difference.end_with?(" g") ? "text-orange-700 dark:text-orange-300" : settings_class(:muted) %>"><%= difference %></span>
+          </div>
+          <% sides.each do |name, (side, icon)| %>
+            <div class="mt-1 flex items-center gap-2 text-sm">
+              <span class="w-5" aria-hidden="true"><%= icon %></span><span class="sr-only"><%= t("weather.compare.#{name}") %></span>
+              <span class="h-4 flex-1"><span class="block h-4 rounded-r <%= color %>" style="width: <%= (side.average(food) * 100.0 / widest).round(1) %>%"></span></span>
+              <span class="w-12 text-right font-semibold tabular-nums"><%= side.average(food) %> g</span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+    <% if foods.size > 1 %>
+      <p class="mt-4 flex justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2 text-sm dark:bg-slate-900/50">
+        <span class="font-semibold"><%= t("weather.compare.total") %></span>
+        <span><%= cooler.total %> g → <b class="font-semibold"><%= warmer.total %> g</b> (<%= eaten_difference(cooler.total, warmer.total) %>)</span>
+      </p>
+    <% end %>
+  <% end %>
+
+  <%# Folded on a phone, always open on a computer. %>
+  <div class="mt-4 border-t border-slate-200 pt-3 dark:border-slate-700">
+    <details id="temperature_trend" class="md:hidden">
+      <summary class="cursor-pointer select-none text-sm font-medium"><%= t("weather.compare.show_trend") %></summary>
+      <%= render "trackers/temperature_trend", comparison: comparison, foods: foods %>
+    </details>
+    <div class="hidden md:block">
+      <h3 class="text-sm font-semibold"><%= t("weather.compare.trend") %></h3>
+      <%= render "trackers/temperature_trend", comparison: comparison, foods: foods %>
+    </div>
+  </div>
+
+  <div class="mt-3 flex flex-wrap justify-end gap-x-4 gap-y-1 text-xs <%= settings_class(:muted) %>">
+    <% if comparison.changed? %>
+      <%= link_to t("weather.compare.reset"), pet_trackers_path(pet, **tracker_list_link_params(cooler: nil, warmer: nil)), class: "underline", data: { turbo_action: "replace" } %>
+    <% end %>
+    <button type="button" class="cursor-pointer underline" data-controller="popup" data-action="popup#open" data-popup-id-param="how_dialog" aria-haspopup="dialog"><%= t("weather.compare.how") %></button>
+  </div>
+
+  <%= render "trackers/temperature_range", pet: pet, comparison: comparison, name: :cooler, icon: "❄️", allowed: bounds.min..(warmer.range.min - 1), blocked: warmer %>
+  <%= render "trackers/temperature_range", pet: pet, comparison: comparison, name: :warmer, icon: "☀️", allowed: (cooler.range.max + 1)..bounds.max, blocked: cooler %>
+  <%= render "trackers/temperature_how", pet: pet, comparison: comparison, foods: foods %>
+</section>

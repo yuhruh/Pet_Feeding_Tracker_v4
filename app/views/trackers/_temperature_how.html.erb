@@ -1,0 +1,38 @@
+<%# "How is this worked out?": the newest cooler days as an example, then the division for both sides. %>
+<% examples = comparison.cooler.days.last(3).reverse %>
+<dialog id="how_dialog" data-controller="popup" data-action="click->popup#backdrop" aria-labelledby="how_dialog_title" class="<%= settings_class(:popup) %>">
+  <div class="p-5 text-sm">
+    <div class="flex items-center justify-between">
+      <h2 id="how_dialog_title" class="text-lg font-bold"><%= t("weather.compare.how") %></h2>
+      <form method="dialog"><button class="cursor-pointer px-1 <%= settings_class(:muted) %>" aria-label="<%= t("weather.close") %>">✕</button></form>
+    </div>
+    <h3 class="mt-3 font-semibold">1. <%= t("weather.compare.step_1", pet: pet.petname.capitalize) %></h3>
+    <table class="mt-1 w-full rounded-xl bg-slate-50 dark:bg-slate-900/50">
+      <thead class="text-xs <%= settings_class(:muted) %>">
+        <tr><th class="px-3 pt-2 text-left font-semibold"><span aria-hidden="true">❄️</span> <%= t("weather.compare.cooler") %></th>
+          <% foods.each_key do |food| %><th class="px-3 pt-2 text-right font-semibold"><%= t("weather.compare.#{food}") %></th><% end %></tr>
+      </thead>
+      <tbody>
+        <% examples.each do |day| %>
+          <tr><td class="px-3 py-1"><%= l(day.date, format: t("trackers.index.day_year_format")) %> · <%= t("weather.compare.high", degrees: day.high) %></td>
+            <% foods.each_key do |food| %><td class="px-3 py-1 text-right tabular-nums"><%= day.public_send(food).round %> g</td><% end %></tr>
+        <% end %>
+        <% if comparison.cooler.count > examples.size %>
+          <tr><td colspan="3" class="px-3 pb-2 pt-1 <%= settings_class(:muted) %>"><%= t("weather.compare.more_days", count: comparison.cooler.count - examples.size) %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+    <h3 class="mt-4 font-semibold">2. <%= t("weather.compare.step_2") %></h3>
+    <% { "❄️" => [ comparison.cooler, "bg-sky-50 text-sky-950 dark:bg-sky-500/10 dark:text-sky-50" ],
+         "☀️" => [ comparison.warmer, "bg-orange-50 text-orange-950 dark:bg-orange-500/10 dark:text-orange-50" ] }.each do |icon, (side, colors)| %>
+      <div class="mt-2 rounded-xl px-3 py-2 <%= colors %>">
+        <p class="font-semibold"><span aria-hidden="true"><%= icon %></span> <%= temperature_range_label(side.range, comparison.bounds) %></p>
+        <% foods.each_key do |food| %>
+          <p class="mt-0.5 flex justify-between gap-3"><span><%= t("weather.compare.#{food}") %> <%= number_with_delimiter(side.sum(food)) %> g ÷ <%= t("weather.compare.days", count: side.count) %></span>
+            <b class="whitespace-nowrap font-semibold"><%= t("weather.compare.grams_a_day", grams: side.average(food)) %></b></p>
+        <% end %>
+      </div>
+    <% end %>
+    <p class="mt-3 text-xs <%= settings_class(:muted) %>"><%= t("weather.compare.how_note", pet: pet.petname.capitalize) %></p>
+  </div>
+</dialog>

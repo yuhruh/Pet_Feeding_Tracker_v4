@@ -56,3 +56,23 @@
 .field_with_errors .input-field {
   @apply border-red-400 focus:outline-red-600;
 }
+/* Two range inputs on one line (trackers/_temperature_range): only their handles can be
+   touched, so both are reachable; the line itself is drawn underneath. */
+.range-slider input[type="range"] {
+  position: absolute; left: -0.75rem; right: -0.75rem; top: -0.5rem; width: calc(100% + 1.5rem); height: 1.5rem;
+  margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none;
+}
+.range-slider input::-webkit-slider-runnable-track { background: none; }
+.range-slider input::-moz-range-track { background: none; }
+.range-slider input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 1.5rem; height: 1.5rem; border-radius: 9999px;
+  border: 2px solid var(--thumb); background: #fff; pointer-events: auto; cursor: grab;
+}
+.range-slider input::-moz-range-thumb {
+  box-sizing: border-box; width: 1.5rem; height: 1.5rem; border-radius: 9999px;
+  border: 2px solid var(--thumb); background: #fff; pointer-events: auto; cursor: grab;
+}
+.range-slider input:focus-visible { outline: none; }
+.range-slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #7dd3fc; }
+.range-slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #7dd3fc; }
+.range-slider-blocked { background: repeating-linear-gradient(135deg, #94a3b8 0 3px, transparent 3px 6px); }

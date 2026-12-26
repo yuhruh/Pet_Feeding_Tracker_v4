@@ -33,7 +33,11 @@ class TrackersController < ApplicationController
     # search narrows the chart too, so a viewer (charts only) gets just the date
     # range: otherwise the chart would answer "does that day's note contain …?".
     filters = household_policy.can?(:view_trackers) ? params : params.except(*TEXT_FILTERS)
-    result = calculate_tracker_data(@pet, filters, Current.user, care: true)
+    if household_policy.can?(:view_trackers)
+      @comparison = TemperatureComparison.new(@pet, cooler: params[:cooler], warmer: params[:warmer])
+      @temperature_range = TemperatureComparison.parse(params[:temperature]) if @comparison.days.any?
+    end
+    result = calculate_tracker_data(@pet, filters, Current.user, care: true, dates: (@comparison.dates_in(@temperature_range) if @temperature_range))
 
     @all_trackers = result[:all_trackers]
     @data = result[:chart_data]

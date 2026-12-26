@@ -201,6 +201,7 @@ Open **My household** from the account menu (your initial, top right → **🏠 
 -   **Choose your city:** on the Trackers page tap **Choose city** above the chart, or open My household. Pick a suggested city or search any city in the world. Every day since your first meal is filled in.
 -   **On the Trackers page:** two lines over the food bars show each day's highest and lowest outdoor temperature, and each date in the meal list has them too (34° / 24°). Tap a day on the chart for its numbers. Today's are a forecast until the day is over.
 -   **Moved?** Tap 📍 and the city's name at the top of the chart. The new city counts from today; earlier days keep the temperatures they had. **Undo** takes a change back for 24 hours.
+-   **Cooler and warmer days:** under the chart, a card compares how much wet and dry food your pet ate a day, on average. It starts with about the coolest and the hottest fifth of the days; tap a range to change it with the slider. **See meals** lists only those days (🌡️ ✕ shows every day again), **Show trend by temperature** gives the average at every temperature, and **How is this worked out?** shows the sums. Today and hotel days are left out. The card appears once 20 days have a temperature.
 -   **°C or °F** is in My household. Only the owner can change these. Caregivers and viewers with an account see the temperatures; viewer links and shared links don't show them.
 
 ### Records

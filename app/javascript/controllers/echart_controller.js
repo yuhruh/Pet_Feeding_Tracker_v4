@@ -101,7 +101,8 @@ export default class extends Controller {
       textStyle: { fontFamily: getComputedStyle(document.body).fontFamily },
       legend: { top: 0 },
       tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, confine: true },
-      grid: { left: 12, right: 12, top: (axisNames ? 34 : 14) + this.lines * 22, bottom: zoom ? 44 : 12, containLabel: true },
+      // The °C scale stands beside the weight's, so its numbers need a little more room.
+      grid: { left: 12, right: options.yAxis?.[2] ? 24 : 12, top: (axisNames ? 34 : 14) + this.lines * 22, bottom: zoom ? 44 : 12, containLabel: true },
       dataZoom: zoom ? [
         { type: "inside", startValue: days - visible, endValue: days - 1, minValueSpan: 4 },
         { type: "slider", height: 18, bottom: 8, startValue: days - visible, endValue: days - 1, brushSelect: false }

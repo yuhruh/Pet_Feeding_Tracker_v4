@@ -1,5 +1,8 @@
 module TrackersHelper
-  TRACKER_LIST_PARAMS = %i[q food_type brand description note range start_date end_date].freeze
+  # temperature: only the days whose high is in a range ("10..21", from the temperature card).
+  TRACKER_LIST_PARAMS = %i[q food_type brand description note temperature range start_date end_date].freeze
+  # The two ranges the temperature card compares; they don't narrow the list.
+  COMPARISON_PARAMS = %i[cooler warmer].freeze
 
   # The search, chart range and per-page controls are separate GET forms, so each
   # sends only its own fields. Hidden copies of the others' current values keep
@@ -90,7 +93,8 @@ module TrackersHelper
   # The list's search, range and paging values, changed by overrides, for links
   # that switch one of them (a range button, a food type) and keep the rest.
   def tracker_list_link_params(**overrides)
-    params.slice(*TRACKER_LIST_PARAMS, :per_page).permit(*TRACKER_LIST_PARAMS, :per_page).to_h.symbolize_keys
+    kept = [ *TRACKER_LIST_PARAMS, *COMPARISON_PARAMS, :per_page ]
+    params.slice(*kept).permit(*kept).to_h.symbolize_keys
           .merge(overrides).compact_blank
   end
 
