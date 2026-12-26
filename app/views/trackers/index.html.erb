@@ -8,7 +8,10 @@
   <%= turbo_stream_from @pet.household %>
   <%= render "trackers/todo_strip", todo: @todo if @todo && !@todo.hidden? %>
   <%= render "trackers/trip", pet: @pet if household_policy.owner? && !demo_account? %>
-  <%= render "trackers/city_notice", household: @pet.household %>
+  <% if household_policy.owner? && @pet.household %>
+    <%= render "weather/notice", household: @pet.household, margin: "mt-4" %>
+    <%= render "weather/changed", household: @pet.household %>
+  <% end %>
   <%= render "trackers/header" %>
   <%= render "trackers/todo_panels", todo: @todo if @todo %>
 
@@ -41,5 +44,5 @@
 
     <%= render "trackers/litter_observations", events: @litter_observations, zone: @pet.household.time_zone %>
   <% end %>
-  <%= render "household_cities/dialog" if household_policy.owner? && !demo_account? %>
+  <%= render "household_cities/dialog", household: @pet.household if household_policy.owner? && !demo_account? %>
 </div>

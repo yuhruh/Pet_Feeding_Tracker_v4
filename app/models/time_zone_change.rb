@@ -10,9 +10,9 @@ class TimeZoneChange < ApplicationRecord
   belongs_to :household
   belongs_to :household_city, optional: true
 
-  # The city, when given, is used from today on; a household that never chose one keeps
-  # having no temperatures. Returns nil when the time zone is unknown or already set.
-  def self.switch!(household, zone, city: nil)
+  # The city, when given, is used from today on. On a trip a household that never chose one
+  # keeps having no temperatures; first_city: true when the person picked the city themselves. Returns nil when the time zone is unknown or already set.
+  def self.switch!(household, zone, city: nil, first_city: false)
     return unless zone.is_a?(String) && ActiveSupport::TimeZone[zone]
 
     household.with_lock do
@@ -23,7 +23,7 @@ class TimeZoneChange < ApplicationRecord
       owner.update_columns(message_locale: owner.message_language.to_s) if owner.message_locale.blank?
       move_clock(household, from, zone)
       current = household.current_city_choice
-      choice = HouseholdCity.choose!(household, city, notice_hidden: true) if city && current
+      choice = HouseholdCity.choose!(household, city, notice_hidden: true) if city && (current || first_city)
       create!(household: household, household_city: (choice if choice != current), from_zone: from, to_zone: zone)
     end
   end

@@ -1,0 +1,16 @@
+<%# The pop-up right after a city or time zone change: what it was and what it is now. OK
+    closes it; the green message behind it keeps Undo. Shown once (flash). %>
+<% if (change = SettingChange.from_flash(household, flash[:setting_changed])) %>
+  <dialog id="setting_changed" data-controller="popup" data-popup-auto-value="true" data-action="click->popup#backdrop submit->popup#close" data-turbo-temporary
+          aria-labelledby="setting_changed_title" class="<%= settings_class(:popup) %>">
+    <div class="p-5 text-center">
+      <div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-100 text-2xl text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300" aria-hidden="true">✓</div>
+      <h2 id="setting_changed_title" class="mt-3 text-lg font-bold"><%= t("weather.changed.title.#{change.kind}") %></h2>
+      <p class="mt-2"><% if change.from %><%= change.from %> → <% end %><b class="font-semibold"><%= change.to %></b></p>
+      <p class="mt-1 text-sm <%= settings_class(:muted) %>"><%= setting_changed_detail(change) %></p>
+      <form method="dialog" class="mt-4"><button class="w-full cursor-pointer rounded-lg bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white hover:opacity-90 dark:bg-white dark:text-slate-900"><%= t("weather.changed.ok") %></button></form>
+      <%= undo_setting_button(change, form_class: "mt-3", class: "cursor-pointer text-sm underline #{settings_class(:muted)}") %>
+      <p class="mt-4 border-t border-slate-200 pt-3 text-xs <%= settings_class(:muted) %> dark:border-slate-700"><%= t("weather.changed.undo_stays") %></p>
+    </div>
+  </dialog>
+<% end %>

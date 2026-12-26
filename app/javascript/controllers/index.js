@@ -88,6 +88,9 @@ application.register("password-checklist", PasswordChecklistController)
 import PasswordFieldController from "controllers/password_field_controller"
 application.register("password-field", PasswordFieldController)
 
+import PlaceQuestionController from "controllers/place_question_controller"
+application.register("place-question", PlaceQuestionController)
+
 import PopupController from "controllers/popup_controller"
 application.register("popup", PopupController)
 

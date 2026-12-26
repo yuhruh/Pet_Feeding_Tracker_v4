@@ -23,6 +23,9 @@ class HouseholdCity < ApplicationRecord
 
   def undoable? = created_at > UNDO_FOR.ago && latest?
 
+  # The choice right before this one, which Undo goes back to.
+  def replaced = household.household_cities.where(id: ...id).order(:id).last
+
   # The city of the days before this one, leaving out others chosen the same day.
   def previous
     household.household_cities.where(id: ...id).order(:id).select { |choice| choice.starts_on.nil? || starts_on.nil? || choice.starts_on < starts_on }.last

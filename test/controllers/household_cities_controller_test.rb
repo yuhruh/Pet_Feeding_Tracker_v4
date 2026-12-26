@@ -63,7 +63,7 @@ class HouseholdCitiesControllerTest < ActionDispatch::IntegrationTest
     get pet_trackers_url(@pet, **L)
     assert_select "#city_invite", count: 0
     assert_select "#city_pin", text: /Taoyuan/
-    assert_select "#city_notice", text: /Temperatures are for Taoyuan/
+    assert_select "#setting_notice[data-kind=city]", text: /Temperatures are for Taoyuan/
     assert_select "[data-day-temperature]", text: /12° \/ 9°\s+forecast/
     assert_equal [ 12, 9 ], chart_series.select { |series| series["role"].start_with?("temp") }.map { |series| series["data"].last }
 
@@ -78,7 +78,7 @@ class HouseholdCitiesControllerTest < ActionDispatch::IntegrationTest
     log_in_as(@owner)
     patch hide_notice_household_city_path(id: choice.id, **L)
     get pet_trackers_url(@pet, **L)
-    assert_select "#city_notice", count: 0
+    assert_select "#setting_notice", count: 0
     get household_url(**L)
     assert_select "#household_temperature form[action=?] button", household_city_path(id: choice.id, **L), count: 0
     assert_select "#household_temperature button", text: "Undo"
@@ -112,7 +112,7 @@ class HouseholdCitiesControllerTest < ActionDispatch::IntegrationTest
     get pet_trackers_url(@pet, **L)
     assert_select "span#city_pin", text: /Taoyuan/
     assert_select "[data-day-temperature]"
-    assert_select "#city_notice, #city_dialog", count: 0
+    assert_select "#setting_notice, #setting_changed, #city_dialog", count: 0
     assert_no_difference(-> { HouseholdCity.count }) do
       choose
       delete household_city_path(id: @household.current_city_choice.id, **L)
@@ -147,5 +147,82 @@ class HouseholdCitiesControllerTest < ActionDispatch::IntegrationTest
   test "signed out, it asks to sign in" do
     get household_city_path(**L)
     assert_response :redirect
+  end
+
+  test "after a change: the pop-up once, then the message on both pages, then only under the setting" do
+    with_temperatures
+    log_in_as(@owner)
+    choose(City.build_known(City.known.find { |city| city["key"] == "taichung" }))
+    follow_redirect!
+    assert_select "dialog#setting_changed h2", text: "City changed"
+    assert_select "dialog#setting_changed", text: /Taoyuan → Taichung.*Earlier days keep Taoyuan/m
+    assert_select "#setting_notice", text: /City changed from Taoyuan to Taichung.*Undo until tomorrow/m
+    assert_select "[data-undo=city]", count: 1, message: "only in the city pop-up while the message shows"
+
+    get household_url(**L)
+    assert_select "dialog#setting_changed", count: 0
+    get pet_trackers_url(@pet, **L)
+    assert_select "#setting_notice", text: /City changed/
+
+    patch hide_notice_household_city_path(id: @household.current_city_choice.id, **L)
+    get household_url(**L)
+    assert_select "#setting_notice", count: 0
+    assert_select "#household_temperature [data-undo=city]", text: /Changed from Taoyuan/
+    delete household_city_path(id: @household.current_city_choice.id, **L)
+    follow_redirect!
+    assert_select "#setting_notice[data-kind=undone]", text: /Back to Taoyuan\./
+  end
+
+  test "closing the newest message doesn't bring up an older one" do
+    with_temperatures
+    TimeZoneChange.switch!(@household, "Europe/Madrid")
+    log_in_as(@owner)
+    patch hide_notice_household_time_zone_path(id: @household.last_time_zone_change.id, **L)
+    get household_url(**L)
+    assert_select "#setting_notice", count: 0
+    assert_select "#household_temperature [data-undo]", count: 2
+  end
+
+  test "going back to the old city within a day is an Undo; later it's a new change" do
+    first = with_temperatures
+    taichung = City.build_known(City.known.find { |city| city["key"] == "taichung" })
+    log_in_as(@owner)
+    choose(taichung)
+    choose
+    assert_equal [ first.id ], @household.household_cities.pluck(:id)
+    choose(taichung)
+    travel 25.hours
+    log_in_as(@owner)
+    choose
+    assert_equal %w[taoyuan taichung taoyuan], @household.household_cities.order(:id).map { |choice| choice.city.key }
+  end
+
+  test "a unit change says so, with Undo, and the same unit says nothing" do
+    log_in_as(@owner)
+    patch household_temperature_path(**L), params: { temperature_unit: "F" }
+    follow_redirect!
+    assert_select "#setting_notice[data-kind=unit]", text: /Temperature unit changed from °C to °F\./
+    assert_select "#setting_notice input[name=temperature_unit][value=C]"
+    get household_url(**L)
+    assert_select "#setting_notice", count: 0
+    patch household_temperature_path(**L), params: { temperature_unit: "F" }
+    follow_redirect!
+    assert_select "#setting_notice", count: 0
+  end
+
+  test "the question shows both clocks, and offers the time zone too" do
+    with_temperatures
+    log_in_as(@owner)
+    madrid = City.build_known(City.known.find { |city| city["key"] == "madrid" })
+    travel_to Time.utc(2026, 12, 26, 15, 10) do
+      get confirm_household_city_path(city: madrid.token, device: "Asia/Taipei", **L)
+      assert_select "turbo-frame#city_question h2", text: /Change city to Madrid\?/
+      assert_select "[data-setting-question]", text: /Taipei · 23:10.*Madrid.*16:10.*7 h behind/m
+      assert_equal [ "Change city only", "Change city and time zone", "Cancel, keep Taoyuan" ], css_select("[data-setting-question] button").map { |button| button.text.squish }
+      get confirm_household_city_path(city: madrid.token, device: "Europe/Madrid", **L)
+      assert_equal "Change city and time zone", css_select("[data-setting-question] button").first.text
+      get confirm_household_city_path(city: "junk", device: "Asia/Taipei", **L)
+      assert_response :not_found
+    end
   end
 end

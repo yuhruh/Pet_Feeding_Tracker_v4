@@ -45,9 +45,11 @@ Rails.application.routes.draw do
       end
       resource :care_records, only: :show
       resource :city, only: %i[show update destroy], controller: "household_cities" do
+        get :confirm
         patch :hide_notice
       end
       resource :time_zone, only: %i[show update destroy], controller: "household_time_zones" do
+        get :confirm
         patch :hide_notice
       end
       resource :temperature, only: :update, controller: "household_temperatures"

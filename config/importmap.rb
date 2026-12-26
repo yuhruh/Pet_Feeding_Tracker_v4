@@ -3,6 +3,7 @@
 pin "application"
 pin "script"
 pin "live_refresh"
+pin "clock"
 
 pin "@hotwired/turbo-rails", to: "turbo.min.js"
 pin "@hotwired/stimulus", to: "@hotwired--stimulus.js" # @3.2.2

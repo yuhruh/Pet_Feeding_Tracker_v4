@@ -28,8 +28,9 @@ class TemperatureCityTest < ApplicationSystemTestCase
       assert_selector "#city_results li", count: 1, text: "Taoyuan"
       within("#city_results") { click_on "Choose" }
 
-      assert_selector "#city_notice", text: "Temperatures are for Taoyuan"
+      within("#setting_changed[open]") { click_on "OK" }
       assert_no_selector "dialog[open]"
+      assert_selector "#setting_notice", text: "Temperatures are for Taoyuan"
       assert_not_includes chart_roles, "High (°C)"
     end
 
@@ -41,7 +42,7 @@ class TemperatureCityTest < ApplicationSystemTestCase
     assert_selector "[data-day-temperature]", text: "20° / 10°", wait: 10
     assert_includes chart_roles, "High (°C)"
 
-    within("#city_notice") { click_on "Undo" }
+    within("#setting_notice") { click_on "Undo" }
     assert_selector "#city_invite"
     assert_no_selector "[data-day-temperature]"
     assert_not_includes chart_roles, "High (°C)"
@@ -57,5 +58,42 @@ class TemperatureCityTest < ApplicationSystemTestCase
     click_on "Choose city"
     find("#city_dialog[open]").click(x: 0, y: -400)
     assert_no_selector "#city_dialog[open]"
+  end
+
+  test "a city abroad asks first; Cancel changes nothing, city only keeps the time zone" do
+    OpenMeteo.stub(:search, []) do
+      taoyuan = City.known.find { |city| city["key"] == "taoyuan" }
+      HouseholdCity.choose!(@pet.household, City.from_token(City.build_known(taoyuan).token)).update!(notice_hidden: true, created_at: 2.days.ago)
+      page.driver.browser.execute_cdp("Emulation.setTimezoneOverride", timezoneId: "Asia/Taipei")
+      sign_in_as users(:one)
+      visit household_url(locale: LOCALE)
+      pick = lambda do
+        within("#household_temperature") { first(:button, "Change").click }
+        fill_in "city_q", with: "Madrid"
+        assert_selector "#city_results li", count: 1, text: "Madrid"
+        within("#city_results") { click_on "Choose" }
+        assert_selector "[data-setting-question]", text: "Change city to Madrid?"
+      end
+      pick.call
+      click_on "Cancel, keep Taoyuan"
+      assert_no_selector "dialog[open]"
+      assert_equal "taoyuan", @pet.household.current_city_choice.city.key
+
+      pick.call
+      click_on "Change city only"
+      within("#setting_changed[open]") { click_on "OK" }
+      assert_selector "#setting_notice", text: "City changed from Taoyuan to Madrid."
+      assert_equal "Asia/Taipei", users(:one).reload.timezone
+
+      within("#household_temperature") { click_on "°F" }
+      assert_selector "#setting_notice", text: "Temperature unit changed from °C to °F."
+      assert_selector "#household_temperature [data-undo=city]", text: "Changed from Taoyuan"
+      within("#setting_notice") { click_on "Undo" }
+      assert_selector "#setting_notice", text: "Temperature unit changed from °F to °C."
+      find("#setting_notice button[aria-label]").click
+      assert_no_selector "#setting_notice"
+    end
+  ensure
+    page.driver.browser.execute_cdp("Emulation.setTimezoneOverride", timezoneId: "")
   end
 end

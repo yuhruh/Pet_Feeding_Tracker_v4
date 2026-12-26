@@ -29,16 +29,17 @@ class TripTest < ApplicationSystemTestCase
       assert_equal "trip_dialog_title", page.evaluate_script("document.activeElement.id"), "Enter by itself doesn't answer Yes"
       click_on "Yes, switch to Madrid"
     end
-    assert_selector "#trip_notice", text: "Now using Madrid time"
+    within("#setting_changed[open]") { click_on "OK" }
+    assert_selector "#setting_notice", text: "Time zone changed from Taipei to Madrid."
     assert_no_selector "dialog[open]"
     assert_equal "Europe/Madrid", @owner.reload.timezone
     assert_selector "#meals_2026-06-15", text: "08:10"
     open_trackers
-    assert_selector "#trip_notice"
+    assert_selector "#setting_notice"
     assert_no_selector "dialog[open]", wait: 1
 
     click_on "Undo"
-    assert_no_selector "#trip_notice"
+    assert_selector "#setting_notice", text: "Back to Taipei time."
     assert_equal "Asia/Taipei", @owner.reload.timezone
     assert_selector "#meals_2026-06-15", text: "08:10"
   end
@@ -60,14 +61,18 @@ class TripTest < ApplicationSystemTestCase
     assert_selector "#trip_dialog[open]", text: "Is Aji in Madrid too?"
   end
 
-  test "My household changes the time zone by hand" do
+  test "My household changes the time zone by hand, after asking when it isn't this device's" do
     sign_in_as @owner
+    device_in("Asia/Taipei")
     visit household_url(locale: LOCALE)
     find("#change_time_zone").click
     within("#time_zone_dialog[open]") do
       find("option[value='Asia/Tokyo']").select_option
       click_on "Save"
+      assert_text "Change to Tokyo time?"
+      click_on "Change time zone"
     end
+    within("#setting_changed[open]") { click_on "OK" }
     assert_selector "#household_time_zone", text: "Tokyo"
     assert_equal "Asia/Tokyo", @owner.reload.timezone
   end

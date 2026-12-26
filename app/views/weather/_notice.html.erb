@@ -1,0 +1,33 @@
+<%# The green message about the last change of city, time zone or unit, with Undo. For a city
+    or time zone it stays for a day, on Trackers and in My household, until ✕; then Undo is
+    still under the setting. A unit change or an Undo is said once. Owner only. %>
+<% box = "flex items-start gap-3 rounded-2xl border p-3 text-sm #{WeatherHelper::GREEN} #{local_assigns[:margin]}" %>
+<% if (unit = flash[:unit_changed]) %>
+  <div id="setting_notice" data-kind="unit" role="status" class="<%= box %>">
+    <b class="min-w-0 flex-1 font-semibold">✓ <%= t("weather.changed.unit", from: "°#{unit["from"]}", to: "°#{unit["to"]}") %></b>
+    <%= button_to t("weather.undo"), household_temperature_path, method: :patch, params: { temperature_unit: unit["from"] }, class: "cursor-pointer font-semibold underline" %>
+    <button type="button" data-controller="popup" data-action="popup#dismiss" data-popup-id-param="setting_notice" class="cursor-pointer px-1" aria-label="<%= t("weather.close_message") %>">✕</button>
+  </div>
+<% elsif flash[:setting_undone] %>
+  <div id="setting_notice" data-kind="undone" role="status" class="<%= box %>">
+    <b class="min-w-0 flex-1 font-semibold">✓ <%= flash[:setting_undone] %></b>
+    <button type="button" data-controller="popup" data-action="popup#dismiss" data-popup-id-param="setting_notice" class="cursor-pointer px-1" aria-label="<%= t("weather.close_message") %>">✕</button>
+  </div>
+<% elsif (change = SettingChange.to_announce(household)) %>
+  <% on_trip = change.kind != :city && household.current_city_choice %>
+  <div id="setting_notice" data-kind="<%= change.kind %>" role="status" class="<%= box %>">
+    <div class="min-w-0 flex-1">
+      <b class="font-semibold">✓ <%= setting_changed_message(change) %></b>
+      <p class="mt-0.5"><%= setting_changed_detail(change) %>
+        <% if on_trip %>
+          <%= t("weather.trip.temperature_still", city: household.current_city_choice.city.display_name) if change.kind == :time_zone %>
+          <span class="whitespace-nowrap"><%= t("weather.trip.another_city") if change.kind == :both %>
+            <button type="button" data-controller="city-dialog" data-action="city-dialog#open" aria-haspopup="dialog" class="cursor-pointer font-semibold underline"><%= t("weather.trip.change_city") %></button></span>
+        <% end %></p>
+      <p class="mt-0.5 text-xs opacity-75"><%= undo_until(change) %></p>
+    </div>
+    <%= undo_setting_button(change, class: "cursor-pointer font-semibold underline") %>
+    <%= button_to "✕", (change.kind == :city ? hide_notice_household_city_path : hide_notice_household_time_zone_path), method: :patch, params: { id: change.record.id },
+          class: "cursor-pointer px-1", aria: { label: t("weather.close_message") } %>
+  </div>
+<% end %>

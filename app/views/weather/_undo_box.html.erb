@@ -1,0 +1,5 @@
+<%# "Changed from Taoyuan · Undo" under a setting in My household and in the city pop-up. %>
+<div data-undo="<%= change.kind %>" class="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm <%= WeatherHelper::GREEN %>">
+  <span class="min-w-0"><%= change.from ? t("weather.changed.from", from: change.from) : t("weather.changed.just_chosen") %><span class="block text-xs opacity-75"><%= undo_until(change) %></span></span>
+  <%= undo_setting_button(change, class: "cursor-pointer rounded-lg border border-emerald-300 bg-white px-2.5 py-1 font-semibold text-emerald-950 dark:border-emerald-500/40 dark:bg-transparent dark:text-emerald-50") %>
+</div>
