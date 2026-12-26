@@ -15,9 +15,9 @@ class CitySearchTest < ActiveSupport::TestCase
   end
 
   test "suggests the time zone's own city elsewhere, and nothing for a zone without one" do
-    spain = place("Madrid", 40.4, -3.7, "Europe/Madrid")
     iowa = place("Madrid", 41.9, -93.8, "America/Chicago")
-    assert_equal [ "Madrid" ], names("", zone: "Europe/Madrid", found: [ iowa, spain ])
+    assert_equal "Madrid", names("", zone: "Europe/Madrid").first
+    assert_equal [ "Bilbao" ], names("", zone: "Europe/Bilbao", found: [ iowa, place("Bilbao", 43.2, -2.9, "Europe/Bilbao") ])
     assert_empty names("", zone: "Etc/UTC", found: [ iowa ])
   end
 

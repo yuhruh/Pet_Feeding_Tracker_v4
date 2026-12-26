@@ -74,7 +74,7 @@ Your **profile page** lists every way into your account under **Sign-in methods*
 
 ### Timezone
 
-Your time zone is taken from your device when you create your account, so times and reminders match your day. It shows on your account page and on **Edit profile**, and can't be changed by hand.
+Your time zone is taken from your device when you create your account, so times and reminders match your day. It shows on your account page and on **Edit profile**. When your device is in another time zone, the Trackers page asks whether your pet is there too; you can also change it in My household. Saved meals keep their times.
 
 ## Pet Management
 
@@ -202,6 +202,7 @@ Open **My household** from the account menu (your initial, top right → **🏠 
 -   **On the Trackers page:** two lines over the food bars show each day's highest and lowest outdoor temperature, and each date in the meal list has them too (34° / 24°). Tap a day on the chart for its numbers. Today's are a forecast until the day is over.
 -   **Moved?** Tap 📍 and the city's name at the top of the chart. The new city counts from today; earlier days keep the temperatures they had. **Undo** takes a change back for 24 hours.
 -   **Cooler and warmer days:** under the chart, a card compares how much wet and dry food your pet ate a day, on average. It starts with about the coolest and the hottest fifth of the days; tap a range to change it with the slider. **See meals** lists only those days (🌡️ ✕ shows every day again), **Show trend by temperature** gives the average at every temperature, and **How is this worked out?** shows the sums. Today and hotel days are left out. The card appears once 20 days have a temperature.
+-   **On a trip:** when your device is on another time, the Trackers page asks "Is Aji in Madrid too?". **Yes** moves the time and the city for temperature together, from today; **No** keeps everything, and that device doesn't ask again until it's home. Back home it asks again. Saved meals keep the times you entered; one-tap care records are moments in time, so they show on the new clock. **Undo** puts both back for 24 hours. Reminders keep their language. You can also change the time zone by hand in My household.
 -   **°C or °F** is in My household. Only the owner can change these. Caregivers and viewers with an account see the temperatures; viewer links and shared links don't show them.
 
 ### Records

@@ -77,6 +77,10 @@ class User < ApplicationRecord
   validates :password_confirmation, presence: true, if: -> { password.present? }, on: :update
   # A new password typed only in the confirmation box must not look like a successful change.
   validates :password, presence: true, if: -> { password_confirmation.present? }, on: :update
+  # Emails and reminders follow the time zone's language, until the time zone changes:
+  # a trip to Madrid keeps them as they were (TimeZoneChange saves message_locale).
+  LOCALE_BY_TIME_ZONE = { "Asia/Taipei" => :"zh-TW", "Asia/Tokyo" => :ja }.freeze
+
   validates :timezone, presence: true, on: :create
   validate :timezone_must_be_known, if: :will_save_change_to_timezone?
 
@@ -115,6 +119,10 @@ class User < ApplicationRecord
 
   def new_user?
     sign_in_count == 1
+  end
+
+  def message_language
+    message_locale.presence&.to_sym || LOCALE_BY_TIME_ZONE.fetch(timezone.to_s, I18n.default_locale)
   end
 
   private

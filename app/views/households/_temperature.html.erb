@@ -1,5 +1,8 @@
 <%# My household: the city the temperatures are for, the household's time zone and °C or °F. %>
 <% choice = household.current_city_choice %>
+<% zone_change = household.last_time_zone_change %>
+<%# A trip's own Undo, on the time zone's row, takes the city back too. %>
+<% with_trip = zone_change&.undoable? && zone_change.household_city_id && choice&.id == zone_change.household_city_id %>
 <h2 class="<%= settings_class(:heading) %>"><%= t("weather.section") %></h2>
 <div id="household_temperature" class="<%= settings_class(:group) %>">
   <div class="<%= settings_class(:row) %>">
@@ -7,7 +10,7 @@
     <span class="min-w-0 flex-1">
       <span class="block font-medium"><%= t("weather.city_title") %></span>
       <span class="block text-xs <%= settings_class(:muted) %>"><%= choice ? choice.city.display_name : t("weather.no_city") %></span>
-      <% if choice&.undoable? %>
+      <% if choice&.undoable? && !with_trip %>
         <span class="mt-1 flex flex-wrap items-center gap-x-2 text-xs">
           <span class="<%= settings_class(:muted) %>"><%= choice.previous ? t("weather.changed_from", city: choice.previous.city.display_name) : t("weather.just_chosen") %></span>
           <%= button_to t("weather.undo"), household_city_path, method: :delete, params: { id: choice.id }, class: "cursor-pointer font-semibold underline" %>
@@ -22,8 +25,21 @@
   </div>
   <div class="<%= settings_class(:row) %>">
     <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">🕒</span>
-    <span class="min-w-0 flex-1 font-medium"><%= t("weather.time_zone") %></span>
-    <span class="text-sm <%= settings_class(:muted) %>"><%= household.time_zone.tzinfo.name %></span>
+    <span class="min-w-0 flex-1">
+      <span class="block font-medium"><%= t("weather.time_zone") %></span>
+      <span id="household_time_zone" class="block text-xs <%= settings_class(:muted) %>"><%= Trip.zone_name(household.time_zone.tzinfo.name) %> · <%= household.time_zone.tzinfo.name %> · <%= Time.current.in_time_zone(household.time_zone).strftime("%H:%M") %></span>
+      <% if zone_change&.undoable? %>
+        <span class="mt-1 flex flex-wrap items-center gap-x-2 text-xs">
+          <span class="<%= settings_class(:muted) %>"><%= t("weather.trip.changed_from", zone: Trip.zone_name(zone_change.from_zone)) %></span>
+          <%= button_to t("weather.undo"), household_time_zone_path, method: :delete, params: { id: zone_change.id }, id: "undo_time_zone", class: "cursor-pointer font-semibold underline" %>
+        </span>
+      <% end %>
+    </span>
+    <% if demo_account? %>
+      <%= demo_locked_button t("weather.change"), note: false %>
+    <% else %>
+      <button type="button" id="change_time_zone" data-controller="popup" data-action="popup#open" data-popup-id-param="time_zone_dialog" aria-haspopup="dialog" class="<%= settings_class(:button) %>"><%= t("weather.change") %></button>
+    <% end %>
   </div>
   <div class="<%= settings_class(:row) %>">
     <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">📏</span>
@@ -38,3 +54,4 @@
 </div>
 <p class="<%= settings_class(:note) %>"><%= t("weather.explanation") %> <%= render "household_cities/credit" %></p>
 <%= render "household_cities/dialog" unless demo_account? %>
+<%= render "household_time_zones/dialog", household: household unless demo_account? %>

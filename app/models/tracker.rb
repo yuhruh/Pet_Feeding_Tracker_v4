@@ -78,6 +78,16 @@ class Tracker < ApplicationRecord
     end
   end
 
+  # SQL that moves feed_time by some seconds within its day (23:00 + 2 h is 01:00).
+  def self.shifted_feed_time_sql(seconds)
+    seconds = Integer(seconds)
+    if connection_db_config.adapter.start_with?("sqlite")
+      format("feed_time = '2000-01-01 ' || time(feed_time, '%+d seconds')", seconds)
+    else
+      "feed_time = feed_time + INTERVAL '#{seconds} seconds'"
+    end
+  end
+
   # Latest first by date, then by the local time of day the app shows.
   def self.newest_first(timezone)
     reorder(date: :desc).order(Arel.sql(local_feed_time_sql(timezone)).desc)

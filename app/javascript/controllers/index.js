@@ -129,3 +129,6 @@ application.register("toast", ToastController)
 
 import TrackerFormController from "controllers/tracker_form_controller"
 application.register("tracker-form", TrackerFormController)
+
+import TripController from "controllers/trip_controller"
+application.register("trip", TripController)

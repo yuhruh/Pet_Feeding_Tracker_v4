@@ -52,12 +52,12 @@ class TrackersController < ApplicationController
     page = params[:page].blank? ? 1 : params[:page]
     per_page = remember_per_page
     # Unfinished rows first, then newest date, then latest feed time on the user's clock.
-    order_sql = "CASE WHEN come_back_to_eat = '' OR left_amount IS NULL THEN 0 ELSE 1 END ASC, date DESC, #{Tracker.local_feed_time_sql(Current.user.timezone)} DESC"
+    order_sql = "CASE WHEN come_back_to_eat = '' OR left_amount IS NULL THEN 0 ELSE 1 END ASC, date DESC, #{Tracker.local_feed_time_sql(pet_time_zone)} DESC"
     @trackers = @all_trackers.reorder(Arel.sql(order_sql)).paginate(page: page, per_page: per_page)
 
     respond_to do |format|
       format.html do
-        @summary = TrackerSummary.new(@pet, Current.user.timezone) if household_policy.can?(:view_trackers)
+        @summary = TrackerSummary.new(@pet, pet_time_zone) if household_policy.can?(:view_trackers)
         @todo = todo_list
         @day_totals = day_totals(@trackers.map(&:date).uniq)
         @temperatures = HouseholdTemperatures.new(@pet.household).on(result[:dates] | @trackers.map(&:date)) if @pet.household
@@ -67,7 +67,7 @@ class TrackersController < ApplicationController
       format.csv do
         # Sort in Ruby using local time strings to avoid UTC-offset ordering issues
         # Use safe navigation or default value for strftime to prevent nil error
-        timezone = Current.user.timezone
+        timezone = pet_time_zone
         sorted_trackers = @all_trackers.to_a.sort_by { |t| [ t.date, t.feed_time&.in_time_zone(timezone)&.strftime("%H:%M") || "00:00" ] }
         send_data Tracker.to_csv(sorted_trackers, timezone), filename: "#{@pet.petname.capitalize}-trackers#{"-filtered" if helpers.tracker_filter_params.any?}-#{Date.today}.csv", type: "text/csv"
       end
@@ -199,7 +199,11 @@ class TrackersController < ApplicationController
       # one asked for: "application/json, text/csv" still gets the CSV.
       permission = :export_trackers if action_name == "index" && request.formats.any?(&:csv?)
       load_pet(params[:pet_id], permission)
+      Time.zone = pet_time_zone if @pet
     end
+
+    # Meals are on the household's clock, also for a caregiver in another time zone.
+    def pet_time_zone = @pet&.timezone.presence || Current.user.timezone
     # The household's past wet foods by brand, offered as brand and description choices.
     def set_wet_food_choices
       @wet_food_choices = WetFoodChoices.new(@pet).by_brand
@@ -249,7 +253,7 @@ class TrackersController < ApplicationController
       return unless @care_event
 
       details = @care_event.details
-      local = @care_event.occurred_at.in_time_zone(Current.user.timezone)
+      local = @care_event.occurred_at.in_time_zone(pet_time_zone)
       @prefill_date, @prefill_time = local.strftime("%Y-%m-%d"), local.strftime("%H:%M")
       @tracker.assign_attributes(food_type: details["food_type"].presence_in(Tracker.food_types.keys), brand: details["brand"],
                                  description: details["description"], amount: details["amount_g"],
@@ -299,12 +303,12 @@ class TrackersController < ApplicationController
     end
 
     def set_current_time
-      Time.zone = Current.user.timezone
+      Time.zone = pet_time_zone
       Time.current.strftime("%H:%M")
     end
 
     def set_current_date
-      Time.zone = Current.user.timezone
+      Time.zone = pet_time_zone
       Date.current.strftime("%Y-%m-%d")
     end
 

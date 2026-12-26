@@ -7,8 +7,6 @@
 module ReminderChannels
   extend ActiveSupport::Concern
 
-  LOCALE_BY_TIME_ZONE = KibblePriceMailer::LOCALE_BY_TIME_ZONE
-
   class_methods do
     # :sent, :gone or :failed for one phone.
     def push_android(token, title:, body:, url:)
@@ -58,7 +56,7 @@ module ReminderChannels
     @user.update_columns(reminder_problem: problem, reminder_problem_at: problem && Time.current)
   end
 
-  def locale = LOCALE_BY_TIME_ZONE.fetch(@user.timezone.to_s, I18n.default_locale)
+  def locale = @user.message_language
 
   def line_uid = @user.connected_services.find { |service| service.provider == "line" }&.uid
 

@@ -47,6 +47,9 @@ Rails.application.routes.draw do
       resource :city, only: %i[show update destroy], controller: "household_cities" do
         patch :hide_notice
       end
+      resource :time_zone, only: %i[show update destroy], controller: "household_time_zones" do
+        patch :hide_notice
+      end
       resource :temperature, only: :update, controller: "household_temperatures"
     end
     # An invited caregiver joins from the link in their invitation email.

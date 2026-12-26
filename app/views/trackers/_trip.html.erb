@@ -1,0 +1,12 @@
+<%# "Is Aji in Madrid too?" when the owner's device is on another clock than the household
+    (trip_controller). Never switches by itself: the pet may be at home with a sitter. %>
+<% home = pet.household.time_zone.tzinfo.name %>
+<div data-controller="trip" data-trip-zone-value="<%= home %>" data-trip-url-value="<%= household_time_zone_path(pet_id: pet.id) %>">
+  <div id="trip_kept" hidden data-trip-target="kept" role="status" class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm dark:border-slate-700 dark:bg-slate-800">
+    <b class="font-semibold">✓ <%= t("weather.trip.kept", home: Trip.zone_name(home)) %></b>
+    <span class="<%= settings_class(:muted) %>"><%= t("weather.trip.kept_note") %></span>
+  </div>
+  <dialog id="trip_dialog" data-trip-target="dialog" data-action="cancel->trip#later turbo:submit-end->trip#switched" aria-labelledby="trip_dialog_title" class="<%= settings_class(:popup) %>">
+    <%= turbo_frame_tag "trip_question", data: { trip_target: "question", action: "turbo:frame-load->trip#ask" } %>
+  </dialog>
+</div>

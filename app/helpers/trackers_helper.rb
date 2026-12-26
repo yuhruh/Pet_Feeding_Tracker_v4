@@ -72,7 +72,7 @@ module TrackersHelper
   # Each bag's last feeding of this cat, for the new-feeding form: the bowl may
   # still hold its leftover, which the new feeding tops up.
   def last_bag_feedings(pet)
-    timezone = Current.user.timezone
+    timezone = pet.timezone
     pet.household.dry_foods.filter_map do |bag|
       last = bag.newest_feeding_for(pet) or next
       when_fed = [ last.date&.strftime("%m/%d"), last.feed_time&.in_time_zone(timezone)&.strftime("%H:%M") ].compact.join(" ")
@@ -81,12 +81,10 @@ module TrackersHelper
   end
 
   def set_current_time
-    Time.zone = Current.user.timezone
     Time.current.strftime("%H:%M")
   end
 
   def set_current_date
-    Time.zone = Current.user.timezone
     Date.current.strftime("%Y-%m-%d")
   end
 

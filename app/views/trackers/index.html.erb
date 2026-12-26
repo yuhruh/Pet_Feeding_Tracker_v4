@@ -7,6 +7,7 @@
       (live_refresh.js also catches up after the computer was away). %>
   <%= turbo_stream_from @pet.household %>
   <%= render "trackers/todo_strip", todo: @todo if @todo && !@todo.hidden? %>
+  <%= render "trackers/trip", pet: @pet if household_policy.owner? && !demo_account? %>
   <%= render "trackers/city_notice", household: @pet.household %>
   <%= render "trackers/header" %>
   <%= render "trackers/todo_panels", todo: @todo if @todo %>

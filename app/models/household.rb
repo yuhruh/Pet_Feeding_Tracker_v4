@@ -13,6 +13,7 @@ class Household < ApplicationRecord
   has_many :invitations, class_name: "HouseholdInvitation", dependent: :destroy
   has_many :viewer_links, dependent: :destroy
   has_many :ownership_transfers, dependent: :destroy
+  has_many :time_zone_changes, dependent: :delete_all
   has_many :household_cities, dependent: :delete_all
 
   validates :owner_id, uniqueness: true
@@ -32,6 +33,9 @@ class Household < ApplicationRecord
 
   # The city its temperatures are for now (HouseholdCity), or nil before one is chosen.
   def current_city_choice = household_cities.order(:id).last
+
+  # Its newest move to another time zone, or nil.
+  def last_time_zone_change = time_zone_changes.order(:id).last
 
   # Until they pick a unit: °F for a city in the United States, °C anywhere else.
   def fahrenheit?

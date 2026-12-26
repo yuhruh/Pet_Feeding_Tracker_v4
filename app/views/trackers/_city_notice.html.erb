@@ -1,7 +1,10 @@
 <%# For a day after the owner chose a city: what it changed, with Undo; ✕ closes the message
     (Undo stays in My household until the day is over). %>
 <% choice = household&.current_city_choice if household_policy.owner? %>
-<% if choice&.undoable? && !choice.notice_hidden? %>
+<% trip = household&.last_time_zone_change if household_policy.owner? %>
+<% if trip&.undoable? && !trip.notice_hidden? %>
+  <%= render "trackers/trip_notice", household: household, trip: trip, choice: choice %>
+<% elsif choice&.undoable? && !choice.notice_hidden? %>
   <div id="city_notice" role="status" class="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-50">
     <p class="min-w-0 flex-1">
       <b class="font-semibold">✓ <%= t(choice.starts_on ? "weather.using_from_today" : "weather.using", city: choice.city.display_name) %></b>

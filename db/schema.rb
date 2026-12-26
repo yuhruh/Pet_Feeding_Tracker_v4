@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_110000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -538,6 +538,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_100000) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "time_zone_changes", force: :cascade do |t|
+    t.integer "household_id", null: false
+    t.integer "household_city_id"
+    t.string "from_zone"
+    t.string "to_zone", null: false
+    t.boolean "notice_hidden", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["household_city_id"], name: "index_time_zone_changes_on_household_city_id"
+    t.index ["household_id"], name: "index_time_zone_changes_on_household_id"
+  end
+
   create_table "trackers", force: :cascade do |t|
     t.decimal "amount", precision: 5, scale: 2
     t.boolean "archived_dry_food", default: false, null: false
@@ -572,6 +584,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_100000) do
     t.datetime "email_confirmed_at"
     t.string "gemini_api_key"
     t.datetime "last_sign_in_at"
+    t.string "message_locale"
     t.string "password_digest", null: false
     t.string "reminder_channel"
     t.string "reminder_problem"
@@ -670,6 +683,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_100000) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "time_zone_changes", "household_cities"
+  add_foreign_key "time_zone_changes", "households"
   add_foreign_key "trackers", "dry_foods"
   add_foreign_key "trackers", "pets"
   add_foreign_key "vet_visit_members", "users"
