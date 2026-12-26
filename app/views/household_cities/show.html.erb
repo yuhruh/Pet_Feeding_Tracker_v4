@@ -1,4 +1,4 @@
-<%= turbo_frame_tag "city_results", class: "mt-4 block max-h-[50vh] overflow-y-auto" do %>
+<%= turbo_frame_tag "city_results", class: "mt-4 block h-[min(20rem,50vh)] overflow-y-auto" do %>
   <% if search.nil? || search.failed? %>
     <p class="mb-3 text-sm <%= settings_class(:muted) %>" role="status"><%= t(search ? "weather.search_failed" : "weather.search_too_often") %></p>
   <% end %>

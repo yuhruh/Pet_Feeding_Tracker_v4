@@ -17,9 +17,9 @@
       <%= form.search_field :q, id: "city_q", placeholder: t("weather.search_placeholder"), autocomplete: "off", enterkeyhint: "search", maxlength: 60,
             class: "#{settings_class(:field)} w-full", data: { action: "input->city-dialog#type compositionend->city-dialog#type" } %>
     <% end %>
-    <%= turbo_frame_tag "city_results", class: "mt-4 block max-h-[50vh] overflow-y-auto", data: { url: household_city_path, city_dialog_target: "results" } do %>
-      <p class="py-6 text-center text-sm <%= settings_class(:muted) %>"><%= t("weather.searching") %></p>
-    <% end %>
+    <template><p class="py-6 text-center text-sm <%= settings_class(:muted) %>"><%= t("weather.searching") %></p></template>
+    <%# Always the same height, so ✕ and the buttons stay put. While a new list loads, the old one can't be tapped. %>
+    <%= turbo_frame_tag "city_results", class: "mt-4 block h-[min(20rem,50vh)] overflow-y-auto aria-busy:pointer-events-none aria-busy:opacity-60", data: { url: household_city_path, city_dialog_target: "results" } %>
     <p class="mt-3 text-xs <%= settings_class(:muted) %>"><%= render "household_cities/credit" %></p>
   </div>
   <%= turbo_frame_tag "city_question", data: { place_question_target: "question", action: "turbo:frame-load->place-question#ask" } %>

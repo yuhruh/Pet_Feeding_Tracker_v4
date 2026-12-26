@@ -11,6 +11,8 @@ export default class extends Controller {
     if (!dialog) return
     const frame = dialog.querySelector("turbo-frame")
     dialog.querySelector("form#city_search").reset()
+    // Not the last search's cities: they would change under the finger when the new list comes.
+    frame.innerHTML = dialog.querySelector("template").innerHTML
     frame.removeAttribute("src") // the same address twice would not load again
     frame.src = frame.dataset.url
     dialog.showModal()

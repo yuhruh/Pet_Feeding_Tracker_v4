@@ -15,10 +15,16 @@ class TemperatureCityTest < ApplicationSystemTestCase
     end
   end
 
+  teardown { device_in("") }
+
+  # CI's machines are on UTC, where picking a city in Taiwan rightly asks first.
+  def device_in(zone) = page.driver.browser.execute_cdp("Emulation.setTimezoneOverride", timezoneId: zone)
+
   def chart_roles = page.evaluate_script("document.getElementById('pet-chart').chart.getOption().series.map((series) => series.name)")
 
   test "choose a city by its Chinese name, see the lines come in, then undo" do
     OpenMeteo.stub(:search, []) do
+      device_in("Asia/Taipei")
       sign_in_as users(:one)
       visit pet_trackers_url(@pet, locale: LOCALE)
       assert_selector "turbo-cable-stream-source[connected]", visible: false, wait: 10
@@ -56,6 +62,7 @@ class TemperatureCityTest < ApplicationSystemTestCase
     find("#city_dialog button[aria-label=Close]").click
     assert_no_selector "#city_dialog[open]"
     click_on "Choose city"
+    assert_selector "#city_results li", count: 6
     find("#city_dialog[open]").click(x: 0, y: -400)
     assert_no_selector "#city_dialog[open]"
   end
@@ -64,11 +71,12 @@ class TemperatureCityTest < ApplicationSystemTestCase
     OpenMeteo.stub(:search, []) do
       taoyuan = City.known.find { |city| city["key"] == "taoyuan" }
       HouseholdCity.choose!(@pet.household, City.from_token(City.build_known(taoyuan).token)).update!(notice_hidden: true, created_at: 2.days.ago)
-      page.driver.browser.execute_cdp("Emulation.setTimezoneOverride", timezoneId: "Asia/Taipei")
+      device_in("Asia/Taipei")
       sign_in_as users(:one)
       visit household_url(locale: LOCALE)
       pick = lambda do
         within("#household_temperature") { first(:button, "Change").click }
+        assert_no_selector "#city_results li", text: "Madrid" # the last search is gone
         fill_in "city_q", with: "Madrid"
         assert_selector "#city_results li", count: 1, text: "Madrid"
         within("#city_results") { click_on "Choose" }
@@ -93,7 +101,5 @@ class TemperatureCityTest < ApplicationSystemTestCase
       find("#setting_notice button[aria-label]").click
       assert_no_selector "#setting_notice"
     end
-  ensure
-    page.driver.browser.execute_cdp("Emulation.setTimezoneOverride", timezoneId: "")
   end
 end
