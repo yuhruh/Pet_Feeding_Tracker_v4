@@ -51,4 +51,18 @@ class HouseholdCityTest < ActiveSupport::TestCase
     @taoyuan.update!(country_code: "US")
     assert_predicate Household.find(@household.id), :fahrenheit?
   end
+
+  test "reading many days asks the database no more than reading one" do
+    HouseholdCity.choose!(@household, @taoyuan)
+    queries = ->(days) { capture_queries { HouseholdTemperatures.new(Household.find(@household.id)).on(((@today - days)..@today).to_a) } }
+    assert_equal queries.(0), queries.(3)
+  end
+
+  private
+
+  def capture_queries(&block)
+    count = 0
+    ActiveSupport::Notifications.subscribed(->(*, payload) { count += 1 unless payload[:name] == "SCHEMA" }, "sql.active_record", &block)
+    count
+  end
 end

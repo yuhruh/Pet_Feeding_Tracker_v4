@@ -4,7 +4,7 @@ class HouseholdTemperatures
   Day = Data.define(:high, :low, :forecast)
 
   def initialize(household)
-    @household = household
+    @fahrenheit = household.fahrenheit?
     @choices = household.household_cities.order(:id).to_a
   end
 
@@ -28,6 +28,6 @@ class HouseholdTemperatures
   end
 
   def degrees(celsius)
-    (@household.fahrenheit? ? celsius * 9 / 5 + 32 : celsius).round
+    (@fahrenheit ? celsius * 9 / 5 + 32 : celsius).round
   end
 end
