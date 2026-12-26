@@ -1,0 +1,11 @@
+<%# One slim line where the temperature lines would be, until the owner chooses a city; ✕ hides it for good. %>
+<% if household && household_policy.owner? && !demo_account? && !household.temperature_invite_hidden? && household.current_city_choice.nil? %>
+  <div id="city_invite" class="mt-3 flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-slate-900/50">
+    <span aria-hidden="true">🌡️</span>
+    <span class="min-w-0 flex-1"><%= t("weather.invite") %></span>
+    <button type="button" data-controller="city-dialog" data-action="city-dialog#open" aria-haspopup="dialog"
+            class="cursor-pointer whitespace-nowrap font-semibold text-sky-700 hover:underline dark:text-sky-300"><%= t("weather.choose_city") %></button>
+    <%= button_to "✕", household_temperature_path, method: :patch, params: { temperature_invite_hidden: true }, form_class: "flex",
+          class: "cursor-pointer px-1 #{settings_class(:muted)}", aria: { label: t("weather.hide_invite") } %>
+  </div>
+<% end %>

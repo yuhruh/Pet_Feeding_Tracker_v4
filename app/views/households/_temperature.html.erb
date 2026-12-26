@@ -1,0 +1,40 @@
+<%# My household: the city the temperatures are for, the household's time zone and °C or °F. %>
+<% choice = household.current_city_choice %>
+<h2 class="<%= settings_class(:heading) %>"><%= t("weather.section") %></h2>
+<div id="household_temperature" class="<%= settings_class(:group) %>">
+  <div class="<%= settings_class(:row) %>">
+    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">🌡️</span>
+    <span class="min-w-0 flex-1">
+      <span class="block font-medium"><%= t("weather.city_title") %></span>
+      <span class="block text-xs <%= settings_class(:muted) %>"><%= choice ? choice.city.display_name : t("weather.no_city") %></span>
+      <% if choice&.undoable? %>
+        <span class="mt-1 flex flex-wrap items-center gap-x-2 text-xs">
+          <span class="<%= settings_class(:muted) %>"><%= choice.previous ? t("weather.changed_from", city: choice.previous.city.display_name) : t("weather.just_chosen") %></span>
+          <%= button_to t("weather.undo"), household_city_path, method: :delete, params: { id: choice.id }, class: "cursor-pointer font-semibold underline" %>
+        </span>
+      <% end %>
+    </span>
+    <% if demo_account? %>
+      <%= demo_locked_button t("weather.choose_city"), note: false %>
+    <% else %>
+      <button type="button" data-controller="city-dialog" data-action="city-dialog#open" aria-haspopup="dialog" class="<%= settings_class(:button) %>"><%= t(choice ? "weather.change" : "weather.choose_city") %></button>
+    <% end %>
+  </div>
+  <div class="<%= settings_class(:row) %>">
+    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">🕒</span>
+    <span class="min-w-0 flex-1 font-medium"><%= t("weather.time_zone") %></span>
+    <span class="text-sm <%= settings_class(:muted) %>"><%= household.time_zone.tzinfo.name %></span>
+  </div>
+  <div class="<%= settings_class(:row) %>">
+    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">📏</span>
+    <span class="min-w-0 flex-1 font-medium"><%= t("weather.unit") %></span>
+    <span class="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-900/60" role="group" aria-label="<%= t("weather.unit") %>">
+      <% { "C" => !household.fahrenheit?, "F" => household.fahrenheit? }.each do |unit, on| %>
+        <%= button_to "°#{unit}", household_temperature_path, method: :patch, params: { temperature_unit: unit }, disabled: demo_account?, aria: { pressed: on },
+              class: "cursor-pointer rounded-md px-3 py-0.5 text-sm #{on ? "bg-white font-semibold shadow-sm dark:bg-slate-600" : settings_class(:muted)}" %>
+      <% end %>
+    </span>
+  </div>
+</div>
+<p class="<%= settings_class(:note) %>"><%= t("weather.explanation") %> <%= render "household_cities/credit" %></p>
+<%= render "household_cities/dialog" unless demo_account? %>

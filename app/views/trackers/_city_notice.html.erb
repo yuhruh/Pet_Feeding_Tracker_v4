@@ -1,0 +1,14 @@
+<%# For a day after the owner chose a city: what it changed, with Undo; ✕ closes the message
+    (Undo stays in My household until the day is over). %>
+<% choice = household&.current_city_choice if household_policy.owner? %>
+<% if choice&.undoable? && !choice.notice_hidden? %>
+  <div id="city_notice" role="status" class="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-50">
+    <p class="min-w-0 flex-1">
+      <b class="font-semibold">✓ <%= t(choice.starts_on ? "weather.using_from_today" : "weather.using", city: choice.city.display_name) %></b>
+      <%= choice.starts_on && choice.previous ? t("weather.earlier_days_keep", city: choice.previous.city.display_name) : t("weather.earlier_days_too") %>
+      <% if choice.city.refreshed_at.nil? %><%= t("weather.loading") %><% end %>
+    </p>
+    <%= button_to t("weather.undo"), household_city_path, method: :delete, params: { id: choice.id }, class: "cursor-pointer font-semibold underline" %>
+    <%= button_to "✕", hide_notice_household_city_path, method: :patch, params: { id: choice.id }, class: "cursor-pointer px-1", aria: { label: t("weather.close_message") } %>
+  </div>
+<% end %>

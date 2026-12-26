@@ -10,7 +10,9 @@ module ChartsHelper
   # days), a dashed 7-day average each for wet and dry, and the weight line on its
   # own axis with the latest weight written at its end.
   # data is TrackersCalculable's chart_data: four { name:, data: { "yy/mm/dd" => g } } and the weight last.
-  def amount_chart_options(data, min_weight:, max_weight:)
+  # temperatures: { date => HouseholdTemperatures::Day }, drawn as two lines over the bars
+  # on a third axis; without any, the chart is the same as before.
+  def amount_chart_options(data, min_weight:, max_weight:, temperatures: nil, unit: "C")
     *food, weight = data
     dates = food.first[:data].keys
     bars = food.zip(FOOD_ROLES).filter_map do |series, role|
@@ -22,13 +24,16 @@ module ChartsHelper
       { name: t("trackers.chart.#{kind}_average"), role: "#{kind}_avg", type: "line", smooth: true, symbol: "none", z: 4,
         lineStyle: { width: 2.5, type: "dashed" }, data: rolling_average(daily), unit: "g" }
     end
+    days = dates.map { |date| temperatures&.fetch(Date.strptime(date, "%y/%m/%d"), nil) }
+    warm = days.any?
     {
       xAxis: { type: "category", data: dates },
       yAxis: [
         { type: "value", name: t("trackers.index.chart_v_axis_amount") },
-        { type: "value", name: t("trackers.index.chart_v_axis_weight"), nameTextStyle: { align: "right" }, min: min_weight, max: max_weight, interval: weight_interval(max_weight - min_weight), splitLine: { show: false } }
-      ],
-      series: bars + averages +
+        { type: "value", name: warm ? "kg" : t("trackers.index.chart_v_axis_weight"), nameTextStyle: { align: warm ? "center" : "right" }, min: min_weight, max: max_weight, interval: weight_interval(max_weight - min_weight), splitLine: { show: false } },
+        (temperature_axis(days.compact, unit) if warm)
+      ].compact,
+      series: bars + averages + (warm ? temperature_series(days, unit) : []) +
         [ { name: weight[:name], role: "weight", type: "line", yAxisIndex: 1, data: weight_points(dates, weight[:data]), connectNulls: true,
             symbol: "circle", symbolSize: 9, z: 5, lineStyle: { width: 3 }, itemStyle: { borderWidth: 2 }, unit: "kg" } ]
     }
@@ -45,6 +50,21 @@ module ChartsHelper
   end
 
   private
+
+  # The scale the lines sit on: room above the hottest day for its number, and below the coldest.
+  def temperature_axis(days, unit)
+    step = unit == "F" ? 10 : 5
+    step *= 2 if days.map(&:high).max - days.map(&:low).min > step * 8
+    { type: "value", name: "°#{unit}", position: "right", offset: 36, min: ((days.map(&:low).min - step) / step.to_f).floor * step,
+      max: ((days.map(&:high).max + 2) / step.to_f).ceil * step, interval: step, axisLabel: { formatter: "{value}°" }, splitLine: { show: false } }
+  end
+
+  def temperature_series(days, unit)
+    { high: "top", low: "bottom" }.map do |kind, position|
+      { name: t("trackers.chart.temperature_#{kind}", unit: "°#{unit}"), role: "temp_#{kind}", type: "line", yAxisIndex: 2, z: 6,
+        symbol: "circle", symbolSize: 5, lineStyle: { width: 2.5 }, label: { position: position }, data: days.map { |day| day&.public_send(kind) }, unit: "°#{unit}" }
+    end
+  end
 
   # Each day's average over the last 7 calendar days with records, or nil until
   # the chart has 7 days behind it. daily is { "yy/mm/dd" => g } in date order.

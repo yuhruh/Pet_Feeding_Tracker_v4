@@ -46,4 +46,19 @@ class ChartsHelperTest < ActionView::TestCase
     assert_equal "{c} kg", weight[:data][8][:label][:formatter]
     assert_nil weight[:data][9]
   end
+
+  test "temperatures add two lines on their own scale; without them the chart is as before" do
+    data = chart_data
+    dates = data.first[:data].keys.map { |key| Date.strptime(key, "%y/%m/%d") }
+    days = dates.first(2).zip([ [ 31, 22 ], [ 12, 0 ] ]).to_h { |date, (high, low)| [ date, HouseholdTemperatures::Day.new(high: high, low: low, forecast: false) ] }
+    plain = amount_chart_options(data, min_weight: 6.5, max_weight: 8.0)
+    assert_equal plain, amount_chart_options(data, min_weight: 6.5, max_weight: 8.0, temperatures: {})
+
+    warm = amount_chart_options(data, min_weight: 6.5, max_weight: 8.0, temperatures: days)
+    assert_equal [ 31, 12, nil ], series(warm, "temp_high")[:data].first(3)
+    assert_equal [ 22, 0, nil ], series(warm, "temp_low")[:data].first(3)
+    axis = warm[:yAxis][2]
+    assert_equal [ "°C", -5, 35, 36 ], axis.values_at(:name, :min, :max, :offset)
+    assert_equal plain[:series].size + 2, warm[:series].size
+  end
 end

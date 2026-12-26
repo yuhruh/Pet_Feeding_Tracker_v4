@@ -44,6 +44,10 @@ Rails.application.routes.draw do
         patch :move, on: :member
       end
       resource :care_records, only: :show
+      resource :city, only: %i[show update destroy], controller: "household_cities" do
+        patch :hide_notice
+      end
+      resource :temperature, only: :update, controller: "household_temperatures"
     end
     # An invited caregiver joins from the link in their invitation email.
     get "join/:token", to: "household_joins#show", as: :join_household

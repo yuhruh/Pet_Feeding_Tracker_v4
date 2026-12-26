@@ -93,6 +93,7 @@ module TrackersCalculable
     {
       all_trackers: all_trackers,
       chart_data: chart_data,
+      dates: all_dates,
       min_weight: min_weight,
       max_weight: max_weight,
       min_date: min_date,

@@ -53,7 +53,10 @@
         </div>
       <% end %>
       <h2 class="<%= heading %>">
-        <span><%= meal_day_heading(date, today, with_year: true) %></span>
+        <span>
+          <%= meal_day_heading(date, today, with_year: true) %>
+          <%= day_temperature(@temperatures&.fetch(date, nil)) %>
+        </span>
         <span class="normal-case">
           <%= day_total_line(totals || day_totals_of(day_meals)) %>
         </span>

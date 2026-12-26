@@ -1,4 +1,46 @@
 zh-TW:
+  household_cities:
+    update:
+      not_found: "無法儲存這個城市，請再選一次。"
+  weather:
+    section: "時間與氣溫"
+    city_title: "氣溫城市"
+    choose_city: "選擇城市"
+    choose: "選擇"
+    choose_named: "選擇%{city}"
+    change: "更改"
+    change_city: "%{city}：更改氣溫城市"
+    no_city: "尚未選擇城市"
+    invite: "在這裡查看每天的最高和最低氣溫"
+    hide_invite: "隱藏這一行"
+    search_label: "搜尋城市"
+    search_placeholder: "搜尋任何城市"
+    searching: "正在載入城市…"
+    suggested: "建議"
+    results: "搜尋結果"
+    none_found: "找不到城市。請換個寫法，或試試附近較大的城市。"
+    type_a_city: "請在上方輸入您的城市。"
+    search_failed: "城市搜尋暫時沒有回應，請稍後再試。"
+    search_too_often: "搜尋次數過多，請幾分鐘後再試。"
+    using: "目前顯示%{city}的氣溫。"
+    using_from_today: "從今天起使用%{city}的氣溫。"
+    earlier_days_too: "過去的日子也會一併補上。"
+    earlier_days_keep: "過去的日子保留%{city}的氣溫。"
+    loading: "稍後就會出現。"
+    undo: "復原"
+    close: "關閉"
+    close_message: "關閉這則訊息"
+    changed_from: "24 小時內從%{city}更改。"
+    just_chosen: "24 小時內選擇。"
+    time_zone: "時區"
+    unit: "單位"
+    explanation: "每天戶外的最高和最低氣溫，顯示在紀錄頁的圖表上。只有城市位置會傳送給天氣服務。"
+    credit_html: "天氣資料：%{weather}，地點資料：%{places}。"
+    high_low: "最高 %{high}°，最低 %{low}°"
+    forecast: "預報"
+    countries:
+      TW: "台灣"
+      JP: "日本"
   medications:
     index:
       title: "%{petname} 的用藥"
@@ -616,7 +658,7 @@ zh-TW:
               - "可以從「更多」把圖表下載成圖片，或分享出去。"
       - id: "households"
         title: "家庭：照顧者與觀看者"
-        description: "您的寵物、飼料、貓砂盆和喝水地點組成您的家庭。您是擁有者，可以管理一切；家人和保母也可以幫忙。從帳戶選單（右上角你的名字縮寫 → 🏠 家庭設定）或帳號頁面打開「我的家」。頁面分成四部分：成員、貓砂盆與喝水地點、紀錄和擁有權。"
+        description: "您的寵物、飼料、貓砂盆和喝水地點組成您的家庭。您是擁有者，可以管理一切；家人和保母也可以幫忙。從帳戶選單（右上角你的名字縮寫 → 🏠 家庭設定）或帳號頁面打開「我的家」。頁面分成五部分：成員、貓砂盆與喝水地點、時間與氣溫、紀錄和擁有權。"
         groups:
           - title: "誰可以做什麼"
             ordered: false
@@ -643,6 +685,13 @@ zh-TW:
               - "用「＋ 新增貓砂盆或水碗」新增：選擇貓砂盆、水碗或飲水機，想要的話取個名字（留空就用種類當名字），再按「新增」。之後在它的頁面設定提醒。"
               - "在地點的頁面：改名、把喝水地點切換成水碗或飲水機（飲水機還有 🔄 換濾心），並為每項工作選擇提醒：關閉、每隔幾小時或幾天，或固定時間。最後按下方的「儲存」，或「取消」。"
               - "「在「今天」頁面的順序」會顯示它的位置（例如：第 2 個，共 3 個），可以上移或下移。「移除」會讓它從「今天」頁面消失，過去的紀錄會保留。"
+          - title: "時間與氣溫"
+            ordered: false
+            items:
+              - "選擇城市：在飲食紀錄頁的圖表上方點「選擇城市」，或打開「我的家」。可以選建議的城市，或搜尋世界上任何城市。從第一筆餵食紀錄起的每一天都會補上氣溫。"
+              - "飲食紀錄頁的圖表會在食物長條上用兩條線顯示每天戶外的最高和最低氣溫，餐點清單的日期旁也會顯示（34° / 24°）。點圖表上的某一天可看數字。今天的氣溫在當天結束前是預報。"
+              - "搬家了嗎？點圖表上方的 📍 城市名稱。新城市從今天開始計算，過去的日子保留原本的氣溫。24 小時內可以按「復原」取消更改。"
+              - "在「我的家」選擇 °C 或 °F。只有擁有者可以更改。有帳號的照顧者和觀看者看得到氣溫；觀看連結和分享連結不會顯示。"
           - title: "紀錄"
             ordered: false
             items:
@@ -1527,6 +1576,8 @@ zh-TW:
       "ate_a_little": "🔺 不太餓，但吃了一點"
       "not_interested": "❌ 不太餓，沒興趣"
     chart:
+      temperature_high: "最高溫 (%{unit})"
+      temperature_low: "最低溫 (%{unit})"
       wet_food: "濕食 (克)"
       dry_food: "乾糧 (克)"
       weight: "體重 (公斤)"

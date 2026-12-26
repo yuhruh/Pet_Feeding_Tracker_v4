@@ -1,0 +1,19 @@
+<%= turbo_frame_tag "city_results", class: "mt-4 block max-h-[50vh] overflow-y-auto" do %>
+  <% if search.nil? || search.failed? %>
+    <p class="mb-3 text-sm <%= settings_class(:muted) %>" role="status"><%= t(search ? "weather.search_failed" : "weather.search_too_often") %></p>
+  <% end %>
+  <% if search&.cities&.any? %>
+    <h3 class="mb-1 text-xs font-semibold uppercase tracking-wide <%= settings_class(:muted) %>"><%= t(search.suggestions? ? "weather.suggested" : "weather.results") %></h3>
+    <ul class="<%= settings_class(:group) %>">
+      <% search.cities.each do |city| %>
+        <li class="flex items-center justify-between gap-3 px-4 py-2 text-sm">
+          <span class="min-w-0"><span class="font-semibold"><%= city.display_name %></span> <span class="text-xs <%= settings_class(:muted) %>"><%= city.place %></span></span>
+          <%= button_to t("weather.choose"), household_city_path, method: :patch, params: { city: city.token }, form: { data: { turbo_frame: "_top" } },
+                class: settings_class(:button), aria: { label: t("weather.choose_named", city: [ city.display_name, city.place ].join(", ")) } %>
+        </li>
+      <% end %>
+    </ul>
+  <% elsif search && !search.failed? %>
+    <p class="py-4 text-center text-sm <%= settings_class(:muted) %>"><%= t(search.suggestions? ? "weather.type_a_city" : "weather.none_found") %></p>
+  <% end %>
+<% end %>

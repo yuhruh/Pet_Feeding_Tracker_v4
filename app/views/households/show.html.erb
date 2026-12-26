@@ -145,6 +145,8 @@
   </ul>
   <p class="<%= settings_class(:note) %>"><%= t(".care_spots_explanation") %></p>
 
+  <%= render "temperature", household: @household %>
+
   <%# Every care record: view and change, or download as CSV %>
   <h2 class="<%= settings_class(:heading) %>"><%= t(".records") %></h2>
   <ul id="care_records" class="<%= settings_class(:group) %>">

@@ -175,7 +175,7 @@ Your pets, food bags, litter boxes and water spots form your **household**. You'
 -   **Caregivers** (family, a pet sitter) record feeding, litter, water and medicine, and can read your trackers and charts. They need an account.
 -   **Viewers** (say, Grandma) see today's status, the timeline and the charts, read-only. They use a personal link and don't need an account.
 
-Open **My household** from the account menu (your initial, top right → **🏠 Household settings**) or your account page. It has four parts: **People**, **Litter boxes and water spots**, **Records** and **Ownership**. **Today** is the first link in the top bar for everyone; the owner's account menu also holds **📋 Care records**. On a phone, Today is the first tab at the bottom and these are under **More**.
+Open **My household** from the account menu (your initial, top right → **🏠 Household settings**) or your account page. It has five parts: **People**, **Litter boxes and water spots**, **Time and temperature**, **Records** and **Ownership**. **Today** is the first link in the top bar for everyone; the owner's account menu also holds **📋 Care records**. On a phone, Today is the first tab at the bottom and these are under **More**.
 
 ### Inviting a Caregiver
 
@@ -195,6 +195,13 @@ Open **My household** from the account menu (your initial, top right → **🏠 
 -   **Add one** with **＋ Add a litter box or water spot**: choose litter box, water bowl or water fountain, give it a name if you like (left empty, it uses its kind) and tap **Add**. Then set its reminders on its page.
 -   **Its page:** rename it, switch a water spot between bowl and fountain (a fountain also has 🔄 Filter changed), and set a reminder per job (see [Reminders](#reminders)): Off, every few hours or days, or at set times. Tap **Save** at the bottom, or **Cancel**.
 -   **Order and removing:** "Order on the Today page" shows its place (e.g. 2 of 3), with **Move up** and **Move down**. **Remove** takes it off Today; its past records stay.
+
+### Time and Temperature
+
+-   **Choose your city:** on the Trackers page tap **Choose city** above the chart, or open My household. Pick a suggested city or search any city in the world. Every day since your first meal is filled in.
+-   **On the Trackers page:** two lines over the food bars show each day's highest and lowest outdoor temperature, and each date in the meal list has them too (34° / 24°). Tap a day on the chart for its numbers. Today's are a forecast until the day is over.
+-   **Moved?** Tap 📍 and the city's name at the top of the chart. The new city counts from today; earlier days keep the temperatures they had. **Undo** takes a change back for 24 hours.
+-   **°C or °F** is in My household. Only the owner can change these. Caregivers and viewers with an account see the temperatures; viewer links and shared links don't show them.
 
 ### Records
 

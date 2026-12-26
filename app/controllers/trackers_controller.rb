@@ -56,6 +56,7 @@ class TrackersController < ApplicationController
         @summary = TrackerSummary.new(@pet, Current.user.timezone) if household_policy.can?(:view_trackers)
         @todo = todo_list
         @day_totals = day_totals(@trackers.map(&:date).uniq)
+        @temperatures = HouseholdTemperatures.new(@pet.household).on(result[:dates] | @trackers.map(&:date)) if @pet.household
         @litter_observations = @pet.care_events.kept.litter.where(occurred_at: LITTER_HISTORY.ago..)
                                    .includes(:actor, :care_spot).order(occurred_at: :desc)
       end

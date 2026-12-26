@@ -160,6 +160,17 @@ module TrackersHelper
     end
   end
 
+  # "🌡️ 34° / 24°" beside a day's date, with "forecast" until that day is over.
+  def day_temperature(day)
+    return unless day
+
+    label = t("weather.high_low", high: day.high, low: day.low)
+    tag.span(class: "ml-1.5 inline-block whitespace-nowrap font-medium normal-case text-orange-700 dark:text-orange-300", data: { day_temperature: true }) do
+      safe_join([ tag.span("🌡️", aria: { hidden: true }), tag.span(label, class: "sr-only"),
+                  tag.span("#{day.high}° / #{day.low}°", aria: { hidden: true }), (t("weather.forecast") if day.forecast) ].compact, " ")
+    end
+  end
+
   # The hungry answer without its "Yes, " / "No, " start, for the list's small print.
   def short_hungry(tracker)
     t("trackers.index.hungry_short.#{tracker.hungry}") if tracker.hungry.present?

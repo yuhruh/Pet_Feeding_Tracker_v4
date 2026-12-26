@@ -61,6 +61,9 @@ application.register("expire", ExpireController)
 import FilterFormController from "controllers/filter_form_controller"
 application.register("filter-form", FilterFormController)
 
+import CityDialogController from "controllers/city_dialog_controller"
+application.register("city-dialog", CityDialogController)
+
 import HelloController from "controllers/hello_controller"
 application.register("hello", HelloController)
 

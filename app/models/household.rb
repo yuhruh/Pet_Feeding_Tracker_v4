@@ -13,8 +13,10 @@ class Household < ApplicationRecord
   has_many :invitations, class_name: "HouseholdInvitation", dependent: :destroy
   has_many :viewer_links, dependent: :destroy
   has_many :ownership_transfers, dependent: :destroy
+  has_many :household_cities, dependent: :delete_all
 
   validates :owner_id, uniqueness: true
+  validates :temperature_unit, inclusion: { in: %w[C F] }, allow_nil: true
 
   # Every household starts with one litter box and one water bowl, so a one-box
   # home never has to set anything up.
@@ -26,6 +28,16 @@ class Household < ApplicationRecord
   # The household's day and times follow its owner's time zone, as its trackers do.
   def time_zone
     ActiveSupport::TimeZone[owner&.timezone.to_s] || ActiveSupport::TimeZone["UTC"]
+  end
+
+  # The city its temperatures are for now (HouseholdCity), or nil before one is chosen.
+  def current_city_choice = household_cities.order(:id).last
+
+  # Until they pick a unit: °F for a city in the United States, °C anywhere else.
+  def fahrenheit?
+    return temperature_unit == "F" if temperature_unit
+
+    current_city_choice&.city&.country_code == "US"
   end
 
   # The owner and the caregivers who turned reminders on; never viewers.

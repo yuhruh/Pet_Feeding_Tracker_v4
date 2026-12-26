@@ -6,9 +6,12 @@
 <% on = "bg-white font-semibold shadow-sm dark:bg-slate-600" %>
 <% off = "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" %>
 <div class="flex flex-wrap items-center justify-between gap-3">
+  <div class="flex w-full items-center justify-between gap-4 sm:w-auto">
   <h2 class="font-semibold">
     <%= current == "custom" && params[:start_date].present? ? t('trackers.index.custom_range_title', from: params[:start_date], to: params[:end_date]) : t("trackers.index.#{ranges.fetch(current, :all_time)}") %>
   </h2>
+  <%= render "trackers/city_pin", household: @pet.household %>
+  </div>
   <div class="relative flex w-full rounded-lg bg-slate-100 p-1 dark:bg-slate-900/60 sm:w-auto" role="group" aria-label="<%= t('trackers.index.chart_range') %>">
     <% ranges.each do |value, key| %>
       <%= link_to t("trackers.index.range_short.#{key}"), pet_trackers_path(@pet, **tracker_list_link_params(range: value, start_date: nil, end_date: nil)),

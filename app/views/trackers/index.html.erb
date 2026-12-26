@@ -7,6 +7,7 @@
       (live_refresh.js also catches up after the computer was away). %>
   <%= turbo_stream_from @pet.household %>
   <%= render "trackers/todo_strip", todo: @todo if @todo && !@todo.hidden? %>
+  <%= render "trackers/city_notice", household: @pet.household %>
   <%= render "trackers/header" %>
   <%= render "trackers/todo_panels", todo: @todo if @todo %>
 
@@ -16,6 +17,7 @@
 
   <section class="mt-6 <%= settings_class(:card) %> p-4 sm:p-5">
     <%= render "trackers/range_control" %>
+    <%= render "trackers/city_invite", household: @pet.household %>
     <div class="-mx-2 mt-3 sm:mx-0">
       <%= render "shared/tracker_chart", bare: true %>
     </div>
@@ -37,4 +39,5 @@
 
     <%= render "trackers/litter_observations", events: @litter_observations, zone: @pet.household.time_zone %>
   <% end %>
+  <%= render "household_cities/dialog" if household_policy.owner? && !demo_account? %>
 </div>

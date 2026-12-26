@@ -1,4 +1,46 @@
 en:
+  household_cities:
+    update:
+      not_found: "That city couldn't be saved. Please choose it again."
+  weather:
+    section: "Time and temperature"
+    city_title: "City for temperature"
+    choose_city: "Choose city"
+    choose: "Choose"
+    choose_named: "Choose %{city}"
+    change: "Change"
+    change_city: "%{city}: change the city for temperature"
+    no_city: "No city chosen yet"
+    invite: "See each day's high and low temperature here"
+    hide_invite: "Hide this line"
+    search_label: "Search for a city"
+    search_placeholder: "Search any city"
+    searching: "Looking up cities…"
+    suggested: "Suggested"
+    results: "Results"
+    none_found: "No city found. Try another spelling, or a bigger city nearby."
+    type_a_city: "Type your city above."
+    search_failed: "The city search isn't answering right now. Please try again in a moment."
+    search_too_often: "Too many searches. Please try again in a few minutes."
+    using: "Temperatures are for %{city}."
+    using_from_today: "Using %{city} from today."
+    earlier_days_too: "Earlier days are filled in too."
+    earlier_days_keep: "Earlier days keep the temperatures from %{city}."
+    loading: "They appear in a moment."
+    undo: "Undo"
+    close: "Close"
+    close_message: "Close this message"
+    changed_from: "Changed from %{city} in the last 24 hours."
+    just_chosen: "Chosen in the last 24 hours."
+    time_zone: "Time zone"
+    unit: "Unit"
+    explanation: "The highest and lowest outdoor temperature of each day, on the Trackers chart. Only the city is sent to the weather service."
+    credit_html: "Weather data by %{weather}, places by %{places}."
+    high_low: "High %{high}°, low %{low}°"
+    forecast: "forecast"
+    countries:
+      TW: "Taiwan"
+      JP: "Japan"
   medications:
     index:
       title: "%{petname}'s medications"
@@ -616,7 +658,7 @@ en:
               - "From 'More', download the chart as an image, or share it."
       - id: "households"
         title: "Households: Caregivers and Viewers"
-        description: "Your pets, food bags, litter boxes and water spots form your household. You're its owner and manage everything; family and pet sitters can help. Open My household from the account menu (your initial, top right → 🏠 Household settings) or your account page. It has four parts: People, Litter boxes and water spots, Records and Ownership."
+        description: "Your pets, food bags, litter boxes and water spots form your household. You're its owner and manage everything; family and pet sitters can help. Open My household from the account menu (your initial, top right → 🏠 Household settings) or your account page. It has five parts: People, Litter boxes and water spots, Time and temperature, Records and Ownership."
         groups:
           - title: "Who can do what"
             ordered: false
@@ -643,6 +685,13 @@ en:
               - "Add one with '＋ Add a litter box or water spot': choose litter box, water bowl or water fountain, give it a name if you like (left empty, it uses its kind) and tap 'Add'. Then set its reminders on its page."
               - "On a spot's page: rename it, switch a water spot between bowl and fountain (a fountain also has 🔄 Filter changed), and choose a reminder per job: Off, every few hours or days, or at set times. Tap 'Save' at the bottom, or 'Cancel'."
               - "Under 'Order on the Today page' it shows its place (e.g. 2 of 3), with Move up and Move down. 'Remove' takes it off the Today page; its past records stay."
+          - title: "Time and Temperature"
+            ordered: false
+            items:
+              - "Choose your city: on the Trackers page tap 'Choose city' above the chart, or open My household. Pick a suggested city or search any city in the world. Every day since your first meal is filled in."
+              - "On the Trackers page, two lines over the food bars show each day's highest and lowest outdoor temperature, and each date in the meal list has them too (34° / 24°). Tap a day on the chart for its numbers. Today's are a forecast until the day is over."
+              - "Moved? Tap 📍 and the city's name at the top of the chart. The new city counts from today; earlier days keep the temperatures they had. 'Undo' takes a change back for 24 hours."
+              - "Choose °C or °F in My household. Only the owner can change these. Caregivers and viewers with an account see the temperatures; viewer links and shared links don't show them."
           - title: "Records"
             ordered: false
             items:
@@ -1529,6 +1578,8 @@ en:
       "ate_a_little": "🔺 No, not really. Ate A Little"
       "not_interested": "❌ No, not interested"
     chart:
+      temperature_high: "High (%{unit})"
+      temperature_low: "Low (%{unit})"
       wet_food: "Wet Food (g)"
       dry_food: "Dry Food (g)"
       weight: "Weight (kg)"

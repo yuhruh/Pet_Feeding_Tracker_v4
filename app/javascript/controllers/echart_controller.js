@@ -14,12 +14,13 @@ import * as echarts from "echarts"
 // Series with a role (ChartsHelper#amount_chart_options) get their color from
 // ROLE_COLORS for the page's light or dark mode: soft teal for wet, amber for
 // dry, darker shades for hotel days and the dashed 7-day averages, violet for
-// the weight.
+// the weight, orange and blue for the day's high and low temperature. Of those two,
+// only the hottest day in view and the last one carry their number; the rest show it on tap.
 //
 // Connects to data-controller="echart"
 const ROLE_COLORS = {
-  light: { wet: "#5bb5aa", wet_hotel: "#2f7d75", dry: "#ecc06a", dry_hotel: "#b98a2e", wet_avg: "#1f5c56", dry_avg: "#7d5a14", weight: "#6f62c8" },
-  dark: { wet: "#4fa69c", wet_hotel: "#2b6f68", dry: "#d9ad57", dry_hotel: "#a57b28", wet_avg: "#d3f1ec", dry_avg: "#f8e6b8", weight: "#b3a9f2" }
+  light: { wet: "#5bb5aa", wet_hotel: "#2f7d75", dry: "#ecc06a", dry_hotel: "#b98a2e", wet_avg: "#1f5c56", dry_avg: "#7d5a14", weight: "#6f62c8", temp_high: "#c2410c", temp_low: "#0369a1" },
+  dark: { wet: "#4fa69c", wet_hotel: "#2b6f68", dry: "#d9ad57", dry_hotel: "#a57b28", wet_avg: "#d3f1ec", dry_avg: "#f8e6b8", weight: "#b3a9f2", temp_high: "#fb923c", temp_low: "#38bdf8" }
 }
 
 export default class extends Controller {
@@ -29,6 +30,10 @@ export default class extends Controller {
     this.height = this.element.clientHeight
     this.chart = echarts.init(this.element)
     this.element.chart = this.chart // for the PNG download and the system tests
+    this.chart.on("datazoom", () => {
+      cancelAnimationFrame(this.frame)
+      this.frame = requestAnimationFrame(() => this.chart?.setOption({ series: this.temperatureLabels() }))
+    })
     this.draw()
 
     this.resizeObserver = new ResizeObserver(() => {
@@ -43,7 +48,9 @@ export default class extends Controller {
   disconnect() {
     this.resizeObserver.disconnect()
     this.themeObserver.disconnect()
+    cancelAnimationFrame(this.frame)
     this.chart.dispose()
+    this.chart = null
     delete this.element.chart
     this.element.style.height = `${this.height}px`
   }
@@ -102,6 +109,26 @@ export default class extends Controller {
     })
     this.chart.setOption(options, { notMerge: true })
     this.chart.setOption(this.colors())
+    this.chart.setOption({ series: this.temperatureLabels() })
+  }
+
+  // The series with the high of the hottest day in view, and the high and low of the
+  // last day in view, written on the chart. Every other series stays as it is ({}).
+  temperatureLabels() {
+    const zoom = this.chart.getOption().dataZoom?.[0]
+    const high = this.optionsValue.series.find(({ role }) => role === "temp_high")
+    if (!high) return this.optionsValue.series.map(() => ({}))
+    const start = zoom?.startValue ?? 0, end = zoom?.endValue ?? high.data.length - 1
+    let hottest = -1, last = -1
+    for (let day = start; day <= end; day++) {
+      if (high.data[day] == null) continue
+      last = day
+      if (hottest < 0 || high.data[day] > high.data[hottest]) hottest = day
+    }
+    return this.optionsValue.series.map(({ role, data }) => {
+      if (role !== "temp_high" && role !== "temp_low") return {}
+      return { data: data.map((value, day) => (day === last || (day === hottest && role === "temp_high") ? { value, label: { show: true } } : value)) }
+    })
   }
 
   // Text and gridline colors for the page's light or dark mode.
@@ -123,12 +150,18 @@ export default class extends Controller {
       if (!color) return {}
       if (type === "bar") return { itemStyle: { color } }
       if (role === "weight") return { lineStyle: { color }, itemStyle: { color, borderColor: dark ? "#1e293b" : "#ffffff" }, label: { color, textBorderColor: dark ? "#1e293b" : "#ffffff", textBorderWidth: 3 } }
+      if (role.startsWith("temp_")) {
+        const badge = dark ? { temp_high: "#9a3412", temp_low: "#075985" }[role] : color
+        return { lineStyle: { color, shadowColor: dark ? "#1e293b" : "#ffffff", shadowBlur: 3 }, itemStyle: { color },
+                 label: { formatter: "{c}°", color: "#ffffff", backgroundColor: badge, padding: [2, 4], borderRadius: 4, fontWeight: "bold", fontSize: 11 } }
+      }
       // The dashed averages get a thin halo in the background color, to stay readable over the bars.
       return { lineStyle: { color, shadowColor: dark ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.95)", shadowBlur: 4 }, itemStyle: { color } }
     })
     const yAxis = axes("yAxis").map(a => ({ ...a, splitLine: { lineStyle: { color: line, type: "dashed" } } }))
     const weighted = this.optionsValue.series.find(series => series.role === "weight")
     if (weighted && yAxis[1]) yAxis[1] = { ...yAxis[1], axisLabel: { color: roles.weight } }
+    if (yAxis[2]) yAxis[2] = { ...yAxis[2], axisLabel: { color: roles.temp_high }, splitLine: { show: false } }
     return {
       legend: { textStyle: { color: text } },
       xAxis: axes("xAxis").map(a => ({ ...a, axisLabel: dateLabel, axisTick: { show: false }, splitArea: { areaStyle: { color: ["transparent", shade] } } })),

@@ -1,0 +1,10 @@
+<%# "📍 Taoyuan ›" beside the chart's title: the owner's opens the city pop-up; a caregiver
+    reads it; a viewer sees no city. %>
+<% city = household&.current_city_choice&.city %>
+<% if city && household_policy.owner? && !demo_account? %>
+  <button type="button" id="city_pin" data-controller="city-dialog" data-action="city-dialog#open" aria-haspopup="dialog"
+          class="min-w-0 cursor-pointer truncate text-sm font-medium <%= settings_class(:muted) %> hover:text-slate-900 dark:hover:text-white"
+          aria-label="<%= t("weather.change_city", city: city.display_name) %>"><span aria-hidden="true">📍</span> <%= city.display_name %> ›</button>
+<% elsif city && household_policy.can?(:view_trackers) %>
+  <span id="city_pin" class="min-w-0 truncate text-sm <%= settings_class(:muted) %>"><span aria-hidden="true">📍</span> <%= city.display_name %></span>
+<% end %>

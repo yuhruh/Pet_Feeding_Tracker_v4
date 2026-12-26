@@ -39,6 +39,10 @@ production:
   drive_backups:
     class: DriveBackupJob
     schedule: every hour at minute 20
+  # Today's forecast and the day that just ended, for each city a household chose.
+  temperatures:
+    class: RefreshTemperaturesJob
+    schedule: every hour at minute 25
   monthly_kibble_prices:
     class: MonthlyKibblePriceJob
     schedule: every month on the 1st at 6am

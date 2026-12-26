@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_100000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -112,6 +112,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
     t.integer "position", default: 0, null: false
     t.datetime "updated_at", null: false
     t.index ["household_id"], name: "index_care_spots_on_household_id"
+  end
+
+  create_table "cities", force: :cascade do |t|
+    t.string "key"
+    t.string "name", null: false
+    t.string "region"
+    t.string "country_code"
+    t.decimal "latitude", precision: 7, scale: 4, null: false
+    t.decimal "longitude", precision: 7, scale: 4, null: false
+    t.string "time_zone", null: false
+    t.date "filled_from"
+    t.datetime "refreshed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["latitude", "longitude", "name"], name: "index_cities_on_latitude_and_longitude_and_name", unique: true
+  end
+
+  create_table "city_temperatures", force: :cascade do |t|
+    t.integer "city_id", null: false
+    t.date "date", null: false
+    t.decimal "high", precision: 4, scale: 1, null: false
+    t.decimal "low", precision: 4, scale: 1, null: false
+    t.boolean "settled", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["city_id", "date"], name: "index_city_temperatures_on_city_id_and_date", unique: true
   end
 
   create_table "connected_services", force: :cascade do |t|
@@ -219,6 +245,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
     t.index ["pet_id"], name: "index_health_checks_on_pet_id"
   end
 
+  create_table "household_cities", force: :cascade do |t|
+    t.integer "household_id", null: false
+    t.integer "city_id", null: false
+    t.date "starts_on"
+    t.boolean "notice_hidden", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["city_id"], name: "index_household_cities_on_city_id"
+    t.index ["household_id"], name: "index_household_cities_on_household_id"
+  end
+
   create_table "household_invitations", force: :cascade do |t|
     t.datetime "accepted_at"
     t.integer "accepted_by_id"
@@ -252,6 +289,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
     t.string "name"
     t.integer "owner_id", null: false
     t.boolean "owner_reminders_enabled", default: false, null: false
+    t.boolean "temperature_invite_hidden", default: false, null: false
+    t.string "temperature_unit"
     t.datetime "updated_at", null: false
     t.index ["owner_id"], name: "index_households_on_owner_id", unique: true
   end
@@ -601,12 +640,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
   add_foreign_key "care_reminders", "users"
   add_foreign_key "care_routines", "care_spots"
   add_foreign_key "care_spots", "households"
+  add_foreign_key "city_temperatures", "cities"
   add_foreign_key "connected_services", "users"
   add_foreign_key "device_tokens", "sessions", on_delete: :cascade
   add_foreign_key "device_tokens", "users", on_delete: :cascade
   add_foreign_key "drive_backups", "users"
   add_foreign_key "dry_foods", "households"
   add_foreign_key "health_checks", "pets"
+  add_foreign_key "household_cities", "cities"
+  add_foreign_key "household_cities", "households"
   add_foreign_key "household_invitations", "households"
   add_foreign_key "household_invitations", "users", column: "accepted_by_id"
   add_foreign_key "household_invitations", "users", column: "invited_by_id"

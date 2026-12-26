@@ -1,0 +1,34 @@
+# Cities the temperature pop-up knows by itself (City::KNOWN), because the weather
+# service's search finds "Taoyuan" but nothing for 桃園, 台北 or 東京. The first
+# `suggested` ones of the household's time zone show before anything is typed.
+- { key: taipei, country: TW, zone: Asia/Taipei, at: [25.05, 121.53], suggested: true, en: Taipei, zh-TW: 台北, ja: 台北, also: [臺北] }
+- { key: new_taipei, country: TW, zone: Asia/Taipei, at: [25.01, 121.46], suggested: true, en: New Taipei, zh-TW: 新北, ja: 新北 }
+- { key: taoyuan, country: TW, zone: Asia/Taipei, at: [24.99, 121.30], suggested: true, en: Taoyuan, zh-TW: 桃園, ja: 桃園 }
+- { key: taichung, country: TW, zone: Asia/Taipei, at: [24.15, 120.67], suggested: true, en: Taichung, zh-TW: 台中, ja: 台中, also: [臺中] }
+- { key: tainan, country: TW, zone: Asia/Taipei, at: [22.99, 120.21], suggested: true, en: Tainan, zh-TW: 台南, ja: 台南, also: [臺南] }
+- { key: kaohsiung, country: TW, zone: Asia/Taipei, at: [22.62, 120.31], suggested: true, en: Kaohsiung, zh-TW: 高雄, ja: 高雄 }
+- { key: keelung, country: TW, zone: Asia/Taipei, at: [25.13, 121.74], en: Keelung, zh-TW: 基隆, ja: 基隆 }
+- { key: hsinchu, country: TW, zone: Asia/Taipei, at: [24.80, 120.97], en: Hsinchu, zh-TW: 新竹, ja: 新竹 }
+- { key: miaoli, country: TW, zone: Asia/Taipei, at: [24.56, 120.82], en: Miaoli, zh-TW: 苗栗, ja: 苗栗 }
+- { key: changhua, country: TW, zone: Asia/Taipei, at: [24.08, 120.54], en: Changhua, zh-TW: 彰化, ja: 彰化 }
+- { key: nantou, country: TW, zone: Asia/Taipei, at: [23.92, 120.66], en: Nantou, zh-TW: 南投, ja: 南投 }
+- { key: douliu, country: TW, zone: Asia/Taipei, at: [23.71, 120.54], en: Yunlin, zh-TW: 雲林, ja: 雲林, also: [斗六, Douliu] }
+- { key: chiayi, country: TW, zone: Asia/Taipei, at: [23.48, 120.45], en: Chiayi, zh-TW: 嘉義, ja: 嘉義 }
+- { key: pingtung, country: TW, zone: Asia/Taipei, at: [22.67, 120.49], en: Pingtung, zh-TW: 屏東, ja: 屏東 }
+- { key: yilan, country: TW, zone: Asia/Taipei, at: [24.76, 121.75], en: Yilan, zh-TW: 宜蘭, ja: 宜蘭 }
+- { key: hualien, country: TW, zone: Asia/Taipei, at: [23.98, 121.60], en: Hualien, zh-TW: 花蓮, ja: 花蓮 }
+- { key: taitung, country: TW, zone: Asia/Taipei, at: [22.76, 121.14], en: Taitung, zh-TW: 台東, ja: 台東, also: [臺東] }
+- { key: penghu, country: TW, zone: Asia/Taipei, at: [23.57, 119.57], en: Penghu, zh-TW: 澎湖, ja: 澎湖, also: [馬公, Magong] }
+- { key: kinmen, country: TW, zone: Asia/Taipei, at: [24.43, 118.32], en: Kinmen, zh-TW: 金門, ja: 金門 }
+- { key: matsu, country: TW, zone: Asia/Taipei, at: [26.16, 119.95], en: Matsu, zh-TW: 馬祖, ja: 馬祖, also: [連江, Lienchiang] }
+- { key: tokyo, country: JP, zone: Asia/Tokyo, at: [35.69, 139.69], suggested: true, en: Tokyo, zh-TW: 東京, ja: 東京 }
+- { key: yokohama, country: JP, zone: Asia/Tokyo, at: [35.44, 139.64], suggested: true, en: Yokohama, zh-TW: 橫濱, ja: 横浜 }
+- { key: osaka, country: JP, zone: Asia/Tokyo, at: [34.69, 135.50], suggested: true, en: Osaka, zh-TW: 大阪, ja: 大阪 }
+- { key: nagoya, country: JP, zone: Asia/Tokyo, at: [35.18, 136.91], suggested: true, en: Nagoya, zh-TW: 名古屋, ja: 名古屋 }
+- { key: fukuoka, country: JP, zone: Asia/Tokyo, at: [33.59, 130.40], suggested: true, en: Fukuoka, zh-TW: 福岡, ja: 福岡 }
+- { key: sapporo, country: JP, zone: Asia/Tokyo, at: [43.06, 141.35], suggested: true, en: Sapporo, zh-TW: 札幌, ja: 札幌 }
+- { key: kyoto, country: JP, zone: Asia/Tokyo, at: [35.01, 135.77], en: Kyoto, zh-TW: 京都, ja: 京都 }
+- { key: kobe, country: JP, zone: Asia/Tokyo, at: [34.69, 135.20], en: Kobe, zh-TW: 神戶, ja: 神戸 }
+- { key: sendai, country: JP, zone: Asia/Tokyo, at: [38.27, 140.87], en: Sendai, zh-TW: 仙台, ja: 仙台 }
+- { key: hiroshima, country: JP, zone: Asia/Tokyo, at: [34.39, 132.46], en: Hiroshima, zh-TW: 廣島, ja: 広島 }
+- { key: naha, country: JP, zone: Asia/Tokyo, at: [26.21, 127.68], en: Naha, zh-TW: 那霸, ja: 那覇 }
