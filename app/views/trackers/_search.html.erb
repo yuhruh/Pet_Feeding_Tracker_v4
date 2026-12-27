@@ -27,7 +27,7 @@
     <% if @temperature_range %>
       <%= link_to pet_trackers_path(@pet, **tracker_list_link_params(temperature: nil)), id: "temperature_filter", class: "#{chip} #{chip_on}",
             aria: { label: t("weather.compare.clear_filter", range: temperature_range_label(@temperature_range, @comparison.bounds)) } do %>
-        <span aria-hidden="true">🌡️</span> <%= temperature_range_label(@temperature_range, @comparison.bounds) %> <span aria-hidden="true">✕</span>
+        <span aria-hidden="true"><%= emoji_icon("🌡️") %></span> <%= temperature_range_label(@temperature_range, @comparison.bounds) %> <span aria-hidden="true">✕</span>
       <% end %>
       <span class="text-sm <%= settings_class(:muted) %>"><%= t("weather.compare.days", count: @all_trackers.reorder(nil).distinct.count(:date)) %></span>
     <% end %>

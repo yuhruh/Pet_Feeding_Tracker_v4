@@ -11,7 +11,7 @@
     <%= hidden_list_params(form, *(TrackersHelper::TRACKER_LIST_PARAMS + TrackersHelper::COMPARISON_PARAMS - [ name ]), :per_page) %>
     <%= form.hidden_field name, value: side.param, id: nil, data: { range_slider_target: "value" } %>
     <div class="flex items-center justify-between">
-      <h2 id="<%= name %>_dialog_title" class="text-lg font-bold"><span aria-hidden="true"><%= name == :cooler ? "❄️" : "☀️" %></span> <%= t("weather.compare.#{name}") %></h2>
+      <h2 id="<%= name %>_dialog_title" class="text-lg font-bold"><span aria-hidden="true"><%= emoji_icon(name == :cooler ? "❄️" : "☀️") %></span> <%= t("weather.compare.#{name}") %></h2>
       <button type="button" data-action="popup#closeNearest" data-controller="popup" class="cursor-pointer px-1 <%= settings_class(:muted) %>" aria-label="<%= t("weather.close") %>">✕</button>
     </div>
     <p class="mt-1 text-sm <%= settings_class(:muted) %>"><%= t("weather.compare.high_between") %></p>

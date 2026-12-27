@@ -7,12 +7,12 @@
 <% foods = { wet: "bg-[#5bb5aa] dark:bg-[#4fa69c]", dry: "bg-[#ecc06a] dark:bg-[#d9ad57]" }.select { |food, _| comparison.days.any? { |day| day.public_send(food).positive? } } %>
 <% widest = [ *foods.keys.flat_map { |food| [ cooler.average(food), warmer.average(food) ] }, 1 ].max %>
 <section id="temperature_card" class="mt-6 <%= settings_class(:card) %> p-4 sm:p-5" aria-labelledby="temperature_card_title">
-  <h2 id="temperature_card_title" class="font-semibold"><span aria-hidden="true">🌡️</span> <%= t("weather.compare.title", pet: pet.petname.capitalize) %></h2>
+  <h2 id="temperature_card_title" class="font-semibold"><span aria-hidden="true"><%= emoji_icon("🌡️") %></span> <%= t("weather.compare.title", pet: pet.petname.capitalize) %></h2>
 
   <div class="mt-3 grid grid-cols-2 gap-3">
     <% sides.each do |name, (side, icon, colors)| %>
       <div id="<%= name %>_days" class="min-w-0 rounded-xl p-3 <%= colors %>">
-        <h3 class="text-sm font-semibold"><span aria-hidden="true"><%= icon %></span> <%= t("weather.compare.#{name}") %></h3>
+        <h3 class="text-sm font-semibold"><span aria-hidden="true"><%= emoji_icon(icon) %></span> <%= t("weather.compare.#{name}") %></h3>
         <button type="button" data-controller="popup" data-action="popup#open" data-popup-id-param="<%= name %>_dialog" aria-haspopup="dialog"
                 aria-label="<%= t("weather.compare.change_range", side: t("weather.compare.#{name}"), range: temperature_range_label(side.range, bounds)) %>"
                 class="mt-1.5 flex w-full cursor-pointer items-center justify-between gap-1 rounded-lg border border-slate-900/15 bg-white/70 px-2 py-1 text-left text-sm font-medium hover:bg-white dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20">
@@ -45,7 +45,7 @@
           </div>
           <% sides.each do |name, (side, icon)| %>
             <div class="mt-1 flex items-center gap-2 text-sm">
-              <span class="w-5" aria-hidden="true"><%= icon %></span><span class="sr-only"><%= t("weather.compare.#{name}") %></span>
+              <span class="w-5" aria-hidden="true"><%= emoji_icon(icon) %></span><span class="sr-only"><%= t("weather.compare.#{name}") %></span>
               <span class="h-4 flex-1"><span class="block h-4 rounded-r <%= color %>" style="width: <%= (side.average(food) * 100.0 / widest).round(1) %>%"></span></span>
               <span class="w-12 text-right font-semibold tabular-nums"><%= side.average(food) %> g</span>
             </div>

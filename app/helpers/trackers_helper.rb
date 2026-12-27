@@ -168,7 +168,7 @@ module TrackersHelper
 
     label = t("weather.high_low", high: day.high, low: day.low)
     tag.span(class: "ml-1.5 inline-block whitespace-nowrap font-medium normal-case text-orange-700 dark:text-orange-300", data: { day_temperature: true }) do
-      safe_join([ tag.span("🌡️", aria: { hidden: true }), tag.span(label, class: "sr-only"),
+      safe_join([ tag.span(emoji_icon("🌡️"), aria: { hidden: true }), tag.span(label, class: "sr-only"),
                   tag.span("#{day.high}° / #{day.low}°", aria: { hidden: true }), (t("weather.forecast") if day.forecast) ].compact, " ")
     end
   end

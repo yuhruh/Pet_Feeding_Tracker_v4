@@ -9,7 +9,7 @@
     <h3 class="mt-3 font-semibold">1. <%= t("weather.compare.step_1", pet: pet.petname.capitalize) %></h3>
     <table class="mt-1 w-full rounded-xl bg-slate-50 dark:bg-slate-900/50">
       <thead class="text-xs <%= settings_class(:muted) %>">
-        <tr><th class="px-3 pt-2 text-left font-semibold"><span aria-hidden="true">❄️</span> <%= t("weather.compare.cooler") %></th>
+        <tr><th class="px-3 pt-2 text-left font-semibold"><span aria-hidden="true"><%= emoji_icon("❄️") %></span> <%= t("weather.compare.cooler") %></th>
           <% foods.each_key do |food| %><th class="px-3 pt-2 text-right font-semibold"><%= t("weather.compare.#{food}") %></th><% end %></tr>
       </thead>
       <tbody>
@@ -26,7 +26,7 @@
     <% { "❄️" => [ comparison.cooler, "bg-sky-50 text-sky-950 dark:bg-sky-500/10 dark:text-sky-50" ],
          "☀️" => [ comparison.warmer, "bg-orange-50 text-orange-950 dark:bg-orange-500/10 dark:text-orange-50" ] }.each do |icon, (side, colors)| %>
       <div class="mt-2 rounded-xl px-3 py-2 <%= colors %>">
-        <p class="font-semibold"><span aria-hidden="true"><%= icon %></span> <%= temperature_range_label(side.range, comparison.bounds) %></p>
+        <p class="font-semibold"><span aria-hidden="true"><%= emoji_icon(icon) %></span> <%= temperature_range_label(side.range, comparison.bounds) %></p>
         <% foods.each_key do |food| %>
           <p class="mt-0.5 flex justify-between gap-3"><span><%= t("weather.compare.#{food}") %> <%= number_with_delimiter(side.sum(food)) %> g ÷ <%= t("weather.compare.days", count: side.count) %></span>
             <b class="whitespace-nowrap font-semibold"><%= t("weather.compare.grams_a_day", grams: side.average(food)) %></b></p>

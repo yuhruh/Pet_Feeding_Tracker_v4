@@ -9,7 +9,7 @@
 <h2 class="mb-2 mt-4 px-5 text-xs uppercase tracking-wide <%= settings_class(:muted) %>"><%= t("weather.section") %></h2>
 <div id="household_temperature" class="<%= settings_class(:group) %>">
   <div class="<%= settings_class(:row) %> flex-wrap">
-    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">🌡️</span>
+    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon("🌡️") %></span>
     <span class="min-w-0 flex-1">
       <span class="block font-medium"><%= t("weather.city_title") %></span>
       <span class="block text-xs <%= settings_class(:muted) %>"><%= choice ? choice.city.display_name : t("weather.no_city") %></span>
