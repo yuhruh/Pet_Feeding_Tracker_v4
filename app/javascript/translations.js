@@ -34,6 +34,8 @@ export default {
       "chart": {
         "dry_average": "Dry 7-day avg",
         "dry_food": "Dry Food (g)",
+        "temperature_high": "High (%{unit})",
+        "temperature_low": "Low (%{unit})",
         "weight": "Weight (kg)",
         "wet_average": "Wet 7-day avg",
         "wet_food": "Wet Food (g)"
@@ -142,6 +144,9 @@ export default {
         "kibble": "🧆 Kibble",
         "meal_heading": "The meal",
         "no_storage_message": "There is no \"%{type}\" storage in dry food. Please add it first.",
+        "note": "Note",
+        "note_placeholder": "e.g. vomited after eating",
+        "optional": "(optional)",
         "other": "🌯 Other",
         "prompt": "Please Select Food Type",
         "select_dry_food": "Select a dry food or enter manually",
@@ -180,6 +185,7 @@ export default {
         "day_format": "%-d %b",
         "day_total": "%{meals} · %{grams} g eaten",
         "day_wet": "wet %{grams} g",
+        "day_year_format": "%-d %b %Y",
         "delete_selected": "Delete Selected",
         "description": "Description",
         "description_copied": "Copied",
@@ -212,6 +218,7 @@ export default {
           "empty": "None in the last 30 days.",
           "title": "Litter observations, last 30 days"
         },
+        "live_waiting": "New meal or care from another device",
         "meals_count": {
           "one": "1 meal",
           "other": "%{formatted} meals"
@@ -297,6 +304,8 @@ export default {
         "to_finish": "To finish",
         "today_heading": "Today · %{day}",
         "weekday_format": "%a · %-d %b",
+        "weekday_year_format": "%a · %-d %b %Y",
+        "year_band": "%{year}",
         "year_to_date": "Year To Date",
         "yesterday_heading": "Yesterday · %{day}"
       },
@@ -316,6 +325,30 @@ export default {
         "edit_button": "Edit this tracker",
         "header": "Showing tracker",
         "title": "Showing tracker"
+      },
+      "todo": {
+        "all_on_today": "All jobs on Today ›",
+        "ask_html": "Hide until tomorrow? It comes back tomorrow if these aren't done. You can still open them from <b>To do</b>.",
+        "ask_short": "Hide until tomorrow? It comes back if not done.",
+        "button_count": {
+          "one": "%{count} job to do",
+          "other": "%{count} jobs to do"
+        },
+        "cancel": "Cancel",
+        "chip": {
+          "overdue": "%{count} overdue",
+          "soon": "%{count} coming up",
+          "soon_short": "%{count} soon",
+          "today": "%{count} today"
+        },
+        "food_left": "%{left} left",
+        "hide": "Hide the to-do strip",
+        "hide_today": "Hide today",
+        "more_coming": "%{count} coming up",
+        "runs_out_on": "runs out %{date}",
+        "runs_out_today": "runs out today",
+        "runs_out_tomorrow": "runs out tomorrow",
+        "title": "To do"
       },
       "tracker": {
         "amount": "amount (g)",
@@ -378,6 +411,8 @@ export default {
       "chart": {
         "dry_average": "ドライ 7日平均",
         "dry_food": "ドライフード (g)",
+        "temperature_high": "最高 (%{unit})",
+        "temperature_low": "最低 (%{unit})",
         "weight": "体重 (kg)",
         "wet_average": "ウェット 7日平均",
         "wet_food": "ウェットフード (g)"
@@ -483,6 +518,9 @@ export default {
         "kibble": "🧆 ドライフード",
         "meal_heading": "食事",
         "no_storage_message": "ドライフードに「%{type}」の保管場所がありません。先に追加してください。",
+        "note": "メモ",
+        "note_placeholder": "例：食後に吐いた",
+        "optional": "（任意）",
         "other": "🌯 その他",
         "prompt": "食事の種類を選択してください",
         "select_dry_food": "ドライフードを選択するか、手動で入力してください",
@@ -521,6 +559,7 @@ export default {
         "day_format": "%-m月%-d日",
         "day_total": "%{meals} · %{grams} g 食べた",
         "day_wet": "ウェット %{grams} g",
+        "day_year_format": "%Y年%-m月%-d日",
         "delete_selected": "選択した項目を削除",
         "description": "説明",
         "description_copied": "コピーしました",
@@ -553,6 +592,7 @@ export default {
           "empty": "過去30日はありません。",
           "title": "トイレの観察（過去30日）"
         },
+        "live_waiting": "別の端末で食事やお世話の記録がありました",
         "meals_count": {
           "one": "1 食",
           "other": "%{formatted} 食"
@@ -638,6 +678,8 @@ export default {
         "to_finish": "未完了",
         "today_heading": "今日 · %{day}",
         "weekday_format": "%-m月%-d日（%a）",
+        "weekday_year_format": "%Y年%-m月%-d日（%a）",
+        "year_band": "%{year}年",
         "year_to_date": "今年",
         "yesterday_heading": "昨日 · %{day}"
       },
@@ -657,6 +699,30 @@ export default {
         "edit_button": "このトラッカーを編集",
         "header": "トラッカーを表示中",
         "title": "トラッカーを表示中"
+      },
+      "todo": {
+        "all_on_today": "すべては今日のページで ›",
+        "ask_html": "明日まで非表示にしますか？終わっていなければ明日また表示されます。<b>やること</b>からいつでも開けます。",
+        "ask_short": "明日まで非表示？終わっていなければ明日また表示されます。",
+        "button_count": {
+          "one": "やること %{count} 件",
+          "other": "やること %{count} 件"
+        },
+        "cancel": "キャンセル",
+        "chip": {
+          "overdue": "期限切れ %{count}",
+          "soon": "もうすぐ %{count}",
+          "soon_short": "もうすぐ %{count}",
+          "today": "今日 %{count}"
+        },
+        "food_left": "残り %{left}",
+        "hide": "やることバーを隠す",
+        "hide_today": "今日は非表示",
+        "more_coming": "ほかにもうすぐ %{count} 件",
+        "runs_out_on": "%{date}になくなります",
+        "runs_out_today": "今日なくなります",
+        "runs_out_tomorrow": "明日なくなります",
+        "title": "やること"
       },
       "tracker": {
         "amount": "量 (g)",
@@ -719,6 +785,8 @@ export default {
       "chart": {
         "dry_average": "乾糧 7 日平均",
         "dry_food": "乾糧 (克)",
+        "temperature_high": "最高溫 (%{unit})",
+        "temperature_low": "最低溫 (%{unit})",
         "weight": "體重 (公斤)",
         "wet_average": "濕食 7 日平均",
         "wet_food": "濕食 (克)"
@@ -824,6 +892,9 @@ export default {
         "kibble": "🧆 乾飼料",
         "meal_heading": "這一餐",
         "no_storage_message": "乾糧中沒有「%{type}」的庫存。請先新增。",
+        "note": "備註",
+        "note_placeholder": "例如：吃完後吐了",
+        "optional": "（選填）",
         "other": "🌯 其他",
         "prompt": "請選擇食物類型",
         "select_dry_food": "選擇乾糧或手動輸入",
@@ -862,6 +933,7 @@ export default {
         "day_format": "%-m月%-d日",
         "day_total": "%{meals} · 吃了 %{grams} g",
         "day_wet": "濕食 %{grams} g",
+        "day_year_format": "%Y年%-m月%-d日",
         "delete_selected": "刪除所選項目",
         "description": "描述",
         "description_copied": "已複製",
@@ -894,6 +966,7 @@ export default {
           "empty": "近 30 天沒有紀錄。",
           "title": "近 30 天的貓砂盆觀察"
         },
+        "live_waiting": "其他裝置有新的餐點或照護紀錄",
         "meals_count": {
           "one": "1 餐",
           "other": "%{formatted} 餐"
@@ -979,6 +1052,8 @@ export default {
         "to_finish": "待完成",
         "today_heading": "今天 · %{day}",
         "weekday_format": "%-m月%-d日（%a）",
+        "weekday_year_format": "%Y年%-m月%-d日（%a）",
+        "year_band": "%{year}年",
         "year_to_date": "今年迄今",
         "yesterday_heading": "昨天 · %{day}"
       },
@@ -998,6 +1073,30 @@ export default {
         "edit_button": "編輯此飲食紀錄",
         "header": "顯示飲食紀錄",
         "title": "顯示飲食紀錄"
+      },
+      "todo": {
+        "all_on_today": "在今天頁看全部 ›",
+        "ask_html": "隱藏到明天？這些還沒完成的話，明天會再出現。也可以從<b>待辦</b>打開。",
+        "ask_short": "隱藏到明天？沒完成的話明天會再出現。",
+        "button_count": {
+          "one": "%{count} 項待辦",
+          "other": "%{count} 項待辦"
+        },
+        "cancel": "取消",
+        "chip": {
+          "overdue": "逾期 %{count}",
+          "soon": "即將到期 %{count}",
+          "soon_short": "即將 %{count}",
+          "today": "今天 %{count}"
+        },
+        "food_left": "剩 %{left}",
+        "hide": "隱藏待辦列",
+        "hide_today": "今天先隱藏",
+        "more_coming": "還有 %{count} 項即將到期",
+        "runs_out_on": "%{date} 吃完",
+        "runs_out_today": "今天吃完",
+        "runs_out_tomorrow": "明天吃完",
+        "title": "待辦"
       },
       "tracker": {
         "amount": "份量 (克)",

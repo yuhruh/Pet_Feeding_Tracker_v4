@@ -755,7 +755,7 @@ en:
               - "At the top: the wet and the dry food your pet ate today (grams eaten of grams served; dry is split into kibble and freeze-dried), the average meal score of the last 7 days compared with the week before, and the latest weight."
               - "Meals are grouped by day, with each day's number of meals and the wet and dry grams eaten (dry is kibble and freeze-dried). Page links sit above and below the list. Meals still waiting for their revisit times or leftover come first under 'To finish', with a label saying what's missing; 'New food' marks the first time a food was given."
               - "Search one box for a brand, food or note, or tap Wet, Kibble or Freeze-Dried. 'More filters' searches the brand, description or note on their own."
-              - "Tap a meal to edit it; its ⧉ button copies the description, ready to paste into a new meal. '+ New meal' adds one; 'More' holds Import CSV, Export to CSV, Download Chart and Share link settings."
+              - "Tap a meal to edit it; its ⧉ button copies the description, ready to paste into a new meal. '+ New meal' adds one, with an optional note; 'More' holds Import CSV, Export to CSV, Download Chart and Share link settings."
               - "Editing a meal: the meal is at the top ('Edit details' changes its date, time, food or amount). Below it, add each time your pet came back to the bowl (or tap 'Didn't come back'); the times stay in the order they happened, so a visit after midnight comes last. Enter what was left in the bowl (the bar shows how much was eaten), and tap how hungry it was and whether it loved the food. Weight and a note are optional."
           - title: "Favorite Food"
             ordered: true
@@ -1458,6 +1458,9 @@ en:
       amount_hint: "Only input number/float number without unit"
       discard_bowl_leftover: "Threw away what was left in the bowl (not topping up)"
       no_storage_message: "There is no \"%{type}\" storage in dry food. Please add it first."
+      note: "Note"
+      optional: "(optional)"
+      note_placeholder: "e.g. vomited after eating"
     tracker:
       number: "#"
       date: "Date"

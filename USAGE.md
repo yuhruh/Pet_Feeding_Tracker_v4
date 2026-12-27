@@ -133,7 +133,7 @@ Trackers are used to log your pet's daily activities, such as feeding times, wal
 
 1.  **Go to Trackers:** Navigate to the "Trackers" section for a specific pet.
 2.  **New meal:** Click the "+ New meal" button.
-3.  **Enter Details:** Fill in the activity details, such as the type of activity, time, and any notes.
+3.  **Enter Details:** Fill in the activity details, such as the food, amount and time. **Note** is optional; you can add or change it later by editing the meal.
 4.  **Save:** Click "Create Tracker" to log the activity.
 
 **Wet food:** after you choose **Wet**, **Brand** offers the brands your household has fed before, and **Description** then offers that brand's saved foods. Pick one or type a new one. When both match a saved food, **Amount** is filled in from its last feeding (this pet's, or else another pet's in the household), with a note saying so; change it if today's portion is different. An amount you typed or picked from a favorite is never replaced. Changing the brand clears the description and the filled-in amount.

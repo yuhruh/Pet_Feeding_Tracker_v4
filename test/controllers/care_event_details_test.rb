@@ -71,7 +71,7 @@ class CareEventDetailsTest < ActionDispatch::IntegrationTest
   end
 
   test "the owner adds a feeding to trackers, prefilled, and it then shows once" do
-    @fed.update!(details: { food_type: "kibble", brand: "曙光", description: "無穀滋養鴨肉", amount_g: "40", dry_food_id: @bag.id })
+    @fed.update!(note: "Ate slowly", details: { food_type: "kibble", brand: "曙光", description: "無穀滋養鴨肉", amount_g: "40", dry_food_id: @bag.id })
     log_in_as(@owner)
     get edit_care_event_url(@fed, **L)
     assert_select "a[href='#{new_pet_tracker_path(@pet, care_event_id: @fed.id)}']"
@@ -79,6 +79,7 @@ class CareEventDetailsTest < ActionDispatch::IntegrationTest
     get new_pet_tracker_url(@pet, care_event_id: @fed.id, **L)
     local = @fed.occurred_at.in_time_zone(@owner.timezone)
     assert_select "input[name='tracker[brand]'][value='曙光']"
+    assert_select "input[name='tracker[note]'][value='Ate slowly']"
     assert_select "input[name='tracker[amount]']" do |input|
       assert_equal 40, input.first["value"].to_f
     end

@@ -255,7 +255,7 @@ class TrackersController < ApplicationController
       details = @care_event.details
       local = @care_event.occurred_at.in_time_zone(pet_time_zone)
       @prefill_date, @prefill_time = local.strftime("%Y-%m-%d"), local.strftime("%H:%M")
-      @tracker.assign_attributes(food_type: details["food_type"].presence_in(Tracker.food_types.keys), brand: details["brand"],
+      @tracker.assign_attributes(food_type: details["food_type"].presence_in(Tracker.food_types.keys), brand: details["brand"], note: @care_event.note,
                                  description: details["description"], amount: details["amount_g"],
                                  dry_food_id: @pet.household.dry_foods.find_by(id: details["dry_food_id"])&.id)
     end
