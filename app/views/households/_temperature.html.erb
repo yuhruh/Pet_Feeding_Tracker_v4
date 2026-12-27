@@ -22,7 +22,7 @@
     <% if undo_city && undo_city != shown %><div class="basis-full pl-10"><%= render "weather/undo_box", change: undo_city %></div><% end %>
   </div>
   <div class="<%= settings_class(:row) %> flex-wrap">
-    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">🕒</span>
+    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon("🕒") %></span>
     <span class="min-w-0 flex-1">
       <span class="block font-medium"><%= t("weather.time_zone") %></span>
       <span id="household_time_zone" class="block text-xs <%= settings_class(:muted) %>"><%= Trip.zone_name(household.time_zone.tzinfo.name) %> · <%= household.time_zone.tzinfo.name %> · <%= Time.current.in_time_zone(household.time_zone).strftime("%H:%M") %></span>

@@ -6,7 +6,7 @@
         data-action="submit->place-question#check close->place-question#reset click->popup#backdrop submit->popup#close" aria-labelledby="time_zone_dialog_title" class="<%= settings_class(:popup) %>">
   <div class="p-5" data-place-question-target="pick">
     <div class="flex items-center justify-between">
-      <h2 id="time_zone_dialog_title" class="text-lg font-bold"><span aria-hidden="true">🕒</span> <%= t("weather.trip.dialog_title") %></h2>
+      <h2 id="time_zone_dialog_title" class="text-lg font-bold"><span aria-hidden="true"><%= emoji_icon("🕒") %></span> <%= t("weather.trip.dialog_title") %></h2>
       <form method="dialog"><button class="cursor-pointer px-1 <%= settings_class(:muted) %>" aria-label="<%= t("weather.close") %>">✕</button></form>
     </div>
     <%= form_with url: household_time_zone_path, method: :patch, data: { place_form: true } do |form| %>
