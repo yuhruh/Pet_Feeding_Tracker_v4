@@ -45,50 +45,19 @@
     <%= render "shared/tracker_chart" %>
   </div>
 
-  <%# Data Table %>
-  <div class="overflow-x-auto shadow-lg rounded-xl max-h-[80vh] w-full">
-    <table class="table-auto w-full dark:bg-slate-100">
-      <thead>
-        <tr class="bg-gray-100 dark:bg-black">
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.number') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.date') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.time') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.hungry') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.come_back_to_eat') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.food_type') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.brand') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.description') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.amount') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.left_amount') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.total_ate_amount') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.result') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.weight') %></th>
-          <th class="sticky top-0 z-20 bg-gray-100 dark:bg-black border-b-4 border-gray-200 dark:border-gray-800 capitalize text-sm text-center p-2 dark:text-white"><%= t('trackers.tracker.note') %></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @trackers.each_with_index do |record, idx| %>
-          <% next_record = @trackers[idx + 1] %>
-          <% date_changed = (next_record && next_record.date != record.date) %>
-          <tr class="border-b <%= tracker_row_class(record) %> <%= 'border-b-2 border-gray-400' if date_changed %>">
-            <td class="capitalize text-sm text-center p-2 font-semibold"><%= idx + 1 %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.date.strftime("%Y-%m-%d") %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.feed_time&.strftime("%H:%M") %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.hungry.present? ? t("trackers.hungry_options.#{record.hungry}") : "" %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.come_back_to_eat %></td>
-            <td class="capitalize text-sm text-center p-2"><%= t("trackers.food_types.#{record.food_type.downcase}") %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.brand %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.description %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.amount %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.left_amount %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.total_ate_amount %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.result %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.weight %></td>
-            <td class="capitalize text-sm text-center p-2"><%= record.note %></td>
-          </tr>
+  <%# The meals, one group per day, in the trackers page's rows but with nothing to open or change. %>
+  <div id="shared_meals" class="mx-auto w-full max-w-4xl px-4 text-slate-900 dark:text-slate-100">
+    <% @trackers.group_by(&:date).each do |date, day_meals| %>
+      <h2 class="mb-2 mt-6 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1 text-xs font-semibold uppercase tracking-wide <%= settings_class(:muted) %>">
+        <span><%= meal_day_heading(date, Time.zone.today, with_year: true) %></span>
+        <span class="normal-case"><%= day_total_line(day_totals_of(day_meals)) %></span>
+      </h2>
+      <div id="meals_<%= date.iso8601 %>" class="<%= settings_class(:group) %>">
+        <% day_meals.each do |meal| %>
+          <%= render "trackers/meal_row", meal: meal, can_manage: false, show_date: false, shared: true %>
         <% end %>
-      </tbody>
-    </table>
+      </div>
+    <% end %>
   </div>
 
   <div class="flex justify-center mt-8 italic text-gray-500">

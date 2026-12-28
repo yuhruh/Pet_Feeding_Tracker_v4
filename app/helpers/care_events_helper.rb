@@ -86,7 +86,8 @@ module CareEventsHelper
     end
   end
 
-  DOSE_CLASSES = { "given" => "text-emerald-700", "couldnt_give" => "text-amber-700", "overdue" => "text-red-600 font-semibold", "due" => "text-gray-600" }.freeze
+  DOSE_CLASSES = { "given" => "text-emerald-700 dark:text-emerald-400", "couldnt_give" => "text-amber-700 dark:text-amber-400",
+                   "overdue" => "text-red-600 font-semibold dark:text-red-400", "due" => "text-gray-600 dark:text-gray-300" }.freeze
 
   # "🧽 Fountain cleaned due today", "... in 3 days", "... 2 days overdue".
   def routine_due_text(routine, due_in)

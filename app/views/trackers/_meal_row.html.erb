@@ -2,12 +2,14 @@
     The row opens the meal (edit for owners, details for caregivers): the link is on the
     brand and stretched over the row (after:inset-0), so the checkbox, the copy button and
     the bin sit above it (relative z-10) and work on their own. show_date: the
-    "To finish" group mixes days, so its rows say which day. %>
+    "To finish" group mixes days, so its rows say which day. shared: true on the public
+    share link, whose rows open nothing and leave out the favorite score. %>
+<% shared = local_assigns[:shared] %>
 <% status = meal_status(meal) %>
 <% revisits = revisit_times(meal) %>
-<% link = can_manage ? edit_pet_tracker_path(@pet, meal, page: params[:page]) : pet_tracker_path(@pet, meal) %>
+<% link = can_manage ? edit_pet_tracker_path(@pet, meal, page: params[:page]) : pet_tracker_path(@pet, meal) unless shared %>
 <% eaten = meal.total_ate_amount.present? %>
-<div id="<%= dom_id(meal) %>" class="relative flex items-center gap-2 pl-3 pr-2 hover:bg-slate-50 dark:hover:bg-slate-700/40 md:gap-3 md:pl-4">
+<div id="<%= dom_id(meal) %>" class="relative flex items-center gap-2 pl-3 pr-2 <%= "hover:bg-slate-50 dark:hover:bg-slate-700/40" unless shared %> md:gap-3 md:pl-4">
   <% if can_manage %>
     <%= check_box_tag "tracker_ids[]", meal.id, false, id: "tracker_ids_#{meal.id}", class: "tracker-checkbox relative z-10 h-4 w-4 shrink-0",
           aria: { label: t('trackers.index.select_meal', time: meal.feed_time&.strftime("%H:%M"), brand: meal.brand) },
@@ -23,7 +25,11 @@
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
         <%= food_type_badge(meal.food_type) %>
-        <%= link_to meal.brand, link, class: "whitespace-nowrap text-sm font-semibold after:absolute after:inset-0 focus:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-sky-500" %>
+        <% if shared %>
+          <span class="whitespace-nowrap text-sm font-semibold"><%= meal.brand %></span>
+        <% else %>
+          <%= link_to meal.brand, link, class: "whitespace-nowrap text-sm font-semibold after:absolute after:inset-0 focus:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-sky-500" %>
+        <% end %>
         <%= meal_pill(:new_food) if first_occurrence?(meal) %>
         <span class="hidden md:inline"><%= meal_pill(status) if status %></span>
       </div>
@@ -68,13 +74,14 @@
 
     <div class="w-12 shrink-0 text-right">
       <% if meal.result.present? %><div class="whitespace-nowrap text-xs"><%= meal.result %></div><% end %>
-      <% if eaten && meal.rated? %>
+      <% if shared %>
+      <% elsif eaten && meal.rated? %>
         <div class="font-semibold tabular-nums <%= favorite_score_class(meal.favorite_score) %>" title="<%= t('trackers.tracker.favorite_score') %>"><%= meal.favorite_score %></div>
       <% else %>
         <div class="<%= settings_class(:muted) %>">—</div>
       <% end %>
     </div>
-    <span class="shrink-0 <%= settings_class(:muted) %>" aria-hidden="true">›</span>
+    <% unless shared %><span class="shrink-0 <%= settings_class(:muted) %>" aria-hidden="true">›</span><% end %>
   </div>
 
   <% if can_manage %>

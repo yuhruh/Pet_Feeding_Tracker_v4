@@ -2,7 +2,7 @@
 <div class="container mx-auto my-4 px-4 max-w-3xl flex flex-col gap-4">
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h1 class="text-2xl font-bold md:text-3xl"><%= t(".title") %></h1>
-    <%= link_to t(".back"), household_path(anchor: "care_records"), class: "text-sky-700 underline" %>
+    <%= link_to t(".back"), household_path(anchor: "care_records"), class: "text-sky-700 underline dark:text-sky-400" %>
   </div>
   <p class="text-sm text-gray-600 dark:text-gray-300"><%= t(".explanation") %></p>
 
@@ -32,10 +32,10 @@
 
   <% filters = { subject: @subject, kind: @kind }.compact %>
   <nav class="flex flex-wrap items-center justify-between gap-2" aria-label="<%= t(".days") %>">
-    <%= link_to "← #{t('.previous_day')}", household_care_records_path(date: (@date - 1).iso8601, **filters), class: "text-sky-700 underline", id: "previous-day" %>
+    <%= link_to "← #{t('.previous_day')}", household_care_records_path(date: (@date - 1).iso8601, **filters), class: "text-sky-700 underline dark:text-sky-400", id: "previous-day" %>
     <% if @date < @today %>
-      <%= link_to t(".today"), household_care_records_path(**filters), class: "text-sky-700 underline" %>
-      <%= link_to "#{t('.next_day')} →", household_care_records_path(date: (@date + 1).iso8601, **filters), class: "text-sky-700 underline", id: "next-day" %>
+      <%= link_to t(".today"), household_care_records_path(**filters), class: "text-sky-700 underline dark:text-sky-400" %>
+      <%= link_to "#{t('.next_day')} →", household_care_records_path(date: (@date + 1).iso8601, **filters), class: "text-sky-700 underline dark:text-sky-400", id: "next-day" %>
     <% end %>
   </nav>
 
@@ -46,6 +46,6 @@
   </div>
 
   <p class="text-sm">
-    <%= link_to t("households.show.download_care_records"), household_care_records_path(format: :csv), data: { turbo: false }, class: "text-sky-700 underline" %>
+    <%= link_to t("households.show.download_care_records"), household_care_records_path(format: :csv), data: { turbo: false }, class: "text-sky-700 underline dark:text-sky-400" %>
   </p>
 </div>

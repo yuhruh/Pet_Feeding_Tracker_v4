@@ -17,19 +17,19 @@
           <p class="font-medium">
             <%= medication.label %> ·
             <%= medication.as_needed? ? t(".as_needed") : medication.times.join(", ") %>
-            <span class="text-sm text-gray-500">
+            <span class="text-sm text-gray-500 dark:text-gray-400">
               <%= t(".from", date: l(medication.starts_on, format: :long)) %><%= t(".until", date: l(medication.ends_on, format: :long)) if medication.ends_on %>
             </span>
           </p>
           <details>
-            <summary class="text-sm text-sky-700 underline cursor-pointer"><%= t(".change") %></summary>
+            <summary class="text-sm text-sky-700 underline dark:text-sky-400 cursor-pointer"><%= t(".change") %></summary>
             <%= form_with model: medication, url: pet_medication_path(@pet, medication), method: :patch, class: "mt-2 flex flex-col gap-2" do |form| %>
               <%= render "medications/fields", form: form, medication: medication, prefix: dom_id(medication) %>
               <%= form.submit t(".save"), class: "self-start rounded-md px-3 py-1 bg-sky-200 text-sky-800 cursor-pointer" %>
             <% end %>
           </details>
           <%= button_to t(".stop"), pet_medication_path(@pet, medication), method: :delete,
-                form: { data: { turbo_confirm: t(".stop_confirm", name: medication.name) } }, class: "text-sm text-red-600 underline cursor-pointer" %>
+                form: { data: { turbo_confirm: t(".stop_confirm", name: medication.name) } }, class: "text-sm text-red-600 underline dark:text-red-400 cursor-pointer" %>
         </li>
       <% end %>
     </ul>

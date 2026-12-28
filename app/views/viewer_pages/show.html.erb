@@ -48,7 +48,7 @@
 
   <section id="follow" class="border-2 border-slate-200 rounded-xl p-4 text-center space-y-3">
     <% if @following %>
-      <p><%= t(".already_following", **words) %> <%= link_to t(".go_to_today"), today_path, class: "text-sky-700 underline" %></p>
+      <p><%= t(".already_following", **words) %> <%= link_to t(".go_to_today"), today_path, class: "text-sky-700 underline dark:text-sky-400" %></p>
     <% elsif authenticated? %>
       <p><%= t(".follow_title", **words) %></p>
       <%= button_to t(".add_to_account"), viewer_page_path(token: params[:token]), class: "mx-auto px-4 py-2 rounded-md bg-softBlue text-white font-medium cursor-pointer" %>

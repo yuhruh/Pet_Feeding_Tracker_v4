@@ -222,19 +222,6 @@ module TrackersHelper
     number_with_precision(value.to_f, precision: 1, strip_insignificant_zeros: true)
   end
 
-  # Row colors of the public share page's table.
-  def tracker_row_class(tracker)
-    classes = [ first_occurrence?(tracker) ? "text-orange-600" : "text-sky-700" ]
-    if tracker.come_back_to_eat.blank?
-      classes << "bg-yellow-100"
-    elsif tracker.total_ate_amount.blank?
-      classes << "bg-red-100"
-    elsif tracker.result.blank? || tracker.hungry.blank?
-      classes << "bg-blue-200"
-    end
-    classes.join(" ")
-  end
-
   def first_occurrence?(tracker)
     @first_occurrence_ids ||= {}
     @first_occurrence_ids[tracker.pet_id] ||= begin

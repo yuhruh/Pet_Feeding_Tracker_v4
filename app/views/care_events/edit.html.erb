@@ -105,7 +105,7 @@
       <%= form.submit t("care_events.save"), class: "rounded-md px-4 py-2 text-white bg-softBlue font-medium cursor-pointer" %>
       <%= link_to params[:return_date].present? ? t(".back_to_records") : t(".back"), back_path, class: "underline" %>
       <% if @event.fed? && @event.tracker_id.nil? && HouseholdPolicy.new(Current.user, household).owner? %>
-        <%= link_to t("care_events.timeline.add_to_trackers"), new_pet_tracker_path(@event.pet, care_event_id: @event.id), class: "ml-auto text-emerald-700 underline" %>
+        <%= link_to t("care_events.timeline.add_to_trackers"), new_pet_tracker_path(@event.pet, care_event_id: @event.id), class: "ml-auto text-emerald-700 underline dark:text-emerald-400" %>
       <% end %>
     </div>
   <% end %>
