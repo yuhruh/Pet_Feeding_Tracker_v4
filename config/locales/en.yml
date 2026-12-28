@@ -359,6 +359,14 @@ en:
       manage: "Medications"
       as_needed: "as needed, none given yet"
       as_needed_last: "as needed, last given %{when} by %{person}"
+    litter_form:
+      when: "When"
+      what_was_done: "What was done"
+      what_you_saw: "What you saw"
+      how_many_poops: "How many poops"
+      other: "Other"
+      tap_again: "Tap an answer again to clear it."
+      delete_record: "Delete this record"
     observations:
       title: "Litter observations"
       optional: "(all optional)"

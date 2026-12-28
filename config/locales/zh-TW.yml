@@ -359,6 +359,14 @@ zh-TW:
       manage: "用藥設定"
       as_needed: "需要時給，尚未給過"
       as_needed_last: "需要時給，上次 %{when}（%{person}）"
+    litter_form:
+      when: "時間"
+      what_was_done: "做了什麼"
+      what_you_saw: "看到什麼"
+      how_many_poops: "便便數量"
+      other: "其他"
+      tap_again: "再點一次可取消選擇。"
+      delete_record: "刪除這筆紀錄"
     observations:
       title: "貓砂盆觀察"
       optional: "（皆可不填）"

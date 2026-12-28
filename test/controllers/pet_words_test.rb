@@ -55,7 +55,7 @@ class PetWordsTest < ActionDispatch::IntegrationTest
     box = @household.care_spots.create!(kind: :litter_box)
     event = @household.care_events.create!(kind: :litter, care_spot: box, actions: [ "scooped" ], actor: @owner, occurred_at: Time.current)
     get edit_care_event_url(event, **L)
-    assert_select "label", text: "Which dog (if known)"
+    assert_select "legend", text: "Which dog (if known)"
 
     invitation = @household.invitations.create!(email: "mom@example.com", invited_by: @owner)
     mail = HouseholdMailer.with(invitation: invitation, token: invitation.token, locale: "en").invitation

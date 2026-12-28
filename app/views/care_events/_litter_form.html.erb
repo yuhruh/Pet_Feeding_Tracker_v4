@@ -1,0 +1,129 @@
+<%# Changing a litter record: when, what was done, what was seen (all optional) and a note.
+    Every answer is a tile to tap; litter-form clears one tapped again and shows the box
+    for more than 3 poops. event: the record, zone: its household's time zone. %>
+<% household = event.household %>
+<% owner = HouseholdPolicy.new(Current.user, household).owner? %>
+<% field = "#{settings_class(:field)} block w-full dark:[color-scheme:dark]" %>
+<% question = "mb-1.5 block text-sm font-medium" %>
+<% picked = "border border-slate-300 text-center text-sm hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-700/50 " \
+            "peer-checked:border-slate-900 peer-checked:bg-slate-900 peer-checked:font-semibold peer-checked:text-white " \
+            "dark:peer-checked:border-white dark:peer-checked:bg-white dark:peer-checked:text-slate-900 " \
+            "peer-focus-visible:ring-2 peer-focus-visible:ring-slate-400 peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-slate-900" %>
+<% tile = "block h-full rounded-lg px-1 py-2 first-letter:uppercase #{picked}" %>
+<% chip = "block min-w-10 rounded-full px-3.5 py-1.5 first-letter:uppercase #{picked}" %>
+<% number = "block min-w-10 rounded-full px-2 py-1.5 #{picked}" %>
+<% once = { action: "click->litter-form#toggle" } %>
+<% poops = event.details["poop_count"] %>
+<% time = ->(at) { at.in_time_zone(zone).strftime("%Y-%m-%dT%H:%M") } %>
+
+<div class="mx-auto w-full max-w-2xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
+  <%= web_back_link "‹ #{params[:return_date].present? ? t("care_events.edit.back_to_records") : t("care_events.edit.back")}", back_path,
+        class: "text-sm #{settings_class(:muted)} hover:underline" %>
+  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true"><%= emoji_icon(CareEventsHelper::KIND_ICONS[event.kind]) %></span> <%= care_event_summary(event) %></h1>
+  <p class="text-sm <%= settings_class(:muted) %>">
+    <%= household_name(household) %> · <%= t("care_events.edit.recorded_by", person: care_person(event.actor)) %>
+    <% if event.edited? %> · <%= t("care_events.edit.changed_by", person: care_person(event.edited_by)) %><% end %>
+  </p>
+
+  <%= form_with url: care_event_path(event), method: :patch, id: "litter_form", data: { controller: "litter-form" } do |form| %>
+    <% %i[return_date return_kind return_subject].each do |key| %>
+      <%= hidden_field_tag key, params[key], id: nil if params[key].present? %>
+    <% end %>
+
+    <h2 class="<%= settings_class(:heading) %>"><%= label_tag :occurred_at, t(".when") %></h2>
+    <section class="<%= settings_class(:card) %> p-4">
+      <%= datetime_local_field_tag :occurred_at, time.(event.occurred_at), required: true,
+            min: (time.(CareEvent::EARLIEST.ago) unless owner), max: time.(Time.current), class: field %>
+      <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t("care_events.edit.time_zone_note", zone: zone.tzinfo.friendly_identifier(true)) %></p>
+    </section>
+
+    <h2 id="litter_jobs" class="<%= settings_class(:heading) %>"><%= t(".what_was_done") %></h2>
+    <section class="<%= settings_class(:card) %> p-4">
+      <div class="grid grid-cols-3 gap-2" role="group" aria-labelledby="litter_jobs">
+        <% event.available_actions.each do |action| %>
+          <% emoji, words = care_action_label(event.care_spot, action).split(" ", 2) %>
+          <label class="relative block cursor-pointer">
+            <%= check_box_tag "care_actions[]", action, event.actions.include?(action), id: "care_action_#{action}", class: "peer sr-only" %>
+            <span class="flex h-full flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 <%= picked %>">
+              <span class="text-lg leading-none" aria-hidden="true"><%= emoji_icon(emoji) %></span><span><%= words %></span>
+            </span>
+          </label>
+        <% end %>
+      </div>
+    </section>
+
+    <h2 class="<%= settings_class(:heading) %>"><%= t(".what_you_saw") %> <span class="normal-case tracking-normal"><%= t("care_events.observations.optional") %></span></h2>
+    <section id="litter_observations" class="<%= settings_class(:card) %> space-y-4 p-4">
+      <fieldset>
+        <legend class="<%= question %>"><%= t("care_events.observations.which_cat", **household_pet_words(household)) %></legend>
+        <div class="flex flex-wrap gap-2">
+          <% household.pets.order(:petname).each do |pet| %>
+            <label class="relative cursor-pointer"><%= radio_button_tag :pet_id, pet.id, event.pet_id == pet.id, class: "peer sr-only" %><span class="<%= chip %>"><%= pet_display_name(pet) %></span></label>
+          <% end %>
+          <label class="relative cursor-pointer"><%= radio_button_tag :pet_id, "", event.pet_id.nil?, id: "pet_id_not_sure", class: "peer sr-only" %><span class="<%= chip %>"><%= t("care_events.observations.not_sure") %></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="<%= question %>"><%= t("care_events.observations.pee") %></legend>
+        <div class="grid grid-cols-4 gap-2">
+          <% CareEvent::PEE.each do |value| %>
+            <label class="relative cursor-pointer"><%= radio_button_tag "details[pee]", value, event.details["pee"] == value, id: "details_pee_#{value}", class: "peer sr-only", data: once %><span class="<%= tile %>"><%= t("care_events.observations.pee_values.#{value}") %></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="<%= question %>"><%= t("care_events.observations.poop_count") %></legend>
+        <div class="flex flex-wrap items-center gap-2">
+          <% (0..3).each do |count| %>
+            <label class="relative cursor-pointer"><%= radio_button_tag "details[poop_count]", count, poops == count, id: "details_poop_count_#{count}", class: "peer sr-only", data: once %><span class="<%= number %>"><%= count %></span></label>
+          <% end %>
+          <% many = poops.to_i > 3 %>
+          <label class="relative cursor-pointer"><%= radio_button_tag "details[poop_count]", 4, many, id: "details_poop_count_many", class: "peer sr-only", data: once.merge(litter_form_target: "many") %><span class="<%= number %>">4+</span></label>
+          <%# After the tiles, so its number is the one that is saved. %>
+          <%= number_field_tag "details[poop_count]", many ? poops : 4, id: "details_poop_count", min: 4, max: CareEvent::MAX_POOPS, step: 1, required: true, disabled: !many,
+                "aria-label": t(".how_many_poops"), class: "#{settings_class(:field)} w-16 !px-2 !py-1 #{"hidden" unless many}", data: { litter_form_target: "count" } %>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="<%= question %>"><%= t("care_events.observations.stool") %></legend>
+        <div class="grid grid-cols-4 gap-2">
+          <% CareEvent::STOOL.each do |value| %>
+            <label class="relative cursor-pointer"><%= radio_button_tag "details[stool]", value, event.details["stool"] == value, id: "details_stool_#{value}", class: "peer sr-only", data: once %><span class="<%= tile %>"><%= t("care_events.observations.stool_values.#{value}") %></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="<%= question %>"><%= t("care_events.observations.unusual") %></legend>
+        <%= hidden_field_tag "details[unusual][]", "", id: nil %>
+        <div class="flex flex-wrap gap-2">
+          <% CareEvent::UNUSUAL.each do |value| %>
+            <label class="relative cursor-pointer"><%= check_box_tag "details[unusual][]", value, Array(event.details["unusual"]).include?(value), id: "details_unusual_#{value}", class: "peer sr-only" %><span class="<%= chip %>"><%= value == "other" ? t(".other") : t("care_events.observations.unusual_values.#{value}") %></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+      <p class="text-xs <%= settings_class(:muted) %>"><%= t(".tap_again") %> <%= t("care_events.observations.unusual_note") %></p>
+    </section>
+
+    <h2 class="<%= settings_class(:heading) %>"><%= label_tag :note, t("care_events.edit.note") %></h2>
+    <section class="<%= settings_class(:card) %> p-4">
+      <%= text_field_tag :note, event.note, maxlength: 200, class: field %>
+    </section>
+
+    <div class="mt-6 flex items-center justify-end gap-2">
+      <%= link_to t("care_spots.form.cancel"), back_path, class: "#{settings_class(:button)} px-4 py-2" %>
+      <%= form.submit t("care_events.save"), class: "#{settings_class(:primary)} cursor-pointer px-4 py-2" %>
+    </div>
+  <% end %>
+
+  <% if event.deletable_by?(Current.user) %>
+    <div class="mt-6 text-center">
+      <%= button_to t(".delete_record"), care_event_path(event), method: :delete,
+            params: request.query_parameters.slice("return_date", "return_kind", "return_subject"),
+            form: { data: { turbo_confirm: care_delete_confirm(event, zone) } }, class: settings_class(:danger_link) %>
+    </div>
+  <% end %>
+</div>

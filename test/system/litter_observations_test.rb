@@ -25,17 +25,47 @@ class LitterObservationsTest < ApplicationSystemTestCase
     assert_selector "h1", text: lands_on, wait: 10 # the first page after sign-in can be slow when the whole suite runs
   end
 
+  # The tiles' text is shown with a capital letter.
+  def tap(answer, in_question:)
+    find("fieldset", text: /\A#{Regexp.escape(in_question)}/i).find("label", text: /\A#{Regexp.escape(answer)}\z/i).click
+  end
+
+  test "tapping an answer again clears it, and 4+ asks for the number" do
+    scooped = CareEvent.create!(kind: :litter, care_spot: @box, actions: [ "scooped" ], actor: @mom, occurred_at: 20.minutes.ago, details: { pee: "few", stool: "soft" })
+    sign_in(@mom, lands_on: "Today")
+    visit edit_care_event_url(scooped, locale: LOCALE)
+
+    assert_no_selector "#details_poop_count"
+    tap "few", in_question: "Pee clumps"
+    tap "hard", in_question: "Stool"
+    tap "4+", in_question: "Poops"
+    fill_in "details_poop_count", with: "7"
+    find("label", text: "Full change").click
+    click_on "Save"
+    assert_text "Saved."
+    assert_equal({ "poop_count" => 7, "stool" => "hard" }, scooped.reload.details)
+    assert_equal %w[scooped full_change], scooped.actions
+
+    visit edit_care_event_url(scooped, locale: LOCALE)
+    assert_field "details_poop_count", with: "7"
+    tap "4+", in_question: "Poops"
+    assert_no_selector "#details_poop_count"
+    click_on "Save"
+    assert_text "Saved."
+    assert_equal({ "stool" => "hard" }, scooped.reload.details)
+  end
+
   test "a caregiver adds litter observations, the owner and the viewer see them" do
     sign_in(@mom, lands_on: "Today")
     find("##{ActionView::RecordIdentifier.dom_id(@box)}").click_on "Scooped"
     within("#care_notice") { click_on "Add details" }
 
     within("#litter_observations") do
-      select "Aji", from: "Which cat (if known)"
-      select "normal", from: "Pee clumps"
-      fill_in "Poops", with: "2"
-      select "diarrhea", from: "Stool"
-      check "blood"
+      tap "Aji", in_question: "Which cat (if known)"
+      tap "normal", in_question: "Pee clumps"
+      tap "2", in_question: "Poops"
+      tap "diarrhea", in_question: "Stool"
+      tap "blood", in_question: "Something unusual"
     end
     fill_in "Note", with: "a little blood"
     click_on "Save"

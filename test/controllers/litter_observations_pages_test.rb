@@ -28,11 +28,14 @@ class LitterObservationsPagesTest < ActionDispatch::IntegrationTest
     assert_select "##{dom_id(@scooped)} a[href='#{edit_care_event_path(@scooped, **L)}']", text: /Upstairs box: scooped\s*· Mom/
 
     get edit_care_event_url(@scooped, **L)
-    assert_select "#litter_observations select[name=pet_id] option", count: 3, message: "not sure, Aji and Umi"
-    assert_select "#litter_observations select[name=pet_id] option[value='#{pets(:two).id}']", count: 0
-    assert_select "#litter_observations select[name='details[pee]']"
-    assert_select "#litter_observations input[name='details[poop_count]']"
-    assert_select "#litter_observations select[name='details[stool]']"
+    assert_select "#litter_observations input[type=radio][name=pet_id]", count: 3, message: "Aji, Umi and not sure"
+    assert_select "#litter_observations input[name=pet_id][value='#{pets(:two).id}']", count: 0
+    assert_select "#pet_id_not_sure[checked]"
+    assert_select "#litter_observations input[type=radio][name='details[pee]']", count: 4
+    assert_select "#litter_observations input[type=radio][name='details[poop_count]']", count: 5
+    assert_select "#details_poop_count[disabled]"
+    assert_select "#litter_observations input[type=radio][name='details[stool]']", count: 4
+    assert_select "#litter_observations input[name^='details'][checked]", count: 0
     assert_select "#litter_observations input[type=checkbox][name='details[unusual][]']", count: 3
   end
 
@@ -50,6 +53,26 @@ class LitterObservationsPagesTest < ActionDispatch::IntegrationTest
     get today_url(**L)
     assert_select "##{dom_id(@scooped)}", text: /Upstairs box: scooped · Mom · Aji · pee normal · 2 poops · stool soft.*\(changed\)/m
     assert_select "##{dom_id(@scooped)} span.text-red-600.font-semibold", count: 0
+  end
+
+  test "the page shows what was saved, with the exact number above 3 poops" do
+    @scooped.update!(pet: @pet, details: { pee: "few", poop_count: 6, unusual: [ "blood" ] }, note: "messy")
+    log_in_as(@mom)
+    get edit_care_event_url(@scooped, **L)
+    assert_select "#care_action_scooped[checked]"
+    assert_select "#pet_id_#{@pet.id}[checked]"
+    assert_select "#details_pee_few[checked]"
+    assert_select "#details_poop_count_many[checked]"
+    assert_select "#details_poop_count[value='6']:not([disabled])"
+    assert_select "#details_unusual_blood[checked]"
+    assert_select "#note[value=messy]"
+  end
+
+  test "answers left out are cleared" do
+    @scooped.update!(details: { pee: "few", poop_count: 6, stool: "soft" })
+    log_in_as(@mom)
+    patch care_event_url(@scooped, **L), params: { pet_id: "", details: { unusual: [ "" ], stool: "hard" } }
+    assert_equal({ "stool" => "hard" }, @scooped.reload.details)
   end
 
   test "diarrhea or something unusual stands out in red" do

@@ -359,6 +359,14 @@
       manage: "お薬の設定"
       as_needed: "必要なときに（まだあげていません）"
       as_needed_last: "必要なときに、最後は %{when}（%{person}）"
+    litter_form:
+      when: "日時"
+      what_was_done: "したこと"
+      what_you_saw: "見たこと"
+      how_many_poops: "うんちの数"
+      other: "その他"
+      tap_again: "もう一度タップすると取り消せます。"
+      delete_record: "この記録を削除"
     observations:
       title: "トイレの観察"
       optional: "（すべて任意）"

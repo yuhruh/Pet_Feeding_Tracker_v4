@@ -127,7 +127,7 @@ class CareRecordsPagesTest < ActionDispatch::IntegrationTest
     get edit_care_event_url(@scooped, **L, **back)
     assert_select "input[type=hidden][name=return_kind][value=litter]"
     assert_select "a[href='#{household_care_records_path(**L, date: @day.iso8601, kind: 'litter', subject: "spot-#{@box.id}")}']",
-                  text: "Back to care records"
+                  text: "‹ Back to care records"
 
     patch care_event_url(@scooped, **L), params: back.merge(note: "clumpy")
     assert_redirected_to filtered

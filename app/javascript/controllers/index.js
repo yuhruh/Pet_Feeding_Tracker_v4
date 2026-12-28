@@ -106,6 +106,9 @@ application.register("range-slider", RangeSliderController)
 import RestockFormController from "controllers/restock_form_controller"
 application.register("restock-form", RestockFormController)
 
+import LitterFormController from "controllers/litter_form_controller"
+application.register("litter-form", LitterFormController)
+
 import RoutineFieldsController from "controllers/routine_fields_controller"
 application.register("routine-fields", RoutineFieldsController)
 
