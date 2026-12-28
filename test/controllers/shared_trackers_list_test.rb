@@ -7,9 +7,12 @@ class SharedTrackersListTest < ActionDispatch::IntegrationTest
     @pet = pets(:one)
     @pet.trackers.delete_all
     today = Time.current.in_time_zone(@pet.timezone).to_date
-    @meal = @pet.trackers.create!(date: today, feed_time: "08:00", food_type: "wet", brand: "Ciao", description: "Tuna", amount: 60, left_amount: 5, total_ate_amount: 55,
-                                  hungry: "eat_right_away", love: "💕 Love it So Much", come_back_to_eat: "10:30", weight: 4.6, note: "messy eater")
-    @unfinished = @pet.trackers.create!(date: today - 1, feed_time: "09:00", food_type: "kibble", brand: "Ziwi", description: "Lamb", amount: 30)
+    # A meal typed as 08:00 means the owner's clock, whichever zone the test before left on.
+    Time.use_zone(@pet.timezone) do
+      @meal = @pet.trackers.create!(date: today, feed_time: "08:00", food_type: "wet", brand: "Ciao", description: "Tuna", amount: 60, left_amount: 5, total_ate_amount: 55,
+                                    hungry: "eat_right_away", love: "💕 Love it So Much", come_back_to_eat: "10:30", weight: 4.6, note: "messy eater")
+      @unfinished = @pet.trackers.create!(date: today - 1, feed_time: "09:00", food_type: "kibble", brand: "Ziwi", description: "Lamb", amount: 30)
+    end
   end
 
   test "meals are grouped by day and show what was fed, eaten and noted" do
