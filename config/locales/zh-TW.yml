@@ -2526,20 +2526,6 @@ zh-TW:
       share_with_members: "分享給"
       share_instructions: "他們可以看到這些問題並填寫回答。只能加入有帳號的人。"
       add_member_btn: "加入"
-    show:
-      title: "門診提問詳情"
-      visit_details: "門診提問詳情"
-      visit_date: "門診日期"
-      vet_name: "獸醫姓名"
-      purpose: "看診目的"
-      consultation_time: "看診時間"
-      waiting_time: "等待時間"
-      waiting_time_note: "已包含在看診時間內"
-      question: "問題"
-      answer: "回答"
-      no_answer_yet: "尚未回答"
-      edit: "編輯此記錄"
-      back: "返回列表"
     create:
       notice: "門診提問已成功建立。"
     update:

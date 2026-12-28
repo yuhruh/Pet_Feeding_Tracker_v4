@@ -2547,20 +2547,6 @@ en:
       share_with_members: "Shared with"
       share_instructions: "They can see these questions and write the answers. Only people with an account can be added."
       add_member_btn: "Add"
-    show:
-      title: "Vet Visit Details"
-      visit_details: "Vet Visit Details"
-      visit_date: "Visit Date"
-      vet_name: "Vet's Name"
-      purpose: "Purpose"
-      consultation_time: "Consultation Time"
-      waiting_time: "Waiting Time"
-      waiting_time_note: "included in consultation time"
-      question: "Question"
-      answer: "Answer"
-      no_answer_yet: "No answer yet"
-      edit: "Edit this record"
-      back: "Back to list"
     create:
       notice: "Vet visit was successfully created."
     update:

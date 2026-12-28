@@ -2526,20 +2526,6 @@
       share_with_members: "共有相手"
       share_instructions: "質問を見て、答えを記入できます。アカウントを持っている人だけ追加できます。"
       add_member_btn: "追加"
-    show:
-      title: "獣医訪問の詳細"
-      visit_details: "獣医訪問の詳細"
-      visit_date: "訪問日"
-      vet_name: "獣医の名前"
-      purpose: "目的"
-      consultation_time: "診察時間"
-      waiting_time: "待ち時間"
-      waiting_time_note: "診察時間に含まれます"
-      question: "質問"
-      answer: "回答"
-      no_answer_yet: "回答はまだありません"
-      edit: "この記録を編集"
-      back: "一覧に戻る"
     create:
       notice: "記録が正常に作成されました。"
     update:

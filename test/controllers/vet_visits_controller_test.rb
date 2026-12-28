@@ -79,6 +79,35 @@ class VetVisitsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to pets_url(locale: I18n.default_locale)
   end
 
+  test "a visit's address goes to the list for the owner and a member" do
+    @vet_visit.members << @non_owner
+    [ @owner, @non_owner ].each do |user|
+      log_in_as(user)
+      get pet_vet_visit_url(@pet, @vet_visit)
+      assert_redirected_to pet_vet_visits_url(@pet, locale: I18n.default_locale)
+      follow_redirect!
+      assert_response :success
+    end
+  end
+
+  test "a visit's address turns away someone it isn't shared with" do
+    log_in_as(@non_owner)
+    get pet_vet_visit_url(@pet, @vet_visit)
+    assert_redirected_to pets_url(locale: I18n.default_locale)
+    assert_equal I18n.t("vet_visits.unauthorized"), flash[:alert]
+  end
+
+  test "switching language after an edit that didn't save goes to the list in that language" do
+    log_in_as(@owner)
+    patch pet_vet_visit_url(@pet, @vet_visit), params: { vet_visit: { question: "" } }
+    assert_response :unprocessable_entity
+    link = pet_vet_visit_path(@pet, @vet_visit, locale: :ja)
+    assert_select "a[href='#{link}']"
+
+    get link
+    assert_redirected_to pet_vet_visits_url(@pet, locale: :ja)
+  end
+
   test "member can update answer but not question or visit details" do
     @vet_visit.members << @non_owner
     log_in_as(@non_owner)

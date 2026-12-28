@@ -23,7 +23,10 @@ class VetVisitsController < ApplicationController
   def index
   end
 
+  # A visit has no page of its own: the list shows all of it. Its address still gets
+  # opened, by old bookmarks and by the language links after an edit that didn't save.
   def show
+    redirect_to pet_vet_visits_path(@pet)
   end
 
   def new

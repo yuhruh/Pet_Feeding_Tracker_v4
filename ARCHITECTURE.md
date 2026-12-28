@@ -343,7 +343,7 @@ Built in checkpoints A–J of [HOUSEHOLDS_CAREGIVER_PLAN.md](docs/plans/HOUSEHOL
 | GET | `…/vet_visits` | `index` | ✅ owner, or member (sees only visits they belong to) | Question list grouped by visit |
 | GET | `…/vet_visits/new` | `new` | ✅ owner | New question form |
 | POST | `…/vet_visits` | `create` | ✅ owner | Create question and set members from `member_emails[]` |
-| GET | `…/vet_visits/:id` | `show` | ✅ owner or member | View |
+| GET | `…/vet_visits/:id` | `show` | ✅ owner or member | Redirects to the list |
 | GET | `…/vet_visits/:id/edit` | `edit` | ✅ owner or member | Edit form |
 | PATCH/PUT | `…/vet_visits/:id` | `update` | ✅ owner (all fields and members) or member (`answer` only) | Update |
 | DELETE | `…/vet_visits/:id` | `destroy` | ✅ owner | Delete |
