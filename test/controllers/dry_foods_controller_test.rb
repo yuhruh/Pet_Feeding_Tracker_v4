@@ -24,6 +24,23 @@ class DryFoodsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to dry_foods_url
   end
 
+  test "a bag's address goes to the list, and still gives the meal form its details" do
+    get dry_food_url(@dry_food)
+    assert_redirected_to dry_foods_url
+
+    get dry_food_url(@dry_food, format: :json)
+    assert_response :success
+    assert_equal @dry_food.brand, response.parsed_body["brand"]
+  end
+
+  test "someone else's bag stays hidden at its address" do
+    get dry_food_url(dry_foods(:two))
+    assert_redirected_to dry_foods_url
+    assert_equal I18n.t("dry_foods.not_found"), flash[:alert]
+    get dry_food_url(dry_foods(:two), format: :json)
+    assert_response :not_found
+  end
+
   test "should destroy dry_food" do
     assert_difference("DryFood.count", -1) do
       delete dry_food_url(@dry_food)

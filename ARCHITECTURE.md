@@ -356,7 +356,7 @@ Built in checkpoints A–J of [HOUSEHOLDS_CAREGIVER_PLAN.md](docs/plans/HOUSEHOL
 | GET | `/dry_foods` | `index` | ✅ | HTML, JSON | Inventory list with run-out prediction |
 | GET | `/dry_foods/new` | `new` | ✅ | HTML | New bag form |
 | POST | `/dry_foods` | `create` | ✅ | HTML, JSON | Add bag (`left_amount` initialized to `amount`) |
-| GET | `/dry_foods/:id` | `show` | ✅ | HTML, JSON | One bag |
+| GET | `/dry_foods/:id` | `show` | ✅ | JSON | One bag, for the meal form (HTML redirects to the list) |
 | DELETE | `/dry_foods/:id` | `destroy` | ✅ | HTML, JSON | Delete bag (linked trackers get `dry_food_id = NULL`) |
 | GET | `/dry_foods/:id/restock` | `restock` | ✅ | HTML | Restock form |
 | PATCH | `/dry_foods/:id/restock` | `restock` | ✅ | HTML | Apply restock |

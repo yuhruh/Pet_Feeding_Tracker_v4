@@ -1017,16 +1017,6 @@ zh-TW:
       notice: "已封存 %{name}。"
     unarchive:
       notice: "%{name} 已回到庫存。"
-    dry_food:
-      brand: "品牌"
-      food_type: "食物類型"
-      description: "說明"
-      amount: "份量（克）"
-      used_amount: "已使用份量（克）"
-      average_used_amount: "平均已使用份量（克）"
-      total_ate_amount: "總進食量"
-      left_amount: "剩餘份量"
-      days_remaining: "剩餘天數"
     form:
       bought_before: "以前買過"
       bought_before_hint: "點一下就會自動填好表單。"
@@ -1038,10 +1028,6 @@ zh-TW:
       freeze_dried: "凍乾"
       description_hint: "照商品的名稱填，包含口味；飼料比價會用它找這一包。"
       quick_sizes: "常見容量"
-    edit:
-      title: "編輯乾糧"
-      show: "顯示此乾糧"
-      back: "返回乾糧"
     index:
       archive: "封存"
       archived:
@@ -1082,13 +1068,6 @@ zh-TW:
       back: "乾糧庫存"
       subline: "從這包餵的每一餐都會扣掉剩下的量。"
       cancel: "取消"
-    show:
-      title: 顯示乾糧"
-      header: "顯示乾糧"
-      edit: "編輯此乾糧"
-      back: "返回乾糧"
-      destroy: "刪除此乾糧"
-      confirm: "您確定嗎？"
     create:
       bought_again: "已再買一次：這包回到庫存了。"
       notice: "乾糧已成功建立。"

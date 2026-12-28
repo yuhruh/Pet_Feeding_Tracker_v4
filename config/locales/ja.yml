@@ -1017,16 +1017,6 @@
       notice: "%{name} をアーカイブしました。"
     unarchive:
       notice: "%{name} が在庫に戻りました。"
-    dry_food:
-      brand: "ブランド"
-      food_type: "食事の種類"
-      description: "説明"
-      amount: "量（g）"
-      used_amount: "使用量（g）"
-      average_used_amount: "平均使用量（g）"
-      total_ate_amount: "総食事量"
-      left_amount: "残量"
-      days_remaining: "残り日数"
     form:
       bought_before: "前に買ったもの"
       bought_before_hint: "タップするとフォームに入力されます。"
@@ -1038,10 +1028,6 @@
       freeze_dried: "フリーズドライ"
       description_hint: "売られている名前で、味も入れてください。フードの価格調べで袋を探すのに使います。"
       quick_sizes: "よくある容量"
-    edit:
-      title: "ドライフードの編集"
-      show: "このドライフードを表示"
-      back: "ドライフードに戻る"
     index:
       archive: "アーカイブ"
       archived:
@@ -1082,13 +1068,6 @@
       back: "ドライフードの在庫"
       subline: "この袋から与えた食事の分だけ、残りが減ります。"
       cancel: "キャンセル"
-    show:
-      title: "ドライフードの表示"
-      header: "ドライフードの表示"
-      edit: "このドライフードを編集"
-      back: "ドライフードに戻る"
-      destroy: "このドライフードを破棄"
-      confirm: "よろしいですか？"
     create:
       bought_again: "また買いました：袋が在庫に戻りました。"
       notice: "ドライフードは正常に作成されました。"

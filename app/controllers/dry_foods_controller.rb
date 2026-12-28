@@ -16,10 +16,11 @@ class DryFoodsController < ApplicationController
     end
   end
 
-  # GET /dry_foods/1 or /dry_foods/1.json
+  # GET /dry_foods/1.json, which the meal form reads. A bag has no page of its own:
+  # its card on the list says everything.
   def show
     respond_to do |format|
-      format.html
+      format.html { redirect_to dry_foods_path }
       format.json { render json: @dry_food }
     end
   end
