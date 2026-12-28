@@ -20,6 +20,12 @@ class ApplicationHelperTest < ActionView::TestCase
     assert_match "calendar_icon", emoji_icon("📅")
   end
 
+  test "the household page's emoji are pictures" do
+    { "📏" => "unit_icon", "📋" => "view_change_records_icon", "⬇️" => "csv_download_icon", "🤝" => "handover_icon" }.each do |emoji, picture|
+      assert_match picture, emoji_icon(emoji)
+    end
+  end
+
   test "the temperature and time zone emoji are pictures" do
     { "📍" => "location_pin_icon", "🌡️" => "thermometer_icon", "❄️" => "cool_icon", "☀️" => "warm_icon", "🕒" => "timezone_icon" }.each do |emoji, picture|
       assert_match picture, emoji_icon(emoji)

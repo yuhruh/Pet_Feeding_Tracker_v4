@@ -19,7 +19,7 @@
       <% if Current.user.owned_household %>
         <% [ [ "layouts.navigation.household_settings", household_path ], [ "layouts.navigation.household_care_records", household_care_records_path ] ].each do |key, path| %>
           <% icon, label = t(key).split(" ", 2) %>
-          <%= link_to path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true"><%= icon %></span><%= label %><% end %>
+          <%= link_to path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true"><%= emoji_icon(icon) %></span><%= label %><% end %>
         <% end %>
       <% end %>
       <div class="<%= NavigationHelper::NAV_DIVIDER %>"></div>

@@ -152,14 +152,14 @@
   <ul id="care_records" class="<%= settings_class(:group) %>">
     <li>
       <%= link_to household_care_records_path, class: settings_class(:row_link) do %>
-        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">📋</span>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon("📋") %></span>
         <span class="min-w-0 flex-1"><span class="block font-medium"><%= t(".view_care_records") %></span><span class="block text-xs <%= settings_class(:muted) %>"><%= t(".care_records_explanation") %></span></span>
         <span class="text-slate-400" aria-hidden="true">›</span>
       <% end %>
     </li>
     <li>
       <%= link_to household_care_records_path(format: :csv), data: { turbo: false }, class: settings_class(:row_link) do %>
-        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">⬇️</span>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon("⬇️") %></span>
         <span class="min-w-0 flex-1"><span class="block font-medium"><%= t(".download_care_records") %></span><span class="block text-xs <%= settings_class(:muted) %>"><%= t(".download_hint") %></span></span>
       <% end %>
     </li>
@@ -171,7 +171,7 @@
     <ul id="transfer" class="<%= settings_class(:group) %>">
       <li>
         <%= link_to new_household_ownership_transfer_path, class: settings_class(:row_link) do %>
-          <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">🤝</span>
+          <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon("🤝") %></span>
           <span class="min-w-0 flex-1"><span class="block font-medium"><%= t(".hand_over") %></span><span class="block text-xs <%= settings_class(:muted) %>"><%= t(".hand_over_hint") %></span></span>
           <span class="text-slate-400" aria-hidden="true">›</span>
         <% end %>
@@ -180,7 +180,7 @@
   <% else %>
     <section id="transfer" class="<%= settings_class(:group) %>">
       <div class="px-5 py-3.5">
-        <h3 class="font-medium"><span aria-hidden="true">🤝</span> <%= t(".transfer") %></h3>
+        <h3 class="font-medium"><span aria-hidden="true"><%= emoji_icon("🤝") %></span> <%= t(".transfer") %></h3>
         <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".transfer_explanation", **words) %></p>
         <% if @pending_transfer %>
           <div class="flex items-center justify-between gap-2 text-sm">

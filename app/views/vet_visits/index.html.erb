@@ -49,7 +49,7 @@
               <div data-bulk-edit-target="viewState" class="px-5 py-3">
                 <div class="flex flex-wrap gap-1.5">
                   <% if info.vet_name.present? %><span class="<%= plain_chip %>"><span aria-hidden="true">👩‍⚕️</span> <%= info.vet_name %></span><% end %>
-                  <% if info.purpose.present? %><span class="<%= amber_chip %>"><span aria-hidden="true">📋</span> <%= t("vet_visits.purpose_options.#{info.purpose}") %></span><% end %>
+                  <% if info.purpose.present? %><span class="<%= amber_chip %>"><span aria-hidden="true"><%= emoji_icon("📋") %></span> <%= t("vet_visits.purpose_options.#{info.purpose}") %></span><% end %>
                   <% if info.consultation_time.present? %><span class="<%= plain_chip %>"><span aria-hidden="true">⏱️</span> <%= t('.duration_chip', count: info.consultation_time) %></span><% end %>
                   <% if info.waiting_time.present? %><span class="<%= plain_chip %>"><span aria-hidden="true">⏳</span> <%= t('.waiting_chip', count: info.waiting_time) %></span><% end %>
                 </div>

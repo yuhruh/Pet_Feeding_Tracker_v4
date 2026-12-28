@@ -35,7 +35,7 @@
     <% if undo_zone && undo_zone != shown %><div class="basis-full pl-10"><%= render "weather/undo_box", change: undo_zone %></div><% end %>
   </div>
   <div class="<%= settings_class(:row) %>">
-    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">📏</span>
+    <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon("📏") %></span>
     <span class="min-w-0 flex-1"><span class="block font-medium"><%= t("weather.unit") %></span><span class="block text-xs <%= settings_class(:muted) %>"><%= t(household.fahrenheit? ? "weather.fahrenheit" : "weather.celsius") %></span></span>
     <span class="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-900/60" role="group" aria-label="<%= t("weather.unit") %>">
       <% { "C" => !household.fahrenheit?, "F" => household.fahrenheit? }.each do |unit, on| %>

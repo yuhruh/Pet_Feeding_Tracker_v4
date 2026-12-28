@@ -2,7 +2,7 @@
 <% columns = %w[date feed_time food_type brand description amount hungry] %>
 <% example = [ "2026-01-14", "19:50, 21:46, ", "Wet", "ciao", "IMC-222 果凍杯 鮪魚+雞肉+干貝 x3", "105", "💖 Yes, eat right away" ] %>
 <section id="import_format" class="mt-4 <%= settings_class(:card) %> p-5">
-  <h2 class="mb-2 font-semibold"><%= t("doc_page.import_guide_title") %></h2>
+  <h2 class="mb-2 font-semibold"><%= emoji_label(t("doc_page.import_guide_title")) %></h2>
   <p class="text-sm <%= settings_class(:muted) %>"><%= t("doc_page.import_guide_description") %></p>
   <p class="mt-2 text-sm <%= settings_class(:muted) %>"><%= t("doc_page.import_format_note") %></p>
 

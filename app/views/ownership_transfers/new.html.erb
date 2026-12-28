@@ -2,7 +2,7 @@
 <% words = household_pet_words(@household) %>
 <div id="hand_over" class="mx-auto w-full max-w-lg px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100">
   <%= web_back_link "‹ #{t('.back')}", household_path(anchor: "transfer"), class: "text-sm #{settings_class(:muted)} hover:underline" %>
-  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true">🤝</span> <%= t(".title") %></h1>
+  <h1 class="mt-2 text-2xl font-bold"><span aria-hidden="true"><%= emoji_icon("🤝") %></span> <%= t(".title") %></h1>
   <p class="text-sm <%= settings_class(:muted) %>"><%= t(".subline", **words) %></p>
 
   <h2 class="<%= settings_class(:heading) %>"><%= t(".how_it_works") %></h2>
