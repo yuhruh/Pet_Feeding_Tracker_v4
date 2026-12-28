@@ -24,7 +24,7 @@
       <% end %>
       <div class="<%= NavigationHelper::NAV_DIVIDER %>"></div>
       <% if Current.user.admin? %>
-        <%= link_to stats_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">📊</span><%= t("#{b}.stats") %><% end %>
+        <%= link_to stats_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true"><%= emoji_icon("📊") %></span><%= t("#{b}.stats") %><% end %>
       <% end %>
       <%= link_to doc_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">📖</span><%= t("#{b}.guide") %><% end %>
       <%= link_to about_path, class: NavigationHelper::NAV_ITEM do %><span aria-hidden="true">🐱</span><%= t("#{b}.about_app") %><% end %>

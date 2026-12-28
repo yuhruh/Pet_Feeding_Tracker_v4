@@ -55,6 +55,9 @@ class StatsControllerTest < ActionDispatch::IntegrationTest
     get users_path
     assert_select "#nav-account a[href='#{stats_path}']"
     assert_select "#sheet-more a[href='#{stats_path}']"
+    assert_select "a[href='#{stats_path}'] img[src*=analytics_icon]", 2
+    get stats_path
+    assert_select "#stats img[src*=analytics_icon]", 1
   end
 
   test "an unconfirmed address, the demo account, or an empty setting is no admin" do
