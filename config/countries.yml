@@ -1,0 +1,1236 @@
+# Country names and time zones (Country). Names: Intl.DisplayNames; zones: the tz database's zone.tab.
+"AD":
+  en: "Andorra"
+  zh-TW: "安道爾"
+  ja: "アンドラ"
+  zones: ["Europe/Andorra"]
+"AE":
+  en: "United Arab Emirates"
+  zh-TW: "阿拉伯聯合大公國"
+  ja: "アラブ首長国連邦"
+  zones: ["Asia/Dubai"]
+"AF":
+  en: "Afghanistan"
+  zh-TW: "阿富汗"
+  ja: "アフガニスタン"
+  zones: ["Asia/Kabul"]
+"AG":
+  en: "Antigua & Barbuda"
+  zh-TW: "安地卡及巴布達"
+  ja: "アンティグア・バーブーダ"
+  zones: ["America/Antigua"]
+"AI":
+  en: "Anguilla"
+  zh-TW: "安奎拉"
+  ja: "アンギラ"
+  zones: ["America/Anguilla"]
+"AL":
+  en: "Albania"
+  zh-TW: "阿爾巴尼亞"
+  ja: "アルバニア"
+  zones: ["Europe/Tirane"]
+"AM":
+  en: "Armenia"
+  zh-TW: "亞美尼亞"
+  ja: "アルメニア"
+  zones: ["Asia/Yerevan"]
+"AO":
+  en: "Angola"
+  zh-TW: "安哥拉"
+  ja: "アンゴラ"
+  zones: ["Africa/Luanda"]
+"AQ":
+  en: "Antarctica"
+  zh-TW: "南極洲"
+  ja: "南極"
+  zones: ["Antarctica/McMurdo", "Antarctica/Casey", "Antarctica/Davis", "Antarctica/DumontDUrville", "Antarctica/Mawson", "Antarctica/Palmer", "Antarctica/Rothera", "Antarctica/Syowa", "Antarctica/Troll", "Antarctica/Vostok"]
+"AR":
+  en: "Argentina"
+  zh-TW: "阿根廷"
+  ja: "アルゼンチン"
+  zones: ["America/Argentina/Buenos_Aires", "America/Argentina/Cordoba", "America/Argentina/Salta", "America/Argentina/Jujuy", "America/Argentina/Tucuman", "America/Argentina/Catamarca", "America/Argentina/La_Rioja", "America/Argentina/San_Juan", "America/Argentina/Mendoza", "America/Argentina/San_Luis", "America/Argentina/Rio_Gallegos", "America/Argentina/Ushuaia"]
+"AS":
+  en: "American Samoa"
+  zh-TW: "美屬薩摩亞"
+  ja: "米領サモア"
+  zones: ["Pacific/Pago_Pago"]
+"AT":
+  en: "Austria"
+  zh-TW: "奧地利"
+  ja: "オーストリア"
+  zones: ["Europe/Vienna"]
+"AU":
+  en: "Australia"
+  zh-TW: "澳洲"
+  ja: "オーストラリア"
+  zones: ["Australia/Lord_Howe", "Antarctica/Macquarie", "Australia/Hobart", "Australia/Melbourne", "Australia/Sydney", "Australia/Broken_Hill", "Australia/Brisbane", "Australia/Lindeman", "Australia/Adelaide", "Australia/Darwin", "Australia/Perth", "Australia/Eucla"]
+"AW":
+  en: "Aruba"
+  zh-TW: "荷屬阿魯巴"
+  ja: "アルバ"
+  zones: ["America/Aruba"]
+"AX":
+  en: "Åland Islands"
+  zh-TW: "奧蘭群島"
+  ja: "オーランド諸島"
+  zones: ["Europe/Mariehamn"]
+"AZ":
+  en: "Azerbaijan"
+  zh-TW: "亞塞拜然"
+  ja: "アゼルバイジャン"
+  zones: ["Asia/Baku"]
+"BA":
+  en: "Bosnia & Herzegovina"
+  zh-TW: "波士尼亞與赫塞哥維納"
+  ja: "ボスニア・ヘルツェゴビナ"
+  zones: ["Europe/Sarajevo"]
+"BB":
+  en: "Barbados"
+  zh-TW: "巴貝多"
+  ja: "バルバドス"
+  zones: ["America/Barbados"]
+"BD":
+  en: "Bangladesh"
+  zh-TW: "孟加拉"
+  ja: "バングラデシュ"
+  zones: ["Asia/Dhaka"]
+"BE":
+  en: "Belgium"
+  zh-TW: "比利時"
+  ja: "ベルギー"
+  zones: ["Europe/Brussels"]
+"BF":
+  en: "Burkina Faso"
+  zh-TW: "布吉納法索"
+  ja: "ブルキナファソ"
+  zones: ["Africa/Ouagadougou"]
+"BG":
+  en: "Bulgaria"
+  zh-TW: "保加利亞"
+  ja: "ブルガリア"
+  zones: ["Europe/Sofia"]
+"BH":
+  en: "Bahrain"
+  zh-TW: "巴林"
+  ja: "バーレーン"
+  zones: ["Asia/Bahrain"]
+"BI":
+  en: "Burundi"
+  zh-TW: "蒲隆地"
+  ja: "ブルンジ"
+  zones: ["Africa/Bujumbura"]
+"BJ":
+  en: "Benin"
+  zh-TW: "貝南"
+  ja: "ベナン"
+  zones: ["Africa/Porto-Novo"]
+"BL":
+  en: "St. Barthélemy"
+  zh-TW: "聖巴瑟米"
+  ja: "サン・バルテルミー"
+  zones: ["America/St_Barthelemy"]
+"BM":
+  en: "Bermuda"
+  zh-TW: "百慕達"
+  ja: "バミューダ"
+  zones: ["Atlantic/Bermuda"]
+"BN":
+  en: "Brunei"
+  zh-TW: "汶萊"
+  ja: "ブルネイ"
+  zones: ["Asia/Brunei"]
+"BO":
+  en: "Bolivia"
+  zh-TW: "玻利維亞"
+  ja: "ボリビア"
+  zones: ["America/La_Paz"]
+"BQ":
+  en: "Caribbean Netherlands"
+  zh-TW: "荷蘭加勒比區"
+  ja: "オランダ領カリブ"
+  zones: ["America/Kralendijk"]
+"BR":
+  en: "Brazil"
+  zh-TW: "巴西"
+  ja: "ブラジル"
+  zones: ["America/Noronha", "America/Belem", "America/Fortaleza", "America/Recife", "America/Araguaina", "America/Maceio", "America/Bahia", "America/Sao_Paulo", "America/Campo_Grande", "America/Cuiaba", "America/Santarem", "America/Porto_Velho", "America/Boa_Vista", "America/Manaus", "America/Eirunepe", "America/Rio_Branco"]
+"BS":
+  en: "Bahamas"
+  zh-TW: "巴哈馬"
+  ja: "バハマ"
+  zones: ["America/Nassau"]
+"BT":
+  en: "Bhutan"
+  zh-TW: "不丹"
+  ja: "ブータン"
+  zones: ["Asia/Thimphu"]
+"BW":
+  en: "Botswana"
+  zh-TW: "波札那"
+  ja: "ボツワナ"
+  zones: ["Africa/Gaborone"]
+"BY":
+  en: "Belarus"
+  zh-TW: "白俄羅斯"
+  ja: "ベラルーシ"
+  zones: ["Europe/Minsk"]
+"BZ":
+  en: "Belize"
+  zh-TW: "貝里斯"
+  ja: "ベリーズ"
+  zones: ["America/Belize"]
+"CA":
+  en: "Canada"
+  zh-TW: "加拿大"
+  ja: "カナダ"
+  zones: ["America/St_Johns", "America/Halifax", "America/Glace_Bay", "America/Moncton", "America/Goose_Bay", "America/Blanc-Sablon", "America/Toronto", "America/Iqaluit", "America/Atikokan", "America/Winnipeg", "America/Resolute", "America/Rankin_Inlet", "America/Regina", "America/Swift_Current", "America/Edmonton", "America/Cambridge_Bay", "America/Inuvik", "America/Vancouver", "America/Creston", "America/Dawson_Creek", "America/Fort_Nelson", "America/Whitehorse", "America/Dawson"]
+"CC":
+  en: "Cocos (Keeling) Islands"
+  zh-TW: "科克斯（基靈）群島"
+  ja: "ココス(キーリング)諸島"
+  zones: ["Indian/Cocos"]
+"CD":
+  en: "Congo - Kinshasa"
+  zh-TW: "剛果（金夏沙）"
+  ja: "コンゴ民主共和国(キンシャサ)"
+  zones: ["Africa/Kinshasa", "Africa/Lubumbashi"]
+"CF":
+  en: "Central African Republic"
+  zh-TW: "中非共和國"
+  ja: "中央アフリカ共和国"
+  zones: ["Africa/Bangui"]
+"CG":
+  en: "Congo - Brazzaville"
+  zh-TW: "剛果（布拉薩）"
+  ja: "コンゴ共和国(ブラザビル)"
+  zones: ["Africa/Brazzaville"]
+"CH":
+  en: "Switzerland"
+  zh-TW: "瑞士"
+  ja: "スイス"
+  zones: ["Europe/Zurich"]
+"CI":
+  en: "Côte d’Ivoire"
+  zh-TW: "象牙海岸"
+  ja: "コートジボワール"
+  zones: ["Africa/Abidjan"]
+"CK":
+  en: "Cook Islands"
+  zh-TW: "庫克群島"
+  ja: "クック諸島"
+  zones: ["Pacific/Rarotonga"]
+"CL":
+  en: "Chile"
+  zh-TW: "智利"
+  ja: "チリ"
+  zones: ["America/Santiago", "America/Coyhaique", "America/Punta_Arenas", "Pacific/Easter"]
+"CM":
+  en: "Cameroon"
+  zh-TW: "喀麥隆"
+  ja: "カメルーン"
+  zones: ["Africa/Douala"]
+"CN":
+  en: "China"
+  zh-TW: "中國"
+  ja: "中国"
+  zones: ["Asia/Shanghai", "Asia/Urumqi"]
+"CO":
+  en: "Colombia"
+  zh-TW: "哥倫比亞"
+  ja: "コロンビア"
+  zones: ["America/Bogota"]
+"CR":
+  en: "Costa Rica"
+  zh-TW: "哥斯大黎加"
+  ja: "コスタリカ"
+  zones: ["America/Costa_Rica"]
+"CU":
+  en: "Cuba"
+  zh-TW: "古巴"
+  ja: "キューバ"
+  zones: ["America/Havana"]
+"CV":
+  en: "Cape Verde"
+  zh-TW: "維德角"
+  ja: "カーボベルデ"
+  zones: ["Atlantic/Cape_Verde"]
+"CW":
+  en: "Curaçao"
+  zh-TW: "庫拉索"
+  ja: "キュラソー"
+  zones: ["America/Curacao"]
+"CX":
+  en: "Christmas Island"
+  zh-TW: "聖誕島"
+  ja: "クリスマス島"
+  zones: ["Indian/Christmas"]
+"CY":
+  en: "Cyprus"
+  zh-TW: "賽普勒斯"
+  ja: "キプロス"
+  zones: ["Asia/Nicosia", "Asia/Famagusta"]
+"CZ":
+  en: "Czechia"
+  zh-TW: "捷克"
+  ja: "チェコ"
+  zones: ["Europe/Prague"]
+"DE":
+  en: "Germany"
+  zh-TW: "德國"
+  ja: "ドイツ"
+  zones: ["Europe/Berlin", "Europe/Busingen"]
+"DJ":
+  en: "Djibouti"
+  zh-TW: "吉布地"
+  ja: "ジブチ"
+  zones: ["Africa/Djibouti"]
+"DK":
+  en: "Denmark"
+  zh-TW: "丹麥"
+  ja: "デンマーク"
+  zones: ["Europe/Copenhagen"]
+"DM":
+  en: "Dominica"
+  zh-TW: "多米尼克"
+  ja: "ドミニカ国"
+  zones: ["America/Dominica"]
+"DO":
+  en: "Dominican Republic"
+  zh-TW: "多明尼加共和國"
+  ja: "ドミニカ共和国"
+  zones: ["America/Santo_Domingo"]
+"DZ":
+  en: "Algeria"
+  zh-TW: "阿爾及利亞"
+  ja: "アルジェリア"
+  zones: ["Africa/Algiers"]
+"EC":
+  en: "Ecuador"
+  zh-TW: "厄瓜多"
+  ja: "エクアドル"
+  zones: ["America/Guayaquil", "Pacific/Galapagos"]
+"EE":
+  en: "Estonia"
+  zh-TW: "愛沙尼亞"
+  ja: "エストニア"
+  zones: ["Europe/Tallinn"]
+"EG":
+  en: "Egypt"
+  zh-TW: "埃及"
+  ja: "エジプト"
+  zones: ["Africa/Cairo"]
+"EH":
+  en: "Western Sahara"
+  zh-TW: "西撒哈拉"
+  ja: "西サハラ"
+  zones: ["Africa/El_Aaiun"]
+"ER":
+  en: "Eritrea"
+  zh-TW: "厄利垂亞"
+  ja: "エリトリア"
+  zones: ["Africa/Asmara"]
+"ES":
+  en: "Spain"
+  zh-TW: "西班牙"
+  ja: "スペイン"
+  zones: ["Europe/Madrid", "Africa/Ceuta", "Atlantic/Canary"]
+"ET":
+  en: "Ethiopia"
+  zh-TW: "衣索比亞"
+  ja: "エチオピア"
+  zones: ["Africa/Addis_Ababa"]
+"FI":
+  en: "Finland"
+  zh-TW: "芬蘭"
+  ja: "フィンランド"
+  zones: ["Europe/Helsinki"]
+"FJ":
+  en: "Fiji"
+  zh-TW: "斐濟"
+  ja: "フィジー"
+  zones: ["Pacific/Fiji"]
+"FK":
+  en: "Falkland Islands"
+  zh-TW: "福克蘭群島"
+  ja: "フォークランド諸島"
+  zones: ["Atlantic/Stanley"]
+"FM":
+  en: "Micronesia"
+  zh-TW: "密克羅尼西亞"
+  ja: "ミクロネシア連邦"
+  zones: ["Pacific/Chuuk", "Pacific/Pohnpei", "Pacific/Kosrae"]
+"FO":
+  en: "Faroe Islands"
+  zh-TW: "法羅群島"
+  ja: "フェロー諸島"
+  zones: ["Atlantic/Faroe"]
+"FR":
+  en: "France"
+  zh-TW: "法國"
+  ja: "フランス"
+  zones: ["Europe/Paris"]
+"GA":
+  en: "Gabon"
+  zh-TW: "加彭"
+  ja: "ガボン"
+  zones: ["Africa/Libreville"]
+"GB":
+  en: "United Kingdom"
+  zh-TW: "英國"
+  ja: "イギリス"
+  zones: ["Europe/London"]
+"GD":
+  en: "Grenada"
+  zh-TW: "格瑞那達"
+  ja: "グレナダ"
+  zones: ["America/Grenada"]
+"GE":
+  en: "Georgia"
+  zh-TW: "喬治亞"
+  ja: "ジョージア"
+  zones: ["Asia/Tbilisi"]
+"GF":
+  en: "French Guiana"
+  zh-TW: "法屬圭亞那"
+  ja: "仏領ギアナ"
+  zones: ["America/Cayenne"]
+"GG":
+  en: "Guernsey"
+  zh-TW: "根息"
+  ja: "ガーンジー"
+  zones: ["Europe/Guernsey"]
+"GH":
+  en: "Ghana"
+  zh-TW: "迦納"
+  ja: "ガーナ"
+  zones: ["Africa/Accra"]
+"GI":
+  en: "Gibraltar"
+  zh-TW: "直布羅陀"
+  ja: "ジブラルタル"
+  zones: ["Europe/Gibraltar"]
+"GL":
+  en: "Greenland"
+  zh-TW: "格陵蘭"
+  ja: "グリーンランド"
+  zones: ["America/Nuuk", "America/Danmarkshavn", "America/Scoresbysund", "America/Thule"]
+"GM":
+  en: "Gambia"
+  zh-TW: "甘比亞"
+  ja: "ガンビア"
+  zones: ["Africa/Banjul"]
+"GN":
+  en: "Guinea"
+  zh-TW: "幾內亞"
+  ja: "ギニア"
+  zones: ["Africa/Conakry"]
+"GP":
+  en: "Guadeloupe"
+  zh-TW: "瓜地洛普"
+  ja: "グアドループ"
+  zones: ["America/Guadeloupe"]
+"GQ":
+  en: "Equatorial Guinea"
+  zh-TW: "赤道幾內亞"
+  ja: "赤道ギニア"
+  zones: ["Africa/Malabo"]
+"GR":
+  en: "Greece"
+  zh-TW: "希臘"
+  ja: "ギリシャ"
+  zones: ["Europe/Athens"]
+"GS":
+  en: "South Georgia & South Sandwich Islands"
+  zh-TW: "南喬治亞與南三明治群島"
+  ja: "サウスジョージア・サウスサンドウィッチ諸島"
+  zones: ["Atlantic/South_Georgia"]
+"GT":
+  en: "Guatemala"
+  zh-TW: "瓜地馬拉"
+  ja: "グアテマラ"
+  zones: ["America/Guatemala"]
+"GU":
+  en: "Guam"
+  zh-TW: "關島"
+  ja: "グアム"
+  zones: ["Pacific/Guam"]
+"GW":
+  en: "Guinea-Bissau"
+  zh-TW: "幾內亞比索"
+  ja: "ギニアビサウ"
+  zones: ["Africa/Bissau"]
+"GY":
+  en: "Guyana"
+  zh-TW: "蓋亞那"
+  ja: "ガイアナ"
+  zones: ["America/Guyana"]
+"HK":
+  en: "Hong Kong SAR China"
+  zh-TW: "中國香港特別行政區"
+  ja: "中華人民共和国香港特別行政区"
+  zones: ["Asia/Hong_Kong"]
+"HN":
+  en: "Honduras"
+  zh-TW: "宏都拉斯"
+  ja: "ホンジュラス"
+  zones: ["America/Tegucigalpa"]
+"HR":
+  en: "Croatia"
+  zh-TW: "克羅埃西亞"
+  ja: "クロアチア"
+  zones: ["Europe/Zagreb"]
+"HT":
+  en: "Haiti"
+  zh-TW: "海地"
+  ja: "ハイチ"
+  zones: ["America/Port-au-Prince"]
+"HU":
+  en: "Hungary"
+  zh-TW: "匈牙利"
+  ja: "ハンガリー"
+  zones: ["Europe/Budapest"]
+"ID":
+  en: "Indonesia"
+  zh-TW: "印尼"
+  ja: "インドネシア"
+  zones: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"]
+"IE":
+  en: "Ireland"
+  zh-TW: "愛爾蘭"
+  ja: "アイルランド"
+  zones: ["Europe/Dublin"]
+"IL":
+  en: "Israel"
+  zh-TW: "以色列"
+  ja: "イスラエル"
+  zones: ["Asia/Jerusalem"]
+"IM":
+  en: "Isle of Man"
+  zh-TW: "曼島"
+  ja: "マン島"
+  zones: ["Europe/Isle_of_Man"]
+"IN":
+  en: "India"
+  zh-TW: "印度"
+  ja: "インド"
+  zones: ["Asia/Kolkata"]
+"IO":
+  en: "British Indian Ocean Territory"
+  zh-TW: "英屬印度洋領地"
+  ja: "英領インド洋地域"
+  zones: ["Indian/Chagos"]
+"IQ":
+  en: "Iraq"
+  zh-TW: "伊拉克"
+  ja: "イラク"
+  zones: ["Asia/Baghdad"]
+"IR":
+  en: "Iran"
+  zh-TW: "伊朗"
+  ja: "イラン"
+  zones: ["Asia/Tehran"]
+"IS":
+  en: "Iceland"
+  zh-TW: "冰島"
+  ja: "アイスランド"
+  zones: ["Atlantic/Reykjavik"]
+"IT":
+  en: "Italy"
+  zh-TW: "義大利"
+  ja: "イタリア"
+  zones: ["Europe/Rome"]
+"JE":
+  en: "Jersey"
+  zh-TW: "澤西島"
+  ja: "ジャージー"
+  zones: ["Europe/Jersey"]
+"JM":
+  en: "Jamaica"
+  zh-TW: "牙買加"
+  ja: "ジャマイカ"
+  zones: ["America/Jamaica"]
+"JO":
+  en: "Jordan"
+  zh-TW: "約旦"
+  ja: "ヨルダン"
+  zones: ["Asia/Amman"]
+"JP":
+  en: "Japan"
+  zh-TW: "日本"
+  ja: "日本"
+  zones: ["Asia/Tokyo"]
+"KE":
+  en: "Kenya"
+  zh-TW: "肯亞"
+  ja: "ケニア"
+  zones: ["Africa/Nairobi"]
+"KG":
+  en: "Kyrgyzstan"
+  zh-TW: "吉爾吉斯"
+  ja: "キルギス"
+  zones: ["Asia/Bishkek"]
+"KH":
+  en: "Cambodia"
+  zh-TW: "柬埔寨"
+  ja: "カンボジア"
+  zones: ["Asia/Phnom_Penh"]
+"KI":
+  en: "Kiribati"
+  zh-TW: "吉里巴斯"
+  ja: "キリバス"
+  zones: ["Pacific/Tarawa", "Pacific/Kanton", "Pacific/Kiritimati"]
+"KM":
+  en: "Comoros"
+  zh-TW: "葛摩"
+  ja: "コモロ"
+  zones: ["Indian/Comoro"]
+"KN":
+  en: "St. Kitts & Nevis"
+  zh-TW: "聖克里斯多福及尼維斯"
+  ja: "セントクリストファー・ネーヴィス"
+  zones: ["America/St_Kitts"]
+"KP":
+  en: "North Korea"
+  zh-TW: "北韓"
+  ja: "北朝鮮"
+  zones: ["Asia/Pyongyang"]
+"KR":
+  en: "South Korea"
+  zh-TW: "南韓"
+  ja: "韓国"
+  zones: ["Asia/Seoul"]
+"KW":
+  en: "Kuwait"
+  zh-TW: "科威特"
+  ja: "クウェート"
+  zones: ["Asia/Kuwait"]
+"KY":
+  en: "Cayman Islands"
+  zh-TW: "開曼群島"
+  ja: "ケイマン諸島"
+  zones: ["America/Cayman"]
+"KZ":
+  en: "Kazakhstan"
+  zh-TW: "哈薩克"
+  ja: "カザフスタン"
+  zones: ["Asia/Almaty", "Asia/Qyzylorda", "Asia/Qostanay", "Asia/Aqtobe", "Asia/Aqtau", "Asia/Atyrau", "Asia/Oral"]
+"LA":
+  en: "Laos"
+  zh-TW: "寮國"
+  ja: "ラオス"
+  zones: ["Asia/Vientiane"]
+"LB":
+  en: "Lebanon"
+  zh-TW: "黎巴嫩"
+  ja: "レバノン"
+  zones: ["Asia/Beirut"]
+"LC":
+  en: "St. Lucia"
+  zh-TW: "聖露西亞"
+  ja: "セントルシア"
+  zones: ["America/St_Lucia"]
+"LI":
+  en: "Liechtenstein"
+  zh-TW: "列支敦斯登"
+  ja: "リヒテンシュタイン"
+  zones: ["Europe/Vaduz"]
+"LK":
+  en: "Sri Lanka"
+  zh-TW: "斯里蘭卡"
+  ja: "スリランカ"
+  zones: ["Asia/Colombo"]
+"LR":
+  en: "Liberia"
+  zh-TW: "賴比瑞亞"
+  ja: "リベリア"
+  zones: ["Africa/Monrovia"]
+"LS":
+  en: "Lesotho"
+  zh-TW: "賴索托"
+  ja: "レソト"
+  zones: ["Africa/Maseru"]
+"LT":
+  en: "Lithuania"
+  zh-TW: "立陶宛"
+  ja: "リトアニア"
+  zones: ["Europe/Vilnius"]
+"LU":
+  en: "Luxembourg"
+  zh-TW: "盧森堡"
+  ja: "ルクセンブルク"
+  zones: ["Europe/Luxembourg"]
+"LV":
+  en: "Latvia"
+  zh-TW: "拉脫維亞"
+  ja: "ラトビア"
+  zones: ["Europe/Riga"]
+"LY":
+  en: "Libya"
+  zh-TW: "利比亞"
+  ja: "リビア"
+  zones: ["Africa/Tripoli"]
+"MA":
+  en: "Morocco"
+  zh-TW: "摩洛哥"
+  ja: "モロッコ"
+  zones: ["Africa/Casablanca"]
+"MC":
+  en: "Monaco"
+  zh-TW: "摩納哥"
+  ja: "モナコ"
+  zones: ["Europe/Monaco"]
+"MD":
+  en: "Moldova"
+  zh-TW: "摩爾多瓦"
+  ja: "モルドバ"
+  zones: ["Europe/Chisinau"]
+"ME":
+  en: "Montenegro"
+  zh-TW: "蒙特內哥羅"
+  ja: "モンテネグロ"
+  zones: ["Europe/Podgorica"]
+"MF":
+  en: "St. Martin"
+  zh-TW: "法屬聖馬丁"
+  ja: "サン・マルタン"
+  zones: ["America/Marigot"]
+"MG":
+  en: "Madagascar"
+  zh-TW: "馬達加斯加"
+  ja: "マダガスカル"
+  zones: ["Indian/Antananarivo"]
+"MH":
+  en: "Marshall Islands"
+  zh-TW: "馬紹爾群島"
+  ja: "マーシャル諸島"
+  zones: ["Pacific/Majuro", "Pacific/Kwajalein"]
+"MK":
+  en: "North Macedonia"
+  zh-TW: "北馬其頓"
+  ja: "北マケドニア"
+  zones: ["Europe/Skopje"]
+"ML":
+  en: "Mali"
+  zh-TW: "馬利"
+  ja: "マリ"
+  zones: ["Africa/Bamako"]
+"MM":
+  en: "Myanmar (Burma)"
+  zh-TW: "緬甸"
+  ja: "ミャンマー (ビルマ)"
+  zones: ["Asia/Yangon"]
+"MN":
+  en: "Mongolia"
+  zh-TW: "蒙古"
+  ja: "モンゴル"
+  zones: ["Asia/Ulaanbaatar", "Asia/Hovd"]
+"MO":
+  en: "Macao SAR China"
+  zh-TW: "中國澳門特別行政區"
+  ja: "中華人民共和国マカオ特別行政区"
+  zones: ["Asia/Macau"]
+"MP":
+  en: "Northern Mariana Islands"
+  zh-TW: "北馬利安納群島"
+  ja: "北マリアナ諸島"
+  zones: ["Pacific/Saipan"]
+"MQ":
+  en: "Martinique"
+  zh-TW: "馬丁尼克"
+  ja: "マルティニーク"
+  zones: ["America/Martinique"]
+"MR":
+  en: "Mauritania"
+  zh-TW: "茅利塔尼亞"
+  ja: "モーリタニア"
+  zones: ["Africa/Nouakchott"]
+"MS":
+  en: "Montserrat"
+  zh-TW: "蒙哲臘"
+  ja: "モントセラト"
+  zones: ["America/Montserrat"]
+"MT":
+  en: "Malta"
+  zh-TW: "馬爾他"
+  ja: "マルタ"
+  zones: ["Europe/Malta"]
+"MU":
+  en: "Mauritius"
+  zh-TW: "模里西斯"
+  ja: "モーリシャス"
+  zones: ["Indian/Mauritius"]
+"MV":
+  en: "Maldives"
+  zh-TW: "馬爾地夫"
+  ja: "モルディブ"
+  zones: ["Indian/Maldives"]
+"MW":
+  en: "Malawi"
+  zh-TW: "馬拉威"
+  ja: "マラウイ"
+  zones: ["Africa/Blantyre"]
+"MX":
+  en: "Mexico"
+  zh-TW: "墨西哥"
+  ja: "メキシコ"
+  zones: ["America/Mexico_City", "America/Cancun", "America/Merida", "America/Monterrey", "America/Matamoros", "America/Chihuahua", "America/Ciudad_Juarez", "America/Ojinaga", "America/Mazatlan", "America/Bahia_Banderas", "America/Hermosillo", "America/Tijuana"]
+"MY":
+  en: "Malaysia"
+  zh-TW: "馬來西亞"
+  ja: "マレーシア"
+  zones: ["Asia/Kuala_Lumpur", "Asia/Kuching"]
+"MZ":
+  en: "Mozambique"
+  zh-TW: "莫三比克"
+  ja: "モザンビーク"
+  zones: ["Africa/Maputo"]
+"NA":
+  en: "Namibia"
+  zh-TW: "納米比亞"
+  ja: "ナミビア"
+  zones: ["Africa/Windhoek"]
+"NC":
+  en: "New Caledonia"
+  zh-TW: "新喀里多尼亞"
+  ja: "ニューカレドニア"
+  zones: ["Pacific/Noumea"]
+"NE":
+  en: "Niger"
+  zh-TW: "尼日"
+  ja: "ニジェール"
+  zones: ["Africa/Niamey"]
+"NF":
+  en: "Norfolk Island"
+  zh-TW: "諾福克島"
+  ja: "ノーフォーク島"
+  zones: ["Pacific/Norfolk"]
+"NG":
+  en: "Nigeria"
+  zh-TW: "奈及利亞"
+  ja: "ナイジェリア"
+  zones: ["Africa/Lagos"]
+"NI":
+  en: "Nicaragua"
+  zh-TW: "尼加拉瓜"
+  ja: "ニカラグア"
+  zones: ["America/Managua"]
+"NL":
+  en: "Netherlands"
+  zh-TW: "荷蘭"
+  ja: "オランダ"
+  zones: ["Europe/Amsterdam"]
+"NO":
+  en: "Norway"
+  zh-TW: "挪威"
+  ja: "ノルウェー"
+  zones: ["Europe/Oslo"]
+"NP":
+  en: "Nepal"
+  zh-TW: "尼泊爾"
+  ja: "ネパール"
+  zones: ["Asia/Kathmandu"]
+"NR":
+  en: "Nauru"
+  zh-TW: "諾魯"
+  ja: "ナウル"
+  zones: ["Pacific/Nauru"]
+"NU":
+  en: "Niue"
+  zh-TW: "紐埃島"
+  ja: "ニウエ"
+  zones: ["Pacific/Niue"]
+"NZ":
+  en: "New Zealand"
+  zh-TW: "紐西蘭"
+  ja: "ニュージーランド"
+  zones: ["Pacific/Auckland", "Pacific/Chatham"]
+"OM":
+  en: "Oman"
+  zh-TW: "阿曼"
+  ja: "オマーン"
+  zones: ["Asia/Muscat"]
+"PA":
+  en: "Panama"
+  zh-TW: "巴拿馬"
+  ja: "パナマ"
+  zones: ["America/Panama"]
+"PE":
+  en: "Peru"
+  zh-TW: "秘魯"
+  ja: "ペルー"
+  zones: ["America/Lima"]
+"PF":
+  en: "French Polynesia"
+  zh-TW: "法屬玻里尼西亞"
+  ja: "仏領ポリネシア"
+  zones: ["Pacific/Tahiti", "Pacific/Marquesas", "Pacific/Gambier"]
+"PG":
+  en: "Papua New Guinea"
+  zh-TW: "巴布亞紐幾內亞"
+  ja: "パプアニューギニア"
+  zones: ["Pacific/Port_Moresby", "Pacific/Bougainville"]
+"PH":
+  en: "Philippines"
+  zh-TW: "菲律賓"
+  ja: "フィリピン"
+  zones: ["Asia/Manila"]
+"PK":
+  en: "Pakistan"
+  zh-TW: "巴基斯坦"
+  ja: "パキスタン"
+  zones: ["Asia/Karachi"]
+"PL":
+  en: "Poland"
+  zh-TW: "波蘭"
+  ja: "ポーランド"
+  zones: ["Europe/Warsaw"]
+"PM":
+  en: "St. Pierre & Miquelon"
+  zh-TW: "聖皮埃與密克隆群島"
+  ja: "サンピエール島・ミクロン島"
+  zones: ["America/Miquelon"]
+"PN":
+  en: "Pitcairn Islands"
+  zh-TW: "皮特肯群島"
+  ja: "ピトケアン諸島"
+  zones: ["Pacific/Pitcairn"]
+"PR":
+  en: "Puerto Rico"
+  zh-TW: "波多黎各"
+  ja: "プエルトリコ"
+  zones: ["America/Puerto_Rico"]
+"PS":
+  en: "Palestinian Territories"
+  zh-TW: "巴勒斯坦自治區"
+  ja: "パレスチナ自治区"
+  zones: ["Asia/Gaza", "Asia/Hebron"]
+"PT":
+  en: "Portugal"
+  zh-TW: "葡萄牙"
+  ja: "ポルトガル"
+  zones: ["Europe/Lisbon", "Atlantic/Madeira", "Atlantic/Azores"]
+"PW":
+  en: "Palau"
+  zh-TW: "帛琉"
+  ja: "パラオ"
+  zones: ["Pacific/Palau"]
+"PY":
+  en: "Paraguay"
+  zh-TW: "巴拉圭"
+  ja: "パラグアイ"
+  zones: ["America/Asuncion"]
+"QA":
+  en: "Qatar"
+  zh-TW: "卡達"
+  ja: "カタール"
+  zones: ["Asia/Qatar"]
+"RE":
+  en: "Réunion"
+  zh-TW: "留尼旺"
+  ja: "レユニオン"
+  zones: ["Indian/Reunion"]
+"RO":
+  en: "Romania"
+  zh-TW: "羅馬尼亞"
+  ja: "ルーマニア"
+  zones: ["Europe/Bucharest"]
+"RS":
+  en: "Serbia"
+  zh-TW: "塞爾維亞"
+  ja: "セルビア"
+  zones: ["Europe/Belgrade"]
+"RU":
+  en: "Russia"
+  zh-TW: "俄羅斯"
+  ja: "ロシア"
+  zones: ["Europe/Kaliningrad", "Europe/Moscow", "Europe/Kirov", "Europe/Volgograd", "Europe/Astrakhan", "Europe/Saratov", "Europe/Ulyanovsk", "Europe/Samara", "Asia/Yekaterinburg", "Asia/Omsk", "Asia/Novosibirsk", "Asia/Barnaul", "Asia/Tomsk", "Asia/Novokuznetsk", "Asia/Krasnoyarsk", "Asia/Irkutsk", "Asia/Chita", "Asia/Yakutsk", "Asia/Khandyga", "Asia/Vladivostok", "Asia/Ust-Nera", "Asia/Magadan", "Asia/Sakhalin", "Asia/Srednekolymsk", "Asia/Kamchatka", "Asia/Anadyr"]
+"RW":
+  en: "Rwanda"
+  zh-TW: "盧安達"
+  ja: "ルワンダ"
+  zones: ["Africa/Kigali"]
+"SA":
+  en: "Saudi Arabia"
+  zh-TW: "沙烏地阿拉伯"
+  ja: "サウジアラビア"
+  zones: ["Asia/Riyadh"]
+"SB":
+  en: "Solomon Islands"
+  zh-TW: "索羅門群島"
+  ja: "ソロモン諸島"
+  zones: ["Pacific/Guadalcanal"]
+"SC":
+  en: "Seychelles"
+  zh-TW: "塞席爾"
+  ja: "セーシェル"
+  zones: ["Indian/Mahe"]
+"SD":
+  en: "Sudan"
+  zh-TW: "蘇丹"
+  ja: "スーダン"
+  zones: ["Africa/Khartoum"]
+"SE":
+  en: "Sweden"
+  zh-TW: "瑞典"
+  ja: "スウェーデン"
+  zones: ["Europe/Stockholm"]
+"SG":
+  en: "Singapore"
+  zh-TW: "新加坡"
+  ja: "シンガポール"
+  zones: ["Asia/Singapore"]
+"SH":
+  en: "St. Helena"
+  zh-TW: "聖赫勒拿島"
+  ja: "セントヘレナ"
+  zones: ["Atlantic/St_Helena"]
+"SI":
+  en: "Slovenia"
+  zh-TW: "斯洛維尼亞"
+  ja: "スロベニア"
+  zones: ["Europe/Ljubljana"]
+"SJ":
+  en: "Svalbard & Jan Mayen"
+  zh-TW: "挪威屬斯瓦巴及尖棉"
+  ja: "スバールバル諸島・ヤンマイエン島"
+  zones: ["Arctic/Longyearbyen"]
+"SK":
+  en: "Slovakia"
+  zh-TW: "斯洛伐克"
+  ja: "スロバキア"
+  zones: ["Europe/Bratislava"]
+"SL":
+  en: "Sierra Leone"
+  zh-TW: "獅子山"
+  ja: "シエラレオネ"
+  zones: ["Africa/Freetown"]
+"SM":
+  en: "San Marino"
+  zh-TW: "聖馬利諾"
+  ja: "サンマリノ"
+  zones: ["Europe/San_Marino"]
+"SN":
+  en: "Senegal"
+  zh-TW: "塞內加爾"
+  ja: "セネガル"
+  zones: ["Africa/Dakar"]
+"SO":
+  en: "Somalia"
+  zh-TW: "索馬利亞"
+  ja: "ソマリア"
+  zones: ["Africa/Mogadishu"]
+"SR":
+  en: "Suriname"
+  zh-TW: "蘇利南"
+  ja: "スリナム"
+  zones: ["America/Paramaribo"]
+"SS":
+  en: "South Sudan"
+  zh-TW: "南蘇丹"
+  ja: "南スーダン"
+  zones: ["Africa/Juba"]
+"ST":
+  en: "São Tomé & Príncipe"
+  zh-TW: "聖多美普林西比"
+  ja: "サントメ・プリンシペ"
+  zones: ["Africa/Sao_Tome"]
+"SV":
+  en: "El Salvador"
+  zh-TW: "薩爾瓦多"
+  ja: "エルサルバドル"
+  zones: ["America/El_Salvador"]
+"SX":
+  en: "Sint Maarten"
+  zh-TW: "荷屬聖馬丁"
+  ja: "シント・マールテン"
+  zones: ["America/Lower_Princes"]
+"SY":
+  en: "Syria"
+  zh-TW: "敘利亞"
+  ja: "シリア"
+  zones: ["Asia/Damascus"]
+"SZ":
+  en: "Eswatini"
+  zh-TW: "史瓦帝尼"
+  ja: "エスワティニ"
+  zones: ["Africa/Mbabane"]
+"TC":
+  en: "Turks & Caicos Islands"
+  zh-TW: "土克斯及開科斯群島"
+  ja: "タークス・カイコス諸島"
+  zones: ["America/Grand_Turk"]
+"TD":
+  en: "Chad"
+  zh-TW: "查德"
+  ja: "チャド"
+  zones: ["Africa/Ndjamena"]
+"TF":
+  en: "French Southern Territories"
+  zh-TW: "法屬南部屬地"
+  ja: "仏領極南諸島"
+  zones: ["Indian/Kerguelen"]
+"TG":
+  en: "Togo"
+  zh-TW: "多哥"
+  ja: "トーゴ"
+  zones: ["Africa/Lome"]
+"TH":
+  en: "Thailand"
+  zh-TW: "泰國"
+  ja: "タイ"
+  zones: ["Asia/Bangkok"]
+"TJ":
+  en: "Tajikistan"
+  zh-TW: "塔吉克"
+  ja: "タジキスタン"
+  zones: ["Asia/Dushanbe"]
+"TK":
+  en: "Tokelau"
+  zh-TW: "托克勞群島"
+  ja: "トケラウ"
+  zones: ["Pacific/Fakaofo"]
+"TL":
+  en: "Timor-Leste"
+  zh-TW: "東帝汶"
+  ja: "東ティモール"
+  zones: ["Asia/Dili"]
+"TM":
+  en: "Turkmenistan"
+  zh-TW: "土庫曼"
+  ja: "トルクメニスタン"
+  zones: ["Asia/Ashgabat"]
+"TN":
+  en: "Tunisia"
+  zh-TW: "突尼西亞"
+  ja: "チュニジア"
+  zones: ["Africa/Tunis"]
+"TO":
+  en: "Tonga"
+  zh-TW: "東加"
+  ja: "トンガ"
+  zones: ["Pacific/Tongatapu"]
+"TR":
+  en: "Türkiye"
+  zh-TW: "土耳其"
+  ja: "トルコ"
+  zones: ["Europe/Istanbul"]
+"TT":
+  en: "Trinidad & Tobago"
+  zh-TW: "千里達及托巴哥"
+  ja: "トリニダード・トバゴ"
+  zones: ["America/Port_of_Spain"]
+"TV":
+  en: "Tuvalu"
+  zh-TW: "吐瓦魯"
+  ja: "ツバル"
+  zones: ["Pacific/Funafuti"]
+"TW":
+  en: "Taiwan"
+  zh-TW: "台灣"
+  ja: "台湾"
+  zones: ["Asia/Taipei"]
+"TZ":
+  en: "Tanzania"
+  zh-TW: "坦尚尼亞"
+  ja: "タンザニア"
+  zones: ["Africa/Dar_es_Salaam"]
+"UA":
+  en: "Ukraine"
+  zh-TW: "烏克蘭"
+  ja: "ウクライナ"
+  zones: ["Europe/Simferopol", "Europe/Kyiv"]
+"UG":
+  en: "Uganda"
+  zh-TW: "烏干達"
+  ja: "ウガンダ"
+  zones: ["Africa/Kampala"]
+"UM":
+  en: "U.S. Outlying Islands"
+  zh-TW: "美國本土外小島嶼"
+  ja: "合衆国領有小離島"
+  zones: ["Pacific/Midway", "Pacific/Wake"]
+"US":
+  en: "United States"
+  zh-TW: "美國"
+  ja: "アメリカ合衆国"
+  zones: ["America/New_York", "America/Detroit", "America/Kentucky/Louisville", "America/Kentucky/Monticello", "America/Indiana/Indianapolis", "America/Indiana/Vincennes", "America/Indiana/Winamac", "America/Indiana/Marengo", "America/Indiana/Petersburg", "America/Indiana/Vevay", "America/Chicago", "America/Indiana/Tell_City", "America/Indiana/Knox", "America/Menominee", "America/North_Dakota/Center", "America/North_Dakota/New_Salem", "America/North_Dakota/Beulah", "America/Denver", "America/Boise", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "America/Juneau", "America/Sitka", "America/Metlakatla", "America/Yakutat", "America/Nome", "America/Adak", "Pacific/Honolulu"]
+"UY":
+  en: "Uruguay"
+  zh-TW: "烏拉圭"
+  ja: "ウルグアイ"
+  zones: ["America/Montevideo"]
+"UZ":
+  en: "Uzbekistan"
+  zh-TW: "烏茲別克"
+  ja: "ウズベキスタン"
+  zones: ["Asia/Samarkand", "Asia/Tashkent"]
+"VA":
+  en: "Vatican City"
+  zh-TW: "梵蒂岡"
+  ja: "バチカン市国"
+  zones: ["Europe/Vatican"]
+"VC":
+  en: "St. Vincent & Grenadines"
+  zh-TW: "聖文森及格瑞那丁"
+  ja: "セントビンセント及びグレナディーン諸島"
+  zones: ["America/St_Vincent"]
+"VE":
+  en: "Venezuela"
+  zh-TW: "委內瑞拉"
+  ja: "ベネズエラ"
+  zones: ["America/Caracas"]
+"VG":
+  en: "British Virgin Islands"
+  zh-TW: "英屬維京群島"
+  ja: "英領ヴァージン諸島"
+  zones: ["America/Tortola"]
+"VI":
+  en: "U.S. Virgin Islands"
+  zh-TW: "美屬維京群島"
+  ja: "米領ヴァージン諸島"
+  zones: ["America/St_Thomas"]
+"VN":
+  en: "Vietnam"
+  zh-TW: "越南"
+  ja: "ベトナム"
+  zones: ["Asia/Ho_Chi_Minh"]
+"VU":
+  en: "Vanuatu"
+  zh-TW: "萬那杜"
+  ja: "バヌアツ"
+  zones: ["Pacific/Efate"]
+"WF":
+  en: "Wallis & Futuna"
+  zh-TW: "瓦利斯群島和富圖那群島"
+  ja: "ウォリス・フツナ"
+  zones: ["Pacific/Wallis"]
+"WS":
+  en: "Samoa"
+  zh-TW: "薩摩亞"
+  ja: "サモア"
+  zones: ["Pacific/Apia"]
+"YE":
+  en: "Yemen"
+  zh-TW: "葉門"
+  ja: "イエメン"
+  zones: ["Asia/Aden"]
+"YT":
+  en: "Mayotte"
+  zh-TW: "馬約特島"
+  ja: "マヨット"
+  zones: ["Indian/Mayotte"]
+"ZA":
+  en: "South Africa"
+  zh-TW: "南非"
+  ja: "南アフリカ"
+  zones: ["Africa/Johannesburg"]
+"ZM":
+  en: "Zambia"
+  zh-TW: "尚比亞"
+  ja: "ザンビア"
+  zones: ["Africa/Lusaka"]
+"ZW":
+  en: "Zimbabwe"
+  zh-TW: "辛巴威"
+  ja: "ジンバブエ"
+  zones: ["Africa/Harare"]

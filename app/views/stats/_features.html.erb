@@ -1,0 +1,4 @@
+<%= render "stats/bars", title: t("stats.show.features_title"), unit: t("stats.show.unit_households"),
+      rows: stats.features.map { |feature, households, times|
+        [ safe_join([ picture_icon(StatsHelper::STATS_FEATURE_ICONS.fetch(feature), size: "h-[1.3em]"), " ", t("stats.show.features.#{feature}") ]), households, t("stats.show.times", count: times, formatted: number_with_delimiter(times)) ]
+      } %>

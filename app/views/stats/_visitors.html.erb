@@ -1,0 +1,17 @@
+<% if stats.counting_since.nil? %>
+  <div class="mt-4 <%= settings_class(:card) %> p-6 text-center">
+    <p class="font-semibold"><%= t("stats.show.no_visitors_yet") %></p>
+    <p class="mt-1 text-sm <%= settings_class(:muted) %>"><%= t("stats.show.visitors_note") %></p>
+  </div>
+<% else %>
+  <div class="mt-4"><%= render "stats/chart", stats: stats, name: t("stats.show.visitors"), counts: stats.visitors_by_bucket %></div>
+  <p class="<%= settings_class(:note) %>"><%= t("stats.show.counting_since", date: l(stats.counting_since, format: :long)) %> <%= t("stats.show.visitors_note") %></p>
+  <% people = t("stats.show.unit_people") %>
+  <%= render "stats/bars", title: t("stats.show.funnel_title"), unit: people, rows: stats.funnel.map { |step, count| [ t("stats.show.funnel.#{step}"), count ] } %>
+  <% if stats.visitors.positive? %>
+    <div class="grid gap-x-4 md:grid-cols-2">
+      <%= render "stats/bars", title: t("stats.show.sources_title"), unit: people, rows: stats.sources.first(10).map { |source, count| [ stats_source_name(source), count ] } %>
+      <%= render "stats/bars", title: t("stats.show.pages_title"), unit: people, rows: stats.pages.map { |page, count| [ t("stats.show.pages.#{page}"), count ] } %>
+    </div>
+  <% end %>
+<% end %>

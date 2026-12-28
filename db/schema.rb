@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -367,6 +367,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_110000) do
     t.index ["household_id"], name: "index_ownership_transfers_on_household_id"
     t.index ["to_user_id"], name: "index_ownership_transfers_on_to_user_id"
     t.index ["token_digest"], name: "index_ownership_transfers_on_token_digest", unique: true
+  end
+
+  create_table "page_visits", force: :cascade do |t|
+    t.string "country_code"
+    t.datetime "created_at", null: false
+    t.string "page", null: false
+    t.string "source"
+    t.date "visited_on", null: false
+    t.string "visitor_hash", null: false
+    t.index ["visited_on", "visitor_hash", "page"], name: "index_page_visits_on_visited_on_and_visitor_hash_and_page", unique: true
   end
 
   create_table "pets", force: :cascade do |t|

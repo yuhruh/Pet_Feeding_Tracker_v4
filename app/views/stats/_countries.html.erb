@@ -1,0 +1,5 @@
+<%= render "stats/bars", title: t("stats.show.countries_title"), unit: t("stats.show.unit_people"),
+      rows: stats.countries.map { |country, people, visitors|
+        [ country ? "#{country.flag} #{country.name}" : t("stats.show.country_unknown"), people, (t("stats.show.visitor_count", count: visitors) if stats.counting_since) ]
+      } %>
+<p class="<%= settings_class(:note) %>"><%= t("stats.show.countries_note") %></p>

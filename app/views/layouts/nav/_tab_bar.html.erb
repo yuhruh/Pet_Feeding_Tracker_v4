@@ -65,6 +65,11 @@
         <%= link_to path, class: row do %><span class="w-6 text-center" aria-hidden="true"><%= emoji_icon(icon) %></span><span class="flex-1"><%= label %></span><%= chev %><% end %>
       <% end %>
     <% end %>
+    <% if Current.user.admin? %>
+      <%= link_to stats_path, class: row do %>
+        <span class="w-6 text-center" aria-hidden="true">📊</span><span class="flex-1"><%= t("#{b}.stats") %></span><%= chev %>
+      <% end %>
+    <% end %>
     <%= link_to doc_path, class: row do %>
       <span class="w-6 text-center" aria-hidden="true">📖</span><span class="flex-1"><%= t("#{b}.guide") %></span><%= chev %>
     <% end %>

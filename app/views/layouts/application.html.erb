@@ -36,6 +36,10 @@
       <%= render 'shared/demo_bar' %>
     <% end %>
     
+    <% if visit_page && !authenticated? %>
+      <div hidden data-controller="visit" data-visit-url-value="<%= page_visits_path %>" data-visit-page-value="<%= visit_page %>"></div>
+    <% end %>
+
     <%= render 'layouts/messages' %>
     <%= yield %>
     

@@ -1118,6 +1118,7 @@
         about: "概要"
         guide: "ガイド"
         about_app: "アジトラッカーについて"
+        stats: "統計"
         account_menu: "アカウントメニュー"
         my_account: "マイアカウント"
         my_pets:
@@ -2536,6 +2537,41 @@
     unauthorized_owner: "ペットの飼い主のみがこの操作を実行できます。"
     emails_not_found: "以下のメールアドレスはシステム内に見つからず、メンバーとして追加できませんでした：%{emails}"
     alert_rate_limit: "共有相手の変更が多すぎます。しばらくしてからもう一度お試しください。"
+  stats:
+    show:
+      title: "統計"
+      people: { one: "1人", other: "%{count}人" }
+      households: { one: "1家庭", other: "%{count}家庭" }
+      pets: { one: "ペット1匹", other: "ペット%{count}匹" }
+      period: "期間"
+      tabs: { overview: "概要", features: "機能", visitors: "訪問者", countries: "国" }
+      periods: { p4w: "4週", p12w: "12週", p6m: "6か月", pytd: "今年", pall: "すべて" }
+      units: { day: "日ごと", week: "週ごと", month: "月ごと" }
+      tiles: { active_households: "利用中の家庭", active_people: "利用中の人", new_people: "新しい人", meals: "食事の記録" }
+      tiles_note: "直近7日間とその前の7日間の比較。利用中：記録を保存した人や家庭。"
+      more: "▲ %{formatted} 増"
+      fewer: "▼ %{formatted} 減"
+      no_change: "変化なし"
+      chart_label: "%{name}：最新 %{latest}、最高 %{highest}"
+      features_title: "家庭が使った機能"
+      unit_households: "家庭数"
+      unit_people: "人数"
+      times: { one: "1回", other: "%{formatted}回" }
+      features: { meals: "食事の記録", fed: "ごはん（ワンタップ）", weight: "体重（ワンタップ）", litter: "トイレ", water: "水", meds: "お薬", health_reports: "健康診断", vet_visits: "通院記録", food_bags: "フードの袋" }
+      visitors: "訪問者"
+      no_visitors_yet: "まだ訪問者の記録はありません"
+      counting_since: "%{date}から集計。"
+      visitors_note: "ログインしていない人を1日1回だけ数えます。既知のボットは除きます。"
+      funnel_title: "訪問から登録まで"
+      funnel: { visitors: "訪問", opened_sign_up: "登録ページを開いた", new_people: "アカウントを作成" }
+      sources_title: "どこから来たか"
+      source_unknown: "直接または不明"
+      pages_title: "開いたページ"
+      pages: { home: "ホーム", about: "概要", guide: "ガイド", privacy: "プライバシー", terms: "利用規約", sign_in: "ログイン", sign_up: "登録", invitation: "招待" }
+      countries_title: "利用者のいる国"
+      country_unknown: "不明"
+      visitor_count: { one: "訪問者1人", other: "訪問者%{count}人" }
+      countries_note: "各自のタイムゾーンから判断。人数：すべてのアカウント。訪問者：選んだ期間。"
   privacy_page:
     title: プライバシーポリシー
     intro: Cat Tracker（猫の給餌トラッカーのウェブサイトと Android アプリ）は、猫が何を食べたか、健康状態の変化、そして家族によるお世話を記録するための小さな個人向けアプリです。このページでは、保存する情報、それを見られる人、利用するサービス、そして決して行わないことを説明します。
@@ -2547,6 +2583,7 @@
         記録：給餌記録、体重、メモ、フードの袋、健康診断の結果、受診時の質問と回答。
         お世話の記録：「今日」ページで記録した内容（ごはん、体重、お薬、トイレや水の作業）、日時と記録した人、トイレの観察、お薬と投与の記録、お知らせの設定と送信済みのお知らせ。
         家庭：メンバーとその役割（オーナー、お世話メンバー、閲覧者）、招待した人のメールアドレス（招待を取り消すか家庭が削除されるまで、招待とともに保存）、閲覧リンクに付けた名前。
+        公開ページへの訪問：ログインしていない人がホームや登録などのページを開くと、日付、どのサイトから来たか、ブラウザのタイムゾーンの国とともに数えます。同じ人を 1 回だけ数えるため、IP アドレスとブラウザの種類から毎日変わるコードを作ります。訪問の記録に IP アドレスは残さず、このために Cookie も使いません。
         Android アプリ：お知らせをオンにした場合、お知らせを届けるための端末の通知トークン。ログアウトすると削除されます。
     - heading: 見られる人
       body: |-
@@ -2577,7 +2614,7 @@
       body: このアプリは猫のお世話をする大人向けで、お子さまを対象としていません。
     contact_email: ajicaretracker@gmail.com
     contact: このポリシーについてのご質問やデータの削除のご依頼は、%{email} までメールでお知らせください。
-    updated: 最終更新日：2026年10月2日
+    updated: 最終更新日：2026年12月28日
   terms_page:
     title: 利用規約
     intro: 猫の給餌トラッカーは、現状のまま提供される無料の個人プロジェクトです。本アプリを利用することで、以下の内容に同意したものとみなされます。

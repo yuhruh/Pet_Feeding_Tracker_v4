@@ -37,6 +37,7 @@ Test helpers: `log_in_as(user)` (integration, `test/test_helper.rb`) and `sign_i
 - **Notifications** pick one channel per person: Android app (`FcmClient`, `DeviceToken`; off without `FIREBASE_SERVICE_ACCOUNT_JSON`), LINE, or email, falling through on failure (`ReminderChannels`, `*Notifier` models).
 - **Temperatures:** `HouseholdCity` rows say which `City` a household uses from which day (a change always starts today; the first city covers all earlier days); `HouseholdTemperatures#on(dates)` is the one place that reads them. `OpenMeteo` is the only client for them (free for non-commercial use, must stay credited).
 - **Kibble prices** (`app/services/kibble_prices/`): `PoliteHttp` is the only network client allowed for scraping (allow-listed BigGo/PChome hosts and paths, no redirects, rate-limited); `Matcher`/`BagSize`/`BrandNames` decide whether a listing is the pet's kibble. feebee must not be used (its terms forbid it).
+- **Stats (`/stats`)** is for accounts in `ADMIN_EMAILS` only (`User#admin?`; 404 for everyone else; never put the addresses in the code). `AppStats` shows totals, never names; `PageVisit` counts public-page visits without IP addresses or cookies. If you change what is counted, update the Privacy page in all three languages.
 - **Other services:** `GeminiOcrService` (health-report photos, synchronous, user's own encrypted API key), `CsvImportTrackersService`, `GmailApiDelivery` (production mail via Gmail API, SendGrid fallback), `GoogleDriveClient`.
 
 ## Conventions

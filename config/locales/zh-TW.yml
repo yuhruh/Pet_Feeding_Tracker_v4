@@ -1118,6 +1118,7 @@ zh-TW:
         about: "關於"
         guide: "使用說明"
         about_app: "關於 Aji 飲食紀錄"
+        stats: "統計"
         account_menu: "帳戶選單"
         my_account: "我的帳戶"
         my_pets:
@@ -2536,6 +2537,41 @@ zh-TW:
     unauthorized_owner: "只有寵物的主人才能執行此操作。"
     emails_not_found: "系統中找不到以下電子郵件，無法新增為成員：%{emails}"
     alert_rate_limit: "分享對象變更得太頻繁，請稍候再試。"
+  stats:
+    show:
+      title: "統計"
+      people: { one: "1 人", other: "%{count} 人" }
+      households: { one: "1 個家庭", other: "%{count} 個家庭" }
+      pets: { one: "1 隻寵物", other: "%{count} 隻寵物" }
+      period: "期間"
+      tabs: { overview: "總覽", features: "功能", visitors: "訪客", countries: "國家" }
+      periods: { p4w: "4週", p12w: "12週", p6m: "6個月", pytd: "今年", pall: "全部" }
+      units: { day: "每日", week: "每週", month: "每月" }
+      tiles: { active_households: "活躍家庭", active_people: "活躍使用者", new_people: "新使用者", meals: "餵食紀錄" }
+      tiles_note: "最近 7 天與前 7 天相比。活躍：有儲存紀錄。"
+      more: "▲ 多 %{formatted}"
+      fewer: "▼ 少 %{formatted}"
+      no_change: "沒有變化"
+      chart_label: "%{name}：最新 %{latest}，最高 %{highest}"
+      features_title: "家庭使用的功能"
+      unit_households: "家庭數"
+      unit_people: "人數"
+      times: { one: "1 次", other: "%{formatted} 次" }
+      features: { meals: "餵食紀錄", fed: "餵食（一鍵）", weight: "體重（一鍵）", litter: "貓砂盆", water: "飲水", meds: "給藥", health_reports: "健康檢查", vet_visits: "看診紀錄", food_bags: "飼料袋" }
+      visitors: "訪客"
+      no_visitors_yet: "還沒有訪客紀錄"
+      counting_since: "自 %{date} 開始計算。"
+      visitors_note: "未登入的人，每人每天只計算一次，不包含已知的機器人。"
+      funnel_title: "從造訪到註冊"
+      funnel: { visitors: "造訪", opened_sign_up: "開啟註冊頁", new_people: "建立帳號" }
+      sources_title: "從哪裡來"
+      source_unknown: "直接造訪或未知"
+      pages_title: "開啟的頁面"
+      pages: { home: "首頁", about: "關於", guide: "使用說明", privacy: "隱私權", terms: "服務條款", sign_in: "登入", sign_up: "註冊", invitation: "邀請" }
+      countries_title: "使用者在哪裡"
+      country_unknown: "未知"
+      visitor_count: { one: "1 位訪客", other: "%{count} 位訪客" }
+      countries_note: "依每個人的時區判斷。人數：所有帳號。訪客：所選期間。"
   privacy_page:
     title: 隱私權政策
     intro: Cat Tracker（貓咪餵食紀錄網站與 Android App）是一個小型的個人應用程式，用來記錄貓咪吃了什麼、健康狀況的變化，以及家人為牠們做的照顧。本頁說明本應用程式儲存哪些資料、誰看得到、使用哪些服務，以及絕對不會做的事。
@@ -2547,6 +2583,7 @@ zh-TW:
         你的紀錄：餵食紀錄、體重、備註、飼料袋、健康檢查結果，以及看診前的問題與答案。
         照顧紀錄：在「今天」頁面記錄的事項（餵食、體重、給藥、貓砂盆與水的工作）、時間與記錄者；貓砂盆觀察；藥物與給藥紀錄；提醒設定與已寄出的提醒。
         你的家庭：成員與他們的角色（主人、照顧者或檢視者）、你邀請的人的電子郵件地址（隨邀請保存，直到你取消邀請或家庭被刪除），以及你為檢視連結取的名稱。
+        公開頁面的造訪：未登入的人開啟首頁或註冊等頁面時，本應用程式會計數一次，並記下日期、從哪個網站來，以及瀏覽器時區所在的國家。為了讓每位訪客只計算一次，會用 IP 位址與瀏覽器類型產生一組每天更換的代碼；造訪紀錄不會保存 IP 位址，也不會為此使用 Cookie。
         Android App：如果你開啟提醒，會儲存手機的通知權杖，讓提醒能送到你的手機；登出時會刪除。
     - heading: 誰看得到
       body: |-
@@ -2577,7 +2614,7 @@ zh-TW:
       body: 本應用程式是給照顧貓咪的成人使用，並非以兒童為對象。
     contact_email: ajicaretracker@gmail.com
     contact: 對本政策有疑問，或想刪除你的資料？請寄信至 %{email}。
-    updated: 最後更新：2026 年 10 月 2 日
+    updated: 最後更新：2026 年 12 月 28 日
   terms_page:
     title: 服務條款
     intro: 貓咪餵食紀錄是一個免費的個人專案，依現況提供。使用本應用程式即表示您同意以下條款。

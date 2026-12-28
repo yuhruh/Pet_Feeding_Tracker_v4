@@ -1118,6 +1118,7 @@ en:
         about: "About"
         guide: "Guide"
         about_app: "About Aji Tracker"
+        stats: "Stats"
         account_menu: "Account menu"
         my_account: "My account"
         my_pets:
@@ -2557,6 +2558,41 @@ en:
     unauthorized_owner: "Only the pet's owner can perform this action."
     emails_not_found: "The following email(s) were not found in the system and could not be added as members: %{emails}"
     alert_rate_limit: "Too many changes to who a visit is shared with. Please wait a while and try again."
+  stats:
+    show:
+      title: "Stats"
+      people: { one: "1 person", other: "%{count} people" }
+      households: { one: "1 household", other: "%{count} households" }
+      pets: { one: "1 pet", other: "%{count} pets" }
+      period: "Period"
+      tabs: { overview: "Overview", features: "Features", visitors: "Visitors", countries: "Countries" }
+      periods: { p4w: "4W", p12w: "12W", p6m: "6M", pytd: "YTD", pall: "All" }
+      units: { day: "by day", week: "by week", month: "by month" }
+      tiles: { active_households: "Active households", active_people: "Active people", new_people: "New people", meals: "Meals recorded" }
+      tiles_note: "The last 7 days compared with the 7 days before. Active: saved a record."
+      more: "▲ %{formatted} more"
+      fewer: "▼ %{formatted} fewer"
+      no_change: "No change"
+      chart_label: "%{name}: latest %{latest}, highest %{highest}"
+      features_title: "What households used"
+      unit_households: "households"
+      unit_people: "people"
+      times: { one: "1 time", other: "%{formatted} times" }
+      features: { meals: "Meals", fed: "Fed (one tap)", weight: "Weight (one tap)", litter: "Litter", water: "Water", meds: "Medicine", health_reports: "Health reports", vet_visits: "Vet visits", food_bags: "Food bags" }
+      visitors: "Visitors"
+      no_visitors_yet: "No visitors counted yet"
+      counting_since: "Counting since %{date}."
+      visitors_note: "People who aren't signed in, each counted once a day. Known bots are left out."
+      funnel_title: "From visit to sign-up"
+      funnel: { visitors: "Visited", opened_sign_up: "Opened sign-up", new_people: "Made an account" }
+      sources_title: "Where they came from"
+      source_unknown: "Direct or unknown"
+      pages_title: "Pages they opened"
+      pages: { home: "Home", about: "About", guide: "Guide", privacy: "Privacy", terms: "Terms", sign_in: "Sign in", sign_up: "Sign up", invitation: "Invitation" }
+      countries_title: "Where people are"
+      country_unknown: "Unknown"
+      visitor_count: { one: "1 visitor", other: "%{count} visitors" }
+      countries_note: "From each person's time zone. People: everyone with an account. Visitors: in the chosen period."
   privacy_page:
     title: Privacy Policy
     intro: Cat Tracker (the Cat Feeding Tracker website and the Android app) is a small personal app for recording what your cats eat, how their health changes, and the care your household gives them. This page explains what it stores, who can see it, which services it uses, and what it never does.
@@ -2568,6 +2604,7 @@ en:
         Your records: feeding entries, weights, notes, food bags, health check results, and vet visit questions and answers.
         Care records: what is recorded on the Today page (fed, weight, medicine, litter box and water jobs), when, and who recorded it; litter observations; medications and doses; reminder settings and which reminders were sent.
         Your household: who is in it and their role (owner, caregiver or viewer), the email addresses of people you invite (kept with the invitation until you cancel it or the household is deleted), and the names you give viewer links.
+        Visits to the public pages: when someone who is not signed in opens a page such as Home or Sign up, the app counts it with the date, the site they came from and the country of their browser's time zone. To count each visitor once, it makes a code from the IP address and browser type that changes every day; the IP address is not kept with the visit, and no cookie is used for this.
         Android app: if you turn reminders on, a notification token for your phone, so reminders can reach it. It is removed when you sign out.
     - heading: Who can see it
       body: |-
@@ -2598,7 +2635,7 @@ en:
       body: The app is meant for adults who look after cats and is not directed at children.
     contact_email: ajicaretracker@gmail.com
     contact: Questions about this policy, or want your data removed? Email %{email}.
-    updated: 'Last updated: 2 October 2026'
+    updated: 'Last updated: 28 December 2026'
   terms_page:
     title: Terms of Service
     intro: Cat Feeding Tracker is a free, personal project offered as-is. By using it,

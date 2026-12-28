@@ -92,6 +92,13 @@ class User < ApplicationRecord
   DEMO_EMAIL = "demo@example.com".freeze
   def demo? = email_address == DEMO_EMAIL
 
+  # Sees the Stats page. The addresses are in the server's settings, not in the code
+  # (the repository is public), and only a confirmed address counts, so nobody becomes
+  # an admin by typing one.
+  def admin?
+    email_confirmed? && !demo? && ENV.fetch("ADMIN_EMAILS", "").downcase.split(",").map(&:strip).include?(email_address)
+  end
+
   # Sign-up doesn't prove the address is the person's (security scan F24), so a
   # password sign-up starts unconfirmed: until the link in the confirmation email
   # is used, the account can't share (invite, viewer links, share links, vet

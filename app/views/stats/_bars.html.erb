@@ -1,0 +1,18 @@
+<%# A list with a bar and a number per row. Locals: title, unit, rows ([label, count, small text or nil]) %>
+<% most = rows.map { |row| row[1] }.max.to_i %>
+<section class="min-w-0">
+  <h2 class="mb-2 mt-6 flex justify-between gap-3 px-1 text-xs font-semibold uppercase tracking-wide <%= settings_class(:muted) %>">
+    <span><%= title %></span><span class="normal-case"><%= unit %></span>
+  </h2>
+  <div class="<%= settings_class(:group) %>">
+    <% rows.each do |label, count, small| %>
+      <div class="<%= settings_class(:row) %>">
+        <div class="min-w-0 flex-1"><div class="truncate"><%= label %></div><% if small %><div class="text-xs <%= settings_class(:muted) %>"><%= small %></div><% end %></div>
+        <div class="h-2 w-24 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-900/60 sm:w-40" aria-hidden="true">
+          <div class="h-full rounded-full bg-[#5bb5aa] dark:bg-[#4fa69c]" style="width: <%= most.zero? ? 0 : (100.0 * count / most).round %>%"></div>
+        </div>
+        <div class="w-10 shrink-0 text-right font-semibold tabular-nums"><%= number_with_delimiter(count) %></div>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+  <% stats.tiles.each do |key, tile| %>
+    <div id="stats_<%= key %>" class="<%= settings_class(:card) %> p-4">
+      <h2 class="text-xs font-medium uppercase tracking-wide <%= settings_class(:muted) %>"><%= t("stats.show.tiles.#{key}") %></h2>
+      <p class="mt-1 text-2xl font-bold tabular-nums"><%= number_with_delimiter(tile.value) %></p>
+      <%= stats_change(tile) %>
+    </div>
+  <% end %>
+</div>
+<p class="<%= settings_class(:note) %>"><%= t("stats.show.tiles_note") %></p>
+<div class="mt-4 grid gap-4 md:grid-cols-2">
+  <%= render "stats/chart", stats: stats, name: t("stats.show.tiles.active_households"), counts: stats.active_households %>
+  <%= render "stats/chart", stats: stats, name: t("stats.show.tiles.new_people"), counts: stats.new_people %>
+</div>

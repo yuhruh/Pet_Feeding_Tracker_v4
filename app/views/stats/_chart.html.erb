@@ -1,0 +1,6 @@
+<%# One card with one trend. Locals: stats, name, counts (one per AppStats#buckets) %>
+<section class="<%= settings_class(:card) %> min-w-0 p-4">
+  <h2 class="font-semibold"><%= name %> <span class="text-sm font-normal <%= settings_class(:muted) %>"><%= t("stats.show.units.#{stats.unit}") %></span></h2>
+  <div class="mt-2" style="height: 208px;" role="img" aria-label="<%= t("stats.show.chart_label", name: name, latest: counts.last, highest: counts.max) %>"
+       data-controller="echart" data-echart-options-value="<%= stats_chart_options(name, stats, counts).to_json %>" data-echart-day-width-value="8"></div>
+</section>

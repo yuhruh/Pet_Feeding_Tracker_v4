@@ -17,6 +17,8 @@ import * as echarts from "echarts"
 // the weight, orange and blue for the day's high and low temperature. Of those two,
 // only the hottest day in view and the last one carry their number; the rest show it on tap.
 //
+// A plain chart (options.plain, the Stats page) is one series: no legend, and its labels as given.
+//
 // Connects to data-controller="echart"
 const ROLE_COLORS = {
   light: { wet: "#5bb5aa", wet_hotel: "#2f7d75", dry: "#ecc06a", dry_hotel: "#b98a2e", wet_avg: "#1f5c56", dry_avg: "#7d5a14", weight: "#6f62c8", temp_high: "#c2410c", temp_low: "#0369a1" },
@@ -69,6 +71,7 @@ export default class extends Controller {
   // How many lines ECharts wraps the legend onto: each item is a 25px swatch,
   // 5px, its name and a 10px gap, inside 5px of padding on either side.
   legendLines() {
+    if (this.optionsValue.plain) return 0
     const context = document.createElement("canvas").getContext("2d")
     context.font = `12px ${getComputedStyle(document.body).fontFamily}`
     const width = this.element.clientWidth - 10
@@ -84,7 +87,7 @@ export default class extends Controller {
   draw() {
     const options = structuredClone(this.optionsValue)
     this.lines = this.legendLines()
-    this.element.style.height = `${this.height + (this.lines - 1) * 22}px`
+    this.element.style.height = `${this.height + Math.max(0, this.lines - 1) * 22}px`
     this.chart.resize()
 
     const days = [options.xAxis].flat()[0]?.data?.length || 0
@@ -99,7 +102,7 @@ export default class extends Controller {
     Object.assign(options, {
       backgroundColor: "transparent",
       textStyle: { fontFamily: getComputedStyle(document.body).fontFamily },
-      legend: { top: 0 },
+      legend: { top: 0, show: !options.plain },
       tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, confine: true },
       // The °C scale stands beside the weight's, so its numbers need a little more room.
       grid: { left: 12, right: options.yAxis?.[2] ? 24 : 12, top: (axisNames ? 34 : 14) + this.lines * 22, bottom: zoom ? 44 : 12, containLabel: true },
@@ -144,7 +147,7 @@ export default class extends Controller {
     // "26/09/14" → "09/14", unless the chart spans more than one year.
     const dates = [this.optionsValue.xAxis].flat()[0]?.data || []
     const oneYear = dates.length === 0 || dates[0].slice(0, 2) === dates[dates.length - 1].slice(0, 2)
-    const dateLabel = { color: muted, fontSize: 11, hideOverlap: true, formatter: value => (oneYear ? value.slice(3) : value) }
+    const dateLabel = { color: muted, fontSize: 11, hideOverlap: true, formatter: value => (oneYear && !this.optionsValue.plain ? value.slice(3) : value) }
     const roles = ROLE_COLORS[dark ? "dark" : "light"]
     const series = this.optionsValue.series.map(({ role, type }) => {
       const color = roles[role]

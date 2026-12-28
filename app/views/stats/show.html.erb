@@ -1,0 +1,33 @@
+<%# The admin's Stats page (StatsController): tabs and the period are links, so the address says what's shown. %>
+<% content_for :title, t(".title") %>
+<% link = ->(**changes) { stats_path(tab: @tab, period: @stats.period, **changes) } %>
+<% segment = "flex-1 rounded-md px-1.5 py-1 text-center text-sm whitespace-nowrap sm:flex-none sm:px-3" %>
+<% on = "bg-white font-semibold shadow-sm dark:bg-slate-600" %>
+<% off = "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" %>
+<% bar = "flex w-full rounded-lg bg-slate-100 p-1 dark:bg-slate-900/60 sm:w-auto" %>
+<div id="stats" class="mx-auto w-full max-w-5xl px-4 pb-10 pt-6 text-slate-900 dark:text-slate-100 lg:px-6">
+  <div class="flex items-center gap-3">
+    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-slate-100 text-xl dark:bg-slate-900/60" aria-hidden="true">📊</span>
+    <div class="min-w-0">
+      <h1 class="text-2xl font-bold"><%= t(".title") %></h1>
+      <p class="text-sm <%= settings_class(:muted) %>">
+        <%= t(".people", count: @stats.total_people) %> · <%= t(".households", count: @stats.total_households) %> · <%= t(".pets", count: @stats.total_pets) %>
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5">
+    <nav class="<%= bar %>" aria-label="<%= t(".title") %>">
+      <% StatsController::TABS.each do |tab| %>
+        <%= link_to t(".tabs.#{tab}"), link.(tab: tab), class: "#{segment} #{@tab == tab ? on : off}", aria: { current: ("page" if @tab == tab) } %>
+      <% end %>
+    </nav>
+    <div class="<%= bar %>" role="group" aria-label="<%= t(".period") %>">
+      <% AppStats::PERIODS.each do |period| %>
+        <%= link_to t(".periods.p#{period}"), link.(period: period), class: "#{segment} #{@stats.period == period ? on : off}", aria: { current: ("true" if @stats.period == period) } %>
+      <% end %>
+    </div>
+  </div>
+
+  <%= render "stats/#{@tab}", stats: @stats %>
+</div>
