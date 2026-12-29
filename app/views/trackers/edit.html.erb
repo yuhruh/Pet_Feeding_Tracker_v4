@@ -89,7 +89,7 @@
               It starts at the time it is now (come_back_controller#prefill). %>
           <input type="time" id="come_back_time" form="" aria-label="<%= t('trackers.edit.add_time') %>" class="<%= field %> !w-36 py-1.5"
                  data-come-back-target="time" data-action="input->come-back#touch change->come-back#touch keydown.enter->come-back#add">
-          <button type="button" class="<%= settings_class(:button) %> py-1.5" data-action="come-back#add"><%= emoji_icon("＋") %> <%= t('trackers.edit.add_time') %></button>
+          <button type="button" class="<%= settings_class(:button) %> inline-flex items-center gap-1.5 py-1.5" data-action="come-back#add"><%= emoji_icon("＋", size: "h-5") %> <%= t('trackers.edit.add_time') %></button>
         </div>
         <p class="mt-1 text-xs <%= settings_class(:muted) %>"><%= t('trackers.edit.come_back_hint', petname: petname) %></p>
       </div>

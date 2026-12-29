@@ -11,7 +11,7 @@
           <% if note %><span class="shrink-0 text-xs <%= settings_class(:muted) %>"><%= note %></span><% end %>
         <% end %>
         <% if add_path && note.nil? && Current.user.owned_household&.id == pet.household_id %>
-          <%= link_to emoji_icon("＋"), add_path.call(pet), aria: { label: add_label.call(nav_pet_name(pet)) }, title: add_label.call(nav_pet_name(pet)),
+          <%= link_to emoji_icon("＋", size: "h-5"), add_path.call(pet), aria: { label: add_label.call(nav_pet_name(pet)) }, title: add_label.call(nav_pet_name(pet)),
                 class: "mr-3 grid h-10 w-10 shrink-0 place-items-center rounded-lg text-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700" %>
         <% end %>
       </div>
