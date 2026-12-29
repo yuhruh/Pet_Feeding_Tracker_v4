@@ -6,7 +6,7 @@ module StatsHelper
     "household_joins#show" => "invitation"
   }.freeze
   STATS_FEATURE_ICONS = {
-    meals: "nav_trackers_icon.png", fed: "fed_icon.png", weight: "weight_icon.png", litter: "toilet_icon.png", water: "water_bowl_icon.png",
+    meals: "nav_trackers_icon.png", fed: "fed_icon.png", weight: "weight_scale_icon.png", litter: "toilet_icon.png", water: "water_bowl_icon.png",
     meds: "meds_icon.png", health_reports: "pet_health_check_icon.png", vet_visits: "stethoscope_icon.png", food_bags: "kibble_icon.png"
   }.freeze
 

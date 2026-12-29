@@ -30,7 +30,7 @@ class NavBarTest < ActionDispatch::IntegrationTest
     assert_select ".btn[data-target='nav-health']", text: /Health/
     assert_select "#nav-health a[href='#{pet_health_checks_path(momo, **L)}']", text: /Momo/
     assert_select "#nav-health a[href='#{new_pet_health_check_path(momo, **L)}'][aria-label=?]", "Add a health check for Momo"
-    assert_select "#nav-trackers a[href='#{new_pet_tracker_path(@aji, **L)}']"
+    assert_select "#nav-trackers a[href='#{new_pet_tracker_path(@aji, **L)}'] img[src*=plus_icon]"
     assert_select "#nav-vet-visits a[href='#{new_pet_vet_visit_path(momo, **L)}']", count: 0
   end
 

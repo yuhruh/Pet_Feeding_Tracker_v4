@@ -8,7 +8,7 @@
   <h2 id="weigh_reminder_title" class="<%= settings_class(:heading) %>"><%= t("#{s}.title", petname: pet_display_name(pet)) %></h2>
   <div class="<%= settings_class(:card) %>">
     <div class="<%= settings_class(:row) %>">
-      <%= picture_icon("weight_icon.png", size: "h-6") %>
+      <%= picture_icon("weight_scale_icon.png", size: "h-6") %>
       <div class="min-w-0 flex-1">
         <p class="max-[359px]:text-sm"><%= schedule.last_weighed_on ? t("#{s}.last", date: weighing_date(schedule.last_weighed_on)) : t("#{s}.never") %></p>
         <p class="text-sm <%= settings_class(:muted) %>" role="status">

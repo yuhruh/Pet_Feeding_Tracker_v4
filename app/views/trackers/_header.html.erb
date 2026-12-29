@@ -81,7 +81,7 @@
 
       <% if household_policy.can?(:manage_trackers) %>
         <%= link_to new_pet_tracker_path(@pet), class: "#{settings_class(:primary)} whitespace-nowrap" do %>
-          <span aria-hidden="true">+</span> <%= t('trackers.index.new_meal') %>
+          <%= emoji_icon("＋") %> <%= t('trackers.index.new_meal') %>
         <% end %>
       <% end %>
     </div>

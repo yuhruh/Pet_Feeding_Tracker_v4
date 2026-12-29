@@ -15,7 +15,7 @@
 
     <div data-bulk-edit-target="viewState" class="mt-4 flex flex-wrap gap-2">
       <% if owner %>
-        <%= link_to new_pet_vet_visit_path(@pet), class: settings_class(:primary) do %><span aria-hidden="true">＋</span> <%= t('.add_new_visit') %><% end %>
+        <%= link_to new_pet_vet_visit_path(@pet), class: settings_class(:primary) do %><%= emoji_icon("＋") %> <%= t('.add_new_visit') %><% end %>
       <% end %>
       <% if @vet_visits.any? %>
         <button type="button" data-action="click->bulk-edit#toggleEdit" class="<%= settings_class(:button) %> cursor-pointer">

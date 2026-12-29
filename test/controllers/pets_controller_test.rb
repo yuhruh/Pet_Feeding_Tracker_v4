@@ -22,7 +22,8 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{ActionView::RecordIdentifier.dom_id(@pet)}" do
       assert_select "a[href=?]", pet_path(@pet, locale: :en), text: /#{@pet.petname}/
       assert_select "a[href=?]", pet_path(@pet, locale: :en), text: /Mixed · \d+ y \d+ m · 3\.8 kg/
-      assert_select "a[href=?]", new_pet_tracker_path(@pet, locale: :en), text: "+ Add record"
+      assert_select "a[href=?]", new_pet_tracker_path(@pet, locale: :en), text: "Add record"
+      assert_select "a[href=?] img[src*=plus_icon]", new_pet_tracker_path(@pet, locale: :en)
       assert_select "a[href=?]", edit_pet_path(@pet, locale: :en), text: "Edit"
       assert_select "form[action=?] button[data-turbo-confirm][aria-label=?]", pet_path(@pet, locale: :en),
                     "Delete #{@pet.petname} and all records…", text: "Delete…"

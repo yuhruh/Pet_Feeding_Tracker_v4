@@ -10,7 +10,7 @@
     <%= profile_icon(:chevron, "w-5 h-5 text-slate-400") %>
   <% end %>
   <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pl-[5.25rem] pr-4 pb-3 text-sm font-medium">
-    <%= link_to "+ #{t('pets.index.add_record')}", new_pet_tracker_path(pet), class: strip_link %>
+    <%= link_to safe_join([ emoji_icon("＋"), " ", t("pets.index.add_record") ]), new_pet_tracker_path(pet), class: strip_link %>
     <%= link_to t("pets.index.edit"), edit_pet_path(pet), class: strip_link, aria: { label: t("pets.show.edit_profile", petname: pet.petname) } %>
     <% if demo_account? %>
       <%= demo_locked_button t("pets.index.destroy"), note: false %>

@@ -27,6 +27,7 @@ class HouseholdsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", text: /My household/
     assert_select "#household_name", text: "#{@owner.username.capitalize}'s cats"
+    assert_select "#invite h3 img[src*=invite_icon]", 1
     assert_match "mom@example.com", response.body
     assert_match "dad@example.com", response.body
     assert_match "Grandma", response.body

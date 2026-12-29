@@ -32,7 +32,7 @@
     </section>
 
     <section id="invite" class="px-5 py-3.5">
-      <h3 class="font-medium"><span aria-hidden="true">✉️</span> <%= t(".invite_caregiver") %></h3>
+      <h3 class="font-medium"><%= emoji_icon("✉️") %> <%= t(".invite_caregiver") %></h3>
       <p class="mb-2 text-xs <%= settings_class(:muted) %>"><%= t(".invite_explanation") %></p>
       <%= form_with url: household_invitations_path, method: :post, class: "flex gap-2" do |form| %>
         <%= form.email_field :email, required: true, placeholder: t(".email_placeholder"), autocomplete: "off", disabled: demo_account?,
@@ -139,7 +139,7 @@
     <% end %>
     <li>
       <%= link_to new_household_care_spot_path, id: "add_care_spot", class: "#{settings_class(:row_link)} font-medium text-sky-700 dark:text-sky-300" do %>
-        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true">＋</span><span class="flex-1"><%= t(".add_spot") %></span>
+        <span class="w-7 shrink-0 text-center text-xl" aria-hidden="true"><%= emoji_icon("＋") %></span><span class="flex-1"><%= t(".add_spot") %></span>
       <% end %>
     </li>
   </ul>

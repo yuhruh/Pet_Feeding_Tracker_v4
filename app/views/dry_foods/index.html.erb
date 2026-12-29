@@ -15,7 +15,7 @@
         <%= t('.bags_count', count: @dry_foods.size) %><% if low.positive? %> · <span class="text-red-600 dark:text-red-400"><%= t('.running_low', count: low) %></span><% end %>
       </p>
     </div>
-    <%= link_to new_dry_food_path, class: "#{settings_class(:primary)} shrink-0" do %><span aria-hidden="true">＋</span> <%= t('.add') %><% end %>
+    <%= link_to new_dry_food_path, class: "#{settings_class(:primary)} shrink-0" do %><%= emoji_icon("＋") %> <%= t('.add') %><% end %>
   </div>
 
   <div id="dry_foods" class="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -95,7 +95,7 @@
       <p class="text-3xl" aria-hidden="true"><%= emoji_icon("🥣", size: "h-12") %></p>
       <p class="mt-2 font-medium"><%= t('.no_dry_food') %></p>
       <p class="mt-1 text-sm <%= settings_class(:muted) %>"><%= t('.no_dry_food_hint') %></p>
-      <%= link_to new_dry_food_path, class: "#{settings_class(:primary)} mt-4" do %><span aria-hidden="true">＋</span> <%= t('.add') %><% end %>
+      <%= link_to new_dry_food_path, class: "#{settings_class(:primary)} mt-4" do %><%= emoji_icon("＋") %> <%= t('.add') %><% end %>
     </div>
   <% end %>
 </div>

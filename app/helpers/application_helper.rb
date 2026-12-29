@@ -1,7 +1,7 @@
 module ApplicationHelper
   # Emoji drawn as pictures (144px copies of the big pictures in app/assets/images: kibble,
   # freeze_dried_food, liver, kidney, protein, electrolyte, sugar_fat, CBC, pancreas, red_heart,
-  # infections, water_bowl, water_fountain, toilet, refill, clean, reminder, fed, meds, weight, location_pin, thermometer, cool, warm, timezone, unit, view_change_records, csv_download, handover, the Household app's analytics and aji's_cat_health_check); any other emoji stays text. 🩺 is the health check picture only
+  # infections, water_bowl, water_fountain, toilet, refill, clean, reminder, fed, meds, weight_scale, location_pin, thermometer, cool, warm, timezone, unit, view_change_records, csv_download, handover, plus, invite, the Household app's analytics and aji's_cat_health_check); any other emoji stays text. 🩺 is the health check picture only
   # where it goes through here (health check pages, the Health tab, the guide); vet visit pages draw stethoscope_icon and 👥 is shared_icon, both via picture_icon.
   # size: Tailwind height classes; the width follows the picture.
   EMOJI_IMAGES = {
@@ -10,10 +10,10 @@ module ApplicationHelper
     "🩸" => "cbc_icon.png", "🧪" => "pancreas_icon.png", "❤️" => "heart_icon.png", "🩺" => "pet_health_check_icon.png",
     "🦠" => "infections_icon.png", "🥛" => "water_bowl_icon.png", "⛲" => "water_fountain_icon.png",
     "🚽" => "toilet_icon.png", "💧" => "refill_icon.png", "🧽" => "clean_icon.png", "🔔" => "reminder_icon.png",
-    "🍽" => "fed_icon.png", "💊" => "meds_icon.png", "⚖️" => "weight_icon.png", "🥫" => "wet_food_icon.png", "📅" => "calendar_icon.png",
+    "🍽" => "fed_icon.png", "💊" => "meds_icon.png", "⚖️" => "weight_scale_icon.png", "🥫" => "wet_food_icon.png", "📅" => "calendar_icon.png",
     "📍" => "location_pin_icon.png", "🌡️" => "thermometer_icon.png", "❄️" => "cool_icon.png", "☀️" => "warm_icon.png",
     "🕒" => "timezone_icon.png", "📏" => "unit_icon.png", "📋" => "view_change_records_icon.png", "⬇️" => "csv_download_icon.png",
-    "🤝" => "handover_icon.png", "📊" => "analytics_icon.png"
+    "🤝" => "handover_icon.png", "📊" => "analytics_icon.png", "＋" => "plus_icon.png", "✉️" => "invite_icon.png"
   }.freeze
 
   def emoji_icon(emoji, size: "h-[1.15em]")

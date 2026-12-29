@@ -11,7 +11,7 @@
   <div class="flex items-center justify-between gap-3">
     <h1 class="text-3xl font-bold"><%= t(".heading.#{kind}") %></h1>
     <%= link_to new_pet_path, class: "inline-flex items-center gap-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-sm font-medium hover:opacity-90" do %>
-      <span class="text-base leading-none" aria-hidden="true">+</span><span><%= t(".add_a_cat.#{kind}") %></span>
+      <%= emoji_icon("＋") %><span><%= t(".add_a_cat.#{kind}") %></span>
     <% end %>
   </div>
   <p class="mt-1 text-slate-500 dark:text-slate-400"><%= owner_name %> ·

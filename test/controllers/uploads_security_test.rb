@@ -63,7 +63,7 @@ class UploadsSecurityTest < ActionDispatch::IntegrationTest
 
     get pets_path
     assert_response :success
-    assert_select "##{ActionView::RecordIdentifier.dom_id(@pet)} img", count: 0
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@pet)} img:not([src*=plus_icon])", count: 0
 
     patch pet_path(@pet), params: { pet: { petname: "Mochi" } }
     assert_equal "Mochi", @pet.reload.petname
