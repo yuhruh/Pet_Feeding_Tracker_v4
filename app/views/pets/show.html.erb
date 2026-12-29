@@ -44,6 +44,8 @@
     <% end %>
   </dl>
 
+  <%= render "pets/weigh_reminder", pet: @pet %>
+
   <h2 class="<%= group_heading %>"><%= t(".records") %></h2>
   <ul class="<%= group %>">
     <% [

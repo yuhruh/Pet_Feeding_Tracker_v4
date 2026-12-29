@@ -264,7 +264,7 @@ In a litter record's **Add details**: which pet (if you know), pee clumps, the n
 -   **When:** a job due on a day is sent at **9am** in your time zone; a shorter interval when it's due, between 9am and 9pm; a set time at that time. If it's still not done, there's one follow-up. Overdue doses are reminded once.
 -   **How:** choose on your account page, under **🔔 How you get reminders**: **App notification**, **LINE** (if you signed in with LINE) or **Email**. It's one choice for all your reminders. Until you choose, it's the Android app if you use it, else LINE, else email. Today shows which one, with a **How reminders come** link.
 -   **If it can't be sent:** when an app notification or LINE message fails (no phone signed in, notifications turned off for the app on your phone, LINE not connected, or the send failed), the reminder is emailed instead with a note saying why, and your account page shows what went wrong.
--   **Weight reminders (owners):** when a pet hasn't been weighed for 14 days (or since it was added), and again every 14 days until it is, sent between 9am and 9pm in your time zone, the way you chose. They stop if you haven't used the app for 15 days.
+-   **Weight reminders (owners):** when a pet hasn't been weighed for 2 weeks (or since it was added), and again every 2 weeks until it is, sent between 9am and 9pm in your time zone, the way you chose. A weight saved with a meal or tapped on Today both count. They stop if you haven't used the app for 15 days, or for longer than the time you chose. Change how often on the pet's page, under **Remind me to weigh**: Weekly, 2 weeks, Monthly or Custom (1 to 365 days), or turn it off. Each pet has its own setting.
 
 ## Care Records CSV
 

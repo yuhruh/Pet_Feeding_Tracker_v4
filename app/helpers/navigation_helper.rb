@@ -26,7 +26,7 @@ module NavigationHelper
   MORE_CONTROLLERS = %w[
     vet_visits users pets households household_members household_invitations household_memberships care_records
     care_spots ownership_transfers ownership_transfer_offers viewer_links pet_shares reminder_settings
-    reminder_channels sign_in_methods drive_backups medications pages stats
+    reminder_channels sign_in_methods drive_backups medications pages stats weigh_reminders
   ].freeze
 
   TAB = "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer"

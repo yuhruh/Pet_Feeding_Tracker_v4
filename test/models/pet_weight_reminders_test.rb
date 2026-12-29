@@ -45,7 +45,7 @@ class PetWeightRemindersTest < ActiveSupport::TestCase
     assert_enqueued_emails(1) { assert_equal "email", run_at(day(14)) }
     assert_nil run_at(at(@weighed_on + 14, 15)), "once a period, even with hourly runs"
     reminder = CareReminder.sole
-    assert_equal "weight:#{@pet.id}:2026-10-01:1", reminder.key
+    assert_equal "weight:#{@pet.id}:2026-10-01:2026-10-15", reminder.key
     assert_equal @weighed_on + 14, reminder.due_on
     assert_equal @pet.household, reminder.household
   end
@@ -78,6 +78,68 @@ class PetWeightRemindersTest < ActiveSupport::TestCase
     assert_equal "email", run_at(day(34))
   end
 
+  test "each pet's own interval" do
+    active_user
+    weighed(@weighed_on)
+    @pet.update!(weigh_every_days: 7)
+    assert_nil run_at(day(6))
+    assert_equal "email", run_at(day(7))
+    assert_nil run_at(day(13))
+    assert_equal "email", run_at(day(14))
+
+    @pet.update!(weigh_every_days: 20)
+    assert_nil run_at(day(33)), "counted from the last reminder"
+    assert_equal "email", run_at(day(34))
+  end
+
+  test "a shorter interval chosen just after a reminder doesn't send another at once" do
+    active_user
+    weighed(@weighed_on)
+    assert_equal "email", run_at(day(14))
+    @pet.update!(weigh_every_days: 7)
+    assert_nil run_at(day(15))
+    assert_equal "email", run_at(day(21))
+  end
+
+  test "reminders sent before this setting existed still count" do
+    active_user
+    weighed(@weighed_on)
+    CareReminder.create!(household: @pet.household, user: @user, key: "weight:#{@pet.id}:2026-10-01:1", due_on: @weighed_on + 14, channel: "email", sent_at: day(14))
+    assert_nil run_at(day(15))
+    assert_equal "email", run_at(day(28))
+  end
+
+  test "nothing for a pet whose reminders are off" do
+    active_user
+    weighed(@weighed_on)
+    @pet.update!(weigh_reminders: false)
+    assert_nil run_at(day(40))
+  end
+
+  test "a weight tapped on the Today page counts, on the owner's day, unless it was undone" do
+    active_user
+    weighed(@weighed_on)
+    tap = travel_to(at(@weighed_on + 10, 1)) { CareEvent.create!(kind: :weight, pet: @pet, value: 4.1, actor: @user, occurred_at: Time.current) }
+    assert_nil run_at(day(14))
+    assert_nil run_at(day(23))
+    assert_equal "email", run_at(day(24))
+    assert_match "10/11", PetWeightReminderNotifier.new(@user, [ PetWeightReminders::Due.new(pet: @pet, last_weighed_on: WeighingSchedule.new(@pet).last_weighed_on, days_since: 14) ]).lines.first
+
+    CareReminder.delete_all
+    tap.undo!
+    assert_equal "email", run_at(day(24))
+    assert_match ":2026-10-01:", CareReminder.sole.key
+  end
+
+  test "a long interval still brings its first reminder to an owner who hasn't opened the app since" do
+    @user.update!(current_sign_in_at: day(0), created_at: day(-60))
+    weighed(@weighed_on)
+    @pet.update!(weigh_every_days: 60)
+    assert_nil run_at(day(59))
+    assert_equal "email", run_at(day(60))
+    assert_nil run_at(day(120)), "gone for 120 days"
+  end
+
   test "a pet never weighed is counted from when it was added" do
     @pet.trackers.update_all(weight: nil) # the fixture's record has a weight
     @pet.update!(created_at: at(@weighed_on, 20))
@@ -85,7 +147,7 @@ class PetWeightRemindersTest < ActiveSupport::TestCase
 
     assert_nil run_at(day(13))
     assert_equal "email", run_at(day(14))
-    assert_equal "weight:#{@pet.id}:2026-10-01:1", CareReminder.sole.key
+    assert_equal "weight:#{@pet.id}:2026-10-01:2026-10-15", CareReminder.sole.key
     assert_match(/no weight recorded/, PetWeightReminderNotifier.new(@user, [ never_weighed ]).lines.first)
   end
 

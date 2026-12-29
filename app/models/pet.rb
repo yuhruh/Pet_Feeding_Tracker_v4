@@ -55,6 +55,10 @@ class Pet < ApplicationRecord
   has_many :health_checks, dependent: :destroy
   has_many :vet_visits, dependent: :destroy
   has_many :kibble_price_checks, dependent: :destroy
+  # How often the owner is reminded to weigh it (WeighingSchedule); any other number of days is "Custom".
+  WEIGH_PRESETS = { "weekly" => 7, "two_weeks" => 14, "monthly" => 30 }.freeze
+  WEIGH_DAYS = 1..365
+  validates :weigh_every_days, numericality: { only_integer: true, in: WEIGH_DAYS }
   validates :petname, presence: true,
                       length: { minimum: 2, maximum: 25 }
   # Only a newly chosen photo is checked, so cats with an older photo can still be edited.

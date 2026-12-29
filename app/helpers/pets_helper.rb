@@ -23,6 +23,11 @@ module PetsHelper
     @my_pets_kind ||= Current.user ? Pet.kind_of(Current.user.owned_pets) : "pet"
   end
 
+  # "Dec 18", with the year only when it's so far off that the day alone could mean another year.
+  def weighing_date(date)
+    (date - Date.current).abs < 300 ? l(date, format: :short) : l(date, format: :long)
+  end
+
   # "3.8 kg" (localized), nil without a weight.
   def pet_weight(pet)
     return if pet.weight.blank?

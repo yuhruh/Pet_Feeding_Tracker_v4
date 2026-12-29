@@ -136,6 +136,9 @@ application.register("toast", ToastController)
 import TrackerFormController from "controllers/tracker_form_controller"
 application.register("tracker-form", TrackerFormController)
 
+import WeighReminderController from "controllers/weigh_reminder_controller"
+application.register("weigh-reminder", WeighReminderController)
+
 import VisitController from "controllers/visit_controller"
 application.register("visit", VisitController)
 

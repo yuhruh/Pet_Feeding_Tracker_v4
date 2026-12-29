@@ -1,0 +1,58 @@
+<%# How often to remind the owner to weigh this pet (WeighRemindersController). A tap on the
+    switch or a tile saves and redraws only this card; Custom opens a line for the days. %>
+<% s = "pets.weigh_reminder" %>
+<% schedule = WeighingSchedule.new(pet) %>
+<% invalid = pet.errors[:weigh_every_days].any? %>
+<% preset = Pet::WEIGH_PRESETS.key(pet.weigh_every_days) unless invalid %>
+<%= turbo_frame_tag dom_id(pet, :weigh_reminder) do %>
+  <h2 id="weigh_reminder_title" class="<%= settings_class(:heading) %>"><%= t("#{s}.title", petname: pet_display_name(pet)) %></h2>
+  <div class="<%= settings_class(:card) %>">
+    <div class="<%= settings_class(:row) %>">
+      <%= picture_icon("weight_icon.png", size: "h-6") %>
+      <div class="min-w-0 flex-1">
+        <p class="max-[359px]:text-sm"><%= schedule.last_weighed_on ? t("#{s}.last", date: weighing_date(schedule.last_weighed_on)) : t("#{s}.never") %></p>
+        <p class="text-sm <%= settings_class(:muted) %>" role="status">
+          <% if !pet.weigh_reminders? %><%= t("#{s}.off") %>
+          <% elsif invalid %>
+          <% elsif schedule.due? %><%= t("#{s}.due") %>
+          <% else %><%= t("#{s}.next", date: weighing_date(schedule.due_on)) %><% end %>
+        </p>
+      </div>
+      <%= form_with url: pet_weigh_reminder_path(pet), method: :patch, class: "flex shrink-0 items-center" do %>
+        <%= hidden_field_tag :enabled, "0", id: nil %>
+        <label class="relative inline-flex cursor-pointer">
+          <%= check_box_tag :enabled, "1", pet.weigh_reminders?, id: "weigh_reminder_enabled", role: "switch", "aria-label": t("#{s}.switch"),
+                class: "peer sr-only", data: { controller: "auto-submit", action: "auto-submit#submit" } %>
+          <span class="h-7 w-12 rounded-full bg-slate-300 transition-colors after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-teal-600 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-500 peer-focus-visible:ring-offset-2 dark:bg-slate-600 dark:peer-focus-visible:ring-offset-slate-800" aria-hidden="true"></span>
+        </label>
+        <noscript><%= submit_tag t("#{s}.save"), name: nil, class: "#{settings_class(:button)} ml-2" %></noscript>
+      <% end %>
+    </div>
+
+    <% if pet.weigh_reminders? %>
+      <%= form_with url: pet_weigh_reminder_path(pet), method: :patch, data: { controller: "weigh-reminder" } do %>
+        <fieldset class="px-5 pb-4">
+          <legend class="sr-only"><%= t("#{s}.how_often") %></legend>
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+            <% [ *Pet::WEIGH_PRESETS.map { |name, days| [ name, days, preset == name ] }, [ "custom", "custom", preset.nil? ] ].each do |name, value, chosen| %>
+              <label class="cursor-pointer">
+                <%= radio_button_tag :every, value, chosen, id: "weigh_every_#{name}", class: "peer sr-only", data: { action: "weigh-reminder#choose" } %>
+                <span class="block whitespace-nowrap rounded-lg border border-slate-300 px-1 py-2 text-center text-[13px] max-[359px]:text-xs hover:bg-slate-50 peer-checked:border-slate-900 peer-checked:bg-slate-900 peer-checked:font-semibold peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-sky-500 dark:border-slate-600 dark:hover:bg-slate-700 dark:peer-checked:border-white dark:peer-checked:bg-white dark:peer-checked:text-slate-900 sm:text-sm"><%= t("#{s}.#{name}") %></span>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+        <div data-weigh-reminder-target="custom" <%= "hidden" if preset %>>
+          <div class="flex items-center gap-2.5 border-t border-slate-200 px-5 py-3 dark:border-slate-700">
+            <span aria-hidden="true"><%= t("#{s}.every") %></span>
+            <%= number_field_tag :days, (params[:days] if invalid) || pet.weigh_every_days, id: "weigh_every_days", in: Pet::WEIGH_DAYS, step: 1, required: true, inputmode: "numeric",
+                  disabled: preset.present?, "aria-label": t("#{s}.days_label"), "aria-invalid": (true if invalid), data: { weigh_reminder_target: "days" }, class: "#{settings_class(:field)} w-20 !py-1.5" %>
+            <span class="flex-1" aria-hidden="true"><%= t("#{s}.days") %></span>
+            <%= submit_tag t("#{s}.save"), name: nil, class: "#{settings_class(:primary)} cursor-pointer" %>
+          </div>
+          <% if invalid %><p class="px-5 pb-3 text-sm text-red-600 dark:text-red-400" role="alert"><%= t("#{s}.invalid") %></p><% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
