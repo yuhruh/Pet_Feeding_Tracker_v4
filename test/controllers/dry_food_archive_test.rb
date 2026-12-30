@@ -24,6 +24,7 @@ class DryFoodArchiveTest < ActionDispatch::IntegrationTest
     assert_select "#dry_foods article", count: 1
     assert_select "#dry_food_storage p", text: /1 bag/
     assert_select "#archived_dry_foods summary", text: /Archived · 1/
+    assert_select "#archived_dry_foods summary img[src*=archive_icon]", count: 1
     assert_select "#archived_dry_food_#{@bag.id}", text: /Orijen · Six Fish/ do
       assert_select "a[href='#{restock_dry_food_path(@bag, locale: :en)}']", text: /Buy again/
     end

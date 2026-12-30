@@ -58,7 +58,7 @@
               short_hungry(meal),
               (revisits == [ "-" ] ? t('trackers.index.no_revisit') : (t('trackers.index.back_at', times: revisits.join(", ")) if revisits.any?)),
               (meal.weight.present? ? safe_join([ emoji_icon("⚖️"), " #{number_with_precision(meal.weight, precision: 2, strip_insignificant_zeros: true)} kg" ]) : nil),
-              (meal.note.present? ? "📝 #{meal.note}" : nil)
+              (meal.note.present? ? safe_join([ emoji_icon("📝"), " #{meal.note}" ]) : nil)
             ].compact, " · ") %>
       </div>
     </div>

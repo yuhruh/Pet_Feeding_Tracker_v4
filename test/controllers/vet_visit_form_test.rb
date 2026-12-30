@@ -24,6 +24,8 @@ class VetVisitFormTest < ActionDispatch::IntegrationTest
     assert_equal %w[vet_visit_questions vet_visit_purpose vet_visit_details vet_visit_sharing], ids
     assert_select "#vet_visit_purpose input[type=radio][name='vet_visit[purpose]']", count: VetVisit.purposes.size
     assert_select "#vet_visit_purpose input[type=radio][checked]", count: 0
+    assert_select "#vet_visit_purpose img[src*=note_icon]", count: 1
+    assert_select "#vet_visit_purpose img", count: 1 # Checkup's 🩺 isn't the health check picture
     assert_select "#vet_visit_sharing ul li", count: 0
     assert_select "#vet_visit_sharing template li"
     assert_select "input[type=email][name='vet_visit[member_emails][]']"

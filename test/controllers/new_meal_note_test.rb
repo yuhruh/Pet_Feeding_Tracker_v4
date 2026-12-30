@@ -29,7 +29,15 @@ class NewMealNoteTest < ActionDispatch::IntegrationTest
     tracker = @pet.trackers.order(:id).last
     assert_includes Tracker.not_at_hotel, tracker
     get pet_trackers_url(@pet, **L)
-    assert_select "#tracker_#{tracker.id}", text: /📝/, count: 0
+    assert_select "#tracker_#{tracker.id} img[src*=note_icon]", count: 0
+  end
+
+  test "a meal's note is shown in the list after the note picture, as plain text" do
+    post pet_trackers_url(@pet, **L), params: { tracker: meal(note: "Vomited <b>twice</b>") }
+    tracker = @pet.trackers.order(:id).last
+    get pet_trackers_url(@pet, **L)
+    assert_select "#tracker_#{tracker.id}", text: /Vomited <b>twice<\/b>/
+    assert_select "#tracker_#{tracker.id} img[src*=note_icon]"
   end
 
   test "the note is kept when the meal can't be saved" do

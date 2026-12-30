@@ -34,6 +34,8 @@ class VetVisitsPageTest < ActionDispatch::IntegrationTest
     assert_select day, text: /Vaccination/
     assert_select day, text: /47 min/
     assert_select day, text: /waited 15 min/
+    assert_select "#{day} img[src*=timer_icon]", count: 1
+    assert_select "#{day} img[src*=sand_icon]", count: 1
     assert_select "##{dom_id(@brushing)}", text: /How do I brush her teeth\?.*Start with a finger brush\./m
     assert_select "##{dom_id(@brushing)}", text: /Shared with #{@member.email_address}/
     assert_select "##{dom_id(@fur)}", text: /No answer yet/
