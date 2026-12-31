@@ -70,6 +70,8 @@ class CareEventsControllerTest < ActionDispatch::IntegrationTest
     patch care_event_url(event, **L), params: { care_actions: %w[refilled filter_changed], from_notice: 1 }
     assert_equal %w[refilled filter_changed], event.reload.actions
     assert event.edited?
+    follow_redirect!
+    assert_select "#care_notice[data-saved='refilled filter_changed'][data-saved-more] #care_notice_changes:not([hidden])"
 
     travel 3.minutes do
       tap_spot(@fountain, "refilled", confirmed: 1)
@@ -82,6 +84,8 @@ class CareEventsControllerTest < ActionDispatch::IntegrationTest
     tap_spot(@box, "full_change")
     tap_spot(@box, "cleaned")
     assert_equal [ [ "scooped" ], [ "full_change" ], [ "cleaned" ] ], CareEvent.order(:id).map(&:actions)
+    follow_redirect!
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@box)} #care_notice[data-saved='scooped full_change cleaned']:not([data-saved-more])"
   end
 
   test "a litter box has three jobs: scooped, full change (new litter) and box cleaned" do

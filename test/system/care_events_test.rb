@@ -44,6 +44,7 @@ class CareEventsTest < ApplicationSystemTestCase
     # Fed, then feeding details with a suggestion from the household's bags
     row([ @pet, :care ]).click_on "Fed"
     within("#care_notice") { assert_text "Aji: fed" }
+    within("#care_notice") { click_on "Change" }
     within("#care_notice") { click_on "Add details" }
     select "Kibble", from: "Food type"
     select "Aurora Duck (1500 g left)", from: "Suggestions"
@@ -57,6 +58,7 @@ class CareEventsTest < ApplicationSystemTestCase
     # Refilled, then the notice's checkboxes add the cleaning to the same record
     row(@fountain).click_on "Refilled"
     assert_selector "#care_notice", text: "Kitchen fountain: refilled"
+    within("#care_notice") { click_on "Change" }
     within("#care_notice") { check "Fountain cleaned" }
     assert_text "Kitchen fountain: refilled, fountain cleaned"
     assert_equal %w[refilled cleaned], CareEvent.water.sole.actions
@@ -64,6 +66,7 @@ class CareEventsTest < ApplicationSystemTestCase
     # Scooped, then "10 min ago"
     row(@box).click_on "Scooped"
     assert_selector "#care_notice", text: "Upstairs box: scooped"
+    within("#care_notice") { click_on "Change" }
     within("#care_notice") { click_on "10 min ago" }
     scooped = CareEvent.litter.sole
     assert eventually { scooped.reload.occurred_at < 9.minutes.ago }, "the time moved back 10 minutes"
@@ -73,6 +76,7 @@ class CareEventsTest < ApplicationSystemTestCase
     assert_selector "#care_notice", text: "Upstairs box: full change"
     within("#care_notice") { click_on "Undo" }
     assert_text "Undone."
+    assert_no_selector "#care_notice"
     assert CareEvent.litter.order(:id).last.undone?
 
     # The owner adds Mom's feeding to trackers
@@ -96,5 +100,65 @@ class CareEventsTest < ApplicationSystemTestCase
       assert_text "Aji: fed · Mom"
       assert_no_selector "button"
     end
+  end
+
+  test "the saved notice sits in the tapped card, closes with ✕, and another job joins the record" do
+    sign_in(@mom, lands_on: "Today")
+    row(@fountain).click_on "Refilled"
+    within(row(@fountain)) do
+      assert_selector "#care_notice", text: "Saved"
+      assert_text "Did another job too? Tap it to add it."
+      assert_includes [ "rgb(236, 253, 245)", "rgba(16, 185, 129, 0.1)" ], page.evaluate_script("getComputedStyle(document.querySelector('#care_notice').closest('li')).backgroundColor")
+      assert_equal "rgb(4, 120, 87)", job_color("refilled")
+      assert_not_equal "rgb(4, 120, 87)", job_color("cleaned")
+
+      find("#care_notice button[aria-label='Close']").click
+      assert_no_selector "#care_notice"
+      assert_no_text "Did another job too?"
+      assert_not_equal "rgb(4, 120, 87)", job_color("refilled")
+
+      click_on "Fountain cleaned"
+      assert_selector "#care_notice", text: "Kitchen fountain: refilled, fountain cleaned"
+      assert_equal "rgb(4, 120, 87)", job_color("cleaned")
+      click_on "Filter changed"
+      assert_selector "#care_notice", text: "filter changed"
+      assert_no_text "Did another job too?"
+    end
+    assert_equal %w[refilled cleaned filter_changed], CareEvent.water.sole.actions
+
+    # The next tap's notice takes over from this one, in its own card.
+    row([ @pet, :care ]).click_on "Fed"
+    assert_selector "#care_notice", text: "Aji: fed"
+    assert_selector "#care_notice", count: 1
+    assert_no_selector "##{ActionView::RecordIdentifier.dom_id(@fountain)} #care_notice"
+  end
+
+  test "the saved notice goes away after 10 seconds, but not while Change is open" do
+    sign_in(@mom, lands_on: "Today")
+    row(@fountain).click_on "Refilled"
+    assert_selector "#care_notice"
+    find("h1").hover # the mouse on the notice would pause it
+    assert_no_selector "#care_notice", wait: 14
+
+    row([ @pet, :care ]).click_on "Fed"
+    within("#care_notice") { click_on "Change" }
+    find("h1").hover
+    sleep 11
+    within("#care_notice") { assert_link "Add details" }
+  end
+
+  test "Done at the top brings the card with the notice into view" do
+    8.times { |i| @household.care_spots.create!(kind: :water_bowl, name: "Bowl #{i}", position: 2 + i) }
+    last = @household.care_spots.order(:position).last
+    last.care_routines.create!(action: "refilled", every_hours: 24, started_on: Date.yesterday)
+    sign_in(@mom, lands_on: "Today")
+    find("##{ActionView::RecordIdentifier.dom_id(@household, :needs_doing)} button").click
+    assert_selector "##{ActionView::RecordIdentifier.dom_id(last)} #care_notice"
+    in_view = "(() => { const r = document.querySelector('#care_notice').getBoundingClientRect(); return r.top >= 60 && r.bottom <= innerHeight })()"
+    assert eventually { page.evaluate_script(in_view) }, "the notice is on screen"
+  end
+
+  def job_color(job)
+    page.evaluate_script("getComputedStyle(document.querySelector('##{ActionView::RecordIdentifier.dom_id(@fountain)} [data-job=#{job}]')).backgroundColor")
   end
 end

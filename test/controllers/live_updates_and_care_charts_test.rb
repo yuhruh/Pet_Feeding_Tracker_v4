@@ -34,7 +34,7 @@ class LiveUpdatesAndCareChartsTest < ActionDispatch::IntegrationTest
     assert_select "turbo-cable-stream-source[signed-stream-name='#{stream_for(@household)}']", count: 1
     assert_select "turbo-cable-stream-source[signed-stream-name='#{stream_for(households(:two))}']", count: 1
     assert_select "meta[name='turbo-refresh-method'][content='morph']"
-    assert_select "#care_notice[data-controller='keep-on-refresh']"
+    assert_select "#care_notice[data-controller='saved-notice'][data-action*='saved-notice#keep']"
   end
 
   test "the viewer page listens to its household only, and keeps its charts on a live update" do

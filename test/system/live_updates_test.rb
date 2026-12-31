@@ -49,6 +49,7 @@ class LiveUpdatesTest < ApplicationSystemTestCase
       visit today_url(locale: LOCALE)
       row([ @pet, :care ]).click_on "Fed"
       assert_selector "#care_notice", text: "Aji: fed"
+      within("#care_notice") { click_on "Change" } # stays until ✕
       mark_page
     end
 
@@ -56,6 +57,7 @@ class LiveUpdatesTest < ApplicationSystemTestCase
       sign_in(@mom, lands_on: "Today")
       row(@box).click_on "Scooped"
       assert_selector "#care_notice", text: "Upstairs box: scooped"
+      within("#care_notice") { click_on "Change" }
     end
 
     using_session(:owner) do
@@ -63,6 +65,7 @@ class LiveUpdatesTest < ApplicationSystemTestCase
       assert_text "scooped #{CareEvent.litter.sole.occurred_at.in_time_zone(@household.time_zone).strftime('%H:%M')} by Mom"
       assert_selector "#care_notice", text: "Aji: fed", visible: true # the owner's own notice stays open
       within("#care_notice") { assert_link "Add details" }
+      assert_selector "##{ActionView::RecordIdentifier.dom_id(@pet, :care)} #care_notice"
       assert_not_reloaded
     end
 

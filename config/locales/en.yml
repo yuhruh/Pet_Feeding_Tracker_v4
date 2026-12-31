@@ -485,6 +485,10 @@ en:
       from_trackers: "(tracker)"
       tap_hint: "Tap a record to change or delete it."
     notice:
+      saved: "Saved %{time}"
+      change: "Change"
+      close: "Close"
+      another_job: "Did another job too? Tap it to add it."
       change_time: "Change time:"
       minutes_ago:
         one: "%{count} min ago"
@@ -842,8 +846,8 @@ en:
             ordered: false
             items:
               - "One tap records what you did, now: 🍽 Fed, ⚖️ Weight (enter the kg), 💊 Meds, 🚽 Scooped / ♻️ Full change / 🧽 Box cleaned, 💧 Refilled / 🧽 Cleaned / 🔄 Filter changed."
-              - "A notice appears with Undo (10 seconds), '5 · 10 · 15 min ago' to change the time, and 'Add details'."
-              - "'Record it again?' appears if the same care was just recorded by anyone in the last 30 minutes."
+              - "The card turns green and says 'Saved', with 'Undo', for 10 seconds; ✕ closes it sooner, and the record stays. Did another job there too? Tap it. 'Change' has '5 · 10 · 15 min ago' and 'Add details', and stays open until ✕."
+              - "'Record it again?' appears if the same care was just recorded by anyone in the last 30 minutes (for litter and water, the same job)."
               - "Needs doing lists the jobs that are overdue (in red), due today or tomorrow, and set times today not done yet. 'Done ✓' records that job, the same as its button under Record care. When nothing is due, it says 'All done for now' and what comes next."
               - "Feeding details suggest your household's food bags and your pet's favorites. The owner can turn a feeding into a full tracker with 'Add to trackers' on its page."
           - title: "Fixing a Record"

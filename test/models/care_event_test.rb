@@ -76,6 +76,11 @@ class CareEventTest < ActiveSupport::TestCase
     assert event(kind: :litter, care_spot: @box, actions: [ "scooped" ]).recent_repeat
     assert_nil event(kind: :litter, care_spot: @box, actions: [ "full_change" ]).recent_repeat, "a full change after scooping is normal"
     assert_nil event(kind: :weight, pet: @pet, value: 4).recent_repeat
+
+    bowl = @box.household.care_spots.create!(kind: :water_bowl)
+    event(kind: :water, care_spot: bowl, actions: [ "refilled" ], occurred_at: 20.minutes.ago).save!
+    assert event(kind: :water, care_spot: bowl, actions: [ "refilled" ]).recent_repeat
+    assert_nil event(kind: :water, care_spot: bowl, actions: [ "cleaned" ]).recent_repeat, "cleaning the bowl after a refill is normal"
   end
 
   test "who may undo and change a record" do

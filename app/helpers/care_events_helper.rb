@@ -64,6 +64,32 @@ module CareEventsHelper
     end
   end
 
+  # The saved notice's own words: the card and its ticked button already say which job,
+  # except for a weight or a medicine. "Saved 13:19" / "4.2 kg · 13:19".
+  def saved_notice_text(event, time)
+    case event.kind
+    when "weight" then "#{format('%g', event.value)} kg · #{time}"
+    when "meds" then "#{dose_name(event)}, #{dose_outcome(event)} · #{time}"
+    else t("care_events.notice.saved", time: time)
+    end
+  end
+
+  # The jobs shown ticked with the notice. Litter jobs are a record each, so the
+  # person's other jobs at that box in the 2 minutes before count too.
+  def saved_jobs(event)
+    return [ event.kind ] unless event.care_spot
+    return event.actions unless event.litter?
+
+    CareEvent.kept.litter.where(care_spot: event.care_spot, actor: event.actor)
+             .where(created_at: (event.created_at - CareEvent::WATER_MERGE_WINDOW)..event.created_at).flat_map(&:actions).uniq
+  end
+
+  # A job button's label; its picture gives way to a ✓ while the saved notice is there.
+  def care_job_label(label)
+    emoji, words = label.split(" ", 2)
+    safe_join([ tag.span(emoji_icon(emoji), data: { job_icon: "" }), " ", words ])
+  end
+
   # "Clavamox 1 tablet (20:00)"
   def dose_name(event)
     [ event.medicine_label, ("(#{event.dose_time})" if event.dose_time) ].compact.join(" ")

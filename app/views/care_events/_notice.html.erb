@@ -1,38 +1,59 @@
-<%# Shown right after a tap: Undo for 10 seconds, quick time changes, Add details, and a water spot's checkboxes. %>
-<% zone = event.household.time_zone %>
-<%# keep-on-refresh: someone else's change refreshes the page; the notice stays open. %>
-<div id="care_notice" data-controller="keep-on-refresh" data-action="turbo:before-morph-element->keep-on-refresh#keep" class="mt-4 p-3 rounded-xl border-2 border-emerald-200 bg-emerald-50 text-sm text-slate-800 space-y-2 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-50">
-  <p class="font-medium">✔ <%= care_event_summary(event) %> · <%= care_time(event.occurred_at, zone) %></p>
-
-  <% if event.water? %>
-    <%= form_with url: care_event_path(event), method: :patch, class: "flex flex-wrap gap-3" do %>
-      <%= hidden_field_tag :from_notice, 1 %>
-      <% event.available_actions.each do |action| %>
-        <% ticked = event.actions.include?(action) %>
-        <label class="flex items-center gap-1 cursor-pointer">
-          <%= check_box_tag "care_actions[]", action, ticked, id: "care_action_#{action}", data: { controller: "auto-submit", action: "change->auto-submit#submit" },
-                disabled: ticked && event.actions.one? %>
-          <%= emoji_label(care_action_label(event.care_spot, action)) %>
-        </label>
-      <% end %>
-      <%# The last ticked action stays; a disabled box isn't sent, so it's sent here. %>
-      <% if event.actions.one? %>
-        <%= hidden_field_tag "care_actions[]", event.actions.first, id: nil %>
-      <% end %>
-      <noscript><%= submit_tag t("care_events.save") %></noscript>
-    <% end %>
-  <% end %>
-
-  <div class="flex flex-wrap items-center gap-2">
-    <span><%= t("care_events.notice.change_time") %></span>
-    <% [ 5, 10, 15 ].each do |minutes| %>
-      <%= button_to t("care_events.notice.minutes_ago", count: minutes), care_event_path(event), method: :patch,
-            params: { minutes_ago: minutes, from_notice: 1 }, class: "rounded px-2 py-0.5 bg-white border cursor-pointer hover:bg-gray-100 dark:bg-slate-800 dark:border-slate-600 dark:hover:bg-slate-700" %>
-    <% end %>
-    <%= link_to t("care_events.notice.add_details"), edit_care_event_path(event), class: "text-sky-700 underline dark:text-sky-300" %>
+<%# Shown in the card of the cat, box or spot just tapped, above its buttons: what was saved, Undo for
+    10 seconds, Change (quick times, a water spot's checkboxes, details) and ✕. It goes away by itself
+    after 10 seconds, unless Change is open. The card turns green and the saved jobs' buttons get a ✓
+    for as long as it's there (data-saved; the rules are in assets/tailwind/application.css). %>
+<% time = care_time(event.occurred_at, event.household.time_zone) %>
+<% jobs = saved_jobs(event) %>
+<% open = local_assigns.fetch(:open, false) %>
+<% link = "font-semibold text-sky-700 hover:underline cursor-pointer dark:text-sky-300" %>
+<%# keep: someone else's change refreshes the page; the notice stays. %>
+<div id="care_notice" data-saved="<%= jobs.join(" ") %>" <%= "data-saved-more" if (event.available_actions - jobs).any? %> data-controller="saved-notice" data-saved-notice-open-value="<%= open %>"
+     data-saved-notice-token-value="<%= SecureRandom.hex(4) %>"
+     data-action="turbo:before-morph-element->saved-notice#keep turbo:submit-start@document->saved-notice#submitted mouseenter->saved-notice#pause mouseleave->saved-notice#resume focusin->saved-notice#pause focusout->saved-notice#resume"
+     class="mt-2 pl-10 text-sm">
+  <div class="flex items-center gap-x-3">
+    <p role="status" class="min-w-0 font-semibold text-emerald-800 dark:text-emerald-200">
+      <span class="sr-only"><%= care_event_summary(event) %> · <%= time %></span>
+      <span aria-hidden="true">✓ <%= saved_notice_text(event, time) %></span>
+    </p>
     <% if event.undoable_by?(Current.user) %>
-      <%= button_to t("care_events.notice.undo"), undo_care_event_path(event), data: { controller: "expire", expire_after_value: ((event.created_at + CareEvent::UNDO_WINDOW - Time.current) * 1000).to_i },
-            class: "rounded px-2 py-0.5 bg-red-100 text-red-700 border border-red-200 cursor-pointer" %>
+      <%= button_to t("care_events.notice.undo"), undo_care_event_path(event), class: link,
+            form: { class: "shrink-0", data: { controller: "expire", expire_after_value: ((event.created_at + CareEvent::UNDO_WINDOW - Time.current) * 1000).to_i } } %>
     <% end %>
+    <button type="button" data-saved-notice-target="toggle" data-action="saved-notice#toggle" aria-expanded="<%= open %>" aria-controls="care_notice_changes"
+            class="shrink-0 <%= link %>"><%= t("care_events.notice.change") %></button>
+    <button type="button" data-action="saved-notice#close" aria-label="<%= t("care_events.notice.close") %>"
+            class="-my-1.5 -mr-2 ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-full text-base cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 <%= settings_class(:muted) %>">✕</button>
   </div>
+
+  <%= tag.div id: "care_notice_changes", hidden: !open, data: { saved_notice_target: "changes" } do %>
+    <div class="space-y-3 pb-1 pt-2">
+      <% if event.water? %>
+        <%= form_with url: care_event_path(event), method: :patch, class: "flex flex-wrap gap-x-4 gap-y-2" do %>
+          <%= hidden_field_tag :from_notice, 1, id: nil %>
+          <% event.available_actions.each do |action| %>
+            <% ticked = event.actions.include?(action) %>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <%= check_box_tag "care_actions[]", action, ticked, id: "care_action_#{action}", data: { controller: "auto-submit", action: "change->auto-submit#submit" },
+                    disabled: ticked && event.actions.one? %>
+              <%= emoji_label(care_action_label(event.care_spot, action)) %>
+            </label>
+          <% end %>
+          <%# The last ticked action stays; a disabled box isn't sent, so it's sent here. %>
+          <% if event.actions.one? %>
+            <%= hidden_field_tag "care_actions[]", event.actions.first, id: nil %>
+          <% end %>
+        <% end %>
+      <% end %>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span><%= t("care_events.notice.change_time") %></span>
+        <% [ 5, 10, 15 ].each do |minutes| %>
+          <%= button_to t("care_events.notice.minutes_ago", count: minutes), care_event_path(event), method: :patch,
+                params: { minutes_ago: minutes, from_notice: 1 }, class: "rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium cursor-pointer hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700" %>
+        <% end %>
+      </div>
+      <%= link_to t("care_events.notice.add_details"), edit_care_event_path(event), class: "inline-block #{link}" %>
+    </div>
+  <% end %>
 </div>

@@ -67,8 +67,8 @@ application.register("city-dialog", CityDialogController)
 import HelloController from "controllers/hello_controller"
 application.register("hello", HelloController)
 
-import KeepOnRefreshController from "controllers/keep_on_refresh_controller"
-application.register("keep-on-refresh", KeepOnRefreshController)
+import SavedNoticeController from "controllers/saved_notice_controller"
+application.register("saved-notice", SavedNoticeController)
 
 import LeftAmountController from "controllers/left_amount_controller"
 application.register("left-amount", LeftAmountController)

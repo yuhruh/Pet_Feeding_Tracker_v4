@@ -76,3 +76,21 @@
 .range-slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #7dd3fc; }
 .range-slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #7dd3fc; }
 .range-slider-blocked { background: repeating-linear-gradient(135deg, #94a3b8 0 3px, transparent 3px 6px); }
+
+/* Today: while a card has its saved notice, the buttons of the jobs in data-saved are green
+   with a ✓ in place of their picture, and the line about adding another job shows. */
+li:has([data-saved~="fed"]) [data-job="fed"],
+li:has([data-saved~="scooped"]) [data-job="scooped"],
+li:has([data-saved~="full_change"]) [data-job="full_change"],
+li:has([data-saved~="refilled"]) [data-job="refilled"],
+li:has([data-saved~="cleaned"]) [data-job="cleaned"],
+li:has([data-saved~="filter_changed"]) [data-job="filter_changed"] {
+  --job-icon: none;
+  --job-tick: "✓";
+  background-color: #047857;
+  border-color: #047857;
+  color: #fff;
+}
+[data-job-icon] { display: var(--job-icon, inline); }
+[data-job]::before { content: var(--job-tick, none); }
+li:has([data-saved-more]) [data-saved-hint] { display: block; }

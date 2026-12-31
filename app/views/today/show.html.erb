@@ -51,16 +51,14 @@
       <% if @repeat && @repeat["event"]&.household_id == household.id %>
         <%= render "care_events/repeat_prompt", repeat: @repeat %>
       <% end %>
-      <% if @saved_event&.household_id == household.id %>
-        <%= render "care_events/notice", event: @saved_event %>
-      <% end %>
 
       <% if day.pets.empty? && day.spots.empty? %>
         <p class="mt-4 <%= settings_class(:muted) %>"><%= t(".no_cats") %></p>
       <% else %>
         <%= render "care_events/needs_doing", day: day, can_record: can_record %>
         <h3 class="<%= settings_class(:heading) %>"><%= t(can_record ? ".record_care" : ".status") %></h3>
-        <%= render "care_events/status", day: day, can_record: can_record, pet_links: role == "viewer" ? :charts : :trackers %>
+        <%= render "care_events/status", day: day, can_record: can_record, pet_links: role == "viewer" ? :charts : :trackers,
+              saved_event: @saved_event %>
         <%= render "care_events/timeline", day: day, reader: Current.user %>
       <% end %>
     </section>

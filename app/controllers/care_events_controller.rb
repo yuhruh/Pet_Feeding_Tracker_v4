@@ -44,7 +44,8 @@ class CareEventsController < ApplicationController
     @event.assign_attributes(change_params)
     @event.assign_attributes(edited_by: Current.user, edited_at: Time.current) if @event.changed?
     if @event.save
-      flash[:care_event_id] = @event.id if params[:from_notice]
+      # The notice comes back with Change still open.
+      flash.update(care_event_id: @event.id, care_notice_open: true) if params[:from_notice]
       redirect_to back_path, notice: (t(".notice") unless params[:from_notice])
     else
       redirect_to back_path, alert: @event.errors.map(&:message).to_sentence

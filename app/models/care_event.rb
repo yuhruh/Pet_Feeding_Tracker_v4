@@ -109,8 +109,8 @@ class CareEvent < ApplicationRecord
     window = REPEAT_WINDOWS[kind] or return
     scope = CareEvent.kept.where(kind: kind).where(occurred_at: (occurred_at - window)..(occurred_at + window))
     scope = care_spot ? scope.where(care_spot: care_spot) : scope.where(pet: pet)
-    # Litter: only the same job counts (a full change soon after scooping is normal).
-    scope.where.not(id: id).order(occurred_at: :desc).find { |event| !litter? || event.actions.intersect?(actions) }
+    # Litter and water: only the same job counts (cleaning the bowl soon after a refill is normal).
+    scope.where.not(id: id).order(occurred_at: :desc).find { |event| care_spot.nil? || event.actions.intersect?(actions) }
   end
 
   def available_actions = SPOT_ACTIONS.fetch(care_spot&.kind.to_s, [])
