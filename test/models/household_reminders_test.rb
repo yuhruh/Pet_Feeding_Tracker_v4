@@ -23,6 +23,7 @@ class HouseholdRemindersTest < ActiveSupport::TestCase
     # Set a week before: due on Monday (cleaned every 7 days, never recorded).
     @routine = @fountain.care_routines.create!(action: "cleaned", every_hours: 168, started_on: @monday - 7)
     @household.update!(owner_reminders_enabled: true)
+    ActionMailer::Base.deliveries.clear # another test may have left an email behind
   end
 
   def at(date, hour, minute = 0) = TAIPEI.local(date.year, date.month, date.day, hour, minute)

@@ -9,6 +9,10 @@ class MailQuotaTest < ActiveSupport::TestCase
     Rails.cache.stub(:increment, count) { Rails.cache.stub(:decrement, nil, &block) }
   end
 
+  setup do
+    ActionMailer::Base.deliveries.clear # another test may have left an email behind
+  end
+
   test "other mail stops at the limit minus the reserve; account safety mail may use the reserve" do
     with_count(MailQuota::DAILY_LIMIT - MailQuota::RESERVED) { MailQuota.take!(1, account_safety: false) }
     with_count(MailQuota::DAILY_LIMIT - MailQuota::RESERVED + 1) do
