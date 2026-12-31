@@ -44,6 +44,7 @@ class HealthCheckReportsPageTest < ActionDispatch::IntegrationTest
     get pet_health_checks_url(@pet, **L)
 
     assert_select "#all_latest", text: /2 of 8 values out of range/
+    assert_select "#all_latest img[src*=warning_icon]", count: 1
     assert_select "#all_latest", text: /WBC.*Blood count.*2.87 – 17.02.*19.8/m
     assert_select "#all_latest", text: /ALT.*Liver.*142/m
     assert_select "#all_latest", text: /CREA/, count: 0

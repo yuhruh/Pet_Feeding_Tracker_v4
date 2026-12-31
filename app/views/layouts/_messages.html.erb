@@ -11,7 +11,7 @@
   <div class="alert-message flex items-center justify-center gap-2 px-4 py-2 text-center text-sm <%= notice ? 'bg-green-50 text-green-800 dark:bg-emerald-900/60 dark:text-emerald-100' : 'bg-red-50 text-red-800 dark:bg-red-900/60 dark:text-red-100' %>"
        role="<%= notice ? 'status' : 'alert' %>" data-controller="flash" data-flash-delay-value="<%= notice && !undo ? 3000 : 6000 %>"
        data-action="mouseenter->flash#pause mouseleave->flash#resume focusin->flash#pause focusout->flash#resume">
-    <span aria-hidden="true"><%= notice ? "✓" : "⚠️" %></span>
+    <span aria-hidden="true"><%= notice ? "✓" : emoji_icon("⚠️") %></span>
     <span><%= msg %></span>
     <% if undo %>
       <%= button_to t("shared.undo"), undo["path"], method: :patch, form: { class: "inline" }, class: "font-medium underline underline-offset-2 hover:opacity-80 cursor-pointer" %>

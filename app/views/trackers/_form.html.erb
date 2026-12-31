@@ -79,7 +79,7 @@
         <%= check_box_tag :discard_bowl_leftover, "1", params[:discard_bowl_leftover] == "1", data: { tracker_form_target: "discardLeftover", action: "change->tracker-form#validateAmount" } %>
         <%= t('trackers.form.discard_bowl_leftover') %>
       </label>
-      <div id="amount-alert" data-tracker-form-target="amountAlert" class="hidden mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"></div>
+      <div id="amount-alert" data-tracker-form-target="amountAlert" class="hidden mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"><span data-tracker-form-target="amountAlertIcon"><%= emoji_icon("⚠️") %></span> <span data-tracker-form-target="amountAlertText"></span></div>
     </div>
 
     <div>

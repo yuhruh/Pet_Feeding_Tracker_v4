@@ -14,7 +14,7 @@
     <p class="text-sm <%= muted %>"><%= t('health_checks.index.latest_none') %></p>
   <% else %>
     <div class="flex items-center gap-3">
-      <span class="text-2xl" aria-hidden="true"><%= out.any? ? "⚠️" : "✅" %></span>
+      <span class="text-2xl" aria-hidden="true"><%= out.any? ? emoji_icon("⚠️") : "✅" %></span>
       <div>
         <p class="font-semibold">
           <%= out.any? ? t('health_checks.index.out_of_range', count: out.size, total: present.size) : t('health_checks.index.in_range', count: present.size) %>

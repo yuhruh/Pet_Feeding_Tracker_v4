@@ -19,12 +19,12 @@
       <% end %>
       <% if @vet_visits.any? %>
         <button type="button" data-action="click->bulk-edit#toggleEdit" class="<%= settings_class(:button) %> cursor-pointer">
-          <span aria-hidden="true">✏️</span> <%= t('.edit_all_visits') %>
+          <span aria-hidden="true"><%= emoji_icon("✏️") %></span> <%= t('.edit_all_visits') %>
         </button>
       <% end %>
     </div>
     <p data-bulk-edit-target="editState" class="hidden mt-4 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100">
-      <span aria-hidden="true">✏️</span> <%= t(owner ? '.editing_note' : '.editing_note_member') %>
+      <span aria-hidden="true"><%= emoji_icon("✏️") %></span> <%= t(owner ? '.editing_note' : '.editing_note_member') %>
     </p>
 
     <div id="vet_visits">
@@ -48,7 +48,7 @@
             <% if info %>
               <div data-bulk-edit-target="viewState" class="px-5 py-3">
                 <div class="flex flex-wrap gap-1.5">
-                  <% if info.vet_name.present? %><span class="<%= plain_chip %>"><span aria-hidden="true">👩‍⚕️</span> <%= info.vet_name %></span><% end %>
+                  <% if info.vet_name.present? %><span class="<%= plain_chip %>"><span aria-hidden="true"><%= emoji_icon("👩‍⚕️") %></span> <%= info.vet_name %></span><% end %>
                   <% if info.purpose.present? %><span class="<%= amber_chip %>"><span aria-hidden="true"><%= emoji_icon("📋") %></span> <%= t("vet_visits.purpose_options.#{info.purpose}") %></span><% end %>
                   <% if info.consultation_time.present? %><span class="<%= plain_chip %>"><span aria-hidden="true"><%= emoji_icon("⏱️") %></span> <%= t('.duration_chip', count: info.consultation_time) %></span><% end %>
                   <% if info.waiting_time.present? %><span class="<%= plain_chip %>"><span aria-hidden="true"><%= emoji_icon("⏳") %></span> <%= t('.waiting_chip', count: info.waiting_time) %></span><% end %>
@@ -64,7 +64,7 @@
                 <%# Reading %>
                 <div data-bulk-edit-target="viewState">
                   <div class="flex gap-2">
-                    <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sky-100 text-[11px] font-bold text-sky-800 dark:bg-sky-500/20 dark:text-sky-200" aria-hidden="true">Q</span>
+                    <span class="mt-0.5 flex w-5 shrink-0 justify-center self-start" aria-hidden="true"><%= picture_icon("question_icon.png", size: "h-5") %></span>
                     <p class="min-w-0 whitespace-pre-line text-sm font-medium"><span class="sr-only"><%= t('.question_label') %>: </span><%= visit.question %></p>
                   </div>
                   <div class="mt-2 flex gap-2">

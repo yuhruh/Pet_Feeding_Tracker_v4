@@ -20,9 +20,11 @@ class TrackerTopUpTest < ApplicationSystemTestCase
     assert_no_text "Threw away what was left in the bowl"
     find("[data-tracker-form-target=amount]").set("25")
     assert_text "Only 15g left in storage."
+    assert_selector "#amount-alert img[src*=warning_icon]"
 
     find("#last_feeding_left_amount").set("14.5")
     assert_text "Tops up the 14.5g still in the bowl, so 10.5g comes from the bag."
+    assert_no_selector "#amount-alert img"
     assert_text "Threw away what was left in the bowl"
 
     check "discard_bowl_leftover"

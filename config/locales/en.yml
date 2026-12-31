@@ -2096,11 +2096,11 @@ en:
     tracker_form_controller:
       left_in_storage: "Left %{amount} g"
       should_restock: "should restock"
-      only_left_in_storage: "⚠️ Only %{amount}g left in storage."
+      only_left_in_storage: "Only %{amount}g left in storage."
       is_valid_amount: "%{amount}g is valid."
       topped_up_amount: "Tops up the %{bowl}g still in the bowl, so %{drawn}g comes from the bag."
       last_feeding_leftover: "Left in the bowl from the last feeding (%{when}, %{amount}g poured)"
-      last_leftover_too_much: "⚠️ The last feeding was %{amount}g, so no more than that can be left."
+      last_leftover_too_much: "The last feeding was %{amount}g, so no more than that can be left."
       select_wet_food: "Select a favorite or enter manually"
       favorite_score: "Favorite Score:"
       last_feed_date: "Last Feed Date:"

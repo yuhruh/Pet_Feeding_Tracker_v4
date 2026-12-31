@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
-  static targets = ["foodType", "dryFoodOptions", "dryFoodSelect", "wetFoodOptions", "wetFoodSelect", "brand", "description", "amount", "amountAlert", "submitButton", "discardLeftoverOption", "discardLeftover", "lastLeftoverOption", "lastLeftoverLabel", "lastLeftover", "brandList", "descriptionList", "brandHint", "descriptionHint", "wetAmountNote"]
+  static targets = ["foodType", "dryFoodOptions", "dryFoodSelect", "wetFoodOptions", "wetFoodSelect", "brand", "description", "amount", "amountAlert", "amountAlertIcon", "amountAlertText", "submitButton", "discardLeftoverOption", "discardLeftover", "lastLeftoverOption", "lastLeftoverLabel", "lastLeftover", "brandList", "descriptionList", "brandHint", "descriptionHint", "wetAmountNote"]
   static values = {
     dryFoods: Array,
     trackerUrl: String,
@@ -372,7 +372,8 @@ export default class extends Controller {
 
   showAmountAlert(text, ok) {
     if (this.hasAmountAlertTarget) {
-      this.amountAlertTarget.textContent = text;
+      this.amountAlertTextTarget.textContent = text;
+      this.amountAlertIconTarget.classList.toggle("hidden", ok); // the warning picture
       this.amountAlertTarget.classList.remove("hidden");
       for (const name of ["text-emerald-700", "dark:text-emerald-400"]) this.amountAlertTarget.classList.toggle(name, ok);
       for (const name of ["text-rose-600", "dark:text-rose-400"]) this.amountAlertTarget.classList.toggle(name, !ok);
@@ -388,7 +389,7 @@ export default class extends Controller {
 
   hideAlert() {
     if (this.hasAmountAlertTarget) {
-      this.amountAlertTarget.textContent = "";
+      this.amountAlertTextTarget.textContent = "";
       this.amountAlertTarget.classList.add("hidden");
     }
   }
