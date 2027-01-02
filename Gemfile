@@ -5,7 +5,7 @@ gem "rails", "8.1.4.1"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use pg as the database for Active Record
-gem "pg", "~>1.5.9"
+gem "pg", "~>1.7.1"
 gem "sqlite3"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", "~> 7.2", ">= 7.2.2"
